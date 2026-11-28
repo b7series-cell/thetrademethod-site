@@ -303,12 +303,12 @@ FAQ = {
 },
 "/setups/market-memory.html": {
  "q": "What is the market memory day two model?",
- "a": "Market memory is a day two playbook on the 5-minute chart. On a stock that made a big move yesterday, you draw a box from yesterday's high and low plus one or two levels where price fought hard. When price returns to an edge, you wait for a John Wick candle, a sharp wick through the level that closes back inside, and trade toward the other side of the box.",
+ "a": "Market memory is a day two playbook for intraday charts (the video's are 1-minute). On a stock that made a big move yesterday, draw a box from yesterday's high and low plus one or two lines where price fought hard. When price returns to a line, wait for a John Wick candle and trade toward the other side.",
  "faq": [
   ("What is a John Wick candle?", "A sharp wick through a remembered level followed by a distinct close back on the other side: a wick above resistance that closes red, or a wick below support that closes green."),
   ("What are the two costly mistakes?", "Buying when price runs quickly into or just above yesterday's high without holding there, and selling when it runs quickly into or below yesterday's low without holding there."),
   ("Where do the stop and target go?", "Enter on the break of the John Wick candle, stop on its far side, and target the other side of the box. Move the stop to break even once price clears the level with a real hold."),
-  ("Does market memory work?", "Not in our test: 8,236 trades on 5-minute bars won 23% of the time, with a 0.87 profit factor and -0.10R per trade."),
+  ("Does market memory work?", "Not in our test. With the video's rules on five years of 1-minute bars, 1,923 day-two trades on 12 large caps lost 0.20R each, a little better than random entries (-0.24R). Only 8% won; 39% were stopped at break even."),
  ],
 },
 "/setups/atr-band-hybrid.html": {
