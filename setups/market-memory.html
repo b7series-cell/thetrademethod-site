@@ -201,6 +201,24 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicator ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+    @media (max-width:680px) { .ind-sec { margin-top:44px; } }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,7 +226,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=28">
 <link rel="stylesheet" href="/css/tested.css?v=3">
-<script src="/js/nav.js?v=48" defer></script>
+<script src="/js/nav.js?v=49" defer></script>
 <script src="/js/site.js?v=86" defer></script>
 <script src="/js/anim-kit.js?v=2" defer></script>
 <script src="/js/mm-anim.js?v=1" defer></script>
@@ -733,6 +751,32 @@
       <p class="live-status">TSLA · 5-minute · regular session · yesterday&#x27;s high, low and battle line</p>
     </div>
     <aside class="live-side" aria-live="polite"></aside>
+  </section>
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">One TradingView script for the setup (Pine Script v6), for intraday charts; the video&#x27;s AMD chart is 1-minute. It draws
+    yesterday&#x27;s box and battle lines on day two names, marks each John Wick candle, the entry, the stop and the exit. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Market Memory</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Each day it builds yesterday&#x27;s regular-hours high and low, plus the battle lines: the highest price after yesterday&#x27;s high
+        that it never got back above, and the mirror under the low. On a day two name it waits for a John Wick candle at one of those lines: a wick into the line,
+        a close back on the right side in the far half of the bar. The break of that candle within 3 bars is the entry, the stop is a cent past it, the stop moves
+        to break even after +1R and the target is the other side of the box. Each line once a day, entries until 3:30, out at the close.
+        A panel keeps the trade count, wins and average R, before costs.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The same rules as our test, and it takes the video&#x27;s AMD short on Dec 23, 2025. The video says
+        &ldquo;find a big candle&rdquo;, so what counts as day one is ours: open to close of at least 0.75&times; the daily ATR(20), or a gap of 0.5 ATR.
+        So are the 15-minute gap before a battle line, the touch tolerance and the half-the-bar wick. The breakout-hold (hitchhiker) case and the after-noon backside
+        trade aren&#x27;t marked. Every number is a setting.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/market-memory.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <section class="video" aria-label="Video">
