@@ -190,12 +190,12 @@ FAQ = {
 },
 "/setups/micro-range.html": {
  "q": "What is a micro range?",
- "a": "A micro range is the small range price builds after it breaks out of a bigger one, from an institutional trader's breakout filter for ES and NQ. A burst out of a range is only price, not value. When price goes sideways beyond the old value, business is being done up there, and that range after the range is what you trade.",
+ "a": "A micro range is the small range price builds after it breaks out of a bigger one: the range after the range. In Imre Gams' breakout filter for ES and NQ, a burst out of a range is only price. When price goes sideways beyond the old value, value is being built, and that's the breakout to trade.",
  "faq": [
   ("What is one time framing?", "On the weekly and daily, a higher high, a higher low and a higher close than the last bar (up), or the mirror (down). It means one side controls the auction. Anything else is balance."),
   ("Why skip the first breakout?", "A spike out of the range with no value built beyond it is price, not value. The market is in balance about 70% of the time, and those first breakouts usually fail."),
   ("What are plan A and plan B?", "Plan A buys an absorbed flush under the micro range low as price reclaims it. Plan B buys aggressive buying through the micro range high. One risk budget is split between the two, not added to."),
-  ("What do you do when the market is in balance?", "Don't trade momentum. Fade failed auctions at the value area edges, with the point of control as the first target and the other side of value next."),
+  ("Does the micro range work?", "We haven't tested it. Its entries depend on order flow read live: aggressive bubbles, absorption and big resting orders on the heatmap. The video's one live session made a few small scalps on one or two ES contracts."),
  ],
 },
 "/setups/look-above-and-fail.html": {
