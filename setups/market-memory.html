@@ -27,21 +27,21 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market Memory — the day two model, run mechanically | The Trade Method</title>
-<meta name="description" content="Yesterday&#x27;s buyers and sellers left a map. Price returns to those levels, and the John Wick rejection candle shows which way memory is pulling.">
+<title>Market Memory Trading Strategy: the Day Two Model | The Trade Method</title>
+<meta name="description" content="Market memory trading on day two: mark yesterday&#x27;s high, low and battle lines, wait for a John Wick candle, trade to the other side. Tested on 1-minute bars.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://thetrademethod.com/setups/market-memory.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Trade Method">
-<meta property="og:title" content="Market Memory — the day two model, run mechanically">
-<meta property="og:description" content="Yesterday&#x27;s buyers and sellers left a map. Price returns to those levels, and the John Wick rejection candle shows which way memory is pulling.">
+<meta property="og:title" content="Market Memory Trading Strategy: the Day Two Model">
+<meta property="og:description" content="Market memory trading on day two: mark yesterday&#x27;s high, low and battle lines, wait for a John Wick candle, trade to the other side. Tested on 1-minute bars.">
 <meta property="og:url" content="https://thetrademethod.com/setups/market-memory.html">
 <meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Market Memory — the day two model, run mechanically">
-<meta name="twitter:description" content="Yesterday&#x27;s buyers and sellers left a map. Price returns to those levels, and the John Wick rejection candle shows which way memory is pulling.">
+<meta name="twitter:title" content="Market Memory Trading Strategy: the Day Two Model">
+<meta name="twitter:description" content="Market memory trading on day two: mark yesterday&#x27;s high, low and battle lines, wait for a John Wick candle, trade to the other side. Tested on 1-minute bars.">
 <meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -56,9 +56,9 @@
 {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Market Memory — the day two model, run mechanically",
+ "headline": "Market Memory Trading Strategy: the Day Two Model",
  "name": "Market Memory",
- "description": "Yesterday's real buyers and sellers left a map. Price returns to those levels and reacts on the John Wick candle, the confirmed rejection that says which way memory is pulling it.",
+ "description": "Market memory trading on day two: mark yesterday's high, low and battle lines, wait for a John Wick candle, trade to the other side. Tested on 1-minute bars.",
  "url": "https://thetrademethod.com/setups/market-memory.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/market-memory.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
@@ -201,6 +201,24 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicator ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+    @media (max-width:680px) { .ind-sec { margin-top:44px; } }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,8 +226,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=28">
 <link rel="stylesheet" href="/css/tested.css?v=3">
-<script src="/js/nav.js?v=48" defer></script>
-<script src="/js/site.js?v=85" defer></script>
+<script src="/js/nav.js?v=49" defer></script>
+<script src="/js/site.js?v=86" defer></script>
 <script src="/js/anim-kit.js?v=2" defer></script>
 <script src="/js/mm-anim.js?v=1" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
@@ -245,7 +263,7 @@
    "name": "What is the market memory day two model?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Market memory is a day two playbook on the 5-minute chart. On a stock that made a big move yesterday, you draw a box from yesterday's high and low plus one or two levels where price fought hard. When price returns to an edge, you wait for a John Wick candle, a sharp wick through the level that closes back inside, and trade toward the other side of the box."
+    "text": "Market memory is a day two playbook for intraday charts (the video's are 1-minute). On a stock that made a big move yesterday, draw a box from yesterday's high and low plus one or two lines where price fought hard. When price returns to a line, wait for a John Wick candle and trade toward the other side."
    }
   },
   {
@@ -277,7 +295,7 @@
    "name": "Does market memory work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not in our test: 8,236 trades on 5-minute bars won 23% of the time, with a 0.87 profit factor and -0.10R per trade."
+    "text": "Not in our test. With the video's rules on five years of 1-minute bars, 1,923 day-two trades on 12 large caps lost 0.20R each, a little better than random entries (-0.24R). Only 8% won; 39% were stopped at break even."
    }
   }
  ]
@@ -303,7 +321,7 @@
   {
    "@type": "ListItem",
    "position": 3,
-   "name": "Market Memory",
+   "name": "Market Memory Trading Strategy",
    "item": "https://thetrademethod.com/setups/market-memory.html"
   }
  ]
@@ -321,7 +339,7 @@
 
   <header class="top" data-candle-bg="market-memory">
     <div>
-      <p class="kicker">Day two playbook &middot; 5-minute chart &middot; full session, long or short</p>
+      <p class="kicker">Day two playbook &middot; 1-minute chart in the video &middot; full session, long or short</p>
       <h1>Market <span>Memory</span></h1>
     </div>
     <div>
@@ -337,7 +355,7 @@
       <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Loses</b></a><!--/tested-chip-->
     </div>
   </header>
-  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the market memory day two model?</h2><p>Market memory is a day two playbook on the 5-minute chart. On a stock that made a big move yesterday, you draw a box from yesterday's high and low plus one or two levels where price fought hard. When price returns to an edge, you wait for a John Wick candle, a sharp wick through the level that closes back inside, and trade toward the other side of the box.</p></section><!-- /define -->
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the market memory day two model?</h2><p>Market memory is a day two playbook for intraday charts (the video's are 1-minute). On a stock that made a big move yesterday, draw a box from yesterday's high and low plus one or two lines where price fought hard. When price returns to a line, wait for a John Wick candle and trade toward the other side.</p></section><!-- /define -->
 
   <nav class="ribbon">
     <div><div class="t">before the open</div><div class="n">Find day two</div></div>
@@ -373,7 +391,7 @@
           <ul>
             <li>Look for a stock that made a significant move yesterday, ideally with a catalyst &mdash; a news story, earnings, or a technical break or failure of a key range.</li>
             <li>Both count as catalysts because they force other participants to make real decisions about their positions.</li>
-            <li>This is not a scan-everything strategy. Run it on a random name with no prior-day story and you're just trading the noise.</li>
+            <li>The same day one, day two idea drives the <a href="/setups/day-three-breakout.html">Day Three Breakout</a>. This is not a scan-everything strategy. Run it on a random name with no prior-day story and you're just trading the noise.</li>
           </ul>
           <p class="why">A stock without a real prior-day fight has no memory yet. There's nothing here for price to react to tomorrow.</p>
         </div>
@@ -413,7 +431,7 @@
             <li>Don't buy when price opens or runs quickly into, at, or just above yesterday's high without sustaining above it.</li>
             <li>Don't sell when price opens or runs quickly into, at, or below yesterday's low without sustaining below it.</li>
             <li>Don't diddle in the middle. That's where memory is weakest and emotion takes over.</li>
-            <li>The exception is a real hold. If price gets above yesterday's high and stays there, chopping above it instead of failing back in, wait for a John Wick candle that dips and reclaims the level, then go with it: long, the stop under that candle. A hitchhiker entry over the intraday high works too. On the open, a blow-through alone isn't a hold.</li>
+            <li>The exception is a real hold. If price gets above yesterday's high and stays there, chopping above it instead of failing back in, wait for a John Wick candle that dips and reclaims the level, then go with it: long, the stop under that candle. A <a href="/setups/hitchhiker-scalp.html">hitchhiker entry</a> over the intraday high works too. On the open, a blow-through alone isn't a hold.</li>
           </ul>
           <p class="why">FOMO buys the top of yesterday's range and panic sells the bottom of it. Both are the market memory model working against you instead of for you.</p>
         </div>
@@ -657,7 +675,7 @@
 
   <div class="section-head">
     <h2>Size off the wick, never off the level</h2>
-    <p>The level and the top of the wick can sit well apart &mdash; the market overshoots the line before it rejects. Your risk is measured from where the candle actually proved the level, not from the line itself.</p>
+    <p>The level and the top of the wick can sit well apart &mdash; the market overshoots the line before it rejects. Your risk is measured from where the candle actually proved the level, not from the line itself. More on this in <a href="/stop-placement.html">where your stop belongs</a>.</p>
   </div>
   <div class="risk">
     <div class="panel">
@@ -692,15 +710,15 @@
     </thead>
     <tbody>
       <tr><th>Day one setup</th>
-        <td class="txt">Topped out and printed a clear high the prior session.</td>
+        <td class="txt">AMD, Dec 22, 2025: gapped up to 220.17 and faded to 213.31. After the high, sellers capped every bounce at 216.</td>
         <td class="txt">Defended the same level twice in one session &mdash; real buyers, twice.</td>
         <td class="txt">Ordinary range day, nothing dramatic yet.</td></tr>
       <tr><th>Day two open</th>
-        <td class="txt">Opens near support, sprays higher right into yesterday's seller zone.</td>
+        <td class="txt">Dec 23 opens at 212.86, right at that support, and sprays higher into yesterday's seller line.</td>
         <td class="txt">Opens and slides hard straight into that same buyer zone &mdash; looks like a falling knife.</td>
         <td class="txt">Presses above a level repeatedly, pulling in tighter and failing each time.</td></tr>
       <tr><th>Level tested</th>
-        <td class="txt">Yesterday's high / seller zone</td>
+        <td class="txt">Yesterday's seller line, 216.00 (under the 220.17 high)</td>
         <td class="txt">Yesterday's low / buyer zone</td>
         <td class="txt">Same resistance zone, three times</td></tr>
       <tr><th>The tell</th>
@@ -708,11 +726,11 @@
         <td class="txt">Hard wick down through the level, sharp close back above it.</td>
         <td class="txt">No single candle &mdash; the shrinking range itself is the tell once it starts trading below its own base.</td></tr>
       <tr><th>Trade taken</th>
-        <td class="txt">Short on the break of that candle's low, stop above the wick.</td>
+        <td class="txt">Short on the break of that candle's low, stop above the wick. On the 1-minute chart: the 9:37 candle tops at 216.26, short 215.60 at 9:38.</td>
         <td class="txt">Long on the break above the prior candle's high, stop below the wick's low.</td>
         <td class="txt">Short the break of the small range's low.</td></tr>
       <tr><th>Path after</th>
-        <td class="txt">Falls, pauses, falls more, breaks below VWAP, runs back down to test the low of the range.</td>
+        <td class="txt">Falls, pauses, falls more, breaks below VWAP, runs back down to test the low of the range: 212.33 by 10:03, under yesterday's 213.31 low.</td>
         <td class="txt">Reclaims the level, runs back to VWAP and beyond, toward the other side of the range.</td>
         <td class="txt">Breaks down to VWAP and often through it as the failed-push buyers get stopped out.</td></tr>
       <tr><th>Lesson</th>
@@ -724,7 +742,7 @@
 
   <div class="section-head">
     <h2>Example: a day-two short off yesterday&#x27;s high</h2>
-    <p>An example session run through the indicator&#x27;s own rules. Yesterday&#x27;s high (106.00), low (103.00) and battle line (104.50) are drawn across today. The first run into 106 is marked &ldquo;don&#x27;t buy&rdquo;. At 10:40 a John Wick candle wicks through the high and closes back under it, red. The next bar breaks its low for the short, with the stop one cent past the wick. Two closes under the battle line move the stop to breakeven, and price reaches yesterday&#x27;s low for the target. The bars are made up to show the setup clearly. They aren&#x27;t a real ticker.</p>
+    <p>An example session run through this page&#x27;s rules. Yesterday&#x27;s high (106.00), low (103.00) and battle line (104.50) are drawn across today. The first run into 106 is marked &ldquo;don&#x27;t buy&rdquo;. At 10:40 a John Wick candle wicks through the high and closes back under it, red. The next bar breaks its low for the short, with the stop one cent past the wick. Two closes under the battle line move the stop to breakeven, and price reaches yesterday&#x27;s low for the target. The bars are made up to show the setup clearly. They aren&#x27;t a real ticker.</p>
   </div>
   <section class="live" data-mm-live data-example data-symbol="TSLA" aria-label="Example market memory chart with yesterday&#x27;s high, low and battle line, John Wick candles and trades">
     <div class="live-main">
@@ -733,6 +751,32 @@
       <p class="live-status">TSLA · 5-minute · regular session · yesterday&#x27;s high, low and battle line</p>
     </div>
     <aside class="live-side" aria-live="polite"></aside>
+  </section>
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">One TradingView script for the setup (Pine Script v6), for intraday charts; the video&#x27;s AMD chart is 1-minute. It draws
+    yesterday&#x27;s box and battle lines on day two names, marks each John Wick candle, the entry, the stop and the exit. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Market Memory</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Each day it builds yesterday&#x27;s regular-hours high and low, plus the battle lines: the highest price after yesterday&#x27;s high
+        that it never got back above, and the mirror under the low. On a day two name it waits for a John Wick candle at one of those lines: a wick into the line,
+        a close back on the right side in the far half of the bar. The break of that candle within 3 bars is the entry, the stop is a cent past it, the stop moves
+        to break even after +1R and the target is the other side of the box. Each line once a day, entries until 3:30, out at the close.
+        A panel keeps the trade count, wins and average R, before costs.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The same rules as our test, and it takes the video&#x27;s AMD short on Dec 23, 2025. The video says
+        &ldquo;find a big candle&rdquo;, so what counts as day one is ours: open to close of at least 0.75&times; the daily ATR(20), or a gap of 0.5 ATR.
+        So are the 15-minute gap before a battle line, the touch tolerance and the half-the-bar wick. The breakout-hold (hitchhiker) case and the after-noon backside
+        trade aren&#x27;t marked. Every number is a setting.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/market-memory.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <section class="video" aria-label="Video">
@@ -747,28 +791,40 @@
     </div>
   </section>
 
-  <!--tested:start-->
-  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
-    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Loses</span></div>
-    <h2 id="tested-h">Lost a tenth of its risk per trade</h2>
-    <p class="tested-lead">Day-two John Wick candles at yesterday's high and low, traded to the other side of the box, won less than a quarter of the time.</p>
-    <ul class="tested-stats">
-      <li><b>8,236</b><span>trades, 5-minute</span></li>
-      <li><b>23%</b><span>win rate</span></li>
-      <li><b>0.87</b><span>profit factor</span></li>
-      <li><b class="neg">&minus;0.10R</b><span>average per trade</span></li>
-    </ul>
-    <p class="tested-how"><b>How we tested.</b> 5 years of price history, Nov 2021 to Nov 2026, on SPY, QQQ and 10 large-cap stocks (AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, TSLA). Rules coded from this page at its default settings. Fills at the bar close, the stop wins when stop and target are hit in the same bar, 0.5 bp a side for the spread, results in R capped at +10R. Trades before June 2024 are the training half, after it the holdout. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
-  </section>
-  <!--tested:end-->
-
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What is a John Wick candle?</h3><p>A sharp wick through a remembered level followed by a distinct close back on the other side: a wick above resistance that closes red, or a wick below support that closes green.</p></div>
     <div class="qa"><h3>What are the two costly mistakes?</h3><p>Buying when price runs quickly into or just above yesterday's high without holding there, and selling when it runs quickly into or below yesterday's low without holding there.</p></div>
     <div class="qa"><h3>Where do the stop and target go?</h3><p>Enter on the break of the John Wick candle, stop on its far side, and target the other side of the box. Move the stop to break even once price clears the level with a real hold.</p></div>
-    <div class="qa"><h3>Does market memory work?</h3><p>Not in our test: 8,236 trades on 5-minute bars won 23% of the time, with a 0.87 profit factor and -0.10R per trade.</p></div>
+    <div class="qa"><h3>Does market memory work?</h3><p>Not in our test. With the video's rules on five years of 1-minute bars, 1,923 day-two trades on 12 large caps lost 0.20R each, a little better than random entries (-0.24R). Only 8% won; 39% were stopped at break even.</p></div>
   </div><!-- /faq -->
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Loses</span></div>
+    <h2 id="tested-h">With the video's rules on 1-minute bars, lost a fifth of its risk per trade</h2>
+    <p class="tested-lead">We coded the video's day two rules on five years of 1-minute bars: John Wick candles at yesterday's high, low and battle lines, traded to the other side of the box. Only 8% of trades won; 39% were stopped at break even. Random entries did a little worse.</p>
+    <ul class="tested-stats">
+      <li><b>1,923</b><span>day-two trades, 1-minute, 5 years</span></li>
+      <li><b>8%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.20R</b><span>average per trade</span></li>
+      <li><b>&minus;0.24R</b><span>random entries, same days, stop and target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Days traded</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Before costs</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Day two only (the video)</td><td>1,923</td><td>&minus;0.20R</td><td>&minus;0.06R</td><td>&minus;0.24R</td></tr>
+        <tr><td>Every day</td><td>6,542</td><td>&minus;0.14R</td><td>+0.01R</td><td>&minus;0.20R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The test takes the video's AMD trade (Dec 23, 2025): short 215.60 on the break of the John Wick candle at the 216 line, stop 216.27, out at yesterday's low 213.31 for +3.35R.</li>
+      <li>Trades at the inner battle lines broke even (343 trades, +0.00R) while trades at yesterday's high and low lost (1,580 trades, &minus;0.24R). The sample at the inner lines is small.</li>
+      <li>The stop past the John Wick candle is tight (about 0.19% of price), so a cent or two of costs is a big share of the risk.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 1-minute regular-hours bars: AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, QQQ, SPY and TSLA from Nov 2021 to Nov 2026, 1 bp a side. Day two: day one's candle at least 0.75 &times; the 20-day ATR open to close, or a gap of 0.5 ATR (ours; the video says a big candle, ideally with a catalyst). Lines: yesterday's high and low, and the battle lines where price never got back above (below) after yesterday's high (low), used when at least a fifth of the range inside the box (ours). John Wick candle: a wick into the line of at least half the bar and a close back in the far half (ours, from the video's 'clear close at the lows'). Entry on the break of that candle within 3 bars, stop a cent past it, break even after +1R, target the other side of the box (the video). Each line once a day, entries until 3:30. The breakout-hold and after-noon backside cases weren't tested. Results in R capped at +10R. Random entries: 10 per trade, a random bar the same day, same side, stop and target sizes. Before June 2024 &minus;0.20R, after it &minus;0.20R. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
     <a href="/setups/fashionably-late.html"><span class="k">All session</span><h3>Fashionably Late</h3><p>Let the low print, let momentum build back to VWAP, and buy the moment the 9 EMA crosses it — proof the turn already happened, not a guess that it will.</p></a>

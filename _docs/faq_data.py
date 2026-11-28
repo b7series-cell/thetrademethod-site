@@ -190,12 +190,12 @@ FAQ = {
 },
 "/setups/micro-range.html": {
  "q": "What is a micro range?",
- "a": "A micro range is the small range price builds after it breaks out of a bigger one, from an institutional trader's breakout filter for ES and NQ. A burst out of a range is only price, not value. When price goes sideways beyond the old value, business is being done up there, and that range after the range is what you trade.",
+ "a": "A micro range is the small range price builds after it breaks out of a bigger one: the range after the range. In Imre Gams' breakout filter for ES and NQ, a burst out of a range is only price. When price goes sideways beyond the old value, value is being built, and that's the breakout to trade.",
  "faq": [
   ("What is one time framing?", "On the weekly and daily, a higher high, a higher low and a higher close than the last bar (up), or the mirror (down). It means one side controls the auction. Anything else is balance."),
   ("Why skip the first breakout?", "A spike out of the range with no value built beyond it is price, not value. The market is in balance about 70% of the time, and those first breakouts usually fail."),
   ("What are plan A and plan B?", "Plan A buys an absorbed flush under the micro range low as price reclaims it. Plan B buys aggressive buying through the micro range high. One risk budget is split between the two, not added to."),
-  ("What do you do when the market is in balance?", "Don't trade momentum. Fade failed auctions at the value area edges, with the point of control as the first target and the other side of value next."),
+  ("Does the micro range work?", "We haven't tested it. Its entries depend on order flow read live: aggressive bubbles, absorption and big resting orders on the heatmap. The video's one live session made a few small scalps on one or two ES contracts."),
  ],
 },
 "/setups/look-above-and-fail.html": {
@@ -303,12 +303,12 @@ FAQ = {
 },
 "/setups/market-memory.html": {
  "q": "What is the market memory day two model?",
- "a": "Market memory is a day two playbook on the 5-minute chart. On a stock that made a big move yesterday, you draw a box from yesterday's high and low plus one or two levels where price fought hard. When price returns to an edge, you wait for a John Wick candle, a sharp wick through the level that closes back inside, and trade toward the other side of the box.",
+ "a": "Market memory is a day two playbook for intraday charts (the video's are 1-minute). On a stock that made a big move yesterday, draw a box from yesterday's high and low plus one or two lines where price fought hard. When price returns to a line, wait for a John Wick candle and trade toward the other side.",
  "faq": [
   ("What is a John Wick candle?", "A sharp wick through a remembered level followed by a distinct close back on the other side: a wick above resistance that closes red, or a wick below support that closes green."),
   ("What are the two costly mistakes?", "Buying when price runs quickly into or just above yesterday's high without holding there, and selling when it runs quickly into or below yesterday's low without holding there."),
   ("Where do the stop and target go?", "Enter on the break of the John Wick candle, stop on its far side, and target the other side of the box. Move the stop to break even once price clears the level with a real hold."),
-  ("Does market memory work?", "Not in our test: 8,236 trades on 5-minute bars won 23% of the time, with a 0.87 profit factor and -0.10R per trade."),
+  ("Does market memory work?", "Not in our test. With the video's rules on five years of 1-minute bars, 1,923 day-two trades on 12 large caps lost 0.20R each, a little better than random entries (-0.24R). Only 8% won; 39% were stopped at break even."),
  ],
 },
 "/setups/atr-band-hybrid.html": {

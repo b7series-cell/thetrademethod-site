@@ -50,7 +50,11 @@ const SETUPS = [
     stages:  7,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      { name: "Market Memory",
+        blurb: "Draws yesterday's high, low and battle lines on day two names, marks the John Wick candle at a line, the entry on its break, the stop past it and the target at the other side of the box.",
+        url: "", file: "/pine/market-memory.pine", alerts: true }
+    ]
   },
   {
     slug:    "fashionably-late",

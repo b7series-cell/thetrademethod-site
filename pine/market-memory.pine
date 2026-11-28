@@ -1,0 +1,257 @@
+//@version=6
+// =====================================================================
+// Market Memory — thetrademethod.com
+//
+// The SMB video's day two model, for intraday charts (the video's AMD
+// chart is 1-minute):
+//
+//   1. Day two    Only the day after a big candle. Ours: day one's open
+//                 to close at least 0.75 x the 20-day ATR, or a gap of
+//                 at least 0.5 ATR. The video: "find a big candle",
+//                 ideally with a catalyst.
+//   2. The box    Yesterday's high and low (regular hours), plus the
+//                 battle lines: the highest price after yesterday's high
+//                 that it never got back above, and the mirror under the
+//                 low. Ours: measured from 15 minutes after the high
+//                 (low), drawn only if at least a fifth of the range
+//                 inside the box.
+//   3. The candle A John Wick candle at a line: a wick into it of at
+//                 least half the bar, closing back in the far half and
+//                 on the right side of the line (ours, from the video's
+//                 "clear close at the lows").
+//   4. Entry      The break of that candle within 3 bars. Stop a cent
+//                 past it. Break even after +1R. Target the other side
+//                 of the box (the video).
+//   5. Limits     Each line traded once a day, entries until 15:30, out
+//                 at the close.
+//
+// Not marked: the hold-outside-the-box breakout (hitchhiker) case and
+// the after-noon backside trade. Same rules as our backtest.
+// It marks and alerts. It does not place trades.
+// =====================================================================
+indicator("Market Memory [TTM]", shorttitle = "MktMemory", overlay = true, max_lines_count = 400, max_labels_count = 400)
+
+grpS = "Setup"
+dayB   = input.float(0.75, "Day one candle (x daily ATR 20)", minval = 0, step = 0.05, group = grpS, tooltip = "Ours: day one counts as a big candle when open to close is at least this many daily ATRs.")
+dayG   = input.float(0.5, "…or a gap of (x daily ATR 20)", minval = 0, step = 0.05, group = grpS, tooltip = "Ours: or when it opened this far from the prior close (news).")
+allDay = input.bool(false, "Trade every day (ignore day two)", group = grpS)
+inPct  = input.float(20, "Battle line at least (% of range inside the box)", minval = 0, maxval = 50, group = grpS)
+tolX   = input.float(0.25, "Touch tolerance (x ATR 14)", minval = 0, step = 0.05, group = grpS)
+wickP  = input.float(50, "John Wick: wick at least (% of the bar)", minval = 1, maxval = 100, group = grpS)
+trigN  = input.int(3, "Break within (bars)", minval = 1, group = grpS)
+lastE  = input.int(1530, "Last entry (HHMM, New York)", group = grpS)
+
+grpV = "Display"
+showLines = input.bool(true, "Box and battle lines", group = grpV)
+showTbl   = input.bool(true, "Panel", group = grpV)
+
+TZ = "America/New_York"
+inSess = not na(time(timeframe.period, "0930-1600", TZ))
+hhmm = hour(time, TZ) * 100 + minute(time, TZ)
+sessEnd = timestamp(TZ, year(time, TZ), month(time, TZ), dayofmonth(time, TZ), 16, 0)
+lastBar = inSess and time_close >= sessEnd
+dayChg = ta.change(time("D")) != 0
+newDay = inSess and (not inSess[1] or dayChg)
+
+// ---------------------------------------------------------------- yesterday, built from the session's own bars
+var float dO = na
+var float dH = na
+var float dL = na
+var float dC = na
+var int hT = na
+var int lT = na
+var float upA = na
+var float dnA = na
+var float pC = na
+var array<float> trs = array.new<float>()
+var float yH = na
+var float yL = na
+var float yUp = na
+var float yDn = na
+var bool dayTwo = false
+
+// today's 1-bar ATR (restarted each day)
+var array<float> btr = array.new<float>()
+var float prevBarC = na
+
+// state
+var bool usedPDH = false
+var bool usedUp = false
+var bool usedPDL = false
+var bool usedDn = false
+var int pendSide = 0
+var int pendBars = 0
+var float pendTrig = na
+var float pendStop = na
+var float pendTgt = na
+var int pos = 0
+var float tE = na
+var float tStop = na
+var float tTgt = na
+var float tRisk = na
+var bool be = false
+var int nT = 0
+var int nW = 0
+var float sumR = 0.0
+var line lH = na
+var line lL = na
+var line lU = na
+var line lD = na
+
+bool sigS = false
+bool sigL = false
+bool sigX = false
+bool jwS = false
+bool jwL = false
+float exitPx = na
+
+if newDay
+    // close out yesterday
+    if not na(dH)
+        float tr = na(pC) ? na : math.max(dH, pC) - math.min(dL, pC)
+        float atrD = trs.size() >= 20 ? trs.avg() : na
+        bool big = not na(atrD) and (math.abs(dC - dO) >= dayB * atrD or (not na(pC) and math.abs(dO - pC) >= dayG * atrD))
+        if not na(tr)
+            trs.push(tr)
+            if trs.size() > 20
+                trs.shift()
+        yH := dH, yL := dL
+        float R = dH - dL
+        yUp := not na(upA) and upA <= dH - inPct / 100 * R and upA >= dL + inPct / 100 * R ? upA : na
+        yDn := not na(dnA) and dnA >= dL + inPct / 100 * R and dnA <= dH - inPct / 100 * R ? dnA : na
+        dayTwo := big
+        pC := dC
+    dO := open, dH := high, dL := low, hT := time, lT := time, upA := na, dnA := na
+    usedPDH := false, usedUp := false, usedPDL := false, usedDn := false
+    pendSide := 0
+    btr.clear()
+    prevBarC := close
+    lH := na, lL := na, lU := na, lD := na
+    if showLines and not na(yH) and (dayTwo or allDay)
+        lH := line.new(bar_index, yH, bar_index + 1, yH, color = color.rgb(255, 69, 58), width = 2)
+        lL := line.new(bar_index, yL, bar_index + 1, yL, color = color.rgb(48, 209, 88), width = 2)
+        lU := na(yUp) ? na : line.new(bar_index, yUp, bar_index + 1, yUp, color = color.new(color.rgb(255, 69, 58), 40), style = line.style_dashed)
+        lD := na(yDn) ? na : line.new(bar_index, yDn, bar_index + 1, yDn, color = color.new(color.rgb(48, 209, 88), 40), style = line.style_dashed)
+else if inSess
+    if high > dH
+        dH := high, hT := time, upA := na
+    else if time >= hT + 15 * 60000
+        upA := na(upA) ? high : math.max(upA, high)
+    if low < dL
+        dL := low, lT := time, dnA := na
+    else if time >= lT + 15 * 60000
+        dnA := na(dnA) ? low : math.min(dnA, low)
+if inSess
+    dC := close
+    if not newDay
+        btr.push(math.max(high - low, math.abs(high - prevBarC)))
+    else
+        btr.push(math.max(high - low, math.abs(high - close)))
+    if btr.size() > 14
+        btr.shift()
+    prevBarC := close
+    for l in array.from(lH, lL, lU, lD)
+        if not na(l)
+            l.set_x2(bar_index)
+
+float atrB = btr.size() >= 3 ? btr.avg() : na
+bool active = inSess and not newDay and not na(yH) and (dayTwo or allDay)
+
+// ---------------------------------------------------------------- open trade
+if pos != 0 and inSess
+    bool hitS = pos == -1 ? high >= tStop : low <= tStop
+    bool hitT = pos == -1 ? low <= tTgt : high >= tTgt
+    if hitS
+        exitPx := tStop
+    else if hitT
+        exitPx := tTgt
+    else
+        if not be and (close - tE) * pos >= tRisk
+            be := true
+            tStop := tE
+        if lastBar
+            exitPx := close
+    if not na(exitPx)
+        float r = (exitPx - tE) * pos / tRisk
+        nT += 1
+        sumR += r
+        nW += r > 0 ? 1 : 0
+        sigX := true
+        pos := 0
+
+// ---------------------------------------------------------------- pending break of a John Wick candle
+else if pendSide != 0 and active
+    pendBars += 1
+    bool stopFirst = pendSide == -1 ? high >= pendStop : low <= pendStop
+    bool trig = pendSide == -1 ? low <= pendTrig : high >= pendTrig
+    if stopFirst
+        pendSide := 0
+    else if trig
+        float e = pendSide == -1 ? math.min(open, pendTrig) : math.max(open, pendTrig)
+        if (pendTgt - e) * pendSide > 0
+            pos := pendSide
+            tE := e, tStop := pendStop, tTgt := pendTgt, tRisk := math.abs(e - pendStop), be := false
+            sigS := pos == -1
+            sigL := pos == 1
+        pendSide := 0
+    else if pendBars >= trigN
+        pendSide := 0
+
+// ---------------------------------------------------------------- look for a John Wick candle
+if active and pos == 0 and pendSide == 0 and not sigX and hhmm <= lastE and not lastBar and not na(atrB)
+    float rg = high - low
+    if rg > 0
+        float tol = tolX * atrB
+        bool jwShort = high - math.max(open, close) >= wickP / 100 * rg and close <= low + rg / 2
+        bool jwLong = math.min(open, close) - low >= wickP / 100 * rg and close >= high - rg / 2
+        // shorts: yesterday's high, then the upper battle line
+        int lvS = 0
+        if jwShort
+            if not usedPDH and high >= yH - tol and close < yH
+                lvS := 1
+            else if not usedUp and not na(yUp) and high >= yUp - tol and close < yUp
+                lvS := 2
+        if lvS != 0
+            usedPDH := lvS == 1 ? true : usedPDH
+            usedUp := lvS == 2 ? true : usedUp
+            pendSide := -1, pendBars := 0, pendTrig := low - 0.01, pendStop := high + 0.01, pendTgt := yL
+            jwS := true
+        else
+            int hitL = 0
+            if jwLong
+                if not usedPDL and low <= yL + tol and close > yL
+                    hitL := 1
+                else if not usedDn and not na(yDn) and low <= yDn + tol and close > yDn
+                    hitL := 2
+            if hitL != 0
+                usedPDL := hitL == 1 ? true : usedPDL
+                usedDn := hitL == 2 ? true : usedDn
+                pendSide := 1, pendBars := 0, pendTrig := high + 0.01, pendStop := low - 0.01, pendTgt := yH
+                jwL := true
+
+// ---------------------------------------------------------------- drawing
+plotshape(jwS, "John Wick (short)", shape.circle, location.abovebar, color.new(color.rgb(255, 214, 10), 0), size = size.tiny, text = "JW")
+plotshape(jwL, "John Wick (long)", shape.circle, location.belowbar, color.new(color.rgb(255, 214, 10), 0), size = size.tiny, text = "JW")
+plotshape(sigS, "Short", shape.triangledown, location.abovebar, color.rgb(255, 69, 58), size = size.small, text = "Short")
+plotshape(sigL, "Long", shape.triangleup, location.belowbar, color.rgb(48, 209, 88), size = size.small, text = "Long")
+plotshape(sigX, "Exit", shape.xcross, location.abovebar, color.rgb(229, 229, 234), size = size.tiny)
+plot(pos != 0 ? tStop : na, "Stop", color.rgb(255, 69, 58), 1, plot.style_linebr)
+plot(pos != 0 ? tTgt : na, "Target", color.rgb(48, 209, 88), 1, plot.style_linebr)
+
+alertcondition(sigS, "Market memory: short", "John Wick candle at a remembered level broke. Short.")
+alertcondition(sigL, "Market memory: long", "John Wick candle at a remembered level broke. Long.")
+alertcondition(sigX, "Market memory: exit", "Stop, target or the close.")
+if sigS or sigL
+    alert((sigS ? "Market memory short" : "Market memory long") + " on " + syminfo.ticker + ". Entry " + str.tostring(tE, format.mintick) + ", stop " + str.tostring(tStop, format.mintick) + ", target " + str.tostring(tTgt, format.mintick) + ".", alert.freq_once_per_bar_close)
+
+var table tb = table.new(position.top_right, 2, 4, bgcolor = color.new(#1d1d1f, 8), frame_color = color.new(#3a3a3c, 0), frame_width = 1)
+if showTbl and barstate.islast
+    string st = pos == -1 ? "In a short" : pos == 1 ? "In a long" : pendSide != 0 ? "John Wick · waiting for the break" : active ? "Day two · watching the lines" : "Not a day two"
+    table.cell(tb, 0, 0, "Market Memory", text_color = color.white, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 1, 0, st, text_color = color.rgb(209, 209, 214), text_size = size.small, text_halign = text.align_right)
+    table.cell(tb, 0, 1, "Trades · wins", text_color = color.rgb(209, 209, 214), text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 1, 1, str.tostring(nT) + " · " + str.tostring(nW), text_color = color.white, text_size = size.small, text_halign = text.align_right)
+    table.cell(tb, 0, 2, "Average R", text_color = color.rgb(209, 209, 214), text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 1, 2, nT > 0 ? str.tostring(sumR / nT, "#.##") : "-", text_color = color.white, text_size = size.small, text_halign = text.align_right)
+    table.cell(tb, 0, 3, "Costs", text_color = color.rgb(209, 209, 214), text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 1, 3, "not included", text_color = color.white, text_size = size.small, text_halign = text.align_right)

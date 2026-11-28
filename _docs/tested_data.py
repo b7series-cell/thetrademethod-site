@@ -419,11 +419,27 @@ PAGES = [
 {
  "path": "setups/market-memory.html", "name": "Market Memory", "group": "Setups",
  "verdict": "none", "chip": "Loses",
- "headline": "Lost a tenth of its risk per trade",
- "lead": "Day-two John Wick candles at yesterday's high and low, traded to the other side of the box, won less than a quarter "
-         "of the time.",
- "stats": [["8,236", "trades, 5-minute"], ["23%", "win rate"], ["0.87", "profit factor"], ["&minus;0.10R", "average per trade", "neg"]],
- "how": LOCAL,
+ "headline": "With the video's rules on 1-minute bars, lost a fifth of its risk per trade",
+ "lead": "We coded the video's day two rules on five years of 1-minute bars: John Wick candles at yesterday's high, low and battle "
+         "lines, traded to the other side of the box. Only 8% of trades won; 39% were stopped at break even. Random entries did a little worse.",
+ "stats": [["1,923", "day-two trades, 1-minute, 5 years"], ["8%", "win rate"], ["&minus;0.20R", "average per trade", "neg"],
+           ["&minus;0.24R", "random entries, same days, stop and target"]],
+ "table": {"head": ["Days traded", "Trades", "Avg R", "Before costs", "Random entries"],
+           "rows": [["Day two only (the video)", "1,923", "&minus;0.20R", "&minus;0.06R", "&minus;0.24R"],
+                    ["Every day", "6,542", "&minus;0.14R", "+0.01R", "&minus;0.20R"]]},
+ "notes": ["The test takes the video's AMD trade (Dec 23, 2025): short 215.60 on the break of the John Wick candle at the 216 line, "
+           "stop 216.27, out at yesterday's low 213.31 for +3.35R.",
+           "Trades at the inner battle lines broke even (343 trades, +0.00R) while trades at yesterday's high and low lost "
+           "(1,580 trades, &minus;0.24R). The sample at the inner lines is small.",
+           "The stop past the John Wick candle is tight (about 0.19% of price), so a cent or two of costs is a big share of the risk."],
+ "how": ("1-minute regular-hours bars: AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, QQQ, SPY and TSLA from Nov 2021 to Nov 2026, "
+         "1 bp a side. Day two: day one's candle at least 0.75 &times; the 20-day ATR open to close, or a gap of 0.5 ATR (ours; the video says "
+         "a big candle, ideally with a catalyst). Lines: yesterday's high and low, and the battle lines where price never got back above "
+         "(below) after yesterday's high (low), used when at least a fifth of the range inside the box (ours). John Wick candle: a wick into "
+         "the line of at least half the bar and a close back in the far half (ours, from the video's 'clear close at the lows'). Entry on "
+         "the break of that candle within 3 bars, stop a cent past it, break even after +1R, target the other side of the box (the video). "
+         "Each line once a day, entries until 3:30. The breakout-hold and after-noon backside cases weren't tested. Results in R capped at "
+         "+10R. Random entries: 10 per trade, a random bar the same day, same side, stop and target sizes. Before June 2024 &minus;0.20R, after it &minus;0.20R."),
 },
 {
  "path": "setups/atr-band-hybrid.html", "name": "ATR Hybrid Scalp", "group": "Setups",

@@ -193,7 +193,7 @@
       { at: 4.6,  title: "The first breakout: price, not value", text: "A burst over the value area high to " + px(SPIKE) + ". It looks like the start of the trend. It's only price. Nobody has agreed it's fair yet, and most breakouts from balance fail. You do not buy it." },
       { at: 6.8,  title: "The micro range: the range after the range", text: "Instead of falling back in, price goes sideways above the old value: " + px(MRL) + " to " + px(MRH) + ". Buyers and sellers are doing business up here. That's acceptance, value being built, and it's the filter for the breakout." },
       { at: 10.2, title: "Plan A: the flush gets absorbed", text: "Aggressive sellers hit the bid under the micro range low (red bubbles), down to " + px(FLOW) + ". They get absorbed, big buyers fire the other way, and price reclaims the low. Buy half at " + px(A_IN) + ", stop " + px(A_STOP) + " under those aggressive buyers. " + f2(A_RISK) + " points of risk." },
-      { at: 12.6, title: "Plan B: trust this breakout", text: "Back at the top of the micro range, aggressive buying lifts through " + px(MRH) + " with big blue bubbles. This is the breakout he trusts: it's coming out of value, not out of nothing. The other half goes in at " + px(B_IN) + ", stop " + px(B_STOP) + " back inside the range. Plan A's stop moves to entry." },
+      { at: 12.6, title: "Plan B: trust this breakout", text: "Back at the top of the micro range, aggressive buying lifts through " + px(MRH) + " with big blue bubbles. This is the breakout he trusts: it's coming out of value, not out of nothing. The other half goes in at " + px(B_IN) + ", stop " + px(B_STOP) + " back inside the range. Ours, not the video's: plan A's stop moves to entry." },
       { at: 15.0, title: "Old value is a trampoline", text: "New value starts to build higher. Sellers try a pullback into the micro range top and get absorbed at " + px(BARS[TRAMP][2]) + ". In balance old value is a magnet. In an imbalance it should be a launching pad, and it is." },
       { at: 18.8, title: "The wall: the buyers run out", text: "At the next zone, " + px(ZONE_LO) + " to " + px(ZONE_HI) + ", buyers keep lifting the offer and passive sellers keep filling them. That's someone big taking profit into strength. Out at " + px(EXIT) + " before the rotation." },
       { at: 21.4, title: "Regime, then value, then the trigger", text: "Plan A: +" + f2(EXIT - A_IN) + " points, " + A_R.toFixed(1) + "R. Plan B: +" + f2(EXIT - B_IN) + ", " + B_R.toFixed(1) + "R. Same risk split between them. A made-up best case; on most days only one of the two plans fills, and some days neither." }
@@ -332,7 +332,7 @@
       s += callout(cx, cy, ["The first breakout", "+" + f2(SPIKE - VAH) + " pts over VAH", "Price, not value", "Don't buy it"], C.dn, fade(T, 4.8, 0.3) * (1 - fade(T, 6.8, 0.3)));
       s += callout(cx, cy, ["The micro range", px(MRL) + " to " + px(MRH), "Business done above old value", "Acceptance: now it's a setup"], C.orange, fade(T, 7.0, 0.3) * (1 - fade(T, 10.2, 0.3)));
       s += callout(cx, cy, ["Plan A · buy " + px(A_IN), "Flush under the low, absorbed", "Stop " + px(A_STOP) + ", under the buyers", "Risk " + f2(A_RISK) + " pts · half size"], C.up, fade(T, 10.4, 0.3) * (1 - fade(T, 12.6, 0.3)));
-      s += callout(cx, cy, ["Plan B · buy " + px(B_IN), "Aggressive buying out of value", "Stop " + px(B_STOP) + ", back inside", "Plan A's stop to entry"], C.blue, fade(T, 12.8, 0.3) * (1 - fade(T, 15.0, 0.3)));
+      s += callout(cx, cy, ["Plan B · buy " + px(B_IN), "Aggressive buying out of value", "Stop " + px(B_STOP) + ", back inside", "Ours: A's stop to entry"], C.blue, fade(T, 12.8, 0.3) * (1 - fade(T, 15.0, 0.3)));
       s += callout(cx, cy, ["Old value: a trampoline", "Value builds higher", "Pullback sellers absorbed", "In balance it'd be a magnet"], C.up, fade(T, 15.2, 0.3) * (1 - fade(T, 18.8, 0.3)));
       s += callout(cx, cy, ["The wall · out " + px(EXIT), "Buyers lift, sellers refill", "Exit liquidity for someone big", "Don't wait for the rotation"], C.dn, fade(T, 19.0, 0.3) * (1 - fade(T, 21.4, 0.3)));
       s += callout(cx, cy, ["The whole trade", "Regime, then value, then trigger", "Risk split between A and B", "Made-up best case"], C.ink, fade(T, 21.6, 0.3));
@@ -816,7 +816,7 @@
       var cls = aQ > 0 && bQ > 0 ? "is-a" : "is-b";
       out.className = "chk-out mr-cout " + cls;
       out.innerHTML = aQ > 0 && bQ > 0
-        ? "<b>" + aQ + " + " + bQ + " contracts</b><p>Half the risk on each plan. If both fill, plan A's stop goes to its entry, so the most you can lose is plan B's half.</p>"
+        ? "<b>" + aQ + " + " + bQ + " contracts</b><p>Half the risk on each plan, as in the video. Ours: if both fill, move plan A's stop to its entry, so the most you can lose is plan B's half.</p>"
         : "<b>Too small to split</b><p>" + money(half) + " per plan doesn't cover one contract at these stops. Use micros (a tenth of the point value), or take only one plan.</p>";
       calc.innerHTML =
         row("Plan A · " + (long ? "buy" : "sell") + " the reclaim", aIn.toFixed(2)) +
