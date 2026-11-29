@@ -545,6 +545,7 @@ FAQ = {
   ("When should you buy puts to hedge a portfolio?", "When the market is calm and nobody wants protection. The video buys QQQ puts when VXN, the Nasdaq-100 volatility index, is under 22, because puts are cheap then. Once VXN is spiking, the same put can cost about twice as much."),
   ("How much of a portfolio should you spend on hedges?", "A few percent a year. The video's example spends 2% of a $1,000,000 portfolio on puts at the top, says up to 5% in very calm markets, and caps inverse ETFs at 3 to 5% of the portfolio. In a year with no big drop, expect to lose most of what you spent."),
   ("Is PSQ or SQQQ a good hedge?", "For short holds. PSQ moves about -1x the Nasdaq-100 each day and SQQQ about -3x, and both reset daily, so they lose value in a choppy market even when the Nasdaq ends flat. The video holds PSQ for weeks, not months, and SQQQ for days, not weeks."),
+  ("Does hedging with QQQ puts work?", "It helped a little in our test, but no more than buying puts on random days. On real QQQ option prices from late 2024 to November 2026, the video's rules cut the two big drops by about 2 points and paid for themselves. Same-sized puts bought on random days did as well, and two years of data is too little to judge."),
  ],
 },
 "/recession-investing.html": {

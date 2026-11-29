@@ -139,6 +139,7 @@
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],
     "/let-winners-run.html": ["none", "ATR trail lagged"],
+    "/portfolio-hedging.html": ["thin", "Too little data"],
     "/famous-strategies/opening-range-breakout.html": ["mixed", "Small edge on QQQ"],
     "/famous-strategies/can-slim.html": ["mixed", "Slightly better than random"],
     "/famous-strategies/magic-formula.html": ["mixed", "Beat the average stock, not SPY"],

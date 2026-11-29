@@ -396,7 +396,7 @@
   }
 </style>
 <script src="/js/nav.js?v=49" defer></script>
-<script src="/js/site.js?v=86" defer></script>
+<script src="/js/site.js?v=87" defer></script>
 <script src="/js/ph-anim.js?v=1" defer></script>
 <link rel="stylesheet" href="/css/candle-bg.css?v=2">
 <script src="/js/candle-bg.js?v=51" defer></script>
@@ -435,6 +435,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "For short holds. PSQ moves about -1x the Nasdaq-100 each day and SQQQ about -3x, and both reset daily, so they lose value in a choppy market even when the Nasdaq ends flat. The video holds PSQ for weeks, not months, and SQQQ for days, not weeks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does hedging with QQQ puts work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It helped a little in our test, but no more than buying puts on random days. On real QQQ option prices from late 2024 to November 2026, the video's rules cut the two big drops by about 2 points and paid for themselves. Same-sized puts bought on random days did as well, and two years of data is too little to judge."
    }
   }
  ]
@@ -489,6 +497,7 @@
         <div><b>2%</b><small>of the portfolio in puts</small></div>
         <div><b>2x&ndash;5x</b><small>where you start selling</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-thin" href="#tested"><i aria-hidden="true"></i>Tested: <b>Too little data</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is portfolio hedging?</h2><p>Portfolio hedging means buying protection that gains when your stocks fall, like insurance. In Options With Ryan's playbook you read the Nasdaq's fear gauge, VXN: buy QQQ puts when it's calm (under 22), use bear put spreads or PSQ when it's uneasy (22 to 25), and sell the hedges at 2x to 5x or into a panic.</p></section><!-- /define -->
@@ -604,7 +613,7 @@
 
   <div class="section-head" id="tools">
     <h2>Three ways to hedge</h2>
-    <p>One for each kind of account and each zone. All three have one thing in common: you can't lose more than you put in.</p>
+    <p>One for each kind of account and each zone. All three have one thing in common: you can't lose more than you put in. New to puts? Start with <a href="/options-basics.html">how options work</a>, and see <a href="/investment-funds.html">investment funds</a> for how ETFs like QQQ and PSQ are built.</p>
   </div>
   <div class="main">
     <div>
@@ -830,7 +839,7 @@
 
   <div class="section-head" id="mistakes">
     <h2>Three mistakes to avoid</h2>
-    <p>Each one has a fix on the video's slide.</p>
+    <p>Each one has a fix on the video's slide. The first is the same trap as selling in a panic, covered in <a href="/recession-investing.html">investing through a recession</a>.</p>
   </div>
   <div class="four six">
     <div style="--tc:#ff453a"><span class="k">mistake 1</span><h3>Buying after the drop</h3><p>That's paying panic prices: the same put can cost about twice as much.</p><small>Fix: buy in Calm. A small PSQ or short-dated put after a drop is okay if you keep it small.</small></div>
@@ -900,6 +909,37 @@
       </section>
   </div>
 
+  <!--tested:start-->
+  <section class="tested v-thin" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Too little data</span></div>
+    <h2 id="tested-h">It softened two crashes, but no more than random days</h2>
+    <p class="tested-lead">We ran the video's VXN zones and sell rules on real QQQ option prices, with a $1,000,000 QQQ portfolio. The hedge cut both big drops by about 2 points and paid for itself. Puts bought on random days did the same, and there are only two years of option prices, so we can't call it an edge.</p>
+    <ul class="tested-stats">
+      <li><b>8</b><span>hedges, Jan 2025 to Nov 2026</span></li>
+      <li><b>&minus;21.2%</b><span>worst drop with the hedge</span></li>
+      <li><b class="neg">&minus;22.9%</b><span>worst drop, no hedge</span></li>
+      <li><b>&minus;20.8%</b><span>same puts on random days</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">$1,000,000 in QQQ, Oct 2024 to Nov 2026</th><th scope="col">Ended at</th><th scope="col">Apr 2025 drop</th><th scope="col">Nov 2026 drop</th></tr></thead>
+      <tbody>
+        <tr><td>No hedge</td><td>$1,352,650</td><td>&minus;22.9%</td><td>&minus;19.9%</td></tr>
+        <tr><td>Video rules: put in Calm, spread in Uneasy</td><td>$1,372,265</td><td>&minus;20.9%</td><td>&minus;17.8%</td></tr>
+        <tr><td>Puts in Calm only (no spreads)</td><td>$1,314,044</td><td>&minus;22.0%</td><td>&minus;19.9%</td></tr>
+        <tr><td>Same puts on random days (average of 6)</td><td>$1,368,636</td><td>&minus;20.7%</td><td>&minus;18.0%</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>3 of the 8 hedges paid off, and two did most of the work: the April 2025 spread (2.5x) and the October 2026 spread (3.7x). The rest were sold near zero before their end date. Together they spent $75,299 and got back $86,428.</li>
+      <li>Puts in Calm alone lost $38,480: the Calm-day puts mostly expired in quiet markets. The Uneasy-zone spreads made the money.</li>
+      <li>The video's own prices check out. On Nov 27, 2026 the Jan 29, 2027 600 put closed at $13.00 (the video's builder: $13.28) and the Feb 19 600/550 spread at $7.46 ($7.89).</li>
+      <li>The video's 13x: January puts bought at the Oct 6, 2026 close peaked at 5x to 9x on QQQ and 6x to 16x on SMH by Nov 20 (daily closes, depending on the strike). Half each, 20% under the price, is about 12x, so 13x needs puts far out of the money.</li>
+      <li>Spending 0.5% a quarter instead of 0.75% gave the same picture with smaller numbers.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Massive daily closes for QQQ options, Oct 2024 to Nov 2026 (its option prices only go back about two years), and Cboe's VXN closes. The video's rules: Calm (VXN under 22) buys a QQQ put 7.7% under the price, 60 to 90 days out; Uneasy (22 to 25) buys a put spread 7.7% and 15.4% under, towards 90 days; nothing in Stressed or Crisis; sell in pieces from 2x to 5x; sell what's left when VXN closes above 35; never hold to the end date. Ours, because the video doesn't say: the first Calm or Uneasy day of each quarter, one hedge at a time, thirds sold at 2x, 3.5x and 5x, out 10 days before the end date, 0.75% of the portfolio a quarter (3% a year), fills at the close, sale money back into QQQ, no commissions. Random days: the same put and exits on a random day each quarter, 6 runs. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <div class="section-head">
     <h2 class="ind-heading">Indicator for this page</h2>
     <p class="ind-note">Add it to a QQQ chart in TradingView. It shades the chart by VXN zone, labels each change, and shows today's zone, action, strikes, expiry window, budget and sell zone. It does not place trades.</p>
@@ -943,6 +983,7 @@
     <div class="qa"><h3>When should you buy puts to hedge a portfolio?</h3><p>When the market is calm and nobody wants protection. The video buys QQQ puts when VXN, the Nasdaq-100 volatility index, is under 22, because puts are cheap then. Once VXN is spiking, the same put can cost about twice as much.</p></div>
     <div class="qa"><h3>How much of a portfolio should you spend on hedges?</h3><p>A few percent a year. The video's example spends 2% of a $1,000,000 portfolio on puts at the top, says up to 5% in very calm markets, and caps inverse ETFs at 3 to 5% of the portfolio. In a year with no big drop, expect to lose most of what you spent.</p></div>
     <div class="qa"><h3>Is PSQ or SQQQ a good hedge?</h3><p>For short holds. PSQ moves about -1x the Nasdaq-100 each day and SQQQ about -3x, and both reset daily, so they lose value in a choppy market even when the Nasdaq ends flat. The video holds PSQ for weeks, not months, and SQQQ for days, not weeks.</p></div>
+    <div class="qa"><h3>Does hedging with QQQ puts work?</h3><p>It helped a little in our test, but no more than buying puts on random days. On real QQQ option prices from late 2024 to November 2026, the video's rules cut the two big drops by about 2 points and paid for themselves. Same-sized puts bought on random days did as well, and two years of data is too little to judge.</p></div>
   </div><!-- /faq -->
   <div class="rule">
     <div>
