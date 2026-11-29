@@ -1,0 +1,93 @@
+//@version=6
+// =====================================================================
+// Portfolio Hedge Zones — thetrademethod.com
+//
+// Ryan Hildreth's (Options With Ryan) hedge playbook, read off VXN,
+// the Nasdaq-100 volatility index. Put it on a QQQ chart (any time
+// frame; zones use VXN's daily close):
+//
+//   Calm      VXN under 22   Insurance is cheap. Buy long puts.
+//   Uneasy    VXN 22 to 25   Puts cost more. Bear put spreads, or PSQ.
+//   Stressed  VXN 25 to 35   Don't chase. Hold, start taking profits.
+//   Crisis    VXN over 35    Buy nothing new. Sell hedges into the panic.
+//
+// The panel shows today's zone and action, the video's strike guide
+// (the put about 50 points under QQQ at 650, so 7.7% under the price;
+// the spread's short put about 100 points under, 15.4%), the expiry
+// window (60 to 90 days, the spread towards 90), the hedge budget
+// (ours: 2% of the portfolio, the video's example) and the sell zone
+// (2x to 5x what you paid, the video's rule) for the price you enter.
+//
+// Ours: rounding strikes to $5, the 2% default, reading zones on the
+// daily close. It marks and alerts. It does not place trades.
+// =====================================================================
+indicator("Portfolio Hedge Zones [TTM]", shorttitle = "HedgeZones", overlay = true, max_labels_count = 300)
+
+grpZ = "VXN zones (the video)"
+vxSym  = input.symbol("CBOE:VXN", "Fear gauge", group = grpZ)
+zCalm  = input.float(22, "Calm below", group = grpZ)
+zUneasy = input.float(25, "Uneasy below", group = grpZ)
+zStress = input.float(35, "Stressed below (crisis above)", group = grpZ)
+
+grpH = "Hedge guide"
+pOtm   = input.float(50.0 / 650.0 * 100, "Long put: % under the price", step = 0.1, group = grpH, tooltip = "The video: about 50 points under QQQ at 650 (7.7%).")
+sOtm   = input.float(100.0 / 650.0 * 100, "Spread short put: % under the price", step = 0.1, group = grpH, tooltip = "The video: buy the 600, sell the 550 with QQQ at 650 (15.4%).")
+stepK  = input.float(5, "Round strikes to", group = grpH, tooltip = "Ours.")
+port   = input.float(1000000, "Portfolio value ($)", group = grpH)
+budPct = input.float(2, "Hedge budget (% of portfolio)", step = 0.25, group = grpH, tooltip = "The video's example spends 2%. It says keep it to a few percent a year, with a cap of 3 to 5%.")
+paid   = input.float(0, "Price you paid per share for your hedge (0 = none)", step = 0.01, group = grpH)
+
+grpV = "Display"
+showBg  = input.bool(true, "Zone background", group = grpV)
+showLbl = input.bool(true, "Zone change labels", group = grpV)
+showTbl = input.bool(true, "Panel", group = grpV)
+
+// VXN daily close: confirmed on daily and higher, last completed day on intraday charts
+vxD = request.security(vxSym, "D", close, lookahead = barmerge.lookahead_off)
+vx = timeframe.isintraday ? request.security(vxSym, "D", close[1], lookahead = barmerge.lookahead_on) : vxD
+
+zone = na(vx) ? 0 : vx < zCalm ? 1 : vx < zUneasy ? 2 : vx < zStress ? 3 : 4
+zName(z) => z == 1 ? "Calm" : z == 2 ? "Uneasy" : z == 3 ? "Stressed" : z == 4 ? "Crisis" : "No VXN"
+zAct(z) => z == 1 ? "Insurance is cheap. Buy long puts." : z == 2 ? "Puts cost more. Bear put spreads, or PSQ." : z == 3 ? "Don't chase. Hold, start taking profits." : z == 4 ? "Buy nothing new. Sell hedges into the panic." : ""
+zCol(z) => z == 1 ? color.new(#bf5af2, 0) : z == 2 ? color.new(#f4b942, 0) : z == 3 ? color.new(#ff9f0a, 0) : z == 4 ? color.new(#ff453a, 0) : color.gray
+
+bgcolor(showBg and zone > 0 ? color.new(zCol(zone), 90) : na, title = "Zone")
+
+changed = zone != zone[1] and zone > 0 and not na(zone[1])
+if showLbl and changed and barstate.isconfirmed
+    label.new(bar_index, zone >= 3 ? high : low, zName(zone) + "\nVXN " + str.tostring(vx, "#.0"), style = zone >= 3 ? label.style_label_down : label.style_label_up, color = zCol(zone), textcolor = color.black, size = size.small)
+
+plot(vx, "VXN", display = display.data_window)
+plot(zone, "Zone (1 calm, 2 uneasy, 3 stressed, 4 crisis)", display = display.data_window)
+
+alertcondition(changed and zone == 1, "Calm", "VXN under 22: Calm. Insurance is cheap, buy long puts.")
+alertcondition(changed and zone == 2, "Uneasy", "VXN 22 to 25: Uneasy. Bear put spreads, or PSQ.")
+alertcondition(changed and zone == 3, "Stressed", "VXN 25 to 35: Stressed. Don't chase, start taking profits on hedges.")
+alertcondition(changed and zone == 4, "Crisis", "VXN over 35: Crisis. Buy nothing new, sell hedges into the panic.")
+
+rnd(v) => math.round(v / stepK) * stepK
+var table tb = table.new(position.top_right, 2, 9, bgcolor = color.new(#1d1d1f, 5), border_color = color.new(#2c2c2e, 0), border_width = 1)
+if showTbl and barstate.islast
+    kL = rnd(close * (1 - pOtm / 100))
+    kS = rnd(close * (1 - sOtm / 100))
+    d60 = time + 60 * 86400000
+    d90 = time + 90 * 86400000
+    bud = port * budPct / 100
+    table.cell(tb, 0, 0, "VXN", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 0, str.tostring(vx, "#.00") + "  " + zName(zone), text_color = zCol(zone), text_size = size.small)
+    table.cell(tb, 0, 1, "Action", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 1, zAct(zone), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 2, "Long put", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 2, str.tostring(kL, "#") + " put, 60 to 90 days", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 3, "Bear put spread", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 3, "buy " + str.tostring(kL, "#") + " / sell " + str.tostring(kS, "#") + ", towards 90 days", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 4, "Expiry window", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 4, str.format_time(d60, "MMM d yyyy", "America/New_York") + " to " + str.format_time(d90, "MMM d yyyy", "America/New_York"), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 5, "Budget", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 5, "$" + str.tostring(bud, "#,###") + " (" + str.tostring(budPct, "#.##") + "%)", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 6, "Sell zone", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 6, paid > 0 ? "$" + str.tostring(paid * 2, "#.00") + " to $" + str.tostring(paid * 5, "#.00") + " (2x to 5x)" : "2x to 5x what you paid", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 7, "Never", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 7, "hold to the end date hoping for more", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 8, "Source", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 8, "Options With Ryan · thetrademethod.com", text_color = color.gray, text_size = size.tiny)

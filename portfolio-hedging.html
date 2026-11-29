@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Hedging with QQQ Puts: The VXN Playbook | The Trade Method</title>
+<meta name="description" content="Portfolio hedging with QQQ puts: read VXN for the zone, buy puts when calm, use bear put spreads or PSQ when uneasy, and sell hedges at 2x to 5x.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/portfolio-hedging.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="Portfolio Hedging with QQQ Puts: The VXN Playbook">
+<meta property="og:description" content="Portfolio hedging with QQQ puts: read VXN for the zone, buy puts when calm, use bear put spreads or PSQ when uneasy, and sell hedges at 2x to 5x.">
+<meta property="og:url" content="https://thetrademethod.com/portfolio-hedging.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portfolio Hedging with QQQ Puts: The VXN Playbook">
+<meta name="twitter:description" content="Portfolio hedging with QQQ puts: read VXN for the zone, buy puts when calm, use bear put spreads or PSQ when uneasy, and sell hedges at 2x to 5x.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Portfolio Hedging with QQQ Puts: The VXN Playbook",
+ "name": "Portfolio Hedging",
+ "description": "Options With Ryan's hedge playbook: read the Nasdaq's fear gauge VXN for one of four zones (Calm under 22, Uneasy 22 to 25, Stressed 25 to 35, Crisis over 35), buy QQQ puts 60 to 90 days out about 7.7% under the price in Calm, use bear put spreads or PSQ in Uneasy, sell hedges in pieces at 2x to 5x, and sell the rest into the panic over 35. The Oct 6 to Nov 25, 2026 example: 2% of a $1,000,000 portfolio in puts was worth about 13x at the low.",
+ "url": "https://thetrademethod.com/portfolio-hedging.html",
+ "mainEntityOfPage": "https://thetrademethod.com/portfolio-hedging.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-11-29",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Bryant",
+  "url": "https://thetrademethod.com/about.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "The Trade Method",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://thetrademethod.com/assets/apple-touch-icon.png"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "The Trade Method",
+  "url": "https://thetrademethod.com/"
+ }
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(38px,5.6vw,66px); line-height:0.98; letter-spacing:-0.03em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--up); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--up); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--up); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--up); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters (reused as gut-check cards) ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #22855a; background:#0b1c17; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.rule { grid-template-columns:1fr; }
+    .ribbon, .ribbon.eight { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=28">
+<link rel="stylesheet" href="/css/tested.css?v=3">
+<style>
+  /* ---------- page-only rules (after apple.css so they win) ---------- */
+  .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
+  .calc .row span { color:var(--mute); }
+  .calc .row b { font-family:var(--mono-font); font-weight:600; text-align:right; }
+  .calc .row.tot b { color:var(--up); }
+  .panel ul.plain { margin:0; padding-left:18px; color:var(--silk); font-size:14.5px; }
+  .panel ul.plain li { margin-bottom:6px; }
+  .panel a.more { font-size:15px; }
+
+  /* video */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video ol { margin:0 0 16px; padding-left:20px; color:var(--mute); font-size:15px; }
+  .video ol li { margin-bottom:4px; }
+  .video ol b { font-family:var(--mono-font); font-weight:500; color:var(--ash); font-size:13px; margin-right:6px; }
+  .video a.more { font-size:15px; }
+
+  /* two- and three-way comparisons */
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .pair div { background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pair .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pair b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pair p { margin:0; color:var(--mute); font-size:14px; }
+  .pair .yes { background:rgba(48,209,88,0.12); } .pair .yes b { color:var(--up); }
+  .pair .care { background:rgba(255,159,10,0.12); } .pair .care b { color:var(--orange); }
+
+  /* card grids */
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .four.six { grid-template-columns:repeat(3,1fr); }
+  .four > div, .four > a { background:var(--charcoal); border-radius:22px; padding:18px 18px 20px; border-top:3px solid var(--tc, var(--up)); color:inherit; text-decoration:none; display:block; }
+  .four > a:hover h3 { text-decoration:underline; }
+  .four .k { font-family:var(--mono-font); font-size:12px; color:var(--tc, var(--up)); }
+  .four h3 { margin:6px 0 8px; font-size:20px; }
+  .four p { margin:0 0 6px; color:var(--silk); font-size:15px; }
+  .four small { display:block; color:var(--ash); font-size:13.5px; }
+
+  /* a pulled quote from the video */
+  .qb { margin:0; padding:18px 20px; background:var(--raised); border-radius:18px; color:var(--silk); font-size:16px; line-height:1.5; }
+  .qb b { color:var(--up); }
+
+  /* the animations redraw for a phone, so no sideways scrolling */
+  .sheet .anim svg { min-width:0; }
+  .sheet .anim { margin:0 0 56px; }
+  .section-head + .anim { margin-top:8px; }
+
+  /* the way back: five cards, or a stepper once js/sp-anim.js runs */
+  .sp-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .sheet .sp-steps .stage, .sheet .sp-steps .stage:first-child { padding:22px 20px; background:var(--charcoal); border-radius:22px; align-content:start; }
+  .sp-steps.is-stepper { display:block; background:var(--charcoal); border-radius:28px; padding:28px 28px 30px; --gs:#2997ff; }
+  .gs-bar { display:grid; grid-template-columns:repeat(5,1fr); position:relative; margin:0 0 28px; }
+  .gs-line { position:absolute; left:10%; right:10%; top:21px; height:2px; background:#3a3a3c; }
+  .gs-line i { display:block; height:100%; width:0; background:var(--up); transition:width .35s ease; }
+  .gs-step { position:relative; background:none; border:0; padding:0; color:var(--ash,#86868b); font:inherit; font-size:14px; cursor:pointer; text-align:center; }
+  .gs-step b { display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin:0 auto 8px; border-radius:50%;
+               background:#2c2c2e; border:2px solid #2c2c2e; color:#f5f5f7; font-size:17px; position:relative; z-index:1; transition:all .25s ease; }
+  .gs-step.is-done b { background:#123d22; border-color:var(--up); color:var(--up); }
+  .gs-step.is-on b { background:var(--gs); border-color:var(--gs); color:#000; box-shadow:0 0 0 6px color-mix(in srgb, var(--gs) 22%, transparent); }
+  .gs-step.is-on { color:#f5f5f7; font-weight:600; }
+  .gs-step:focus-visible b { outline:2px solid #2997ff; outline-offset:3px; }
+  .gs-body { display:grid; grid-template-columns:1fr 1.1fr; gap:30px; align-items:center; }
+  .gs-tag { margin:0 0 4px; font-family:var(--mono); font-size:12px; color:var(--gs); letter-spacing:0.04em; text-transform:uppercase; }
+  .sheet .sp-steps.is-stepper .stage, .sheet .sp-steps.is-stepper .stage:first-child { background:none; padding:0; border:0; margin:0; border-radius:0; }
+  .sheet .sp-steps.is-stepper .stage .num { display:none; }
+  .sheet .sp-steps.is-stepper .stage[hidden] { display:none; }
+  .sheet .sp-steps.is-stepper .stage .why { border-left-color:var(--gs); }
+  .gs-nav { display:flex; gap:10px; margin-top:20px; }
+  .gs-prev { background:#2c2c2e; color:#f5f5f7; }
+  .gs-prev:hover { background:#3a3a3c; }
+  .gs-nav button:disabled { opacity:0.35; cursor:default; }
+  .gs-chart { background:#141416; border-radius:18px; padding:10px; }
+  .sp-steps + .four { margin-top:28px; }
+  .sp-steps + .section-head { margin-top:56px; }
+
+  @media (max-width:1100px) {
+    .video { grid-template-columns:1fr; }
+    .four, .four.six { grid-template-columns:repeat(2,1fr); }
+    .sp-steps { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:900px) {
+    .gs-body { grid-template-columns:1fr; gap:20px; }
+    .gs-chart { order:-1; }
+  }
+  @media (max-width:680px) {
+    /* breathing room around each walkthrough on small screens */
+    .sheet .anim { margin:44px 0 60px; padding:22px 14px 20px; }
+    .section-head + .anim { margin-top:24px; }
+    .sheet .anim + .main, .sheet .anim + .four { margin-top:8px; }
+    .sheet .main + .anim, .sheet .four + .anim { margin-top:56px; }
+    .sheet .anim + .section-head { margin-top:8px; }
+    .anim-head { margin-bottom:18px; }
+    .anim-chips { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; scrollbar-width:none; }
+    .anim-chips::-webkit-scrollbar { display:none; }
+    .anim-chips button { flex:0 0 auto; }
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .four, .four.six, .pair, .sp-steps { grid-template-columns:1fr; }
+    .calc .row { flex-direction:column; gap:2px; }
+    .calc .row b { text-align:left; }
+    .sp-steps.is-stepper { padding:20px 14px 22px; border-radius:22px; }
+    .gs-step span { display:none; }
+    .gs-step b { width:36px; height:36px; font-size:15px; }
+    .gs-line { top:17px; }
+    .gs-bar { margin-bottom:20px; }
+    .sheet .section-head + .sp-steps { margin-top:24px; }
+  }
+
+  @media (min-width:1101px) { .ribbon.eight { grid-template-columns:repeat(8,1fr); } }
+
+  /* calculator */
+  .calc-in { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+  .calc-in label { font-size:12px; color:var(--ash); display:block; }
+  .calc-in input { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                   padding:9px 11px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .calc-in input:focus { outline:2px solid #2997ff; outline-offset:1px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .presets .pill { font-size:13px; padding:6px 14px; }
+
+  /* the one-line invalidation */
+  .plan { margin:0; padding:16px 18px; background:var(--raised); border-radius:18px; font-family:var(--mono-font); font-size:13.5px; color:var(--silk); white-space:pre-wrap; line-height:1.6; }
+
+  /* pick your stop */
+  .pick { text-align:left; font:inherit; color:inherit; border:2px solid transparent; cursor:pointer; background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pick:hover { border-color:#3a3a3c; }
+  .pick.is-on { border-color:#2997ff; }
+  .pick .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pick b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pick p { margin:0; color:var(--mute); font-size:14px; }
+  .pick-out { margin-top:14px; color:var(--silk); font-size:15px; }
+  .pick-out:empty { display:none; }
+  .pick-out p { margin:0 0 6px; }
+  [data-sp-pick] { margin:0 0 28px; }
+
+  /* calculators */
+  .calc-out { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .calc-out div { background:var(--raised); border-radius:14px; padding:10px 12px; }
+  .calc-out span { display:block; font-size:12px; color:var(--ash); }
+  .calc-out b { font-family:var(--mono-font); font-weight:600; font-size:18px; }
+  .meter { position:relative; height:12px; background:#2c2c2e; border-radius:6px; margin:14px 0 6px; overflow:hidden; }
+  .meter i { position:absolute; left:0; top:0; bottom:0; background:#ff9f0a; border-radius:6px; transition:width .3s ease; }
+  .calc-note { margin:8px 0 0; color:var(--mute); font-size:14px; }
+  .ev-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .ev-grid fieldset { border:0; margin:0; padding:12px; background:var(--raised); border-radius:16px; display:grid; gap:8px; }
+  .ev-grid legend { float:left; width:100%; font-weight:600; font-size:15px; margin-bottom:2px; }
+  .ev-grid label { font-size:12px; color:var(--ash); display:block; }
+  .ev-grid input { width:100%; margin-top:4px; background:#1d1d1f; color:var(--silk); border:1px solid #3a3a3c; border-radius:10px; padding:8px 10px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .ev-res { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ev-res div { background:var(--raised); border-radius:14px; padding:10px 12px; border-left:3px solid #3a3a3c; }
+  .ev-res div.best { border-left-color:#30d158; }
+  .ev-res span { display:block; font-size:12px; color:var(--ash); }
+  .ev-res b { font-family:var(--mono-font); font-size:18px; font-weight:600; }
+  .table-wrap { overflow-x:auto; }
+  @media (max-width:680px) {
+    .calc-out { grid-template-columns:1fr 1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr 1fr !important; }
+    .ev-grid, .ev-res { grid-template-columns:1fr; }
+    .pick-out { font-size:14.5px; }
+    table { font-size:13px; } th, td { padding:8px 8px; }
+    .table-wrap table { min-width:640px; }
+    .table-wrap caption { max-width:340px; }
+  }
+</style>
+<style>
+  /* ---------- shared with futures-basics ---------- */
+  .filters.six { grid-template-columns:repeat(3,1fr); }
+  .calc-in select { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                    padding:9px 11px; font:inherit; font-size:15px; }
+  .presets .pill.is-on { background:#2997ff; color:#000; }
+  .calc-out.three { grid-template-columns:repeat(3,1fr); }
+  .sp-steps + .video { margin-top:72px; }
+  @media (max-width:1100px) { .filters.six { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) {
+    .filters.six { grid-template-columns:1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr !important; }
+    .calc-out.three { grid-template-columns:1fr 1fr; }
+    .sp-steps + .video { margin-top:56px; }
+  }
+</style>
+<style>
+  /* ---------- basics pages (bx-anim.js) ---------- */
+  .filters.three { grid-template-columns:repeat(3,1fr); }
+  .filters.four { grid-template-columns:repeat(4,1fr); }
+  .four.two { grid-template-columns:repeat(2,1fr); }
+  .video ol.plain { list-style:disc; }
+  .table-wrap td.txt b { color:var(--silk); }
+  [data-bx-pick] .pair { margin-top:0; }
+  [data-bx-pick] .pick-out { margin-top:16px; }
+  @media (max-width:1100px) { .filters.four { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) {
+    .filters.three, .filters.four, .four.two { grid-template-columns:1fr; }
+    [data-bx-pick] .pair { grid-template-columns:1fr; }
+  }
+</style>
+<script src="/js/nav.js?v=49" defer></script>
+<script src="/js/site.js?v=86" defer></script>
+<script src="/js/ph-anim.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/candle-bg.css?v=2">
+<script src="/js/candle-bg.js?v=51" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is portfolio hedging?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Portfolio hedging means buying protection that gains when your stocks fall, like insurance. In Options With Ryan's playbook you read the Nasdaq's fear gauge, VXN: buy QQQ puts when it's calm (under 22), use bear put spreads or PSQ when it's uneasy (22 to 25), and sell the hedges at 2x to 5x or into a panic."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should you buy puts to hedge a portfolio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When the market is calm and nobody wants protection. The video buys QQQ puts when VXN, the Nasdaq-100 volatility index, is under 22, because puts are cheap then. Once VXN is spiking, the same put can cost about twice as much."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much of a portfolio should you spend on hedges?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A few percent a year. The video's example spends 2% of a $1,000,000 portfolio on puts at the top, says up to 5% in very calm markets, and caps inverse ETFs at 3 to 5% of the portfolio. In a year with no big drop, expect to lose most of what you spent."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is PSQ or SQQQ a good hedge?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For short holds. PSQ moves about -1x the Nasdaq-100 each day and SQQQ about -3x, and both reset daily, so they lose value in a choppy market even when the Nasdaq ends flat. The video holds PSQ for weeks, not months, and SQQQ for days, not weeks."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Fundamentals",
+   "item": "https://thetrademethod.com/fundamentals/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Portfolio Hedging with QQQ Puts",
+   "item": "https://thetrademethod.com/portfolio-hedging.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav data-title="Portfolio Hedging"></div>
+<div class="sheet">
+
+  <a class="back" href="/fundamentals/">&lsaquo; Fundamentals</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-29">Nov 29, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="portfolio-hedging">
+    <div>
+      <p class="kicker">Fundamentals &middot; from Options With Ryan's "Portfolio Hedging Masterclass"</p>
+      <h1>Portfolio <span>Hedging</span></h1>
+    </div>
+    <div>
+      <p class="thesis">A hedge is insurance for your portfolio: it costs a little while things are calm and pays when the market drops. Read the Nasdaq's fear gauge, buy the insurance while it's cheap, and sell it while it's worth something.
+      <em>Buy it calm. Sell it when it pays.</em></p>
+      <div class="counts">
+        <div><b>4</b><small>zones, read off VXN</small></div>
+        <div><b>2%</b><small>of the portfolio in puts</small></div>
+        <div><b>2x&ndash;5x</b><small>where you start selling</small></div>
+      </div>
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is portfolio hedging?</h2><p>Portfolio hedging means buying protection that gains when your stocks fall, like insurance. In Options With Ryan's playbook you read the Nasdaq's fear gauge, VXN: buy QQQ puts when it's calm (under 22), use bear put spreads or PSQ when it's uneasy (22 to 25), and sell the hedges at 2x to 5x or into a panic.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="The hedge playbook, in five ideas">
+    <div><div class="t">why</div><div class="n">Fire insurance, bought before the fire</div></div>
+    <div><div class="t">when</div><div class="n">Four zones on VXN</div></div>
+    <div><div class="t">which</div><div class="n">Put, bear put spread, or PSQ</div></div>
+    <div><div class="t">sell</div><div class="n">2x to 5x, in pieces</div></div>
+    <div><div class="t">avoid</div><div class="n">Late, too big, held too long</div></div>
+  </nav>
+
+  <div class="section-head" id="why">
+    <h2>Buy fire insurance before the fire</h2>
+    <p>Ryan Hildreth used to think hedges were wasted money. Several fast drops of more than 7% in two years changed his mind: the goal is to spend as little as possible on protection that pays off heavily when the market goes against you.</p>
+  </div>
+  <section class="anim" data-ph-anim="fire" aria-label="Illustration on the video's numbers: a 1,000,000 dollar portfolio tracking the Nasdaq falls 20 percent from Oct 6 to Nov 25, 2026, about 200,000 dollars. 20,000 dollars of puts bought at the top are worth about 2 times a quarter of the way down, 5 times halfway, and about 13 times, 257,000 dollars, at the low. Stocks and puts together end slightly above 1,000,000 dollars.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Oct 6 to Nov 25, 2026</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 540" role="img" aria-label="A portfolio line falling 20 percent and a hedge line rising to about 13 times its cost."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>What 2% of insurance did in the November 2026 drop</h3>
+          <ul>
+            <li>From Oct 6 to Nov 25, 2026 the Nasdaq fell <b>20%</b>. A <b>$1,000,000</b> portfolio that tracks it lost about <b>$200,000</b> on paper.</li>
+            <li>The same portfolio with <b>2%</b> spent on puts at the top: <b>$20,000</b> of insurance.</li>
+            <li>Those puts were worth about <b>2x</b> a quarter of the way down, about <b>5x</b> halfway, and about <b>13x, $257,000</b> at the low: more than the portfolio lost.</li>
+          </ul>
+          <p class="why">Some people panicked and sold their stocks at the bottom, which the video calls the worst thing to do. The hedge is what lets you hold.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>Read the fine print on the slide</h4>
+        <p class="lead">The video's own footnote, worth repeating.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>Real prices</b><p>QQQ and SMH January puts, half each, bought at the Oct 6 close. The strikes aren't given.</p></div>
+          <div><b>Peak, not close</b><p>13x is the peak, on Wednesday Nov 25. By that day's close it was about 10.5x.</p></div>
+          <div><b>Hindsight</b><p>The slide says it plainly: "Nobody sells the exact low."</p></div>
+          <div><b>Our math</b><p>$20,000 out of $1,000,000 leaves $980,000 in stocks: down 20% is $784,000, plus $257,000 of puts is about $1,041,000.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="when">
+    <h2>When to hedge: four zones on VXN</h2>
+    <p>VXN is Cboe's Nasdaq-100 volatility index, the Nasdaq's version of the VIX. It rises when traders pay up for Nasdaq puts. Low means greed and cheap insurance; a spike means fear, and expensive insurance.</p>
+  </div>
+  <section class="anim" data-ph-anim="zones" aria-label="Real VXN daily closes from Sep 25 to Nov 27, 2026 drawn across four zones: Calm under 22, Uneasy 22 to 25, Stressed 25 to 35 and Crisis over 35. Oct 6 closed at 21.15 in Calm, Oct 14 at 22.70 in Uneasy, Oct 16 at 27.13 in Stressed, Nov 5 at 38.26 and Nov 20 at 45.25 in Crisis, and Nov 27 back at 33.34 in Stressed.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The fall of 2026, zone by zone</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 540" role="img" aria-label="VXN daily closes moving through the four zones."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="four">
+    <div style="--tc:#bf5af2"><span class="k">VXN under 22</span><h3>Calm</h3><p>Insurance is cheap. Buy long puts now.</p><small>Nobody is protecting their portfolio, so puts are priced low.</small></div>
+    <div style="--tc:#f4b942"><span class="k">VXN 22 to 25</span><h3>Uneasy</h3><p>Puts cost more. Switch to bear put spreads, or PSQ.</p><small>PSQ works for accounts that can't trade spreads.</small></div>
+    <div style="--tc:#ff9f0a"><span class="k">VXN 25 to 35</span><h3>Stressed</h3><p>Don't chase. Hold what you own and start taking profits on hedges.</p><small>Not all at once: the market can keep falling.</small></div>
+    <div style="--tc:#ff453a"><span class="k">VXN over 35</span><h3>Crisis</h3><p>Buy nothing new. Sell your hedges into the panic.</p><small>Rare: once every two or three years, in the video's words.</small></div>
+  </div>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Buy protection when nobody wants it</h3>
+          <ul>
+            <li>Don't buy puts once the spike has started. Market makers see everyone scrambling and raise the price of every put.</li>
+            <li>Buy them when VXN is low, the market is greedy and nobody is hedging.</li>
+            <li>Sell them when VXN is high, because a very high VXN has often marked a bottom.</li>
+          </ul>
+          <p class="why">The slide's one line: "Buy protection when nobody wants it, sell it when everybody does."</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>How the chart lined up in the video</h4>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>Apr 7, 2025</b><p>VXN spiked to about 50 in the tariff crash. That day marked the QQQ bottom, and the market rallied as VXN collapsed.</p></div>
+          <div><b>Aug to mid-Oct 2026</b><p>VXN sat under 22 until about Oct 13 to 14, which lined up with the top in QQQ.</p></div>
+          <div><b>Oct to Nov 2026</b><p>QQQ fell about 20.5% from the top while VXN climbed to about 48 in the video's words (45.25 was its highest close).</p></div>
+          <div><b>Now</b><p>VXN is coming back down (33.34 at the Nov 27 close). The hedges are sold and get rebuilt when it's calm again.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="tools">
+    <h2>Three ways to hedge</h2>
+    <p>One for each kind of account and each zone. All three have one thing in common: you can't lose more than you put in.</p>
+  </div>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>The long put: plain insurance, best in Calm</h3>
+          <ul>
+            <li>You pay a small fee. If the ETF falls below the strike before the end date, the put gains value. You need basic options approval.</li>
+            <li><b>Expiry:</b> typically 60 to 90 days out, bought every quarter and recycled.</li>
+            <li><b>Strike:</b> well out of the money. At the money cost about $2,800 a contract in the video, too much for insurance, so he went <b>50 points below</b> QQQ at 650.</li>
+            <li>An out-of-the-money put gains twice in a selloff: from the drop, and from implied volatility rising as everyone gets scared.</li>
+          </ul>
+          <p class="why">Most you can lose: what you paid. Most you can make: it keeps growing the further the market falls.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>The video's long put, on the strategy builder</h4>
+        <p class="lead">QQQ at $650.70, recorded around Nov 27, 2026.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>Jan 29, 2027 $600 put</b><p>62 days out, about 50 points under the price.</p></div>
+          <div><b>Cost $1,328</b><p>$13.28 a share (bid $13.18, ask $13.38). That's also the most you can lose.</p></div>
+          <div><b>Break-even below $586.72</b><p>At the end date. Implied volatility 32.3%.</p></div>
+          <div><b>QQQ &minus;12.9% next day</b><p>About +$3,650 on the table, and about +$6,600 if implied volatility doubles to 65.6%.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>The bear put spread: half the cost, best in Uneasy</h3>
+          <ul>
+            <li>Buy one put and sell a cheaper put further down. The one you sell pays for part of the one you buy.</li>
+            <li>You need spread approval, usually a margin account. It's a debit with defined risk: no margin is borrowed.</li>
+            <li><b>Expiry:</b> towards 90 days out.</li>
+            <li>The catch: the payout is capped at the lower strike. Ryan doesn't use them too heavily; the point is not overpaying when puts have already gotten expensive.</li>
+          </ul>
+          <p class="why">Most you can lose: what you paid. Most you can make: the gap between the strikes, minus what you paid.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>The video's spread, on the strategy builder</h4>
+        <p class="lead">Same day, QQQ at $650.70.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>Feb 19, 2027 $600 / $550</b><p>83 days out. Buy the 600 put, sell the 550 put.</p></div>
+          <div><b>Cost $789.50</b><p>$7.89 a share net, against about $1,300 for a put alone.</p></div>
+          <div><b>Max profit $4,210.50</b><p>$50 between the strikes is $5,000, minus the $789.50. Break-even below $592.11.</p></div>
+          <div><b>QQQ &minus;12.7% next day</b><p>About +$1,540 on the table: roughly double the cost.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="anim" data-ph-anim="payoff" aria-label="Profit or loss at the end date for one contract with the ETF at 100 dollars. The 90 dollar put bought for 2 dollars loses 200 dollars above 90 and is worth 1,500 dollars at 75. The bear put spread, buying the 90 and selling the 80 for 1 dollar net, loses 100 dollars above 90 and is capped at 1,000 dollars at 80 or lower.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Put or spread, at the end date</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 540" role="img" aria-label="Payoff lines for a long put and a bear put spread."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Inverse ETFs: no options needed</h3>
+          <ul>
+            <li>Funds built to go up when the Nasdaq goes down. You buy the shares like any stock, in any brokerage account, with no margin or options approval.</li>
+            <li><b>PSQ</b> moves about &minus;1x the Nasdaq-100 each day. <b>SQQQ</b> about &minus;3x each day, leveraged.</li>
+            <li>From Oct 6, 2026 PSQ rose about 25% as QQQ fell about 20.5%, and SQQQ about 86%. But bought at the Jul 30 low, SQQQ fell about 36%, and PSQ lost about 13% from Jul 30 into October as QQQ rose about 15%.</li>
+            <li>Ryan keeps them to <b>3 to 5% of the portfolio at most</b>, and times them with the VXN zones.</li>
+          </ul>
+          <p class="why">Simpler than options, but they leak value every day they're held, as the next chart shows.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>One day, three funds</h4>
+        <p class="lead">The video's example: the Nasdaq falls 2% today.</p>
+        <div class="pair">
+          <div class="yes"><span class="k">PSQ</span><b>about +2%</b><p>The plain one: &minus;1x the Nasdaq-100, one day at a time.</p></div>
+          <div class="care"><span class="k">SQQQ</span><b>about +6%</b><p>So $1,000 of SQQQ offsets roughly $3,000 of QQQ that day.</p></div>
+        </div>
+        <p class="calc-note">"PSQ: hold for weeks, not months. SQQQ: hold for days, not weeks." Sell either when the panic hits, in the Crisis zone.</p>
+      </div>
+    </div>
+  </div>
+  <section class="anim" data-ph-anim="reset" aria-label="The video's two-day example: QQQ goes from 100 to 110 and back to 100. PSQ goes from 100 to 90 to 98.18, down 1.8 percent. SQQQ goes from 100 to 70 to 89.09, down 10.9 percent, on a flat market.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">They reset every day</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 540" role="img" aria-label="Three lines over two days: QQQ flat, PSQ down 1.8 percent, SQQQ down 10.9 percent."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head" id="side-by-side">
+    <h2>The three tools, side by side</h2>
+    <p>Small account or no margin? The video's advice is to start with PSQ, or one long put.</p>
+  </div>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th></th><th>You need</th><th>Cost</th><th>Payout</th><th>Use it in</th></tr></thead>
+      <tbody>
+        <tr><th>Long put</th><td class="txt">Basic options approval</td><td class="txt">Highest</td><td class="txt pos">Keeps growing as the market falls</td><td class="txt">Calm</td></tr>
+        <tr><th>Bear put spread</th><td class="txt">Spread approval, usually a margin account</td><td class="txt">About half</td><td class="txt">Capped at the lower strike</td><td class="txt">Uneasy</td></tr>
+        <tr><th>PSQ or SQQQ</th><td class="txt">Any brokerage account</td><td class="txt">The price of the shares</td><td class="txt">Follows the market each day</td><td class="txt">Uneasy (or Calm), short holds</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head" id="size">
+    <h2>Size a hedge the video's way</h2>
+    <p>Enter your portfolio, today's VXN and QQQ, and the price of the put or spread from your broker. It reads the zone, picks the strikes and counts the contracts.</p>
+  </div>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>Keep it small and fixed</h3>
+          <ul>
+            <li>The video's example spends <b>2%</b> of the portfolio on puts at the top. That's his conservative base.</li>
+            <li>Up to <b>5%</b> in very calm markets, and 3 to 5% at most for inverse ETFs.</li>
+            <li>Over a year, keep it to a few percent of the account. In a year with no big pullback he'd have spent about 3%, and calls it the price of peace of mind.</li>
+          </ul>
+          <p class="why">A hedge is insurance, not a lottery ticket. Most years it costs you a little.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel calc" data-ph-calc="hedge">
+        <h4>Hedge sizer</h4>
+        <p class="lead">Pick an example or type your own. One contract is 100 shares.</p>
+        <div class="presets" role="group" aria-label="Examples">
+          <button type="button" class="pill" data-preset='{"kind":"put","pv":"1000000","bp":"2","q":"650.70","vx":"21.15","pr":"13.28"}'>Video's put, Calm day</button>
+          <button type="button" class="pill" data-preset='{"kind":"spread","pv":"1000000","bp":"2","q":"650.70","vx":"23","pr":"7.89"}'>Video's spread, Uneasy</button>
+          <button type="button" class="pill" data-preset='{"kind":"put","pv":"1000000","bp":"2","q":"650.70","vx":"33.34","pr":"13.28"}'>Nov 27 (Stressed)</button>
+        </div>
+        <div class="calc-in" style="grid-template-columns:repeat(3,1fr)">
+          <label>Hedge<select name="kind"><option value="put">Long put</option><option value="spread">Bear put spread</option></select></label>
+          <label>Portfolio $<input name="pv" type="number" step="any" value="1000000" inputmode="decimal"></label>
+          <label>Budget %<input name="bp" type="number" step="any" value="2" inputmode="decimal"></label>
+          <label>QQQ $<input name="q" type="number" step="any" value="650.70" inputmode="decimal"></label>
+          <label>VXN<input name="vx" type="number" step="any" value="21.15" inputmode="decimal"></label>
+          <label>Price per share $<input name="pr" type="number" step="any" value="13.28" inputmode="decimal"></label>
+        </div>
+        <div data-calc-out></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="sell">
+    <h2>Sell it while it's worth something</h2>
+    <p>The part most people skip. They're so afraid the market will keep falling that they never cash in the hedge that's up, and it expires worthless.</p>
+  </div>
+  <section class="anim" data-ph-anim="sell" aria-label="A made-up path for one put bought for 200 dollars: held while under 2 times, sold in pieces in the 2 to 5 times zone (our example: a third at 2 times and a third at 3.5 times), the last third sold at 4.6 times when VXN goes over 35. The same put never sold melts back to zero at the end date.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Under 2x, 2x to 5x, never to the end date</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 540" role="img" aria-label="A hedge's value rising through the 2 to 5 times sell zone, then falling back to zero if never sold."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">7</div>
+        <div>
+          <h3>The sell rules</h3>
+          <ul>
+            <li><b>Under 2x:</b> hold. Let the insurance work.</li>
+            <li><b>2x to 5x:</b> sell in pieces, not all at once. Paid $200? Start selling between $400 and $1,000.</li>
+            <li><b>Never</b> hold to the end date hoping for more.</li>
+            <li><b>Holding PSQ or SQQQ?</b> Sell when the panic hits, in the Crisis zone.</li>
+          </ul>
+          <p class="why">Selling everything too early would leave you under-hedged if the market is down 10% with another 10% to go. Part of the profit pays for next quarter's hedges.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>What the video doesn't pin down</h4>
+        <p class="lead">Fill these in yourself, and write them down before you buy.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>How many pieces</b><p>"In pieces" isn't given as a number. Thirds is our example, not his.</p></div>
+          <div><b>How close to the end date</b><p>Only "never hold to the end date". Pick a cut-off, like a couple of weeks before.</p></div>
+          <div><b>Which day in the quarter</b><p>Puts are bought every quarter, in Calm. The exact day isn't given.</p></div>
+          <div><b>A straight jump to Crisis</b><p>What to do with a hedge under 2x when VXN jumps over 35. The Crisis rule says sell the hedges.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="mistakes">
+    <h2>Three mistakes to avoid</h2>
+    <p>Each one has a fix on the video's slide.</p>
+  </div>
+  <div class="four six">
+    <div style="--tc:#ff453a"><span class="k">mistake 1</span><h3>Buying after the drop</h3><p>That's paying panic prices: the same put can cost about twice as much.</p><small>Fix: buy in Calm. A small PSQ or short-dated put after a drop is okay if you keep it small.</small></div>
+    <div style="--tc:#ff9f0a"><span class="k">mistake 2</span><h3>Betting too big</h3><p>A hedge is insurance, not a lottery ticket. Most years it costs you a little.</p><small>Fix: keep it to a few percent of your account a year.</small></div>
+    <div style="--tc:#f4b942"><span class="k">mistake 3</span><h3>Holding too long</h3><p>Markets bounce. A winning hedge can melt back to zero.</p><small>Fix: sell in the 2x to 5x zone, and the rest into the panic.</small></div>
+  </div>
+
+  <div class="section-head" id="playbook">
+    <h2>The playbook in five steps</h2>
+    <p>Click through it. It's the whole lite playbook: when, which, and when to sell.</p>
+  </div>
+  <div class="sp-steps" data-ph-steps="hedge">
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>Read VXN</h3>
+          <ul>
+            <li>Under 22 Calm, 22 to 25 Uneasy, 25 to 35 Stressed, over 35 Crisis.</li>
+            <li>The video reads it on TradingView, where it's CBOE:VXN.</li>
+          </ul>
+          <p class="why">The zone decides what you buy, and whether you buy anything at all.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Calm: buy long puts</h3>
+          <ul>
+            <li>QQQ puts well out of the money: about 50 points under QQQ at 650.</li>
+            <li>60 to 90 days out, every quarter.</li>
+          </ul>
+          <p class="why">Cheapest when nobody wants them.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Uneasy: bear put spreads, or PSQ</h3>
+          <ul>
+            <li>Buy the put, sell a cheaper one further down, towards 90 days out.</li>
+            <li>No margin account? PSQ, held for weeks, not months.</li>
+          </ul>
+          <p class="why">Puts cost more here. The spread costs about half.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>Stressed: don't chase, take profits</h3>
+          <ul>
+            <li>Buy nothing new. Hold what you own.</li>
+            <li>Sell hedges in pieces once they're worth 2x to 5x what you paid.</li>
+          </ul>
+          <p class="why">Not all at once: the market tends to keep going.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Crisis: sell the rest into the panic</h3>
+          <ul>
+            <li>VXN over 35: sell the last hedges, and PSQ or SQQQ.</li>
+            <li>Then wait, and rebuild them once it's calm again.</li>
+          </ul>
+          <p class="why">A very high VXN has often marked the bottom.</p>
+        </div>
+      </section>
+  </div>
+
+  <div class="section-head">
+    <h2 class="ind-heading">Indicator for this page</h2>
+    <p class="ind-note">Add it to a QQQ chart in TradingView. It shades the chart by VXN zone, labels each change, and shows today's zone, action, strikes, expiry window, budget and sell zone. It does not place trades.</p>
+  </div>
+  <ul class="ind-list">
+    <li class="ind-card">
+      <div class="ind-card-top">
+        <h3 class="ind-name">Portfolio Hedge Zones</h3>
+        <span class="ind-alerts">alerts</span>
+      </div>
+      <p class="ind-blurb">Reads CBOE:VXN's daily close and shades the chart Calm (under 22), Uneasy (22 to 25), Stressed (25 to 35) or Crisis (over 35), with a label at each change and the video's action for that zone. The panel gives the long put strike (7.7% under the price, the video's 50 points under 650), the spread's short strike (15.4% under), the 60 to 90 day expiry window, the hedge budget for your portfolio (2% by default) and the 2x to 5x sell zone for the price you paid. Alerts when the zone changes. Ours: strikes rounded to $5 and zones read on the daily close.</p>
+      <div class="ind-links">
+        <a class="ind-link ind-link--quiet" href="/pine/portfolio-hedge-zones.pine" download>Download source (.pine)</a>
+      </div>
+    </li>
+  </ul>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/YkZFWobVgwE" title="Portfolio Hedging Masterclass: How I Use QQQ Puts to Manage Downside Risk (video)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Ryan Hildreth's 29-minute "Hedge Playbook, lite version", recorded the week after the November 2026 selloff.</p>
+      <ol class="plain">
+        <li>Why hedge: the Oct 6 to Nov 25, 2026 example</li>
+        <li>The four market environments on VXN</li>
+        <li>The long put, on a strategy builder</li>
+        <li>The bear put spread</li>
+        <li>Inverse ETFs: PSQ and SQQQ, and the daily reset</li>
+        <li>When to take profits</li>
+        <li>Three mistakes to avoid</li>
+      </ol>
+      <a class="more" href="https://www.youtube.com/watch?v=YkZFWobVgwE" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>When should you buy puts to hedge a portfolio?</h3><p>When the market is calm and nobody wants protection. The video buys QQQ puts when VXN, the Nasdaq-100 volatility index, is under 22, because puts are cheap then. Once VXN is spiking, the same put can cost about twice as much.</p></div>
+    <div class="qa"><h3>How much of a portfolio should you spend on hedges?</h3><p>A few percent a year. The video's example spends 2% of a $1,000,000 portfolio on puts at the top, says up to 5% in very calm markets, and caps inverse ETFs at 3 to 5% of the portfolio. In a year with no big drop, expect to lose most of what you spent.</p></div>
+    <div class="qa"><h3>Is PSQ or SQQQ a good hedge?</h3><p>For short holds. PSQ moves about -1x the Nasdaq-100 each day and SQQQ about -3x, and both reset daily, so they lose value in a choppy market even when the Nasdaq ends flat. The video holds PSQ for weeks, not months, and SQQQ for days, not weeks.</p></div>
+  </div><!-- /faq -->
+  <div class="rule">
+    <div>
+      <h2>Buy it calm. Sell it when it pays.</h2>
+      <p>A hedge cushions a drawdown; it doesn't make you immune to one. If the selloff never comes, the puts expire worthless, and that's the cost of the insurance. Decide the size, the zone rules and the sell points before you need them.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Read the zone off VXN first.</li>
+        <li>Buy puts in Calm, 60 to 90 days out, well under the price.</li>
+        <li>Uneasy: a bear put spread, or PSQ.</li>
+        <li>Keep it to a few percent of the account a year.</li>
+        <li>Sell in pieces at 2x to 5x.</li>
+        <li>Sell the rest when VXN is over 35.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">Built from Options With Ryan's video "Portfolio Hedging Masterclass | How I Use QQQ Puts to Manage Downside Risk" (Ryan Hildreth, Nov 28, 2026): the Oct 6 to Nov 25, 2026 example ($1,000,000, &minus;20%, 2% in QQQ and SMH January puts worth 2x, 5x and about 13x, $257,000, at the peak; about 10.5x at that close), the four VXN zones (22, 25, 35), the long put (60 to 90 days, about 50 points under QQQ at 650; the Jan 29, 2027 600 put at $13.28), the bear put spread (towards 90 days; the Feb 19, 2027 600/550 at $7.89), the $100 ETF slide examples, PSQ and SQQQ with the two-day reset table, the 3 to 5% cap, the side-by-side table, the 2x to 5x sell zone and the three mistakes. VXN closes from Cboe, read in TradingView. The paths between the video's numbers in the first and last charts are made up, and the thirds in the last chart are our example. His paid sentiment tool, newsletter and course aren't part of the playbook and aren't covered. Not financial advice.</p>
+</div>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>

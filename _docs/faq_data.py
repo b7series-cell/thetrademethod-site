@@ -538,6 +538,15 @@ FAQ = {
   ("Do you have to exercise an option to make money?", "No. Most traders sell the contract itself back to the market. Exercising early throws away the time value still in the price."),
  ],
 },
+"/portfolio-hedging.html": {
+ "q": "What is portfolio hedging?",
+ "a": "Portfolio hedging means buying protection that gains when your stocks fall, like insurance. In Options With Ryan's playbook you read the Nasdaq's fear gauge, VXN: buy QQQ puts when it's calm (under 22), use bear put spreads or PSQ when it's uneasy (22 to 25), and sell the hedges at 2x to 5x or into a panic.",
+ "faq": [
+  ("When should you buy puts to hedge a portfolio?", "When the market is calm and nobody wants protection. The video buys QQQ puts when VXN, the Nasdaq-100 volatility index, is under 22, because puts are cheap then. Once VXN is spiking, the same put can cost about twice as much."),
+  ("How much of a portfolio should you spend on hedges?", "A few percent a year. The video's example spends 2% of a $1,000,000 portfolio on puts at the top, says up to 5% in very calm markets, and caps inverse ETFs at 3 to 5% of the portfolio. In a year with no big drop, expect to lose most of what you spent."),
+  ("Is PSQ or SQQQ a good hedge?", "For short holds. PSQ moves about -1x the Nasdaq-100 each day and SQQQ about -3x, and both reset daily, so they lose value in a choppy market even when the Nasdaq ends flat. The video holds PSQ for weeks, not months, and SQQQ for days, not weeks."),
+ ],
+},
 "/recession-investing.html": {
  "q": "How should you invest during a recession?",
  "a": "Decide what you'll do before it happens, then follow it. The danger in a recession is less the drop, which has been temporary almost every time, than selling in a panic. Set your emergency fund, what happens to your regular and extra contributions, and a concrete rebalancing trigger while you're calm.",
