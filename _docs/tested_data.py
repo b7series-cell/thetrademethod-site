@@ -643,6 +643,35 @@ PAGES = [
  "notes": ["It fits Linda Raschke's point that a trailing stop is rarely the best exit for a trend trade."],
  "how": "TradingView backtest of 13 large caps on daily bars, 2010 to 2026, 1 bp a side.",
 },
+{
+ "path": "portfolio-hedging.html", "name": "Portfolio Hedging", "group": "Fundamentals",
+ "verdict": "thin", "chip": "Too little data",
+ "headline": "It softened two crashes, but no more than random days",
+ "lead": "We ran the video's VXN zones and sell rules on real QQQ option prices, with a $1,000,000 QQQ portfolio. The hedge cut "
+         "both big drops by about 2 points and paid for itself. Puts bought on random days did the same, and there are only two years of option prices, so we can't call it an edge.",
+ "stats": [["8", "hedges, Jan 2025 to Nov 2026"], ["&minus;21.2%", "worst drop with the hedge"], ["&minus;22.9%", "worst drop, no hedge", "neg"],
+           ["&minus;20.8%", "same puts on random days"]],
+ "table": {"head": ["$1,000,000 in QQQ, Oct 2024 to Nov 2026", "Ended at", "Apr 2025 drop", "Nov 2026 drop"],
+           "rows": [["No hedge", "$1,352,650", "&minus;22.9%", "&minus;19.9%"],
+                    ["Video rules: put in Calm, spread in Uneasy", "$1,372,265", "&minus;20.9%", "&minus;17.8%"],
+                    ["Puts in Calm only (no spreads)", "$1,314,044", "&minus;22.0%", "&minus;19.9%"],
+                    ["Same puts on random days (average of 6)", "$1,368,636", "&minus;20.7%", "&minus;18.0%"]]},
+ "notes": ["3 of the 8 hedges paid off, and two did most of the work: the April 2025 spread (2.5x) and the October 2026 spread (3.7x). "
+           "The rest were sold near zero before their end date. Together they spent $75,299 and got back $86,428.",
+           "Puts in Calm alone lost $38,480: the Calm-day puts mostly expired in quiet markets. The Uneasy-zone spreads made the money.",
+           "The video's own prices check out. On Nov 27, 2026 the Jan 29, 2027 600 put closed at $13.00 (the video's builder: $13.28) "
+           "and the Feb 19 600/550 spread at $7.46 ($7.89).",
+           "The video's 13x: January puts bought at the Oct 6, 2026 close peaked at 5x to 9x on QQQ and 6x to 16x on SMH by Nov 20 "
+           "(daily closes, depending on the strike). Half each, 20% under the price, is about 12x at those peaks (10.8x at the Nov 25 close), so 13x needs puts far out of the money.",
+           "Spending 0.5% a quarter instead of 0.75% gave the same picture with smaller numbers."],
+ "how": ("Massive daily closes for QQQ options, Oct 2024 to Nov 2026 (its option prices only go back about two years), and Cboe's VXN closes. "
+         "The video's rules: Calm (VXN under 22) buys a QQQ put 7.7% under the price, 60 to 90 days out; Uneasy (22 to 25) buys a "
+         "put spread 7.7% and 15.4% under, towards 90 days; nothing in Stressed or Crisis; sell in pieces from 2x to 5x; sell what's "
+         "left when VXN closes above 35; never hold to the end date. Ours, because the video doesn't say: the first Calm or Uneasy day "
+         "of each quarter, one hedge at a time, thirds sold at 2x, 3.5x and 5x, out 10 days before the end date, 0.75% of the "
+         "portfolio a quarter (3% a year), fills at the close, sale money back into QQQ, no commissions. Random days: the same put "
+         "and exits on a random day each quarter, 6 runs."),
+},
 
 # ========================== FAMOUS STRATEGIES ==========================
 {

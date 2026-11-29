@@ -86,6 +86,7 @@ const EXTRA_PAGES = [
   { loc: "/recession-investing.html", priority: "0.7" },
   { loc: "/24-hour-stock-trading.html", priority: "0.7" },
   { loc: "/covered-calls.html", priority: "0.7" },
+  { loc: "/portfolio-hedging.html", priority: "0.7" },
   { loc: "/expected-move.html", priority: "0.7" },
   { loc: "/blog/", priority: "0.8" },
   { loc: "/blog/does-the-hitchhiker-scalp-work.html", priority: "0.7" },

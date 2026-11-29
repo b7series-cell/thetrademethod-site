@@ -71,6 +71,7 @@
     { href: "/recession-investing.html", title: "Investing Through a Recession", kind: "Basics · recessions", blurb: "What the data says about recessions, from Martik Finance: who calls them and how late, how long they last, the best and worst days of March 2020, the three mistakes that turn a drop into a loss, and the plan to write down before the next one." },
     { href: "/24-hour-stock-trading.html", title: "24-Hour Stock Trading", kind: "Note · new trading hours", blurb: "From Sunday, Dec 6 at 9 PM ET, US stocks trade Sunday 9 PM to Friday 8 PM with a pause from 8 to 9 PM: the new 9 PM to 4 AM overnight session, how overnight trades count, and what stays the same." },
     { href: "/covered-calls.html",      title: "Covered Calls",                  kind: "Options · 4 outcomes",      blurb: "Own the stock, sell a call against it, keep the premium. The four outcomes, the cap on your upside, and how to place the order." },
+    { href: "/portfolio-hedging.html", title: "Portfolio Hedging", kind: "Options · 4 zones", blurb: "Options With Ryan's hedge playbook: read the Nasdaq fear gauge (VXN) for one of four zones, buy QQQ puts 60 to 90 days out while it's calm, use bear put spreads or PSQ when it's uneasy, sell hedges in pieces at 2x to 5x and the rest into the panic." },
     { href: "/expected-move.html",      title: "Expected Move",                  kind: "Options · calculator",      blurb: "A dashboard for the range the options market prices: enter the chain, get the upper and lower move on a chart, and see if it's wide or narrow for the stock." }
   ];
 
@@ -138,6 +139,7 @@
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],
     "/let-winners-run.html": ["none", "ATR trail lagged"],
+    "/portfolio-hedging.html": ["thin", "Too little data"],
     "/famous-strategies/opening-range-breakout.html": ["mixed", "Small edge on QQQ"],
     "/famous-strategies/can-slim.html": ["mixed", "Slightly better than random"],
     "/famous-strategies/magic-formula.html": ["mixed", "Beat the average stock, not SPY"],

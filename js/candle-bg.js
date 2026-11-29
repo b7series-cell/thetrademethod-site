@@ -1476,6 +1476,22 @@
       }
     },
 
+    "portfolio-hedging": {
+      story: function (st) {
+        var K;
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); K = level(st, st.price - 3.2, "Put strike \u00b7 7.7% under", BLUE, true); return bar(st, { n: 0.3, v: 0.5, mk: { t: "VXN under 22 \u00b7 buy puts", col: SILK } }); }),
+          rep(4, function (st) { return bar(st, { d: 0.3, n: 0.6 }); }),
+          rep(1, function (st) { divider(st); return bar(st, { d: -1.3, n: 0.3, v: 0.9, mk: { t: "VXN 25 \u00b7 stressed", col: ORANGE } }); }),
+          rep(3, function (st) { return bar(st, { d: -0.8, n: 0.6 }); }),
+          rep(1, function (st) { return bar(st, { d: -1.1, n: 0.3, v: 0.9, flash: GREEN, mk: { t: "Puts 2x \u00b7 sell a piece", col: GREEN, below: true } }); }),
+          rep(2, function (st) { return bar(st, { d: -0.9, n: 0.6 }); }),
+          rep(1, function (st) { K.col = GREEN; K.label = "Puts in the money"; return bar(st, { d: -1.4, n: 0.3, v: 1, flash: RED, mk: { t: "VXN over 35 \u00b7 sell the rest", col: RED } }); }),
+          rep(4, function (st) { return bar(st, { d: 0.7, n: 0.6 }); })
+        ];
+      }
+    },
+
     "eps-pe-ratio": {
       story: function (st) {
         return [
