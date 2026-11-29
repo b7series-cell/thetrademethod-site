@@ -442,6 +442,41 @@ PAGES = [
          "+10R. Random entries: 10 per trade, a random bar the same day, same side, stop and target sizes. Before June 2024 &minus;0.20R, after it &minus;0.20R."),
 },
 {
+ "path": "setups/micro-range.html", "name": "Micro Range", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "With the video's rules on ES order flow, no better than random entries",
+ "lead": "We bought 288 days of ES tick data with the real buy and sell side on every trade and coded the video's plan A and "
+         "plan B around micro ranges, with yesterday's value deciding the side. Before costs it made a little; after costs it lost "
+         "about the same as random entries with the same stops and targets.",
+ "stats": [["897", "trades, ES 1-minute + footprint"], ["49%", "win rate"], ["&minus;0.07R", "average per trade", "neg"],
+           ["&minus;0.09R", "random entries, same days, stop and target"]],
+ "table": {"head": ["Trades", "Count", "Avg R", "Before costs", "Random entries"],
+           "rows": [["All (the video's rules)", "897", "&minus;0.07R", "+0.06R", "&minus;0.09R"],
+                    ["Plan A: absorbed flush, reclaim", "485", "&minus;0.03R", "+0.10R", "&minus;0.15R"],
+                    ["Plan B: aggressive break of the range", "412", "&minus;0.12R", "+0.03R", "&minus;0.03R"],
+                    ["Failed auction inside yesterday's value", "258", "&minus;0.02R", "+0.11R", "&minus;0.19R"],
+                    ["Only with daily one time framing", "346", "&minus;0.02R", "+0.13R", "&minus;0.11R"]]},
+ "notes": ["The test takes the video's trade. Yesterday's value area low came out at 7,391.25 (he read about 7,392) and the point "
+           "of control at 7,403.75, inside his 7,405&ndash;7,409 control zone. At 9:40 sellers flushed under the range with a "
+           "&minus;968 delta, and at 9:41 the test bought the reclaim at 7,405.25, his fill. The target at the range high was hit at "
+           "9:43 for +1.83R; he took about 7,412.",
+           "The bright spot is the failed auction inside yesterday's value: about 0.17R better than random, but costs still turn it "
+           "slightly negative. Breakouts out of the range did worse than random.",
+           "The daily one time framing filter skips the video's own trade: July 30 wasn't one time framing, and he traded it on what he "
+           "called a mixed map.",
+           "The median stop is 4.5 points, so half a point of costs is a big share of the risk."],
+ "how": ("ES front-month futures, Oct 6, 2025 to Nov 25, 2026 (288 sessions), 9:30 to 12:00 ET, from Databento CME trades, where every "
+         "print carries its real aggressor side. Micro range: 5 to 20 one-minute bars spanning at most 2 &times; the 20-bar average "
+         "bar range (ours). Aggressive: a minute's delta at least 1.5 &times; the 20-minute average (ours; the video's big bubbles). "
+         "Plan A: an aggressive flush through a range edge, then within 3 bars a close back inside with the delta flipped; stop a tick "
+         "past the flush, target the other edge of the range (the video's prior highs). Plan B: an aggressive close out of the range; "
+         "stop a tick past that bar, target one range height (ours; the video says the next zone). Side: yesterday's cash value area "
+         "(70% of volume, built from 1-minute bars; ours). A range above it allows longs, below it shorts, and inside it only the "
+         "failed auction both ways. Entries 9:35 to 11:30, out by 11:59, half a point a round trip for costs. Random entries: 20 per "
+         "trade, a random bar the same day, same side, stop and target in R. The heatmap's resting orders and the weekly map can't be "
+         "coded from this data, so they're left out."),
+},
+{
  "path": "setups/atr-band-hybrid.html", "name": "ATR Hybrid Scalp", "group": "Setups",
  "verdict": "none", "chip": "Loses",
  "headline": "Lost on the index ETFs",

@@ -1,0 +1,267 @@
+//@version=6
+// =====================================================================
+// Micro Range — thetrademethod.com
+// https://thetrademethod.com/setups/micro-range.html
+//
+// Imre Gams' plan A and plan B (Chart Fanatics), on a 1-minute ES or
+// NQ chart, with TradingView's footprint for the buy and sell side of
+// every minute. Same rules as our ES test (mr_es_backtest.py). Numbers
+// marked (ours) are our stand-ins for what he reads by eye.
+//
+// Old value    Yesterday's cash session value area: 70% of the volume
+//              around the point of control, built from the 1-minute
+//              bars 9:30-16:00 (ours: how the profile is built).
+// Micro range  Price going sideways: the longest run of 5 to 20 bars
+//              spanning at most 2x the average bar range of the last
+//              20 bars (ours).
+// Aggressive   A minute whose delta is at least 1.5x the average
+//              |delta| of the last 20 minutes (ours: a big bubble).
+// Side         Range above yesterday's value: longs only. Below it:
+//              shorts only. Inside it (balance): no breakouts, only the
+//              failed auction (plan A) both ways.
+// Plan A       Aggressive sellers flush under the range low, then within
+//              3 bars a close back at or above it on net buying. Buy the
+//              close. Stop a tick under the flush, target the range high
+//              (the video's "prior highs").
+// Plan B       A close above the range high on aggressive buying. Buy the
+//              close. Stop a tick under that bar, target one range height
+//              (ours: the video says "the next zone").
+// Shorts are the mirror. One trade at a time; entries 9:35-11:30, out
+// by the 11:59 close (ours). The video's heatmap (resting orders) and
+// the weekly map aren't on a chart, so they're left to you.
+// Footprint needs a TradingView plan with footprint data, and TradingView
+// keeps real footprint history only for recent sessions: older days show
+// no signals. It marks and alerts. It does not place trades.
+// =====================================================================
+indicator("Micro Range [TTM]", shorttitle = "MR [TTM]", overlay = true, max_lines_count = 400, max_labels_count = 400, max_boxes_count = 200)
+
+minN = input.int(5, "Micro range: bars at least", minval = 3)
+maxN = input.int(20, "Micro range: bars at most", minval = 5, maxval = 60)
+widthX = input.float(2.0, "Micro range: span at most (x average bar range)", minval = 0.5, step = 0.1)
+aggX = input.float(1.5, "Aggressive minute: delta at least (x average)", minval = 0.5, step = 0.1)
+reclaimBars = input.int(3, "Plan A: bars to reclaim after the flush", minval = 1, maxval = 10)
+useVA = input.bool(true, "Side from yesterday's value area", tooltip = "Off: both sides and both plans everywhere.")
+firstMin = input.int(575, "First entry (minutes after midnight NY)", tooltip = "575 = 9:35")
+lastMin = input.int(690, "Last entry (minutes after midnight NY)", tooltip = "690 = 11:30")
+outMin = input.int(719, "Flat on the close of (minutes after midnight NY)", tooltip = "719 = the 11:59 bar")
+ticksPerRow = input.int(4, "Footprint ticks per row", minval = 1)
+showVA = input.bool(true, "Show yesterday's value area")
+cUp = input.color(#30d158, "Long")
+cDn = input.color(#ff453a, "Short")
+cMR = input.color(#bf5af2, "Micro range")
+
+TZ = "America/New_York"
+TICK = syminfo.mintick
+mod = hour(time, TZ) * 60 + minute(time, TZ)
+inRTH = mod >= 570 and mod < 960
+inWin = mod >= 570 and mod <= outMin
+newDay = inRTH and not inRTH[1]
+
+footprint fp = request.footprint(ticksPerRow, 70)
+float rawD = not na(fp) ? fp.delta() : na
+// Older bars without real footprint data come back with all the volume on one side: treat them as no data.
+float dlt = not na(rawD) and math.abs(rawD) < volume ? rawD : na
+
+// ---------- yesterday's value area ----------
+var map<int, float> prof = map.new<int, float>()
+var float vah = na
+var float val = na
+var float poc = na
+if newDay
+    if prof.size() > 0
+        array<int> ks = prof.keys()
+        ks.sort(order.ascending)
+        float tot = 0.0
+        int pi = 0
+        float best = -1.0
+        for [ix, k] in ks
+            float v = prof.get(k)
+            tot += v
+            if v > best
+                best := v
+                pi := ix
+        int a = pi
+        int b = pi
+        float cur = best
+        while cur < 0.7 * tot and (a > 0 or b < ks.size() - 1)
+            float up = b < ks.size() - 1 ? prof.get(ks.get(b + 1)) : -1.0
+            float dn = a > 0 ? prof.get(ks.get(a - 1)) : -1.0
+            if up >= dn
+                b += 1
+                cur += up
+            else
+                a -= 1
+                cur += dn
+        vah := ks.get(b) * TICK
+        val := ks.get(a) * TICK
+        poc := ks.get(pi) * TICK
+    prof.clear()
+if inRTH
+    int lo = int(math.round(low / TICK))
+    int hi = int(math.round(high / TICK))
+    float per = volume / (hi - lo + 1)
+    for k = lo to hi
+        prof.put(k, (prof.contains(k) ? prof.get(k) : 0.0) + per)
+
+// ---------- today's bars ----------
+var array<float> H = array.new<float>()
+var array<float> L = array.new<float>()
+var array<float> D = array.new<float>()
+var int side = 0
+var float entry = na
+var float sl = na
+var float tg = na
+var int freeFrom = 0
+// pending plan A flushes: side, bar, range low, range high, extreme
+var array<int> pSide = array.new<int>()
+var array<int> pIdx = array.new<int>()
+var array<float> pLo = array.new<float>()
+var array<float> pHi = array.new<float>()
+var array<float> pExt = array.new<float>()
+var line slLn = na
+var line tgLn = na
+var box mrBox = na
+bool evIn = false
+bool evOut = false
+bool evFlush = false
+
+if newDay
+    H.clear(), L.clear(), D.clear()
+    pSide.clear(), pIdx.clear(), pLo.clear(), pHi.clear(), pExt.clear()
+    side := 0
+    freeFrom := 0
+
+f_pend_clear() =>
+    pSide.clear(), pIdx.clear(), pLo.clear(), pHi.clear(), pExt.clear()
+
+f_label(int s, string txt, color c) =>
+    label.new(bar_index, s == 1 ? low : high, txt, style = s == 1 ? label.style_label_up : label.style_label_down, color = c, textcolor = color.white, size = size.small)
+
+int t = H.size()           // this bar's index today
+float d0 = na(dlt) ? 0.0 : dlt
+
+if inWin
+    if side != 0
+        // ---------- manage the open trade ----------
+        float px = na
+        string why = ""
+        if side == 1 ? low <= sl : high >= sl
+            px := sl
+            why := "Stop"
+        else if side == 1 ? high >= tg : low <= tg
+            px := tg
+            why := "Target"
+        else if mod >= outMin
+            px := close
+            why := "Time"
+        if not na(px)
+            float r = side * (px - entry) / math.abs(entry - sl)
+            label.new(bar_index, side == 1 ? high : low, why + "\n" + (r >= 0 ? "+" : "") + str.tostring(r, "#.##") + "R", style = side == 1 ? label.style_label_down : label.style_label_up, color = color.new(why == "Target" ? cUp : why == "Stop" ? cDn : color.gray, 15), textcolor = color.white, size = size.small)
+            side := 0
+            freeFrom := t + 1
+            evOut := true
+        else
+            line.set_x2(slLn, bar_index + 1)
+            line.set_x2(tgLn, bar_index + 1)
+    else if t >= minN
+        int got = 0
+        float gE = na
+        float gS = na
+        float gT = na
+        string gP = ""
+        // 1) pending flushes, oldest first
+        int i = 0
+        while i < pSide.size() and got == 0
+            int ps = pSide.get(i)
+            bool drop = t > pIdx.get(i) + reclaimBars
+            if not drop
+                if ps == 1
+                    pExt.set(i, math.min(pExt.get(i), low))
+                    if mod <= lastMin and close >= pLo.get(i) and d0 > 0
+                        float st = pExt.get(i) - TICK
+                        if close - st > 0 and pHi.get(i) - close > 0
+                            got := 1, gE := close, gS := st, gT := pHi.get(i), gP := "A"
+                        drop := true
+                else
+                    pExt.set(i, math.max(pExt.get(i), high))
+                    if mod <= lastMin and close <= pHi.get(i) and d0 < 0
+                        float st = pExt.get(i) + TICK
+                        if st - close > 0 and close - pLo.get(i) > 0
+                            got := -1, gE := close, gS := st, gT := pLo.get(i), gP := "A"
+                        drop := true
+            if drop
+                pSide.remove(i), pIdx.remove(i), pLo.remove(i), pHi.remove(i), pExt.remove(i)
+            else
+                i += 1
+        if got != 0
+            f_pend_clear()
+        // 2) and 3) a fresh micro range
+        if got == 0 and mod >= firstMin and mod <= lastMin
+            int k0 = math.max(0, t - 20)
+            float atr = 0.0
+            float ad = 0.0
+            for j = k0 to t - 1
+                atr += H.get(j) - L.get(j)
+                ad += math.abs(D.get(j))
+            atr /= (t - k0)
+            float aggT = aggX * math.max(ad / (t - k0), 1.0)
+            float rh = -1e9
+            float rl = 1e9
+            int s0 = -1
+            float bh = na
+            float bl = na
+            for n = 1 to math.min(maxN, t)
+                rh := math.max(rh, H.get(t - n))
+                rl := math.min(rl, L.get(t - n))
+                if rh - rl > widthX * atr
+                    break
+                if n >= minN
+                    s0 := t - n
+                    bh := rh
+                    bl := rl
+            if s0 >= 0 and s0 >= freeFrom
+                int mode = not useVA or na(vah) ? 2 : bl >= vah ? 1 : bh <= val ? -1 : 0   // 2 = no filter, 0 = balance
+                bool bL = mode == 1 or mode == 2
+                bool bS = mode == -1 or mode == 2
+                bool aL = mode != -1
+                bool aS = mode != 1
+                if bL and close > bh and d0 >= aggT
+                    if close - (low - TICK) > 0 and bh + (bh - bl) - close > 0
+                        got := 1, gE := close, gS := low - TICK, gT := bh + (bh - bl), gP := "B"
+                else if bS and close < bl and d0 <= -aggT
+                    if (high + TICK) - close > 0 and close - (bl - (bh - bl)) > 0
+                        got := -1, gE := close, gS := high + TICK, gT := bl - (bh - bl), gP := "B"
+                else if aL and low < bl and d0 <= -aggT
+                    pSide.push(1), pIdx.push(t), pLo.push(bl), pHi.push(bh), pExt.push(low)
+                    evFlush := true
+                else if aS and high > bh and d0 >= aggT
+                    pSide.push(-1), pIdx.push(t), pLo.push(bl), pHi.push(bh), pExt.push(high)
+                    evFlush := true
+                if got == 0
+                    if na(mrBox) or box.get_left(mrBox) != bar_index - (t - s0)
+                        mrBox := box.new(bar_index - (t - s0), bh, bar_index - 1, bl, border_color = color.new(cMR, 30), bgcolor = color.new(cMR, 88))
+                    else
+                        box.set_right(mrBox, bar_index - 1)
+                        box.set_top(mrBox, bh)
+                        box.set_bottom(mrBox, bl)
+        if got != 0
+            side := got
+            entry := gE
+            sl := gS
+            tg := gT
+            evIn := true
+            f_pend_clear()
+            f_label(got, "Plan " + gP + (got == 1 ? " LONG " : " SHORT ") + str.tostring(gE, format.mintick) + "\nstop " + str.tostring(gS, format.mintick), got == 1 ? cUp : cDn)
+            slLn := line.new(bar_index, gS, bar_index + 1, gS, color = cDn, style = line.style_dashed)
+            tgLn := line.new(bar_index, gT, bar_index + 1, gT, color = cUp, style = line.style_dashed)
+    H.push(high)
+    L.push(low)
+    D.push(d0)
+
+plot(showVA ? vah : na, "Yesterday's value area high", color = color.new(#2997ff, 30), style = plot.style_stepline)
+plot(showVA ? val : na, "Yesterday's value area low", color = color.new(#2997ff, 30), style = plot.style_stepline)
+plot(showVA ? poc : na, "Yesterday's point of control", color = color.new(#ffd60a, 30), style = plot.style_stepline)
+plotshape(evFlush, "Aggressive flush through the range", shape.circle, location.abovebar, color.new(cMR, 20), size = size.tiny)
+alertcondition(evFlush, "MR flush", "Micro Range: aggressive flush through the range. Watch for the reclaim (plan A).")
+alertcondition(evIn, "MR entry", "Micro Range: plan A or plan B entry on the close.")
+alertcondition(evOut, "MR exit", "Micro Range: trade closed.")
