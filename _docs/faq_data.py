@@ -175,7 +175,7 @@ FAQ = {
   ("What do 1, 2 and 3 mean in The Strat?", "A 1 is an inside bar that stays inside the last bar's range. A 2 takes out the high (2 up) or the low (2 down). A 3 is an outside bar that takes out both. The break decides the number, not the candle's color."),
   ("What is time frame continuity?", "Checking last price against the opens of four time frames. Above all four, the buyers in every group are more aggressive; below all four, the sellers are. The bigger the time frame, the bigger the money."),
   ("What is a simultaneous break?", "Two or more correlated assets, like the major indexes, sector ETFs, or a sector and its holdings, breaking a 2 in the same direction at the same time. Only an institution is big enough to do that, so it is the evidence the page waits for."),
-  ("Where does the stop go?", "At worst, just past the current bar's other extreme, for a weekly short just above this week's high. A lower time frame inside bar lets you tighten it."),
+  ("Where do the stop and target go?", "At worst, just past the current bar's other extreme, for a weekly short just above this week's high. A lower time frame inside bar lets you tighten it."),
  ],
 },
 "/setups/fib-ote.html": {
@@ -203,7 +203,7 @@ FAQ = {
  "a": "A look above and fail is a value area fade for balanced days on NQ and ES. Let the volume profile build for 30 minutes, then wait at the value area high or low. When aggressive orders push past an edge and price comes right back inside, they're trapped: trade the reclaim to the other side of value.",
  "faq": [
   ("Why wait 30 minutes?", "A fresh profile's edges shift a lot early on. Before 10:00, use the previous day's regular-hours value area high and low instead."),
-  ("Where does the stop go?", "Just past the big trades that made the push. If those traders get back to profit, the idea is likely wrong. Every trade is planned for at least 2R."),
+  ("Where do the stop and target go?", "Just past the big trades that made the push. If those traders get back to profit, the idea is likely wrong. Every trade is planned for at least 2R."),
   ("When should you not trade it?", "On a trending day, within 5 to 10 minutes of scheduled news, after three stop-outs in the same range, or anywhere between the value area edges."),
   ("Does the look above and fail work?", "Not in our test. We coded the video's rules on a year of NQ futures, using every trade to see the big orders past the edge (9:30 to noon ET). It took the video's own trade for +2.5R, but 874 trades lost 0.33R each, worse than random entries (-0.15R). About four in five were stopped out."),
  ],
@@ -214,7 +214,7 @@ FAQ = {
  "faq": [
   ("Why not trade the first break of the opening range?", "Because 9:30 to 9:45 is when volume is highest and big money is filling orders, and the easiest fills come from trapping breakout traders. The first break is often faked out in both directions before the real move starts, usually around 10:00."),
   ("What is the 50% rule?", "When the opening range is very large, often from news, a break of its high or low comes too late. The halfway line of the range becomes the key level instead: in the direction of your bias, look for a reaction there and take a base hit back to the range edge."),
-  ("Where does the stop go?", "Just past the reaction candle or the retest low (high for shorts), or outside the 15-minute range. The coach in the video risks about $250 to $350 a trade, aims for 1:2 or 1:3, and moves the stop to break-even once the trade works."),
+  ("Where do the stop and target go?", "Just past the reaction candle or the retest low (high for shorts), or outside the 15-minute range. The coach in the video risks about $250 to $350 a trade, aims for 1:2 or 1:3, and moves the stop to break-even once the trade works."),
   ("What happens at 11:00?", "The 1-hour candle prints at 11:00, and price often shakes out against the trend into it before the trend resumes. If nothing broke out of the range between 10:00 and 10:30, treat it as a range day and wait for the next hourly candle."),
   ("When should you not trade it?", "Before 9:45, without a bias or against it, on level 3 news and FOMC days, and after the move has already run from the range."),
  ],
@@ -225,7 +225,7 @@ FAQ = {
  "faq": [
   ("What are the call wall, put wall and zero gamma?", "The call wall is the strike with the most positive gamma, where dealers tend to sell rallies. The put wall is the strike with the most negative gamma, where dealers tend to buy dips. Zero gamma is the border: above it dealer hedging absorbs moves, below it the hedging adds fuel and moves stretch."),
   ("Why not just buy or sell at the wall?", "Because the wall tells you where, not when. Price can run straight through it, especially on a fast approach. You wait for the footprint to show someone defending the level, or for a fast move to overshoot and come back (the reclaim)."),
-  ("Where does the stop go?", "Where the wall idea is proven wrong: past the failed low or the overshoot high, often 30 to 50 ticks on NQ. The target is the next level. Entering close to the level is what makes the reward big: in the video's first example, entering at the wall was about 8.5R to the next level; the video shows the same trade chased late at 0.5R."),
+  ("Where do the stop and target go?", "Where the wall idea is proven wrong: past the failed low or the overshoot high, often 30 to 50 ticks on NQ. The target is the next level. Entering close to the level is what makes the reward big: in the video's first example, entering at the wall was about 8.5R to the next level; the video shows the same trade chased late at 0.5R."),
   ("When should you not trade the levels?", "On a single big options print without context, when a wall has broken and price accepted beyond it, on OPEX, triple witching and VIX expiration days when the levels move, and right after a loss if the next trade isn't from the plan."),
   ("Does the gamma wall footprint work?", "Not in our test. On a year of NQ with real gamma walls and real footprints, the full entry recipe gave only one wall trade. With any one footprint sign as the trigger, 70 trades won 17% of the time and lost 0.40R a trade on average, worse than random entries with the same stops and targets (-0.16R) and worse than the same rules on fake levels."),
  ],
@@ -242,12 +242,12 @@ FAQ = {
 },
 "/setups/ready-aim-fire.html": {
  "q": "What is the Ready, Aim, Fire setup?",
- "a": "Ready, Aim, Fire is an auction market theory and order flow day trade for NQ and ES futures. Ready: read the higher time frame as trend or balance. Aim: wait for price to reach a level from yesterday's profile, the overnight session or a composite. Fire: enter only when order flow shows one side putting in effort and not getting paid for it. The stop goes past the fight and the target is the next level, at 1:1 or better.",
+ "a": "Ready, Aim, Fire is Zach Boyjian's order flow day trade for NQ and ES futures. Ready: read the daily chart as trend or balance. Aim: wait for price at a marked level, such as yesterday's value area or the overnight low. Fire: enter when big orders push through it and fail. Target the next level at 1:1 or better.",
  "faq": [
   ("Which levels does Ready, Aim, Fire use?", "Yesterday's value area high, point of control and value area low, the prior day high and low, the overnight high and low, today's session VWAP, composite high volume nodes, and big GEX walls as secondary levels."),
   ("What is effort without reward?", "On a 5-minute chart, one side pushes through a level with size and volume piles up there, but price goes nowhere and comes back. That failed push is the trigger. No trigger, no trade."),
-  ("Where does the stop go?", "Past the high the sellers defended (or the low the buyers defended for a long), with room for a wick or one more test. About 50 ticks on NQ is a starting point, wider in fast markets."),
-  ("What reward does the trade need?", "At least 1:1 to the next or second level. If you can't find it, there's no trade. Once in, don't move the stop, jump to break even or add."),
+  ("Where do the stop and target go?", "Past the high the sellers defended (or the low the buyers defended for a long), with room for a wick or one more test. About 50 ticks on NQ is a starting point. The target is the next level at 1:1 or better, or there's no trade."),
+  ("Does Ready, Aim, Fire work?", "Not clearly in our test of the video's rules: 797 trades on a year of NQ with real order flow averaged -0.01R, the same as random entries. Trades on trend days made +0.12R, but that's too few to call an edge."),
  ],
 },
 "/setups/knock-twice.html": {
@@ -265,7 +265,7 @@ FAQ = {
  "a": "A day three breakout is a long-biased momentum trade over three days. A real catalyst drives a big move on day one, day two is a tight, low-volume inside day, and the entry is the break of the day-two high on day three, often right off the open.",
  "faq": [
   ("What should day two look like?", "A quiet, low-volume day that stays inside day one's range. A wide, heavy-volume day two is distribution, not accumulation."),
-  ("Where does the stop go?", "Either a few cents below the 5-minute bar that broke the day-two high, or low of day for a wider version. Pick one before the entry and stay with it."),
+  ("Where do the stop and target go?", "Either a few cents below the 5-minute bar that broke the day-two high, or low of day for a wider version. Pick one before the entry and stay with it."),
   ("How do you take profits?", "Sell a third or a quarter at a time into blow-off volume, whole-dollar levels and higher time frame resistance. Ride the rest above the 9 EMA on the 2-minute chart and take another piece on its first close below; cut the last piece on the first close below the 9 EMA on the 5-minute chart."),
   ("What if you miss the break at the open?", "Don't chase an extended move. Wait for a pullback toward VWAP or the day-two high that holds, and get long against low of day."),
   ("Does the day three breakout work?", "In our test, yes. On 445 liquid day threes from 2021 to 2026, the indicator's rules made +0.50R a trade with a 40% win rate, positive before and after June 2024, while random entries on the same days with the same exits made about +0.10R. Most trades lose; a few big runners carry the result."),
@@ -277,7 +277,7 @@ FAQ = {
  "faq": [
   ("What trend does a cup and handle need?", "Price above its 20, 50 and 200-period simple moving averages, with the 50 sloping up. The rising 50 is often where the base of the cup forms."),
   ("What should volume do?", "Heavy early in the cup, tapering into the base, ticking back up as price recovers, fading again in the handle, then expanding on the breakout."),
-  ("Where does the stop go?", "1.5 times the ATR, the \"baby bear\" stop: tighter than a 2.0 times position-trading stop and looser than a 1.2 times tight trailing stop. The video sets it as a trailing stop, so by the first target it sits above the entry."),
+  ("Where do the stop and target go?", "1.5 times the ATR, the \"baby bear\" stop: tighter than a 2.0 times position-trading stop and looser than a 1.2 times tight trailing stop. The video sets it as a trailing stop, so by the first target it sits above the entry."),
   ("Does the cup and handle work?", "Not better than chance in our test. Across every liquid US stock over five years it made +0.16R a trade over 226 trades with a 39% win rate, but random uptrend stocks bought on the same days with the same stop and targets made about the same."),
  ],
 },
@@ -650,7 +650,7 @@ FAQ = {
  "a": "This page's three rules: trade the continuation you're already wired to recognize (a break, a touch back to the broken level, then the go), define your stop before you consider the entry, and add to winners only on a new setup, not because you feel undersized.",
  "faq": [
   ("What is a break, touch and go?", "Price breaks a consolidation's low, pops back up to retest the broken support as resistance, then continues in the original direction. Read it on a higher time frame, like the 15-minute, and execute on the 1 or 2-minute."),
-  ("Where does the stop go?", "In the continuation example, above the high of the candle that made the touch, with the target at the low of the original move. Know both before you're in."),
+  ("Where do the stop and target go?", "In the continuation example, above the high of the candle that made the touch, with the target at the low of the original move. Know both before you're in."),
   ("How often should you add to a winner?", "Roughly one in five trades offers a real chance to add. Treat that as the baseline rather than forcing it."),
   ("What makes a valid add?", "A completely new setup: a fresh, tighter consolidation after the move works, with its own stop above its high and its own entry on the break of its low."),
  ],

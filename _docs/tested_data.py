@@ -269,6 +269,41 @@ PAGES = [
          "side. The stop wins when stop and target share a bar, and a gap past the stop fills at the open."),
 },
 {
+ "path": "setups/ready-aim-fire.html", "name": "Ready, Aim, Fire", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "On NQ with real order flow, no better than random entries",
+ "lead": "We tested the video's rules on a year of NQ futures, using every trade to find the big orders that fail at a level. "
+         "The test took both of the video's trades, the Nov 13 winner and the Nov 12 loser. Over the year, 797 trades broke even "
+         "(&minus;0.01R each), and random entries with the same stop and target did the same.",
+ "stats": [["797", "trades, NQ 5-minute, 1 year"], ["33%", "win rate"], ["&minus;0.01R", "average per trade", "neg"],
+           ["+0.01R", "random entries, same stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules (break and retest, or a pullback with the trend)", "797", "&minus;0.01R", "+0.01R"],
+                    ["Trend days only (Ready says up or down)", "410", "+0.12R", "+0.01R"],
+                    ["Balance days only", "387", "&minus;0.15R", "+0.01R"],
+                    ["Only after a break of the level", "498", "+0.04R", "+0.11R"],
+                    ["No Ready step (any day, either side)", "986", "&minus;0.01R", "&minus;0.02R"]]},
+ "notes": ["The video's trade, MNQ 5-minute on Nov 13, 2026: the 9:35 candle broke the overnight low (28,243), the 9:40 candle "
+           "pushed back above it with a 54-lot NQ buyer (his 549-lot MNQ order is the same size) and closed under it. The test shorted 28,195.25 with the stop at 28,305.50, just past "
+           "the high, inside his own 28,292 to 28,360 range, and hit the next level, the prior day's value area low, at 10:01: +1.2R. "
+           "His target, the prior day low near 28,000, was hit too.",
+           "The video's loser a day earlier (Nov 12): a short at the prior day's POC (28,368) after big buyers failed there. "
+           "The test took it at 28,329 and was stopped out at 9:54, as in the video.",
+           "On trend days the trades made +0.12R against +0.01R for random entries, in both halves of the year. That's the video's "
+           "own Ready step, but our trend rule and 410 trades aren't enough to call it an edge.",
+           "Untested: the composite high-volume nodes and gamma levels he also uses, his read of how fast the rejection is, and "
+           "ES. Only 9:30 to noon ET could be tested, because the trade data covers the morning."],
+ "how": ("NQ futures, 279 days from Oct 2025 to Nov 2026, every trade (Databento, CME aggressor side), overnight bars from 18:00. "
+         "Ready: up when the last daily close is above its 20-day average and that average is rising, down for the mirror, else "
+         "balance (ours); with a trend only trades its way, in balance both ways. Aim: the prior day's full-session volume "
+         "profile (POC, 70% value area), prior day high and low, overnight high and low, session VWAP. Fire on 5-minute candles: "
+         "a candle trades through a level and closes back on the trade side, with a big order on the wrong side of the level "
+         "(20 lots or more and the session's top 0.5%, ours), entry at that close. Stop 2 ticks past the candle or the big order, "
+         "at least 50 ticks (his number). Target the nearest level of the next two that is at least 1:1, else no trade (the video). "
+         "No stop moves, one trade at a time, entries until noon. 1 tick a side in costs. Random entries: 10 per trade, a random "
+         "5-minute close the same morning, same side, stop and target distances."),
+},
+{
  "path": "setups/look-above-and-fail.html", "name": "Look Above and Fail", "group": "Setups",
  "verdict": "none", "chip": "Worse than random entries",
  "headline": "On NQ with real order flow, it lost more than random entries",
