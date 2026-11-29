@@ -112,8 +112,8 @@ FAQ = {
  "faq": [
   ("What has to be true before the open?", "The market's daily chart above its 10 and 20 SMA, the sector moving at least as hard as the market, a real catalyst with heavy premarket volume, and no obvious resistance for 3 to 5%."),
   ("What is the 9:30 gate?", "The opening print must be above both yesterday's high and the prior close. If it opens below yesterday's high, there's no opening drive trade, however good the news is."),
-  ("What does the breakout candle need?", "A real green body that closes above the premarket high, an upper wick no bigger than half the body, and relative volume above 3. A wick through the level without a close doesn't count."),
-  ("Does the premarket high break work?", "Not in our test: 188 trades on 2-minute bars across SPY, QQQ and 10 large-cap stocks from Nov 2021 to Nov 2026 had a 37% win rate, a 0.94 profit factor and -0.03R per trade."),
+  ("What does the breakout candle need?", "A real green body that closes above the premarket high, an upper wick no bigger than half the body, and volume 3 standard deviations above normal for that time of day (or relative volume above 3). A wick through the level without a close doesn't count."),
+  ("Does the premarket high break work?", "Not in our test of the video's rules: 3,661 trades on 2-minute bars across 1,505 gap-up stocks from Dec 2021 to Nov 2026 won 34% of the time and averaged -0.04R, while random entries on the same mornings made +0.08R. The 9:30 candle alone broke even."),
  ],
 },
 "/setups/opening-range-break.html": {

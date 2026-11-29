@@ -31,10 +31,10 @@ const SETUPS = [
 
     indicators: [
       {
-        name:  "Pre-Market High / Low + Prior Day",
-        blurb: "Marks the pre-market range and yesterday's high, low, and close, glows on abnormal time-of-day volume, and fires the long setup when a 9:30–9:45 bar closes above the PDH through the PMH on a glowing candle.",
+        name:  "PMH Break [TTM]",
+        blurb: "The video's rules, the same as our test: the 9:30 gate, a 2-minute close above the premarket high on 3 standard deviations of time-of-day volume, the wick check and the SPY trend, with the stop, the 1 ATR trim and every exit marked.",
         url:   "",
-        file:  "/pine/pmh-prior-levels.pine",
+        file:  "/pine/pmh-break.pine",
         alerts: true
       }
     ]

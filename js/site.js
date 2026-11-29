@@ -120,7 +120,7 @@
     "/setups/heatmap-scalp.html": ["none", "Breaks even"],
     "/setups/three-candle-crt.html": ["none", "No edge"],
     "/setups/fashionably-late.html": ["none", "No edge after costs"],
-    "/setups/pmh-break.html": ["none", "No edge"],
+    "/setups/pmh-break.html": ["none", "Worse than random entries"],
     "/setups/hitchhiker-scalp.html": ["none", "Break-even"],
     "/setups/volume-profile-system.html": ["none", "No edge"],
     "/setups/volume-sr-rejection.html": ["none", "Loses"],

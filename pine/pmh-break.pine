@@ -1,0 +1,218 @@
+//@version=6
+// =====================================================================
+// PMH Break (the opening drive) — thetrademethod.com
+// https://thetrademethod.com/setups/pmh-break.html
+//
+// The rules from SMB Capital's video "The Only Opening Momentum Strategy
+// I'd Trade", the same ones our test uses (pmh_backtest.py). Numbers
+// marked (ours) are our stand-ins where the video gives none.
+//
+//   1. Gate        The 9:30 open is above yesterday's high AND above the
+//                  prior close. If not, no trade that day.
+//   2. Level       The premarket high, 7:00 to 9:29 ET (the start is ours:
+//                  the video's RGTI level, 23.57, leaves out a 4:00-4:50
+//                  news spike). Turn on extended hours on the chart, or
+//                  there are no premarket bars.
+//   3. Trigger     A 2-minute candle CLOSES above the premarket high on
+//                  volume: 3 standard deviations above the same 2-minute
+//                  slot over the last 5 days (his volume pane), or
+//                  cumulative relative volume over the last 10 days above 3.
+//   4. Candle      Green, and the upper wick no bigger than half the body.
+//                  A candle that fails it is skipped. By default only the
+//                  first close above the level counts (ours).
+//   5. Market      SPY's daily close above its 10 and 20 SMA. "If SPY is
+//                  red, I might pass" is a judgement call (he took ARM on a
+//                  red SPY), so the red-SPY skip is a setting, off by
+//                  default. Room overhead: no 60-day high within 3% above
+//                  the entry (ours, for "no obvious resistance").
+//   6. Entry/stop  Entry at the close of the breakout candle, stop 1 cent
+//                  under its low (the video: under the low).
+//   7. Manage      Half off into strength at the open + 1 daily ATR (14)
+//                  (the video: "about an ATR from the open"; if that is
+//                  already below the entry, entry + 1R, ours). The runner
+//                  is out on the first 2-minute close under the 9 EMA.
+//                  Out on any 2-minute close back below the premarket high.
+//                  Anything left is closed at 15:58 (ours).
+//
+//   The catalyst and the sector are judgement calls and are NOT
+//   filtered. Check them yourself. Breaks after 11:28 are not taken
+//   (ours: the test's volume baseline covers 9:30 to 11:30).
+//
+//   Use a 2-minute chart of a US stock with extended hours on. Signals
+//   are taken on closed bars only. It marks and alerts. It does not place trades.
+// =====================================================================
+indicator("PMH Break [TTM]", shorttitle = "PMH Break [TTM]", overlay = true, max_lines_count = 500, max_labels_count = 500)
+
+// ---------------------------------------------------------------- inputs
+grpT = "Trigger"
+volRule = input.string("3 std devs (time of day)", "Volume rule", options = ["3 std devs (time of day)", "Relative volume > 3", "Either", "Off"], group = grpT, tooltip = "The video's own rule is 3 standard deviations above normal for that time of day over the last 5 days. Cumulative relative volume over the last 10 days above 3 is the alternative he gives.")
+zMin    = input.float(3.0, "Std devs", minval = 1, step = 0.5, group = grpT)
+rvMin   = input.float(3.0, "Relative volume", minval = 1, step = 0.5, group = grpT)
+firstOnly = input.bool(true, "Only the first close above the PMH counts", group = grpT, tooltip = "On (ours): if the first candle that closes above the level fails a check, the day is skipped. Off: keep looking for a later candle that passes.")
+pmStart = input.session("0700-0930", "Premarket high window", group = grpT, tooltip = "The video does not say when the premarket starts. 7:00 (ours) matches all three of its examples; 4:00 gives RGTI a higher level from an early news spike.")
+lastBreak = input.session("0930-1130", "Break window", group = grpT, tooltip = "The video gives no cut-off. 9:30 to 11:30 is ours (the test's volume baseline covers it).")
+
+grpF = "Filters"
+useMkt  = input.bool(true, "SPY: daily above 10 and 20 SMA", group = grpF)
+useRed  = input.bool(false, "Also skip when SPY is red on the day", group = grpF, tooltip = "The video: 'If SPY is red, I might pass.' He still took ARM on May 21 with SPY red, so this is off by default.")
+mktSym  = input.symbol("AMEX:SPY", "Market", group = grpF)
+useRoom = input.bool(true, "Room: no 60-day high within 3% above the entry (ours)", group = grpF)
+roomPct = input.float(3.0, "Room (%)", minval = 0, step = 0.5, group = grpF)
+
+grpM = "Manage"
+atrLen = input.int(14, "Daily ATR length", minval = 2, group = grpM)
+emaLen = input.int(9, "Trail the runner on this EMA", minval = 2, group = grpM)
+
+grpS = "Show"
+showSkip = input.bool(true, "Mark skipped breaks (and why)", group = grpS)
+showLvl  = input.bool(true, "Draw the premarket high, yesterday's high and close", group = grpS)
+
+// ---------------------------------------------------------------- session clock
+tz = "America/New_York"
+hm = hour(time, tz) * 60 + minute(time, tz)
+isPM  = not na(time(timeframe.period, pmStart, tz))
+isRTH = hm >= 570 and hm < 960
+newDay = ta.change(dayofmonth(time, tz)) != 0
+inWin = not na(time(timeframe.period, lastBreak, tz))
+
+// prior-day levels from the daily chart (regular session)
+[pdH, pdC, atrD, hi60] = request.security(syminfo.tickerid, "D", [high[1], close[1], ta.sma(ta.tr(true), atrLen)[1], ta.highest(high, 60)[1]], lookahead = barmerge.lookahead_on)
+mktUp() =>
+    s10 = ta.sma(close, 10)
+    s20 = ta.sma(close, 20)
+    close > s10 and close > s20
+[mTrend, mPrevC] = request.security(mktSym, "D", [mktUp()[1], close[1]], lookahead = barmerge.lookahead_on)
+mNow = request.security(mktSym, timeframe.period, close)
+
+ema = ta.ema(close, emaLen)
+
+// ---------------------------------------------------------------- time-of-day volume
+type Slot
+    array<float> vol
+    array<float> cum
+
+// one slot per bar time; each slot is seen once a day, so the history holds prior days only
+var map<int, Slot> hist = map.new<int, Slot>()
+var float cumToday = 0.0
+if newDay
+    cumToday := 0.0
+float z = na
+float rv = na
+if isRTH
+    cumToday += volume
+    if not map.contains(hist, hm)
+        map.put(hist, hm, Slot.new(array.new<float>(), array.new<float>()))
+    slot = map.get(hist, hm)
+    a = slot.vol
+    c = slot.cum
+    if array.size(a) >= 5
+        sd = array.stdev(a)
+        z := sd > 0 ? (volume - array.avg(a)) / sd : na
+    if array.size(c) >= 5
+        avgC = array.avg(c)
+        rv := avgC > 0 ? cumToday / avgC : na
+    array.push(a, volume)
+    if array.size(a) > 5
+        array.shift(a)
+    array.push(c, cumToday)
+    if array.size(c) > 10
+        array.shift(c)
+
+// ---------------------------------------------------------------- day state
+var float pmH = na
+var float dOpen = na
+var float dPdH = na
+var float dPdC = na
+var bool gate = false
+var bool done = false        // a trade or a skip already used the day
+var bool inPos = false
+var bool half = false
+var float entry = na
+var float stop = na
+var float tp = na
+var line lPM = na
+
+if newDay
+    pmH := na
+    dOpen := na
+    gate := false
+    done := false
+if isPM
+    pmH := na(pmH) ? high : math.max(pmH, high)
+if isRTH and hm == 570
+    dOpen := open
+    dPdH := pdH
+    dPdC := pdC
+    gate := not na(pmH) and open > pdH and open > pdC
+    if showLvl and not na(pmH)
+        lPM := line.new(bar_index, pmH, bar_index + 1, pmH, color = color.new(color.yellow, 0), width = 2, extend = extend.none)
+        line.new(bar_index, pdH, bar_index + 1, pdH, color = color.new(color.gray, 20), style = line.style_dashed)
+        label.new(bar_index, pmH, "PMH " + str.tostring(pmH, format.mintick) + (gate ? "  gate open" : "  gate shut"), style = label.style_label_lower_left, color = color.new(color.black, 100), textcolor = color.yellow, size = size.small)
+if isRTH and not na(lPM)
+    line.set_x2(lPM, bar_index)
+
+// ---------------------------------------------------------------- trigger
+bool longSig = false
+string skipWhy = ""
+if barstate.isconfirmed and isRTH and gate and not done and not inPos and inWin and close > pmH
+    body = close - open
+    okCandle = body > 0 and (high - close) <= 0.5 * body
+    okVol = switch volRule
+        "3 std devs (time of day)" => not na(z) and z >= zMin
+        "Relative volume > 3" => not na(rv) and rv > rvMin
+        "Either" => (not na(z) and z >= zMin) or (not na(rv) and rv > rvMin)
+        => true
+    okMkt = not useMkt or (mTrend and not (useRed and mNow < mPrevC))
+    okRoom = not useRoom or na(hi60) or not (hi60 > close and hi60 <= close * (1 + roomPct / 100))
+    if okCandle and okVol and okMkt and okRoom
+        longSig := true
+    else
+        skipWhy := not okCandle ? "candle" : not okVol ? "volume" : not okMkt ? "SPY" : "room"
+        if firstOnly
+            done := true
+
+if longSig
+    done := true
+    inPos := true
+    half := false
+    entry := close
+    stop := low - 0.01
+    tp := dOpen + atrD
+    if not (tp > entry)
+        tp := entry + (entry - stop)
+    label.new(bar_index, low, "LONG " + str.tostring(entry, format.mintick) + "\nstop " + str.tostring(stop, format.mintick) + "\ntrim " + str.tostring(tp, format.mintick) +
+         "\nvol " + (na(z) ? "-" : str.tostring(z, "#.#")) + " sd · RVOL " + (na(rv) ? "-" : str.tostring(rv, "#.#")), style = label.style_label_up, color = color.new(color.green, 0), textcolor = color.white, size = size.small)
+    line.new(bar_index, stop, bar_index + 6, stop, color = color.red)
+    line.new(bar_index, tp, bar_index + 6, tp, color = color.teal)
+    alert(syminfo.ticker + " PMH Break long at " + str.tostring(entry, format.mintick) + ", stop " + str.tostring(stop, format.mintick), alert.freq_once_per_bar_close)
+
+if showSkip and skipWhy != ""
+    label.new(bar_index, high, "no trade: " + skipWhy, style = label.style_label_down, color = color.new(color.gray, 30), textcolor = color.white, size = size.tiny)
+
+// ---------------------------------------------------------------- manage (from the bar after entry)
+string exitWhy = ""
+float exitPx = na
+if inPos and not longSig and barstate.isconfirmed
+    if low <= stop
+        exitWhy := "stop"
+        exitPx := math.min(stop, open)
+    else
+        if not half and high >= tp
+            half := true
+            label.new(bar_index, high, "trim ½ " + str.tostring(math.max(tp, open), format.mintick), style = label.style_label_down, color = color.new(color.teal, 0), textcolor = color.white, size = size.tiny)
+        if close < pmH
+            exitWhy := "back under PMH"
+            exitPx := close
+        else if half and close < ema
+            exitWhy := "9 EMA"
+            exitPx := close
+        else if hm >= 958
+            exitWhy := "close"
+            exitPx := close
+if exitWhy != ""
+    inPos := false
+    label.new(bar_index, high, "out " + str.tostring(exitPx, format.mintick) + " (" + exitWhy + ")", style = label.style_label_down, color = color.new(exitWhy == "stop" ? color.red : color.orange, 0), textcolor = color.white, size = size.tiny)
+
+plot(ema, "9 EMA", color = color.new(color.orange, 30))
+plotshape(longSig, "PMH break", shape.triangleup, location.belowbar, color.green, size = size.tiny)
+alertcondition(longSig, "PMH Break long", "PMH Break long on {{ticker}}")
