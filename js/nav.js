@@ -427,7 +427,7 @@ const SETUPS = [
     indicators: [
       {
         name:  "QQE MOD + EMA 50",
-        blurb: "One script: the QQE Mod histogram (RSI 8, smoothing 5) in a pane and the EMA 50 on the chart, BUY and SELL labels when the color changes with the EMA on a strong closed candle, entry, swing stop and 2R target lines, a no-room mark when an earlier swing sits before the target, chop and chase filters, and alerts.",
+        blurb: "One script: the QQE Mod histogram (RSI 8, smoothing 5) in a pane and the EMA 50 on the chart, BUY and SELL labels when the color changes with the EMA on a strong closed candle, entry, swing stop and 2R target lines, a no-room mark when an earlier major swing sits before the target, chop and chase filters, and alerts.",
         url:   "",
         file:  "/pine/qqe-mod-ema50.pine",
         alerts: true

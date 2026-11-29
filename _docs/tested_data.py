@@ -560,12 +560,31 @@ PAGES = [
 },
 {
  "path": "setups/qqe-mod.html", "name": "QQE Mod + EMA 50", "group": "Setups",
- "verdict": "none", "chip": "Break-even",
- "headline": "Wins almost half the time, and breaks even",
- "lead": "The red-to-blue flip above the EMA 50, entered at the next open with a 2R target, came out just under break-even.",
- "stats": [["256", "trades, 5-minute"], ["48%", "win rate"], ["0.97", "profit factor"], ["&minus;0.01R", "average per trade"]],
- "notes": ["4 of the 10 stocks were positive. About 3.5 months of data, on stocks rather than the gold futures in the video."],
- "how": TV_STOCKS,
+ "verdict": "none", "chip": "No better than random",
+ "headline": "On the video's 5-minute gold chart, no better than random entries",
+ "lead": "We ran the video's rules, the same ones as this page's indicator, on two years of 5-minute spot gold. "
+         "With the room check, 52 trades lost about a third of their risk each, and random entries with the same stop and 2R target lost a bit more. "
+         "Taking every signal without the room check, 596 trades lost about a sixth, also the same as random.",
+ "stats": [["52", "trades, 5-minute gold, 2 years"], ["31%", "win rate"], ["&minus;0.35R", "average per trade", "neg"],
+           ["&minus;0.42R", "random entries, same stop and 2R target"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Before costs", "Random entries"],
+           "rows": [["Gold (XAUUSD), the indicator's defaults", "52", "&minus;0.35R", "&minus;0.12R", "&minus;0.42R"],
+                    ["Gold, every signal (no room check)", "596", "&minus;0.18R", "0.00R", "&minus;0.20R"],
+                    ["GLD, 5 years, the indicator's defaults", "32", "+0.39R", "+0.61R", "+0.06R"],
+                    ["GLD, 5 years, every signal", "301", "&minus;0.33R", "&minus;0.14R", "&minus;0.14R"]]},
+ "notes": ["The video's charts are drawn examples with no prices or dates, so there's no real trade to reproduce.",
+           "Before costs the signals broke about even. The stop beyond a 3-bar swing is tight (a median of 0.24% of price), "
+           "so 2 bp a side for the spread takes a big share of each trade.",
+           "Counting every small swing as a level skips almost every signal (5 trades in two years), so the room check uses major swings "
+           "(20 bars each side, ours). GLD's 32 trades with the room check were positive, but that's too few to trust, and spot gold over the "
+           "same idea lost."],
+ "how": ("5-minute spot gold (XAUUSD), Nov 2024 to Nov 2026, the video's chart, plus GLD's regular-hours 5-minute bars, Nov 2021 to Nov 2026. "
+         "The video's rules, coded line for line from this page's indicator: QQE Mod RSI 8 / smoothing 5, the EMA 50 picks the side, "
+         "red to blue (blue to red) within 10 bars on a strong closed candle (body 60% of the range, close in the top or bottom quarter, ours), "
+         "entry at the next open, stop beyond the last 3-bar swing, 2R target, skip if a major swing sits before the target, skip when price "
+         "crossed the EMA more than 3 times in 20 bars or sits more than 2.5 ATR from it (ours). One trade at a time, out at the stop or the "
+         "target, 2 bp a side for the spread. Random entries: a random bar, same side, same stop size and 2R target. The indicator matched the "
+         "test signal for signal on TradingView's XAUUSD 5-minute chart."),
 },
 {
  "path": "setups/knock-twice.html", "name": "Knock Twice", "group": "Setups",
