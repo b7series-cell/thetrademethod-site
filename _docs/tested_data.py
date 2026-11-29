@@ -375,6 +375,9 @@ PAGES = [
            "The first candle of the day is the only slot that broke even. Later breaks lost more the later they came.",
            "Before June 2024: 1,346 trades, +0.02R. After: 2,315 trades, &minus;0.08R. Most trades ended on a close back under the "
            "premarket high (1,521) or under the 9 EMA (1,123); 800 hit the stop.",
+           "Our two calls don't change the result. Counting the premarket high from 4:00 instead of 7:00: 3,626 trades, &minus;0.05R vs "
+           "random +0.07R (it misses the video's RGTI trade). Also skipping days when SPY is red at the break: 2,679 trades, &minus;0.05R vs "
+           "random +0.08R (it misses the video's ARM trade).",
            "The catalyst and the sector are judgement calls the test can't make, so it took every stock that passed the price rules."],
  "how": ("1-minute bars from 4:00 to 16:00, Dec 2021 to Nov 2026, built into 2-minute candles. Every US stock that gapped up at least 3% "
          "and opened above yesterday's high and the prior close, at $5 or more, trading $20M a day or more: 38,208 days. "
