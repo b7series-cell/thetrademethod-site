@@ -118,12 +118,12 @@ FAQ = {
 },
 "/setups/opening-range-break.html": {
  "q": "What is an opening range breakout?",
- "a": "An opening range breakout (ORB) uses the high and low of the first 15 or 30 minutes of trading. Once that range has fully formed, you enter when price breaks it on real volume with the higher time frame agreeing, put the stop a few cents past the breakout bar, and take profits in layers, often at 1 and 2 ATR.",
+ "a": "An opening range breakout (ORB) uses the high and low of the first 15 or 30 minutes of trading. Once that range has fully formed, you enter when price breaks it on real volume with the higher time frame agreeing, put the stop a few cents past the breakout bar, and take profits in layers at 1 and 2 ATR.",
  "faq": [
   ("15 or 30-minute opening range?", "Either works. Pick one window, stay consistent with it, and don't take the break before that window has finished."),
   ("Where does the stop go on an opening range breakout?", "A few cents beyond the high or low of the actual breakout bar, not an arbitrary distance from the range. If price comes back through that bar, the thing that triggered the trade has failed."),
   ("What does the higher time frame add?", "The best breaks agree with something bigger: a key level lost or reclaimed, a fresh catalyst, clear relative strength, or a first red day after a big run."),
-  ("Does the opening range breakout work?", "Our first look lost money: 249 trades on 5-minute bars across 10 large-cap stocks, Aug to Nov 2026, had a 36% win rate, a 0.76 profit factor and -0.15R per trade. The higher-time-frame filter couldn't be coded, and the sample is short."),
+  ("Does the opening range breakout work?", "Not on its own in our test. With the video's rules on 2-minute bars, 75,424 trades across 33 stocks from 2021 to 2026 averaged -0.16R, the same as random entries (-0.15R). The rules took the video's five trades, and four of them won. The higher-time-frame story couldn't be coded."),
  ],
 },
 "/setups/anchored-vwap.html": {

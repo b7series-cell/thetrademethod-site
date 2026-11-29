@@ -497,13 +497,31 @@ PAGES = [
 },
 {
  "path": "setups/opening-range-break.html", "name": "Opening Range Break", "group": "Setups",
- "verdict": "none", "chip": "Loses",
- "headline": "Lost on 8 of 10 stocks",
- "lead": "A 15-minute range, a break on 1.5 times average volume and a one-ATR target lost money over a short, recent sample.",
- "stats": [["249", "trades, 5-minute"], ["36%", "win rate"], ["0.76", "profit factor"], ["&minus;0.15R", "average per trade", "neg"]],
- "notes": ["Only 2 of the 10 stocks were positive.", "The sample is about 3.5 months, so it's a first look, not a verdict.",
-           "The page's higher-time-frame story can't be coded, so it's left out."],
- "how": TV_STOCKS,
+ "verdict": "none", "chip": "No better than random",
+ "headline": "With the video's rules on 2-minute bars, no better than random entries",
+ "lead": "We coded the video's rules on five years of 2-minute bars across 33 stocks, including the video's own five. "
+         "The rules take all five of its trades, and four of them win. Over 75,424 trades, though, it lost about a sixth of its "
+         "risk per trade, the same as random entries with the same stops and exits.",
+ "stats": [["75,424", "trades, 33 stocks, 2-minute, 5 years"], ["23%", "win rate"], ["&minus;0.16R", "average per trade", "neg"],
+           ["&minus;0.15R", "random entries, same days, stop and exits"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Before costs", "Random entries"],
+           "rows": [["The video's rules, all 33 stocks", "75,424", "&minus;0.16R", "+0.01R", "&minus;0.15R"],
+                    ["The video's five stocks (MSTR, OKLO, BBAI, SMCI, RGTI)", "9,726", "&minus;0.01R", "+0.04R", "+0.16R"],
+                    ["Only breaks on the biggest volume bar since the range", "21,291", "&minus;0.11R", "+0.01R", "&mdash;"],
+                    ["Only breaks on 1.5&times; average volume", "29,142", "&minus;0.13R", "+0.03R", "&mdash;"]]},
+ "notes": ["The video's five trades, from the same rules: MSTR short Feb 24, 2025 +6.7R, OKLO long Feb 5 +1.2R, BBAI long Feb 5 +4.6R, "
+           "RGTI short Feb 11 +4.7R, and SMCI short Feb 20 &minus;0.5R (stopped before the drop).",
+           "The stop a few cents past a 2-minute bar is tight (a median of 0.33% of price), so most trades are stopped out, and the "
+           "spread and slippage take the small edge before costs.",
+           "Filtering for big break volume helped a little but still lost. The video's MSTR and BBAI breaks came on ordinary volume, so the "
+           "main test doesn't filter it.",
+           "The higher-time-frame story (a catalyst, relative strength, a lost level) can't be coded, so every day is traded."],
+ "how": ("2-minute regular-hours bars built from 1-minute data, Dec 2021 to Nov 2026, on MSTR, OKLO, BBAI, SMCI and RGTI (the video's) "
+         "and 28 large caps (AAPL, AMD, AMZN, AVGO, BA, COIN, COST, CRM, CRWD, DIS, GOOG, HOOD, IREN, JPM, LLY, META, MSFT, MU, NFLX, NVDA, "
+         "PLTR, SNDK, SOFI, TSLA, TSM, UBER, WMT, XOM). The video's rules: a 15-minute range, a 2-minute close through it, the stop 5 cents "
+         "past the breakout bar, half off at 1 daily ATR from the low or high of day (2 ATR if the day already ran 1, ours), the rest on the "
+         "first close through the 21 EMA, flat at the close (ours), up to two trades a side a day (ours). 2 bp a side for the spread and "
+         "slippage. Random entries: 20 random bars on the same days and side, with the same stop and exits."),
 },
 {
  "path": "setups/macd-continuation-scalp.html", "name": "MACD Continuation Scalp", "group": "Setups",

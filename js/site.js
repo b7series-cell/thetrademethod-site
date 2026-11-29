@@ -128,7 +128,7 @@
     "/setups/market-memory.html": ["none", "Loses"],
     "/setups/micro-range.html": ["none", "No better than random"],
     "/setups/atr-band-hybrid.html": ["none", "Loses"],
-    "/setups/opening-range-break.html": ["none", "Loses"],
+    "/setups/opening-range-break.html": ["none", "No better than random"],
     "/setups/macd-continuation-scalp.html": ["none", "No better than random"],
     "/setups/nine-ema-continuation.html": ["none", "Loses"],
     "/setups/qqe-mod.html": ["none", "Break-even"],
