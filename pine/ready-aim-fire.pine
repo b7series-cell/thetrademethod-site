@@ -1,0 +1,320 @@
+//@version=6
+// =====================================================================
+// Ready, Aim, Fire — thetrademethod.com
+// https://thetrademethod.com/setups/ready-aim-fire.html
+//
+// Zach Boyjian's order flow day trade (IQ Capital interview), the same
+// rules as our NQ test (raf_backtest.py). Numbers marked (ours) are our
+// stand-ins where the video gives none. Use a 5-minute NQ or MNQ chart.
+//
+//   1. Ready   The daily trend: the last 4 PM close above its 20-day
+//              average and that average higher than 5 days earlier =
+//              up (longs only); the mirror = down (shorts only); else
+//              balance, both ways (ours).
+//   2. Aim     Levels marked before the open: yesterday's full-session
+//              volume profile (6 PM to 4 PM: POC, value area high and
+//              low, 70%), yesterday's high and low, the overnight high
+//              and low (6 PM to 9:30), and today's VWAP from 6 PM.
+//   3. Fire    A 5-minute candle trades through a level and closes back
+//              on the trade side, with a big order on the wrong side of
+//              the level (buyers above it for a short). Pine can't see
+//              single orders, so a big order here is a 1-minute bar
+//              inside the candle that traded past the level, closed the
+//              wrong way and had at least 1.25x the volume of the last
+//              20 minutes (ours). Entry at the candle's close.
+//   4. Stop    2 ticks past the candle's high (low), at least 50 ticks
+//              away (his "maybe 50 ticks").
+//   5. Target  The nearer of the next two levels that is at least 1:1.
+//              If neither is, no trade (the video). No stop moves.
+//
+//   Entries 9:35 to 12:00 ET, one trade at a time. The video's composite
+//   high volume nodes and gamma levels are not included. The profile is
+//   built from the chart's bars (each bar's volume spread evenly over its
+//   range), so levels can differ from a tick profile by a row or two.
+//   It marks and alerts. It does not place trades.
+// =====================================================================
+indicator("Ready, Aim, Fire [TTM]", shorttitle = "RAF [TTM]", overlay = true, max_lines_count = 500, max_labels_count = 500, max_bars_back = 500)
+
+// ---------------------------------------------------------------- inputs
+grpR = "Ready"
+useCtx = input.bool(true, "Trade only with the daily trend (balance = both ways)", group = grpR)
+smaLen = input.int(20, "Trend average (days)", minval = 2, group = grpR)
+slopeN = input.int(5, "Average higher (lower) than N days ago", minval = 1, group = grpR)
+
+grpA = "Aim"
+rowTk  = input.int(4, "Profile row (ticks)", minval = 1, group = grpA, tooltip = "4 ticks = 1 point on NQ. Smaller is closer to a tick profile but slower.")
+vaPct  = input.float(70, "Value area %", minval = 50, maxval = 95, group = grpA)
+useLv  = input.string("All", "Levels", options = ["All", "Profile + high/low only", "Overnight + VWAP only"], group = grpA)
+showLv = input.bool(true, "Draw the levels", group = grpA)
+
+grpF = "Fire"
+ltf    = input.timeframe("1", "Big-order check on (lower time frame)", group = grpF)
+bigX   = input.float(1.25, "Big order: volume at least (x 20-bar average)", minval = 0.5, step = 0.05, group = grpF, tooltip = "Our stand-in for his big trades bubble (the test used single orders of 20+ lots in the session's top 0.5%).")
+win    = input.session("0935-1200", "Entry window (New York)", group = grpF)
+
+grpS = "Risk"
+bufTk  = input.int(2, "Stop buffer (ticks)", minval = 0, group = grpS)
+minTk  = input.int(50, "Minimum stop (ticks)", minval = 0, group = grpS)
+minRR  = input.float(1.0, "Minimum reward:risk to the target", minval = 0.5, step = 0.25, group = grpS)
+
+// ---------------------------------------------------------------- clock
+tz = "America/New_York"
+hm = hour(time, tz) * 60 + minute(time, tz)
+hmClose = hour(time_close, tz) * 60 + minute(time_close, tz)
+tick = syminfo.mintick
+// the futures session starts at 18:00 New York
+newSess = hm >= 1080 and (na(hm[1]) or hm[1] < 1080)
+isRTH = hm >= 570 and hm < 960
+inWin = not na(time(timeframe.period, win, tz))
+
+// ---------------------------------------------------------------- Ready: daily trend from the 4 PM closes
+var array<float> rthCloses = array.new<float>()
+if hmClose == 960
+    array.push(rthCloses, close)
+    if array.size(rthCloses) > 40
+        array.shift(rthCloses)
+smaAt(int back) =>
+    // average of smaLen 4 PM closes ending `back` days before the latest
+    n = array.size(rthCloses)
+    float s = na
+    if n - back >= smaLen
+        acc = 0.0
+        for k = n - back - smaLen to n - back - 1
+            acc += array.get(rthCloses, k)
+        s := acc / smaLen
+    s
+var int ctx = 0
+if newSess
+    n = array.size(rthCloses)
+    m0 = smaAt(0)
+    m5 = smaAt(slopeN)
+    if na(m0) or na(m5) or n < 25
+        ctx := 0
+    else
+        last = array.get(rthCloses, n - 1)
+        ctx := last > m0 and m0 > m5 ? 1 : last < m0 and m0 < m5 ? -1 : 0
+
+// ---------------------------------------------------------------- Aim: session profile, highs and lows, VWAP
+var map<int, float> prof = map.new<int, float>()
+var int rLo = na
+var int rHi = na
+var float sHi = na
+var float sLo = na
+var float onHi = na
+var float onLo = na
+var float cumPV = 0.0
+var float cumV = 0.0
+var float pdPOC = na
+var float pdVAH = na
+var float pdVAL = na
+var float pdH = na
+var float pdL = na
+var float oH = na
+var float oL = na
+
+valueArea() =>
+    float poc = na
+    float vah = na
+    float val = na
+    if not na(rLo)
+        tot = 0.0
+        best = -1.0
+        int pk = rLo
+        for r = rLo to rHi
+            v = nz(map.get(prof, r))
+            tot += v
+            if v > best
+                best := v
+                pk := r
+        a = pk
+        z = pk
+        inVA = best
+        while inVA < tot * vaPct / 100 and (a > rLo or z < rHi)
+            up = z < rHi ? nz(map.get(prof, z + 1)) + (z + 1 < rHi ? nz(map.get(prof, z + 2)) : 0.0) : -1.0
+            dn = a > rLo ? nz(map.get(prof, a - 1)) + (a - 1 > rLo ? nz(map.get(prof, a - 2)) : 0.0) : -1.0
+            if up >= dn
+                nz2 = math.min(z + 2, rHi)
+                for r = z + 1 to nz2
+                    inVA += nz(map.get(prof, r))
+                z := nz2
+            else
+                na2 = math.max(a - 2, rLo)
+                for r = na2 to a - 1
+                    inVA += nz(map.get(prof, r))
+                a := na2
+        poc := pk * rowTk * tick
+        vah := z * rowTk * tick
+        val := a * rowTk * tick
+    [poc, vah, val]
+
+// the 4 PM bar closes the profile session; 16:00-18:00 bars are not counted
+endProfile = hmClose == 960
+inProfile = hm >= 1080 or hm < 960
+if endProfile
+    [p, h2, l2] = valueArea()
+    pdPOC := p
+    pdVAH := h2
+    pdVAL := l2
+// a new 18:00 session: yesterday's session becomes "prior day"
+if newSess
+    pdH := sHi
+    pdL := sLo
+    map.clear(prof)
+    rLo := na
+    rHi := na
+    sHi := na
+    sLo := na
+    onHi := na
+    onLo := na
+    cumPV := 0.0
+    cumV := 0.0
+if inProfile
+    lo = int(math.round(low / tick / rowTk))
+    hi = int(math.round(high / tick / rowTk))
+    per = volume / (hi - lo + 1)
+    for r = lo to hi
+        map.put(prof, r, nz(map.get(prof, r)) + per)
+    rLo := na(rLo) ? lo : math.min(rLo, lo)
+    rHi := na(rHi) ? hi : math.max(rHi, hi)
+    sHi := na(sHi) ? high : math.max(sHi, high)
+    sLo := na(sLo) ? low : math.min(sLo, low)
+    cumPV += hlc3 * volume
+    cumV += volume
+if hm >= 1080 or hm < 570
+    onHi := na(onHi) ? high : math.max(onHi, high)
+    onLo := na(onLo) ? low : math.min(onLo, low)
+if hm == 570
+    oH := onHi
+    oL := onLo
+vwap = cumV > 0 ? cumPV / cumV : na
+
+// ---------------------------------------------------------------- Fire: big wrong-way minute inside the candle
+[lH, lL, lO, lC, lV] = request.security_lower_tf(syminfo.tickerid, ltf, [high, low, open, close, volume])
+var array<float> lastV = array.new<float>()
+// returns [buyerAbove, sellerBelow] for level L
+bigCheck(float L, float avg) =>
+    bool b = false
+    bool s = false
+    n = array.size(lV)
+    if n > 0 and not na(avg)
+        for k = 0 to n - 1
+            big = array.get(lV, k) >= bigX * avg
+            if big and array.get(lC, k) > array.get(lO, k) and array.get(lH, k) > L
+                b := true
+            if big and array.get(lC, k) < array.get(lO, k) and array.get(lL, k) < L
+                s := true
+    [b, s]
+// 20-minute average volume as of this candle's start
+avg20 = array.size(lastV) >= 20 ? array.avg(lastV) : na
+
+// ---------------------------------------------------------------- state
+var bool inPos = false
+var int side = 0
+var float entry = na
+var float stop = na
+var float tgt = na
+var string lvName = ""
+
+levelVal(int k) =>
+    k == 0 ? pdPOC : k == 1 ? pdVAH : k == 2 ? pdVAL : k == 3 ? pdH : k == 4 ? pdL : k == 5 ? oH : k == 6 ? oL : vwap
+levelName(int k) =>
+    k == 0 ? "PD POC" : k == 1 ? "PD VAH" : k == 2 ? "PD VAL" : k == 3 ? "PDH" : k == 4 ? "PDL" : k == 5 ? "ONH" : k == 6 ? "ONL" : "VWAP"
+levelOn(int k) =>
+    useLv == "All" ? true : useLv == "Profile + high/low only" ? k <= 4 : k >= 5
+
+// exits first (from the bar after entry)
+string exitWhy = ""
+float exitPx = na
+if inPos and barstate.isconfirmed
+    if (side == -1 and high >= stop) or (side == 1 and low <= stop)
+        exitWhy := "stop"
+        exitPx := stop
+    else if (side == -1 and low <= tgt) or (side == 1 and high >= tgt)
+        exitWhy := "target"
+        exitPx := tgt
+    else if hmClose == 960
+        exitWhy := "4 PM"
+        exitPx := close
+    if exitWhy != ""
+        inPos := false
+        rr = side * (exitPx - entry) / math.abs(entry - stop)
+        label.new(bar_index, side == -1 ? low : high, "out " + str.tostring(exitPx, format.mintick) + " (" + exitWhy + ") " + str.tostring(rr, "+#.##;-#.##") + "R",
+             style = side == -1 ? label.style_label_up : label.style_label_down, color = color.new(exitWhy == "stop" ? color.red : color.teal, 0), textcolor = color.white, size = size.tiny)
+
+bool sig = false
+if not inPos and exitWhy == "" and barstate.isconfirmed and inWin and isRTH and hm >= 575
+    for k = 0 to 7
+        if sig
+            break
+        L = levelVal(k)
+        if na(L) or not levelOn(k)
+            continue
+        [bAbove, sBelow] = bigCheck(L, avg20)
+        for sd in array.from(-1, 1)
+            if sig
+                break
+            if useCtx and ctx != 0 and sd != ctx
+                continue
+            rejected = sd == -1 ? (high > L and close < L and bAbove) : (low < L and close > L and sBelow)
+            if not rejected
+                continue
+            e = close
+            st = sd == -1 ? high + bufTk * tick : low - bufTk * tick
+            if math.abs(st - e) < minTk * tick
+                st := e - sd * minTk * tick
+            risk = math.abs(st - e)
+            // the next two levels beyond the entry, nearest first
+            float t1 = na
+            float t2 = na
+            for j = 0 to 7
+                v = levelVal(j)
+                if na(v) or not levelOn(j) or (v - e) * sd <= 0
+                    continue
+                d = (v - e) * sd
+                if na(t1) or d < (t1 - e) * sd
+                    t2 := t1
+                    t1 := v
+                else if na(t2) or d < (t2 - e) * sd
+                    t2 := v
+            float t = na
+            if not na(t1) and math.abs(t1 - e) >= minRR * risk
+                t := t1
+            else if not na(t2) and math.abs(t2 - e) >= minRR * risk
+                t := t2
+            if na(t)
+                label.new(bar_index, sd == -1 ? high : low, "no 1:1 (" + levelName(k) + ")", style = sd == -1 ? label.style_label_down : label.style_label_up, color = color.new(color.gray, 30), textcolor = color.white, size = size.tiny)
+                continue
+            sig := true
+            inPos := true
+            side := sd
+            entry := e
+            stop := st
+            tgt := t
+            lvName := levelName(k)
+            label.new(bar_index, sd == -1 ? high : low, (sd == -1 ? "SHORT " : "LONG ") + str.tostring(e, format.mintick) + " at " + lvName +
+                 "\nstop " + str.tostring(st, format.mintick) + "\ntarget " + str.tostring(t, format.mintick),
+                 style = sd == -1 ? label.style_label_down : label.style_label_up, color = color.new(sd == -1 ? color.red : color.green, 0), textcolor = color.white, size = size.small)
+            line.new(bar_index, st, bar_index + 6, st, color = color.red)
+            line.new(bar_index, t, bar_index + 6, t, color = color.teal)
+            alert(syminfo.ticker + " Ready, Aim, Fire " + (sd == -1 ? "short " : "long ") + str.tostring(e, format.mintick) + " at " + lvName + ", stop " + str.tostring(st, format.mintick) + ", target " + str.tostring(t, format.mintick), alert.freq_once_per_bar_close)
+
+// keep the last 20 one-minute volumes (after the checks, so the average is from before this candle)
+if array.size(lV) > 0
+    for k = 0 to array.size(lV) - 1
+        array.push(lastV, array.get(lV, k))
+    while array.size(lastV) > 20
+        array.shift(lastV)
+
+// ---------------------------------------------------------------- draw
+showRTH = showLv and isRTH
+plot(showRTH ? pdPOC : na, "PD POC", color.new(color.yellow, 20), 1, plot.style_linebr)
+plot(showRTH ? pdVAH : na, "PD VAH", color.new(color.gray, 20), 1, plot.style_linebr)
+plot(showRTH ? pdVAL : na, "PD VAL", color.new(color.gray, 20), 1, plot.style_linebr)
+plot(showRTH ? pdH : na, "PDH", color.new(color.blue, 20), 1, plot.style_linebr)
+plot(showRTH ? pdL : na, "PDL", color.new(color.blue, 20), 1, plot.style_linebr)
+plot(showRTH ? oH : na, "ONH", color.new(color.purple, 20), 1, plot.style_linebr)
+plot(showRTH ? oL : na, "ONL", color.new(color.purple, 20), 1, plot.style_linebr)
+plot(showLv ? vwap : na, "VWAP", color.new(color.orange, 30), 1, plot.style_linebr)
+plotshape(sig and side == -1, "Short", shape.triangledown, location.abovebar, color.red, size = size.tiny)
+plotshape(sig and side == 1, "Long", shape.triangleup, location.belowbar, color.green, size = size.tiny)
+alertcondition(sig, "Ready, Aim, Fire entry", "Ready, Aim, Fire entry on {{ticker}}")

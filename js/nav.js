@@ -610,7 +610,15 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "Ready, Aim, Fire [TTM]",
+        blurb: "The video's rules, the same as our NQ test: yesterday's profile POC and value area, prior day and overnight highs and lows and VWAP, the daily trend, and a short (long) when a 5-minute candle pokes through a level on a big wrong-way minute and closes back. Stop past the candle, at least 50 ticks, target the next level at 1:1 or better.",
+        url:   "",
+        file:  "/pine/ready-aim-fire.pine",
+        alerts: true
+      }
+    ]
   }
 
   ,{
