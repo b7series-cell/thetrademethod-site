@@ -455,7 +455,9 @@ PAGES = [
                     ["Plan A: absorbed flush, reclaim", "485", "&minus;0.03R", "+0.10R", "&minus;0.15R"],
                     ["Plan B: aggressive break of the range", "412", "&minus;0.12R", "+0.03R", "&minus;0.03R"],
                     ["Failed auction inside yesterday's value", "258", "&minus;0.02R", "+0.11R", "&minus;0.19R"],
-                    ["Only with daily one time framing", "346", "&minus;0.02R", "+0.13R", "&minus;0.11R"]]},
+                    ["Only with daily one time framing", "346", "&minus;0.02R", "+0.13R", "&minus;0.11R"],
+                    ["Tick bubbles and absorption, all", "1,026", "&minus;0.09R", "+0.05R", "&minus;0.09R"],
+                    ["Tick version, failed auction inside value", "244", "+0.01R", "+0.13R", "&minus;0.13R"]]},
  "notes": ["The test takes the video's trade. Yesterday's value area low came out at 7,391.25 (he read about 7,392) and the point "
            "of control at 7,403.75, inside his 7,405&ndash;7,409 control zone. At 9:40 sellers flushed under the range with a "
            "&minus;968 delta, and at 9:41 the test bought the reclaim at 7,405.25, his fill. The target at the range high was hit at "
@@ -464,7 +466,13 @@ PAGES = [
            "slightly negative. Breakouts out of the range did worse than random.",
            "The daily one time framing filter skips the video's own trade: July 30 wasn't one time framing, and he traded it on what he "
            "called a mixed map.",
-           "The median stop is 4.5 points, so half a point of costs is a big share of the risk."],
+           "The median stop is 4.5 points, so half a point of costs is a big share of the risk.",
+           "We also rebuilt the order flow from the raw ticks: a bubble is a 1-second burst at one price of at least the "
+           "previous day's top 1% (about 60 ES contracts), and absorption is a big sell bubble that holds within a tick for "
+           "10 seconds. On July 30 it finds the video's trade the way he read it: 182 contracts sold at 7,400.00 at 9:40:45 and "
+           "held, then a 70-lot buy bubble at 9:41:03. Overall it changed little. The failed auction inside yesterday's value "
+           "broke even after costs and beat random by about 0.14R, and that held with stricter bubbles and 5 to 20 second "
+           "holds, but 244 trades is too few to call it an edge."],
  "how": ("ES front-month futures, Oct 6, 2025 to Nov 25, 2026 (288 sessions), 9:30 to 12:00 ET, from Databento CME trades, where every "
          "print carries its real aggressor side. Micro range: 5 to 20 one-minute bars spanning at most 2 &times; the 20-bar average "
          "bar range (ours). Aggressive: a minute's delta at least 1.5 &times; the 20-minute average (ours; the video's big bubbles). "
