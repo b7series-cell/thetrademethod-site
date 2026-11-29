@@ -662,7 +662,7 @@ PAGES = [
            "The video's own prices check out. On Nov 27, 2026 the Jan 29, 2027 600 put closed at $13.00 (the video's builder: $13.28) "
            "and the Feb 19 600/550 spread at $7.46 ($7.89).",
            "The video's 13x: January puts bought at the Oct 6, 2026 close peaked at 5x to 9x on QQQ and 6x to 16x on SMH by Nov 20 "
-           "(daily closes, depending on the strike). Half each, 20% under the price, is about 12x, so 13x needs puts far out of the money.",
+           "(daily closes, depending on the strike). Half each, 20% under the price, is about 12x at those peaks (10.8x at the Nov 25 close), so 13x needs puts far out of the money.",
            "Spending 0.5% a quarter instead of 0.75% gave the same picture with smaller numbers."],
  "how": ("Massive daily closes for QQQ options, Oct 2024 to Nov 2026 (its option prices only go back about two years), and Cboe's VXN closes. "
          "The video's rules: Calm (VXN under 22) buys a QQQ put 7.7% under the price, 60 to 90 days out; Uneasy (22 to 25) buys a "
