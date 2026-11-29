@@ -269,6 +269,41 @@ PAGES = [
          "side. The stop wins when stop and target share a bar, and a gap past the stop fills at the open."),
 },
 {
+ "path": "setups/ready-aim-fire.html", "name": "Ready, Aim, Fire", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "On NQ with real order flow, no better than random entries",
+ "lead": "We tested the video's rules on a year of NQ futures, using every trade to find the big orders that fail at a level. "
+         "The test took both of the video's trades, the Nov 13 winner and the Nov 12 loser. Over the year, 797 trades broke even "
+         "(&minus;0.01R each), and random entries with the same stop and target did the same.",
+ "stats": [["797", "trades, NQ 5-minute, 1 year"], ["33%", "win rate"], ["&minus;0.01R", "average per trade", "neg"],
+           ["+0.01R", "random entries, same stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules (break and retest, or a pullback with the trend)", "797", "&minus;0.01R", "+0.01R"],
+                    ["Trend days only (Ready says up or down)", "410", "+0.12R", "+0.01R"],
+                    ["Balance days only", "387", "&minus;0.15R", "+0.01R"],
+                    ["Only after a break of the level", "498", "+0.04R", "+0.11R"],
+                    ["No Ready step (any day, either side)", "986", "&minus;0.01R", "&minus;0.02R"]]},
+ "notes": ["The video's trade, MNQ 5-minute on Nov 13, 2026: the 9:35 candle broke the overnight low (28,243), the 9:40 candle "
+           "pushed back above it with a 54-lot NQ buyer (his 549-lot MNQ order is the same size) and closed under it. The test shorted 28,195.25 with the stop at 28,305.50, just past "
+           "the high, inside his own 28,292 to 28,360 range, and hit the next level, the prior day's value area low, at 10:01: +1.2R. "
+           "His target, the prior day low near 28,000, was hit too.",
+           "The video's loser a day earlier (Nov 12): a short at the prior day's POC (28,368) after big buyers failed there. "
+           "The test took it at 28,329 and was stopped out at 9:54, as in the video.",
+           "On trend days the trades made +0.12R against +0.01R for random entries, in both halves of the year. That's the video's "
+           "own Ready step, but our trend rule and 410 trades aren't enough to call it an edge.",
+           "Untested: the composite high-volume nodes and gamma levels he also uses, his read of how fast the rejection is, and "
+           "ES. Only 9:30 to noon ET could be tested, because the trade data covers the morning."],
+ "how": ("NQ futures, 279 days from Oct 2025 to Nov 2026, every trade (Databento, CME aggressor side), overnight bars from 18:00. "
+         "Ready: up when the last daily close is above its 20-day average and that average is rising, down for the mirror, else "
+         "balance (ours); with a trend only trades its way, in balance both ways. Aim: the prior day's full-session volume "
+         "profile (POC, 70% value area), prior day high and low, overnight high and low, session VWAP. Fire on 5-minute candles: "
+         "a candle trades through a level and closes back on the trade side, with a big order on the wrong side of the level "
+         "(20 lots or more and the session's top 0.5%, ours), entry at that close. Stop 2 ticks past the candle or the big order, "
+         "at least 50 ticks (his number). Target the nearest level of the next two that is at least 1:1, else no trade (the video). "
+         "No stop moves, one trade at a time, entries until noon. 1 tick a side in costs. Random entries: 10 per trade, a random "
+         "5-minute close the same morning, same side, stop and target distances."),
+},
+{
  "path": "setups/look-above-and-fail.html", "name": "Look Above and Fail", "group": "Setups",
  "verdict": "none", "chip": "Worse than random entries",
  "headline": "On NQ with real order flow, it lost more than random entries",
@@ -361,11 +396,33 @@ PAGES = [
 },
 {
  "path": "setups/pmh-break.html", "name": "PMH Break", "group": "Setups",
- "verdict": "none", "chip": "No edge",
- "headline": "Slightly negative over five years",
- "lead": "With premarket highs on 2-minute bars, the opening-drive break above the premarket high lost a little on average.",
- "stats": [["188", "trades, 2-minute"], ["37%", "win rate"], ["0.94", "profit factor"], ["&minus;0.03R", "average per trade", "neg"]],
- "how": LOCAL,
+ "verdict": "none", "chip": "Worse than random entries",
+ "headline": "The video's rules lost a little, and random entries made a little",
+ "lead": "We ran the video's rules on every gap-up stock that opened above yesterday's high for five years. "
+         "3,661 trades lost 0.04R each on average, while random entries on the same days, with the same stop size and holding time, made 0.08R.",
+ "stats": [["3,661", "trades, 2-minute, 1,505 stocks"], ["34%", "win rate"], ["&minus;0.04R", "average per trade", "neg"],
+           ["+0.08R", "random entries, same days, same stop and hold"]],
+ "table": {"head": ["Entry time", "Trades", "Avg R"],
+           "rows": [["The 9:30 candle", "2,171", "+0.01R"], ["9:32 to 9:40", "701", "&minus;0.11R"],
+                    ["9:42 to 10:00", "376", "&minus;0.06R"], ["After 10:00", "413", "&minus;0.17R"]]},
+ "notes": ["The test takes all three of the video's trades at its prices: RKLB May 8 at 88.18 (stop 85.86), ARM May 21 at 272.55 "
+           "(stop 265.99) and RGTI May 22 at 23.79 (stop 22.65), all on the 9:30 candle. They made +2.8R, +1.6R and +1.0R.",
+           "The first candle of the day is the only slot that broke even. Later breaks lost more the later they came.",
+           "Before June 2024: 1,346 trades, +0.02R. After: 2,315 trades, &minus;0.08R. Most trades ended on a close back under the "
+           "premarket high (1,521) or under the 9 EMA (1,123); 800 hit the stop.",
+           "Our two calls don't change the result. Counting the premarket high from 4:00 instead of 7:00: 3,626 trades, &minus;0.05R vs "
+           "random +0.07R (it misses the video's RGTI trade). Also skipping days when SPY is red at the break: 2,679 trades, &minus;0.05R vs "
+           "random +0.08R (it misses the video's ARM trade).",
+           "The catalyst and the sector are judgement calls the test can't make, so it took every stock that passed the price rules."],
+ "how": ("1-minute bars from 4:00 to 16:00, Dec 2021 to Nov 2026, built into 2-minute candles. Every US stock that gapped up at least 3% "
+         "and opened above yesterday's high and the prior close, at $5 or more, trading $20M a day or more: 38,208 days. "
+         "The video's rules: a 2-minute candle closes above the premarket high (7:00 to 9:29, the start is ours) on volume 3 standard "
+         "deviations above the same 2-minute slot over the last 5 days, green with an upper wick no bigger than half the body, SPY's daily "
+         "close above its 10 and 20 SMA. Only the first close above the level counts, no 60-day high within 3% above (ours), breaks until "
+         "11:28 (ours). Entry at the candle's close, stop 1 cent under its low, half off at the open plus 1 daily ATR, the rest out on the "
+         "first 2-minute close under the 9 EMA, everything out on a close back under the premarket high or at 15:58 (ours). 2 bp a side for "
+         "the spread, results in R capped at +10R. Random entries: a random 2-minute bar the same morning, same stop size in %, held the same "
+         "number of bars. This page's indicator uses the same rules."),
 },
 {
  "path": "setups/hitchhiker-scalp.html", "name": "Hitchhiker Scalp", "group": "Setups",
