@@ -572,7 +572,11 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      { name: "Micro Range",
+        blurb: "Draws yesterday's value area, boxes each micro range and uses the footprint to mark plan A (an aggressive flush that is reclaimed) and plan B (an aggressive break out of the range), with the stop and target.",
+        url: "", file: "/pine/micro-range.pine", alerts: true }
+    ]
   }
 
   ,{

@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/micro-range.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/micro-range.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-11-29",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -256,8 +256,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=28">
-<script src="/js/nav.js?v=49" defer></script>
-<script src="/js/site.js?v=87" defer></script>
+<link rel="stylesheet" href="/css/tested.css?v=3">
+<script src="/js/nav.js?v=50" defer></script>
+<script src="/js/site.js?v=88" defer></script>
 <script src="/js/mr-anim.js?v=2" defer></script>
 <style>
   /* steps across the page, the two panels side by side under them (same as hitchhiker-scalp.html) */
@@ -477,7 +478,7 @@
    "name": "Does the micro range work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "We haven't tested it. Its entries depend on order flow read live: aggressive bubbles, absorption and big resting orders on the heatmap. The video's one live session made a few small scalps on one or two ES contracts."
+    "text": "Not as a mechanical rule. On 288 days of ES order flow, the video's plan A and plan B made 897 trades that lost 0.07R each after costs, about the same as random entries. The failed auction inside yesterday's value did better than random but still lost a little after costs."
    }
   }
  ]
@@ -517,7 +518,7 @@
 <div class="sheet">
 
   <a class="back" href="/setups/">&lsaquo; All setups</a>
-  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-22">Nov 22, 2026</time></p><!-- /byline -->
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-29">Nov 29, 2026</time></p><!-- /byline -->
 
   <header class="top" data-candle-bg="micro-range">
     <div>
@@ -533,6 +534,7 @@
         <div><b>HH &middot; HL &middot; HC</b><small>his strict one time framing rule</small></div>
         <div><b>A + B</b><small>two entries, one risk budget</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a micro range?</h2><p>A micro range is the small range price builds after it breaks out of a bigger one: the range after the range. In Imre Gams' breakout filter for ES and NQ, a burst out of a range is only price. When price goes sideways beyond the old value, value is being built, and that's the breakout to trade.</p></section><!-- /define -->
@@ -834,6 +836,33 @@
     </ol>
   </div>
 
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">One TradingView script for the setup (Pine Script v6), for a 1-minute ES or NQ chart, using TradingView&#x27;s footprint for the
+    buy and sell side of every minute. It draws yesterday&#x27;s value area, boxes each micro range, marks the aggressive flush, the plan A or plan B
+    entry, the stop and the target. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Micro Range</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Each morning it builds yesterday&#x27;s cash-session value area and point of control. A micro range is a run of 5 to 20
+        one-minute bars that stays inside twice the average bar range. Above yesterday&#x27;s value it only takes longs, below it only shorts, and
+        inside it only the failed auction. Plan A: sellers flush under the range on an aggressive minute (delta at least 1.5&times; the 20-minute
+        average), then within 3 bars a close back inside on net buying; stop a tick under the flush, target the range high. Plan B: a close out of the
+        range on aggressive buying; stop a tick under that bar, target one range height. Shorts are the mirror. Entries 9:35 to 11:30, flat by noon.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The same rules as our ES test, which takes the video&#x27;s July 30 long at 7,405.25. What counts as
+        sideways, what counts as aggressive, the value area build and plan B&#x27;s target are ours; every number is a setting. The heatmap&#x27;s resting
+        orders and the weekly map aren&#x27;t on a chart, so they&#x27;re left to you. Footprint needs a TradingView plan with footprint data, and TradingView
+        only keeps real footprint history for recent sessions, so older days show no signals.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/micro-range.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <section class="video" id="video" aria-label="Video">
     <div class="video-frame">
       <iframe src="https://www.youtube-nocookie.com/embed/8N-sK8ThGG8" title="Imre Gams on balance, imbalance and the micro range (video)" loading="lazy"
@@ -851,8 +880,42 @@
     <div class="qa"><h3>What is one time framing?</h3><p>On the weekly and daily, a higher high, a higher low and a higher close than the last bar (up), or the mirror (down). It means one side controls the auction. Anything else is balance.</p></div>
     <div class="qa"><h3>Why skip the first breakout?</h3><p>A spike out of the range with no value built beyond it is price, not value. The market is in balance about 70% of the time, and those first breakouts usually fail.</p></div>
     <div class="qa"><h3>What are plan A and plan B?</h3><p>Plan A buys an absorbed flush under the micro range low as price reclaims it. Plan B buys aggressive buying through the micro range high. One risk budget is split between the two, not added to.</p></div>
-    <div class="qa"><h3>Does the micro range work?</h3><p>We haven't tested it. Its entries depend on order flow read live: aggressive bubbles, absorption and big resting orders on the heatmap. The video's one live session made a few small scalps on one or two ES contracts.</p></div>
+    <div class="qa"><h3>Does the micro range work?</h3><p>Not as a mechanical rule. On 288 days of ES order flow, the video's plan A and plan B made 897 trades that lost 0.07R each after costs, about the same as random entries. The failed auction inside yesterday's value did better than random but still lost a little after costs.</p></div>
   </div><!-- /faq -->
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">With the video's rules on ES order flow, no better than random entries</h2>
+    <p class="tested-lead">We bought 288 days of ES tick data with the real buy and sell side on every trade and coded the video's plan A and plan B around micro ranges, with yesterday's value deciding the side. Before costs it made a little; after costs it lost about the same as random entries with the same stops and targets.</p>
+    <ul class="tested-stats">
+      <li><b>897</b><span>trades, ES 1-minute + footprint</span></li>
+      <li><b>49%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.07R</b><span>average per trade</span></li>
+      <li><b>&minus;0.09R</b><span>random entries, same days, stop and target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Trades</th><th scope="col">Count</th><th scope="col">Avg R</th><th scope="col">Before costs</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>All (the video's rules)</td><td>897</td><td>&minus;0.07R</td><td>+0.06R</td><td>&minus;0.09R</td></tr>
+        <tr><td>Plan A: absorbed flush, reclaim</td><td>485</td><td>&minus;0.03R</td><td>+0.10R</td><td>&minus;0.15R</td></tr>
+        <tr><td>Plan B: aggressive break of the range</td><td>412</td><td>&minus;0.12R</td><td>+0.03R</td><td>&minus;0.03R</td></tr>
+        <tr><td>Failed auction inside yesterday's value</td><td>258</td><td>&minus;0.02R</td><td>+0.11R</td><td>&minus;0.19R</td></tr>
+        <tr><td>Only with daily one time framing</td><td>346</td><td>&minus;0.02R</td><td>+0.13R</td><td>&minus;0.11R</td></tr>
+        <tr><td>Tick bubbles and absorption, all</td><td>1,026</td><td>&minus;0.09R</td><td>+0.05R</td><td>&minus;0.09R</td></tr>
+        <tr><td>Tick version, failed auction inside value</td><td>244</td><td>+0.01R</td><td>+0.13R</td><td>&minus;0.13R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The test takes the video's trade. Yesterday's value area low came out at 7,391.25 (he read about 7,392) and the point of control at 7,403.75, inside his 7,405&ndash;7,409 control zone. At 9:40 sellers flushed under the range with a &minus;968 delta, and at 9:41 the test bought the reclaim at 7,405.25, his fill. The target at the range high was hit at 9:43 for +1.83R; he took about 7,412.</li>
+      <li>The bright spot is the failed auction inside yesterday's value: about 0.17R better than random, but costs still turn it slightly negative. Breakouts out of the range did worse than random.</li>
+      <li>The daily one time framing filter skips the video's own trade: July 30 wasn't one time framing, and he traded it on what he called a mixed map.</li>
+      <li>The median stop is 4.5 points, so half a point of costs is a big share of the risk.</li>
+      <li>We also rebuilt the order flow from the raw ticks: a bubble is a 1-second burst at one price of at least the previous day's top 1% (about 60 ES contracts), and absorption is a big sell bubble that holds within a tick for 10 seconds. On July 30 it finds the video's trade the way he read it: 182 contracts sold at 7,400.00 at 9:40:45 and held, then a 70-lot buy bubble at 9:41:03. Overall it changed little. The failed auction inside yesterday's value broke even after costs and beat random by about 0.14R, and that held with stricter bubbles and 5 to 20 second holds, but 244 trades is too few to call it an edge.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> ES front-month futures, Oct 6, 2025 to Nov 25, 2026 (288 sessions), 9:30 to 12:00 ET, from Databento CME trades, where every print carries its real aggressor side. Micro range: 5 to 20 one-minute bars spanning at most 2 &times; the 20-bar average bar range (ours). Aggressive: a minute's delta at least 1.5 &times; the 20-minute average (ours; the video's big bubbles). Plan A: an aggressive flush through a range edge, then within 3 bars a close back inside with the delta flipped; stop a tick past the flush, target the other edge of the range (the video's prior highs). Plan B: an aggressive close out of the range; stop a tick past that bar, target one range height (ours; the video says the next zone). Side: yesterday's cash value area (70% of volume, built from 1-minute bars; ours). A range above it allows longs, below it shorts, and inside it only the failed auction both ways. Entries 9:35 to 11:30, out by 11:59, half a point a round trip for costs. Random entries: 20 per trade, a random bar the same day, same side, stop and target in R. The heatmap's resting orders and the weekly map can't be coded from this data, so they're left out. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
     <a href="/setups/look-above-and-fail.html"><span class="k">All session</span><h3>Look Above and Fail</h3><p>Markets range more than they trend, and in a range the money is made at the edges.</p></a>

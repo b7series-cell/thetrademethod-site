@@ -126,6 +126,7 @@
     "/setups/volume-sr-rejection.html": ["none", "Loses"],
     "/setups/vwap-reversal.html": ["none", "No edge"],
     "/setups/market-memory.html": ["none", "Loses"],
+    "/setups/micro-range.html": ["none", "No better than random"],
     "/setups/atr-band-hybrid.html": ["none", "Loses"],
     "/setups/opening-range-break.html": ["none", "Loses"],
     "/setups/macd-continuation-scalp.html": ["none", "No better than random"],

@@ -195,7 +195,7 @@ FAQ = {
   ("What is one time framing?", "On the weekly and daily, a higher high, a higher low and a higher close than the last bar (up), or the mirror (down). It means one side controls the auction. Anything else is balance."),
   ("Why skip the first breakout?", "A spike out of the range with no value built beyond it is price, not value. The market is in balance about 70% of the time, and those first breakouts usually fail."),
   ("What are plan A and plan B?", "Plan A buys an absorbed flush under the micro range low as price reclaims it. Plan B buys aggressive buying through the micro range high. One risk budget is split between the two, not added to."),
-  ("Does the micro range work?", "We haven't tested it. Its entries depend on order flow read live: aggressive bubbles, absorption and big resting orders on the heatmap. The video's one live session made a few small scalps on one or two ES contracts."),
+  ("Does the micro range work?", "Not as a mechanical rule. On 288 days of ES order flow, the video's plan A and plan B made 897 trades that lost 0.07R each after costs, about the same as random entries. The failed auction inside yesterday's value did better than random but still lost a little after costs."),
  ],
 },
 "/setups/look-above-and-fail.html": {
