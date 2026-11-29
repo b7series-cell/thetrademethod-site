@@ -227,7 +227,7 @@
 <link rel="stylesheet" href="/css/apple.css?v=28">
 <link rel="stylesheet" href="/css/tested.css?v=3">
 <script src="/js/nav.js?v=50" defer></script>
-<script src="/js/site.js?v=88" defer></script>
+<script src="/js/site.js?v=89" defer></script>
 <script src="/js/qqe-anim.js?v=1" defer></script>
 <style>
   /* the stepper (js/qqe-anim.js builds it from the six steps; same as qullamaggie.html) */
@@ -302,14 +302,6 @@
   .presets button[aria-pressed="true"] { background:var(--silk); color:#000; border-color:var(--silk); }
   .qqe-bar { display:block; width:100%; height:auto; margin-top:16px; }
 
-  /* the code */
-  .code-wrap { background:var(--panel); border:1px solid var(--line); border-radius:12px; margin-top:16px; overflow:hidden; }
-  .code-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  .code-top span { font-family:var(--mono); font-size:12.5px; color:var(--faint); }
-  .code-top .acts { display:flex; gap:8px; }
-  .code-top button, .code-top a { font:inherit; font-size:13px; font-weight:600; cursor:pointer; color:var(--ink); background:#2c2c2e; border:0; border-radius:9999px; padding:6px 14px; text-decoration:none; }
-  .code-top button:hover, .code-top a:hover { background:#3a3a3c; }
-  pre.pine { margin:0; padding:16px 18px; max-height:520px; overflow:auto; font-family:var(--mono); font-size:12.5px; line-height:1.55; color:#d1d1d6; tab-size:4; }
   .setnote { margin-top:16px; }
 
   /* the animation redraws for a phone, so no sideways scrolling */
@@ -336,7 +328,6 @@
     .out .card { padding:12px; }
     .qq-side { gap:22px; }
     .qq-main { gap:28px; }
-    pre.pine { font-size:11.5px; max-height:420px; }
   }
   .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
            display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
@@ -706,230 +697,6 @@
       </div>
     </li>
   </ul>
-  <div class="code-wrap">
-    <div class="code-top">
-      <span>qqe-mod-ema50.pine &middot; Pine Script v6</span>
-      <div class="acts"><button type="button" data-copy>Copy code</button><a href="/pine/qqe-mod-ema50.pine" download>Download</a></div>
-    </div>
-    <pre class="pine" tabindex="0"><code>//@version=6
-// QQE MOD + EMA 50 — The Trade Method (thetrademethod.com/setups/qqe-mod.html)
-// One indicator for the whole setup:
-//   • QQE Mod in its own pane (same math as the QQE MOD script, primary RSI length 8)
-//   • the EMA 50 drawn on the price chart
-//   • BUY when price is above the EMA 50 and QQE Mod turns from red to blue on a strong
-//     candle that has closed; SELL is the mirror image below the EMA 50
-//   • stop beyond the last swing, 2R target, and a room check against the nearest swing
-//     high (buy) or swing low (sell) between the entry and the target
-//   • stay-out filters: EMA chop, chasing far from the EMA, unclosed candles
-// It marks and alerts. It does not place trades.
-
-indicator(&quot;QQE MOD + EMA 50&quot;, shorttitle=&quot;QQE + EMA 50&quot;, overlay=false, max_lines_count=300, max_labels_count=300)
-
-// === PRIMARY QQE SETTINGS ===
-group_primary = &quot;Primary QQE Settings&quot;
-rsiLengthPrimary = input.int(8, title=&quot;RSI Length&quot;, minval=1, group=group_primary)
-rsiSmoothingPrimary = input.int(5, title=&quot;RSI Smoothing&quot;, minval=1, group=group_primary)
-qqeFactorPrimary = input.float(3.0, title=&quot;QQE Factor&quot;, group=group_primary)
-sourcePrimary = input.source(close, title=&quot;RSI Source&quot;, group=group_primary)
-
-// === SECONDARY QQE SETTINGS ===
-group_secondary = &quot;Secondary QQE Settings&quot;
-rsiLengthSecondary = input.int(6, title=&quot;RSI Length&quot;, minval=1, group=group_secondary)
-rsiSmoothingSecondary = input.int(5, title=&quot;RSI Smoothing&quot;, minval=1, group=group_secondary)
-qqeFactorSecondary = input.float(1.61, title=&quot;QQE Factor&quot;, group=group_secondary)
-thresholdSecondary = input.float(3.0, title=&quot;Threshold&quot;, group=group_secondary)
-sourceSecondary = input.source(close, title=&quot;RSI Source&quot;, group=group_secondary)
-
-// === BOLLINGER BANDS SETTINGS ===
-group_bollinger = &quot;Bollinger Bands Settings&quot;
-bollingerLength = input.int(50, minval=1, title=&quot;Length&quot;, group=group_bollinger)
-bollingerMultiplier = input.float(0.35, step=0.1, minval=0.001, maxval=5, title=&quot;Multiplier&quot;, group=group_bollinger)
-
-// === EMA ===
-group_ema = &quot;EMA (on the price chart)&quot;
-emaLength = input.int(50, minval=1, title=&quot;EMA Length&quot;, group=group_ema)
-emaColor = input.color(color.new(#ff9f0a, 0), title=&quot;EMA Color&quot;, group=group_ema)
-
-// === SIGNAL RULES ===
-group_sig = &quot;Signal Rules&quot;
-colorWithin = input.int(10, minval=1, title=&quot;Opposite color within (bars)&quot;, group=group_sig, tooltip=&quot;Buy: the histogram must have been red within this many bars before it turns blue. Sell: blue before red.&quot;)
-useCandle = input.bool(true, title=&quot;Require a strong candle&quot;, group=group_sig)
-minBody = input.float(0.6, minval=0.0, maxval=1.0, step=0.05, title=&quot;Min body (% of range)&quot;, group=group_sig, tooltip=&quot;0.6 = the body is at least 60% of the candle&#x27;s high-to-low range.&quot;)
-closeNear = input.float(0.25, minval=0.0, maxval=1.0, step=0.05, title=&quot;Close within top/bottom (% of range)&quot;, group=group_sig, tooltip=&quot;Buy: close in the top 25% of the range. Sell: close in the bottom 25%.&quot;)
-
-// === STOP, TARGET, ROOM ===
-group_risk = &quot;Stop, Target, Room&quot;
-swingLeft = input.int(3, minval=1, title=&quot;Swing pivot: bars left&quot;, group=group_risk)
-swingRight = input.int(2, minval=1, title=&quot;Swing pivot: bars right&quot;, group=group_risk)
-stopBuffer = input.float(0.0, minval=0.0, title=&quot;Stop buffer (price)&quot;, group=group_risk, tooltip=&quot;Extra distance beyond the swing, in price. Gold example: 0.50.&quot;)
-rrTarget = input.float(2.0, minval=0.1, step=0.5, title=&quot;Target (R)&quot;, group=group_risk)
-maxRisk = input.float(0.0, minval=0.0, title=&quot;Max stop distance (price, 0 = off)&quot;, group=group_risk, tooltip=&quot;Skip the trade when the stop is further than this from the entry.&quot;)
-useRoom = input.bool(true, title=&quot;Skip when a level sits before the target&quot;, group=group_risk, tooltip=&quot;Buy: the nearest earlier swing high above the entry. Sell: the nearest earlier swing low below it.&quot;)
-levelMemory = input.int(30, minval=1, maxval=200, title=&quot;Swing levels to remember&quot;, group=group_risk)
-
-// === STAY-OUT FILTERS ===
-group_out = &quot;Stay-Out Filters&quot;
-useChop = input.bool(true, title=&quot;Skip when price keeps crossing the EMA&quot;, group=group_out)
-chopBars = input.int(20, minval=2, title=&quot;Chop: look back (bars)&quot;, group=group_out)
-chopMax = input.int(3, minval=0, title=&quot;Chop: max EMA crosses&quot;, group=group_out)
-useChase = input.bool(true, title=&quot;Skip when too far from the EMA (chasing)&quot;, group=group_out)
-chaseAtr = input.float(2.5, minval=0.1, step=0.1, title=&quot;Chase: max distance (ATRs)&quot;, group=group_out)
-
-// === DISPLAY ===
-group_disp = &quot;Display&quot;
-showLevels = input.bool(true, title=&quot;Draw entry, stop and target&quot;, group=group_disp)
-levelBars = input.int(20, minval=1, maxval=400, title=&quot;Level length (bars)&quot;, group=group_disp)
-showSkips = input.bool(true, title=&quot;Mark skipped signals (no room)&quot;, group=group_disp)
-
-// === FUNCTIONS ===
-calculateQQE(rsiLength, smoothingFactor, qqeFactor, source) =&gt;
-    wildersLength = rsiLength * 2 - 1
-    rsi = ta.rsi(source, rsiLength)
-    smoothedRsi = ta.ema(rsi, smoothingFactor)
-    atrRsi = math.abs(smoothedRsi[1] - smoothedRsi)
-    smoothedAtrRsi = ta.ema(atrRsi, wildersLength)
-    dynamicAtrRsi = smoothedAtrRsi * qqeFactor
-
-    longBand = 0.0
-    shortBand = 0.0
-    trendDirection = 0
-
-    newShortBand = smoothedRsi + dynamicAtrRsi
-    newLongBand = smoothedRsi - dynamicAtrRsi
-    longBand := smoothedRsi[1] &gt; longBand[1] and smoothedRsi &gt; longBand[1] ? math.max(longBand[1], newLongBand) : newLongBand
-    shortBand := smoothedRsi[1] &lt; shortBand[1] and smoothedRsi &lt; shortBand[1] ? math.min(shortBand[1], newShortBand) : newShortBand
-    longBandCross = ta.cross(longBand[1], smoothedRsi)
-
-    if ta.cross(smoothedRsi, shortBand[1])
-        trendDirection := 1
-    else if longBandCross
-        trendDirection := -1
-    else
-        trendDirection := trendDirection[1]
-
-    qqeTrendLine = trendDirection == 1 ? longBand : shortBand
-    [qqeTrendLine, smoothedRsi]
-
-// nearest remembered level above (dir = 1) or below (dir = -1) a price
-nearestLevel(array&lt;float&gt; levels, float price, int dir) =&gt;
-    float best = na
-    if array.size(levels) &gt; 0
-        for i = 0 to array.size(levels) - 1
-            lv = array.get(levels, i)
-            if dir == 1 and lv &gt; price and (na(best) or lv &lt; best)
-                best := lv
-            if dir == -1 and lv &lt; price and (na(best) or lv &gt; best)
-                best := lv
-    best
-
-// === QQE MOD ===
-[primaryQQETrendLine, primaryRSI] = calculateQQE(rsiLengthPrimary, rsiSmoothingPrimary, qqeFactorPrimary, sourcePrimary)
-[secondaryQQETrendLine, secondaryRSI] = calculateQQE(rsiLengthSecondary, rsiSmoothingSecondary, qqeFactorSecondary, sourceSecondary)
-
-bollingerBasis = ta.sma(primaryQQETrendLine - 50, bollingerLength)
-bollingerDeviation = bollingerMultiplier * ta.stdev(primaryQQETrendLine - 50, bollingerLength)
-bollingerUpper = bollingerBasis + bollingerDeviation
-bollingerLower = bollingerBasis - bollingerDeviation
-
-qqeBlue = secondaryRSI - 50 &gt; thresholdSecondary and primaryRSI - 50 &gt; bollingerUpper
-qqeRed = secondaryRSI - 50 &lt; -thresholdSecondary and primaryRSI - 50 &lt; bollingerLower
-
-rsiColorSecondary = math.abs(secondaryRSI - 50) &gt; thresholdSecondary ? color.new(#707070, 20) : na
-
-// === EMA 50 AND FILTERS ===
-ema50 = ta.ema(close, emaLength)
-atr14 = ta.atr(14)
-emaCrosses = math.sum(ta.cross(close, ema50) ? 1 : 0, chopBars)
-chopOk = not useChop or emaCrosses &lt;= chopMax
-chaseOk = not useChase or math.abs(close - ema50) &lt;= chaseAtr * atr14
-
-// === COLOR CHANGES ===
-barsSinceRed = ta.barssince(qqeRed)
-barsSinceBlue = ta.barssince(qqeBlue)
-turnBlue = qqeBlue and not qqeBlue[1] and barsSinceRed[1] &lt; colorWithin
-turnRed = qqeRed and not qqeRed[1] and barsSinceBlue[1] &lt; colorWithin
-
-// === THE CANDLE ===
-candleRange = high - low
-bodyPct = candleRange &gt; 0 ? math.abs(close - open) / candleRange : 0.0
-bullCandle = not useCandle or (close &gt; open and bodyPct &gt;= minBody and (high - close) / candleRange &lt;= closeNear)
-bearCandle = not useCandle or (close &lt; open and bodyPct &gt;= minBody and (close - low) / candleRange &lt;= closeNear)
-
-// === SWINGS: the stop, and the levels for the room check ===
-var float lastSwingLow = na
-var float lastSwingHigh = na
-var array&lt;float&gt; swingHighs = array.new&lt;float&gt;()
-var array&lt;float&gt; swingLows = array.new&lt;float&gt;()
-pl = ta.pivotlow(low, swingLeft, swingRight)
-ph = ta.pivothigh(high, swingLeft, swingRight)
-if not na(pl)
-    lastSwingLow := pl
-    array.push(swingLows, pl)
-    if array.size(swingLows) &gt; levelMemory
-        array.shift(swingLows)
-if not na(ph)
-    lastSwingHigh := ph
-    array.push(swingHighs, ph)
-    if array.size(swingHighs) &gt; levelMemory
-        array.shift(swingHighs)
-
-// the swing must sit beyond this candle, or it can&#x27;t hold a stop
-buyStop = math.min(nz(lastSwingLow, low), low) - stopBuffer
-sellStop = math.max(nz(lastSwingHigh, high), high) + stopBuffer
-buyRisk = close - buyStop
-sellRisk = sellStop - close
-buyTarget = close + rrTarget * buyRisk
-sellTarget = close - rrTarget * sellRisk
-buyLevel = nearestLevel(swingHighs, close, 1)
-sellLevel = nearestLevel(swingLows, close, -1)
-buyRoom = not useRoom or na(buyLevel) or buyLevel &gt;= buyTarget
-sellRoom = not useRoom or na(sellLevel) or sellLevel &lt;= sellTarget
-buyRiskOk = buyRisk &gt; 0 and (maxRisk == 0 or buyRisk &lt;= maxRisk)
-sellRiskOk = sellRisk &gt; 0 and (maxRisk == 0 or sellRisk &lt;= maxRisk)
-
-// === SIGNALS (only on a closed candle) ===
-buySetup = barstate.isconfirmed and close &gt; ema50 and turnBlue and bullCandle and chopOk and chaseOk and buyRiskOk
-sellSetup = barstate.isconfirmed and close &lt; ema50 and turnRed and bearCandle and chopOk and chaseOk and sellRiskOk
-buySignal = buySetup and buyRoom
-sellSignal = sellSetup and sellRoom
-buySkip = buySetup and not buyRoom
-sellSkip = sellSetup and not sellRoom
-
-// === PANE: QQE MOD ===
-plot(secondaryQQETrendLine - 50, title=&quot;Secondary QQE Trend Line&quot;, color=color.white, linewidth=2)
-plot(secondaryRSI - 50, color=rsiColorSecondary, title=&quot;Secondary RSI Histogram&quot;, style=plot.style_columns)
-plot(qqeBlue ? secondaryRSI - 50 : na, title=&quot;QQE Up Signal&quot;, style=plot.style_columns, color=#00c3ff)
-plot(qqeRed ? secondaryRSI - 50 : na, title=&quot;QQE Down Signal&quot;, style=plot.style_columns, color=#ff0062)
-hline(0, title=&quot;Zero Line&quot;, color=color.white, linestyle=hline.style_dotted)
-
-// === PRICE CHART: EMA 50 and the signals ===
-plot(ema50, title=&quot;EMA 50&quot;, color=emaColor, linewidth=2, force_overlay=true)
-plotshape(buySignal, title=&quot;Buy&quot;, style=shape.labelup, location=location.belowbar, color=color.new(#30d158, 0), textcolor=color.black, text=&quot;BUY&quot;, size=size.small, force_overlay=true)
-plotshape(sellSignal, title=&quot;Sell&quot;, style=shape.labeldown, location=location.abovebar, color=color.new(#ff453a, 0), textcolor=color.white, text=&quot;SELL&quot;, size=size.small, force_overlay=true)
-plotshape(showSkips and buySkip, title=&quot;Buy skipped (no room)&quot;, style=shape.xcross, location=location.belowbar, color=color.new(#8e8e93, 0), text=&quot;no room&quot;, textcolor=color.new(#8e8e93, 0), size=size.tiny, force_overlay=true)
-plotshape(showSkips and sellSkip, title=&quot;Sell skipped (no room)&quot;, style=shape.xcross, location=location.abovebar, color=color.new(#8e8e93, 0), text=&quot;no room&quot;, textcolor=color.new(#8e8e93, 0), size=size.tiny, force_overlay=true)
-
-// entry (next open, drawn at this close), stop and target
-if showLevels and (buySignal or sellSignal)
-    isBuy = buySignal
-    stopPx = isBuy ? buyStop : sellStop
-    tgtPx = isBuy ? buyTarget : sellTarget
-    x2 = bar_index + levelBars
-    line.new(bar_index, close, x2, close, color=color.new(color.white, 0), width=1, force_overlay=true)
-    line.new(bar_index, stopPx, x2, stopPx, color=color.new(#ff453a, 0), width=2, force_overlay=true)
-    line.new(bar_index, tgtPx, x2, tgtPx, color=color.new(#30d158, 0), width=2, force_overlay=true)
-    label.new(x2, stopPx, &quot;Stop &quot; + str.tostring(stopPx, format.mintick), style=label.style_label_left, color=color.new(#ff453a, 0), textcolor=color.black, size=size.tiny, force_overlay=true)
-    label.new(x2, tgtPx, str.tostring(rrTarget) + &quot;R &quot; + str.tostring(tgtPx, format.mintick), style=label.style_label_left, color=color.new(#30d158, 0), textcolor=color.black, size=size.tiny, force_overlay=true)
-
-// === ALERTS ===
-alertcondition(buySignal, title=&quot;QQE + EMA 50 Buy&quot;, message=&quot;QQE Mod turned blue above the EMA 50 on a strong closed candle: buy the next open.&quot;)
-alertcondition(sellSignal, title=&quot;QQE + EMA 50 Sell&quot;, message=&quot;QQE Mod turned red below the EMA 50 on a strong closed candle: sell the next open.&quot;)
-alertcondition(buySkip or sellSkip, title=&quot;QQE + EMA 50 Skipped (no room)&quot;, message=&quot;QQE + EMA 50 signal skipped: a level sits before the target.&quot;)
-if buySignal
-    alert(&quot;BUY &quot; + syminfo.ticker + &quot; · entry ~&quot; + str.tostring(close, format.mintick) + &quot; · stop &quot; + str.tostring(buyStop, format.mintick) + &quot; · target &quot; + str.tostring(buyTarget, format.mintick), alert.freq_once_per_bar_close)
-if sellSignal
-    alert(&quot;SELL &quot; + syminfo.ticker + &quot; · entry ~&quot; + str.tostring(close, format.mintick) + &quot; · stop &quot; + str.tostring(sellStop, format.mintick) + &quot; · target &quot; + str.tostring(sellTarget, format.mintick), alert.freq_once_per_bar_close)</code></pre>
-  </div>
 
   <section class="video" id="video" aria-label="Video">
     <div class="video-frame">
@@ -972,24 +739,11 @@ if sellSignal
     </div>
   </div>
 
-  <p class="src">Based on the RSI Pro video &ldquo;I Replaced RSI With This New Trading Indicator,&rdquo; a walkthrough of QQE Mod (Mihkel00's TradingView indicator) with an EMA 50 on 5-minute gold, and the Pine Script
-  code above. The walkthrough, the stepper chart, the sell charts and the stay-out loops are illustrative, not real prices; the histograms
-  on the walkthrough, stepper and sell charts are calculated from those made-up bars with the same math as the code.</p>
+  <p class="src">Based on the RSI Pro video &ldquo;I Replaced RSI With This New Trading Indicator,&rdquo; a walkthrough of QQE Mod (Mihkel00's TradingView indicator) with an EMA 50 on 5-minute gold, and our Pine Script
+  indicator above. The walkthrough, the stepper chart, the sell charts and the stay-out loops are illustrative, not real prices; the histograms
+  on the walkthrough, stepper and sell charts are calculated from those made-up bars with the same math as the indicator.</p>
 </div>
 <footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
-<script>
-  /* copy the Pine code */
-  (function () {
-    var b = document.querySelector("[data-copy]"), code = document.querySelector("pre.pine code");
-    if (!b || !code) return;
-    b.addEventListener("click", function () {
-      var t = code.textContent;
-      function done(ok) { b.textContent = ok ? "Copied" : "Select and copy"; setTimeout(function () { b.textContent = "Copy code"; }, 1800); }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
-      else done(false);
-    });
-  })();
-</script>
 
 </body>
 </html>

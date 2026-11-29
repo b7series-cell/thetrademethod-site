@@ -16,23 +16,23 @@
        attempt is numbered per side; a later one is the "second attempt".
      · An attempt that CLOSES back inside the range = "no trade" (a range
        test, not a break). It is marked, and the idea stays alive.
-     · VOLUME CONFIRMATION (the page says "real, outlier volume"; the
-       objective rule used here): the break bar's volume ≥ 1.5 × the average
-       volume of the 20 bars before it. A close outside the range without it
-       = "low vol", no trade.
+     · VOLUME: shown on every break (the bar's volume vs the average of the
+       20 bars before it) but not required by default, because two of the
+       video's five trades broke on ordinary volume. opt.volX > 0 turns the
+       filter on (break volume ≥ volX × that average, or "low vol").
      · ENTRY = the close of the confirmed break bar (the first moment both the
-       break and its volume are known). One long and one short per session at
-       most, one trade at a time, and no new entry on the session's last bar.
+       break and its volume are known). Up to two trades a side per session,
+       one trade at a time, and no new entry on the session's last bar.
      · STOP = 5 cents beyond the breakout bar's own low (long) / high (short),
        not the other side of the range.
      · TARGET = 1 daily ATR from the low of day (long) / high of day (short),
        using ATR(14) (Wilder) of the completed daily bars before this
        session; the low / high of day is taken through the breakout bar.
-       If that target isn't beyond the entry the day has already used its
-       ATR: marked "no room", no trade.
+       If the day already used 1 ATR the half comes off at 2 ATR; if that's
+       used too, there's no target and the whole trade trails the EMA.
      · EXITS, checked from the bar after entry, stop before target:
        the stop takes the whole position (a gap through it fills at the open);
-       at the 1 ATR target half comes off; the other half trails the 9 EMA
+       at the target half comes off; the other half trails the 21 EMA
        (of the chart's closes) and exits on the first close below it (long) /
        above it (short); anything still open is flat at the session's close.
        Result in R on the full position (R = entry − stop).
@@ -46,7 +46,8 @@
 (function () {
   "use strict";
 
-  var OPT = { orMin: 15, volX: 1.5, volN: 20, ema: 9, atrN: 14, pad: 0.05, rthOpen: 570, rthClose: 960 };
+  var VREF = 1.5;   // the dashed reference line on the volume pane: 1.5 x the 20-bar average (shown, not required)
+  var OPT = { orMin: 15, volX: 0, volN: 20, ema: 21, maxTry: 2, atrN: 14, pad: 0.05, rthOpen: 570, rthClose: 960 };
 
   /* ---------- the rules (pure: bars in, lines + events + trades out) ----------
      B   = [{ date:"YYYY-MM-DD", min: minutes after midnight ET, o, h, l, c, v }, …] regular session, ascending
@@ -72,7 +73,7 @@
       var b = B[t];
       if (!day || day.date !== b.date) {
         day = { date: b.date, i0: t, iOr: -1, i1: t, ok: b.min === o.rthOpen, orEnd: o.rthOpen + o.orMin, orh: -Infinity, orl: Infinity,
-                lod: Infinity, hod: -Infinity, atr: atrMap[b.date] != null ? atrMap[b.date] : null, triesL: 0, triesS: 0, tookL: false, tookS: false, done: false };
+                lod: Infinity, hod: -Infinity, atr: atrMap[b.date] != null ? atrMap[b.date] : null, triesL: 0, triesS: 0, tookL: 0, tookS: 0, done: false };
         days.push(day);
       }
       day.i1 = t;
@@ -86,7 +87,7 @@
             var tX = L ? (b.o >= tr.tp ? b.o : b.h >= tr.tp ? tr.tp : null) : (b.o <= tr.tp ? b.o : b.l <= tr.tp ? tr.tp : null);
             if (tX != null) { tr.t1t = t; tr.t1x = tX; }
           }
-          if (tr.t1t != null && (L ? b.c < ema[t] : b.c > ema[t])) finish(b.c, t, "ema");
+          if ((tr.t1t != null || tr.tp == null) && (L ? b.c < ema[t] : b.c > ema[t])) finish(b.c, t, "ema");
           else if (lastOfSession(t)) finish(b.c, t, "close");
         }
       }
@@ -97,7 +98,7 @@
         continue;
       }
       if (day.iOr < 0) { day.ok = false; continue; }          // no bars inside the window
-      var pc = B[t - 1].c, vr = vavg[t] ? b.v / vavg[t] : null, volOk = vr != null && vr >= o.volX;
+      var pc = B[t - 1].c, vr = vavg[t] ? b.v / vavg[t] : null, volOk = !(o.volX > 0) || (vr != null && vr >= o.volX);
       [["L", b.h > day.orh && pc <= day.orh], ["S", b.l < day.orl && pc >= day.orl]].forEach(function (q) {
         if (!q[1]) return;
         var side = q[0], Lg = side === "L", lvl = Lg ? day.orh : day.orl;
@@ -106,18 +107,19 @@
         var outside = Lg ? b.c > lvl : b.c < lvl;
         if (!outside) ev.kind = "notrade";
         else if (!volOk) ev.kind = "lowvol";
-        else if (Lg ? day.tookL : day.tookS) ev.kind = "again";
+        else if ((Lg ? day.tookL : day.tookS) >= (o.maxTry || 2)) ev.kind = "again";
         else if (tr) ev.kind = "busy";
         else if (lastOfSession(t)) ev.kind = "late";
         else if (day.atr == null) ev.kind = "noatr";
         else {
           var sl = Lg ? b.l - o.pad : b.h + o.pad, tp = Lg ? day.lod + day.atr : day.hod - day.atr;
-          if (Lg ? tp <= b.c : tp >= b.c) { ev.kind = "noroom"; ev.tp = tp; }
-          else {
+          if (Lg ? tp <= b.c : tp >= b.c) tp = Lg ? day.lod + 2 * day.atr : day.hod - 2 * day.atr;
+          if (Lg ? tp <= b.c : tp >= b.c) tp = null;
+          {
             ev.kind = Lg ? "buy" : "sell";
             tr = { t: t, side: side, e: b.c, sl: sl, tp: tp, risk: Math.abs(b.c - sl), try: tries, vr: vr, t1t: null, t1x: null, atr: day.atr, lvl: lvl };
             ev.trade = tr;
-            if (Lg) day.tookL = true; else day.tookS = true;
+            if (Lg) day.tookL++; else day.tookS++;
           }
         }
         events.push(ev);
@@ -221,7 +223,7 @@
     candles = chart.addCandlestickSeries({ upColor: "#30d158", downColor: "#ff453a", borderVisible: false, wickUpColor: "#30d158", wickDownColor: "#ff453a", priceLineVisible: false });
     orlS = chart.addLineSeries({ color: COL.orl, lineWidth: 1, lineStyle: 2, lineVisible: false, title: "OR low", priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false });
     orhS = chart.addLineSeries({ color: COL.orh, lineWidth: 1, lineStyle: 2, lineVisible: false, title: "OR high", priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false });
-    emaS = chart.addLineSeries({ color: COL.ema, lineWidth: 2, title: "9 EMA", priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+    emaS = chart.addLineSeries({ color: COL.ema, lineWidth: 2, title: "21 EMA", priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
   }
 
   function drawShade() {
@@ -269,22 +271,23 @@
       : sigNow ? (lastEv.side === "L" ? "BUY confirmed" : "SELL confirmed")
       : tr ? (tr.side === "L" ? "LONG open" : "SHORT open") + (tr.t1t != null ? " · half off, trailing" : "")
       : D.done ? "Session closed"
-      : D.tookL && D.tookS ? "Both sides traded today"
+      : D.tookL >= OPT.maxTry && D.tookS >= OPT.maxTry ? "Both sides traded twice today"
       : "Range set · waiting for a break";
     var play = "";
     if (tr) {
       var s = tr.side === "L" ? 1 : -1, nowR = s * (last.c - tr.e) / tr.risk;
       play = (tr.side === "L" ? "Bought " : "Shorted ") + money(tr.e) + " at " + clock(B[tr.t].min) + " on " + tr.vr.toFixed(1) + "× volume" + (tr.try > 1 ? " (attempt " + tr.try + ")" : "") +
         ". Stop " + money(tr.sl) + ", 5¢ past the breakout bar. " +
-        (tr.t1t != null ? "Half came off at " + money(tr.t1x) + " (1 ATR); the rest exits on a close " + (s > 0 ? "below" : "above") + " the 9 EMA, now " + money(emaV) + ". "
-                        : "First target " + money(tr.tp) + " = " + (s > 0 ? "low" : "high") + " of day " + (s > 0 ? "+" : "−") + " 1 ATR (" + money(tr.atr) + "). ") +
+        (tr.t1t != null ? "Half came off at " + money(tr.t1x) + "; the rest exits on a close " + (s > 0 ? "below" : "above") + " the 21 EMA, now " + money(emaV) + ". "
+         : tr.tp == null ? "The day had already run 2 ATR, so there's no target: the whole trade exits on a close " + (s > 0 ? "below" : "above") + " the 21 EMA, now " + money(emaV) + ". "
+         : "First target " + money(tr.tp) + ", 1 or 2 daily ATR (" + money(tr.atr) + ") from the " + (s > 0 ? "low" : "high") + " of day. ") +
         (nowR >= 0 ? "+" : "") + nowR.toFixed(2) + "R on the last close.";
     } else if (D.ok && !orDone) {
       play = "The range so far: " + money(D.orh) + " – " + money(D.orl) + ". No trade until the " + OPT.orMin + "-minute window has closed at " + clock(D.orEnd) + ".";
     } else if (D.ok && !D.done) {
-      var need = r.vavg[li] ? Math.round(OPT.volX * r.vavg[li]).toLocaleString() : null;
-      play = "A close above " + money(D.orh) + (D.tookL ? " (long side already traded)" : "") + " or below " + money(D.orl) + (D.tookS ? " (short side already traded)" : "") +
-        " on volume ≥ 1.5× the 20-bar average" + (need ? " (about " + need + " shares)" : "") + " is the trade. A poke that closes back inside is no trade.";
+      var need = r.vavg[li] ? Math.round(VREF * r.vavg[li]).toLocaleString() : null;
+      play = "A close above " + money(D.orh) + (D.tookL >= OPT.maxTry ? " (long side traded twice)" : "") + " or below " + money(D.orl) + (D.tookS >= OPT.maxTry ? " (short side traded twice)" : "") +
+        " is the trade. Watch the volume: the video wants a big bar, ideally over 1.5× the 20-bar average" + (need ? " (about " + need + " shares)" : "") + ". A poke that closes back inside is no trade.";
     }
     var evs = r.events.filter(function (x) { return B[x.t].date === today && x.kind !== "again"; }).slice(-7).reverse();
     var dates = []; B.forEach(function (b) { if (dates[dates.length - 1] !== b.date) dates.push(b.date); });
@@ -311,7 +314,7 @@
       "<div><dt>Daily ATR</dt><dd>" + money(D.atr) + "</dd></div>" +
       '<div><dt>Long 1 ATR</dt><dd class="up">' + money(longT1) + "</dd></div>" +
       '<div><dt>Short 1 ATR</dt><dd class="dn">' + money(shortT1) + "</dd></div>" +
-      '<div><dt>Volume</dt><dd class="' + (vr != null && vr >= OPT.volX ? "up" : "") + '">' + (vr == null ? "—" : vr.toFixed(2) + "×") + "</dd></div></dl>" +
+      '<div><dt>Volume</dt><dd class="' + (vr != null && vr >= VREF ? "up" : "") + '">' + (vr == null ? "—" : vr.toFixed(2) + "×") + "</dd></div></dl>" +
       (forming ? '<p class="k">The ' + clock(cur.min) + " bar is still forming. Signals wait for its close.</p>" : "") +
       '<p class="k">Breaks today</p>' + (evs.length ? '<ul class="trades">' + evs.map(line).join("") + "</ul>" : '<p class="quiet">None yet today.</p>') +
       '<p class="k">Loaded sessions (' + dates.length + ") · trades " + r.trades.length + " · winners " + wins + " · losers " + losses + " · net " + rtxt(net) + "</p>";
@@ -373,7 +376,7 @@
     candles.setData(B.map(function (b) { return { time: b.time, open: b.o, high: b.h, low: b.l, close: b.c }; }));
     var hit = {}; r.events.forEach(function (x) { if (x.kind === "buy" || x.kind === "sell") hit[x.t] = 1; });
     volS.setData(B.map(function (b, i) { return { time: b.time, value: b.v, color: hit[i] ? COL.volHit : b.c >= b.o ? COL.volUp : COL.volDn }; }));
-    vthS.setData(B.map(function (b, i) { return r.vavg[i] == null ? { time: b.time } : { time: b.time, value: OPT.volX * r.vavg[i] }; }));
+    vthS.setData(B.map(function (b, i) { return r.vavg[i] == null ? { time: b.time } : { time: b.time, value: VREF * r.vavg[i] }; }));
     emaS.setData(B.map(function (b, i) { return { time: b.time, value: r.ema[i] }; }));
     /* range lines from the end of the window to the session's close; the window itself is the box */
     /* (earlier sessions' lines are painted on the canvas; the series carry only the latest range, for the axis labels) */
@@ -400,11 +403,11 @@
     });
     r.all.forEach(function (t) {
       var L = t.side === "L";
-      if (t.t1t != null) marks.push({ time: B[t.t1t].time, position: L ? "aboveBar" : "belowBar", shape: "square", color: COL.tp, text: "½ at 1 ATR" });
+      if (t.t1t != null) marks.push({ time: B[t.t1t].time, position: L ? "aboveBar" : "belowBar", shape: "square", color: COL.tp, text: "½ off" });
       if (t.why === "open") return;
       var good = t.r > 0;
       marks.push({ time: B[t.xt].time, position: L ? "aboveBar" : "belowBar", shape: "square", color: t.why === "stop" ? COL.sl : good ? COL.tp : COL.ema,
-        text: t.why === "stop" ? "Stop" : t.why === "ema" ? "9 EMA exit" : "Close" });
+        text: t.why === "stop" ? "Stop" : t.why === "ema" ? "21 EMA exit" : "Close" });
     });
     marks.sort(function (a, b) { return a.time - b.time; });
     candles.setMarkers(marks);
@@ -416,6 +419,7 @@
     show.forEach(function (t) {
       var t0 = B[t.t].time, t1 = Math.max(B[t.xt].time, t0 + MULT * 60);
       [[t.e, COL.entry, 0], [t.tp, COL.tp, 2], [t.sl, COL.sl, 2]].forEach(function (d) {
+        if (d[0] == null) return;
         var s = chart.addLineSeries({ color: d[1], lineWidth: 1, lineStyle: d[2], priceLineVisible: false, lastValueVisible: !!t.live,
           crosshairMarkerVisible: false, autoscaleInfoProvider: function () { return null; } });
         s.setData([{ time: t0, value: d[0] }, { time: t1, value: d[0] }]);
@@ -431,7 +435,7 @@
     requestAnimationFrame(drawShade);
     renderSide(r, B, forming, nClosed);
     var upd = new Date(data.updated * 1000).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
-    els.status.textContent = data.symbol + " · " + LiveKit.tfLabel(MULT) + " · regular session · opening range = first " + OPT.orMin + " minutes (blue box) · break confirmed by a close outside it on volume ≥ 1.5× the 20-bar average (dashed) · stop 5¢ past the breakout bar · half off 1 daily ATR(14) from the low / high of day · rest trails the 9 EMA (gold)" +
+    els.status.textContent = data.symbol + " · " + LiveKit.tfLabel(MULT) + " · regular session · opening range = first " + OPT.orMin + " minutes (blue box) · break = a close outside it (volume shown, dashed line = 1.5× the 20-bar average) · stop 5¢ past the breakout bar · half off 1 daily ATR(14) from the low / high of day (2 ATR if the day already ran 1) · rest trails the 21 EMA (gold) · up to two trades a side" +
       (data.delay ? " · " + data.delay : "") + " · Updated " + upd + " ET" + (data.stale ? " (last good copy)" : "");
   }
 
