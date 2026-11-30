@@ -20,9 +20,14 @@
 //                  a penny past any round number (multiples of 5 cents).
 //   7. The add     A tight pause after the entry gets a buy stop a tick
 //                  over its high; the stop trails to a tick under its low.
-//   8. The exit    The trailing stop, a close back through the level, a
-//                  break of the prior bars' low once the trade is paying,
-//                  or a scratch when price hasn't moved after N bars.
+//   8. The exit    A break of the prior 2-minute bar's low (once that low
+//                  is above the entry), the stop trailed to the pause low
+//                  after an add, a close back through the level (dead),
+//                  or a scratch when price hasn't moved after N bars (our
+//                  stand-in for the tape going quiet).
+//
+// The entry: the first bar that closes through the level on a volume
+// spike with RVOL up, while price is still within 1 ATR of the level.
 //
 // Use an intraday chart (1-minute in the video). Marks and alerts only;
 // it places no orders.
@@ -36,8 +41,8 @@ lenD      = input.int(25, "Level lookback (daily bars)", minval = 5, maxval = 25
      tooltip = "25 trading days is about five weeks. The level is the highest high (or lowest low) of these completed days.")
 tolPct    = input.float(0.3, "A test is within this % of the level", minval = 0.0, step = 0.05, group = "1 · The level")
 minTests  = input.int(3, "Minimum tests", minval = 1, group = "1 · The level")
-minDays   = input.int(15, "Minimum days the level has held", minval = 1, group = "1 · The level",
-     tooltip = "Days since the oldest test inside the lookback. Weeks of failures is what makes the breach a catalyst.")
+minDays   = input.int(10, "Minimum days the level has held", minval = 1, group = "1 · The level",
+     tooltip = "Days since the oldest test inside the lookback (ours: 10). The video's ETHA level was first tested Aug 24, 2026, 13 trading days before the Sep 11 break.")
 
 useRvol   = input.bool(true, "Require elevated RVOL", group = "2 · RVOL")
 minRvol   = input.float(2.0, "Minimum RVOL", minval = 0.1, step = 0.1, group = "2 · RVOL")
@@ -67,7 +72,8 @@ scratchN  = input.int(5, "Scratch: after N bars…", minval = 1, group = "8 · T
 scratchR  = input.float(0.5, "…if it never went this many R in your favor", minval = 0.0, step = 0.1, group = "8 · The exit")
 useBarEx  = input.bool(true, "Exit on a break of the prior bars' low/high", group = "8 · The exit")
 barExN    = input.int(2, "Prior bars", minval = 1, group = "8 · The exit", tooltip = "2 one-minute bars ≈ the prior 2-minute bar.")
-barExR    = input.float(2.0, "…once the trade is at least this many R", minval = 0.0, step = 0.5, group = "8 · The exit")
+barExGate = input.bool(true, "…only once that low is above the entry", group = "8 · The exit",
+     tooltip = "Ours. Before that, the stop under the breakout candle is the stop.")
 
 showPanel = input.bool(true, "Show status panel", group = "Display")
 
@@ -184,12 +190,20 @@ var int   adds     = 0
 var float best     = na
 var bool  usedHi   = false
 var bool  usedLo   = false
+var bool  warnHi   = false
+var bool  warnLo   = false
+var float dHi      = na
+var float dLo      = na
 var string lastMsg = "Waiting for a qualified level to break"
 
 bool newDay = timeframe.change("D")
 if newDay
     usedHi := false
     usedLo := false
+    warnHi := false
+    warnLo := false
+    dHi    := na
+    dLo    := na
 
 bool allowLong  = side != "Short only"
 bool allowShort = side != "Long only"
@@ -220,7 +234,7 @@ if pos != 0 and bar_index > entryBar
         sigExit := true
         exitPx := close
         exitWhy := "Scratch: no velocity"
-    else if useBarEx and nowR >= barExR and ((pos == 1 and low < exLo) or (pos == -1 and high > exHi))
+    else if useBarEx and (not barExGate or (pos == 1 ? exLo > entry : exHi < entry)) and ((pos == 1 and low < exLo) or (pos == -1 and high > exHi))
         sigExit := true
         exitPx := pos == 1 ? exLo - tick : exHi + tick
         exitWhy := "Prior bars broken"
@@ -239,19 +253,23 @@ if pos != 0 and bar_index > entryBar
              style = pos == 1 ? label.style_label_down : label.style_label_up, color = cExit, textcolor = color.black, size = size.small)
         pos := 0
 
-// a new breakout (flat, intraday, once per side per day)
+// a new breakout (flat, intraday, one trade per side per day): the first bar that closes through the
+// level on a volume spike with RVOL up, while the day's range so far is still within 1 ATR of the level (ours)
 if pos == 0 and intra and not sigExit
-    bool upBreak = allowLong and not usedHi and qualHi and close > lvHi and open <= lvHi + atr
-    bool dnBreak = allowShort and not usedLo and qualLo and close < lvLo and open >= lvLo - atr
+    bool nearHi  = na(dHi) or dHi <= lvHi + atr
+    bool nearLo  = na(dLo) or dLo >= lvLo - atr
+    bool upBreak = allowLong and not usedHi and qualHi and close > lvHi and nearHi
+    bool dnBreak = allowShort and not usedLo and qualLo and close < lvLo and nearLo
     if upBreak or dnBreak
         int d = upBreak ? 1 : -1
-        if d == 1
-            usedHi := true
-        else
-            usedLo := true
         if rvolOK and barOK
+            if d == 1
+                usedHi := true
+            else
+                usedLo := true
             lvl   := d == 1 ? lvHi : lvLo
-            entry := d == 1 ? (open > lvl ? open : lvl + tick) : (open < lvl ? open : lvl - tick)
+            // the bar that crosses: the video's buy stop a penny through the level ("19.13 plus"); a later bar: its close
+            entry := d == 1 ? (open <= lvl ? lvl + tick : close) : (open >= lvl ? lvl - tick : close)
             float raw = stopMode == "Breakout candle" ? (d == 1 ? low - tick : high + tick) : (d == 1 ? math.min(baseLo, low) - tick : math.max(baseHi, high) + tick)
             stop  := pennyPast(raw, d)
             risk  := (entry - stop) * d
@@ -271,9 +289,17 @@ if pos == 0 and intra and not sigExit
                      "\nRVOL " + (na(rvol) ? "—" : str.tostring(rvol, "#.0") + "x") + " · bar " + (na(volX) ? "—" : str.tostring(volX, "#.0") + "x"),
                      style = d == 1 ? label.style_label_up : label.style_label_down, color = d == 1 ? cUp : cDn, textcolor = color.black, size = size.small)
         else
-            lastMsg := "Level broke without " + (not rvolOK ? "elevated RVOL" : "a volume spike") + ": no trade"
+            lastMsg := "Level broke without " + (not rvolOK ? "elevated RVOL" : "a volume spike") + ": no trade yet"
+        if not (rvolOK and barOK) and (d == 1 ? not warnHi : not warnLo)
+            if d == 1
+                warnHi := true
+            else
+                warnLo := true
             label.new(bar_index, d == 1 ? high : low, "No trade: " + (not rvolOK ? "RVOL" : "bar volume"),
                  style = d == 1 ? label.style_label_down : label.style_label_up, color = color.new(cDim, 30), textcolor = color.white, size = size.tiny)
+
+dHi := na(dHi) ? high : math.max(dHi, high)
+dLo := na(dLo) ? low : math.min(dLo, low)
 
 if sigAdd
     float addPx = pos == 1 ? pHi + tick : pLo - tick
