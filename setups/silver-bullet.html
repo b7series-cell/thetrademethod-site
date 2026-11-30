@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/silver-bullet.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/silver-bullet.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-11-30",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -225,8 +225,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=28">
+<link rel="stylesheet" href="/css/tested.css?v=3">
 <script src="/js/nav.js?v=52" defer></script>
-<script src="/js/site.js?v=91" defer></script>
+<script src="/js/site.js?v=92" defer></script>
 <script src="/js/sb-anim.js?v=1" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
 <script src="/js/live-kit.js?v=3" defer></script>
@@ -332,7 +333,7 @@
    "name": "Does the Silver Bullet work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not in the study this page is built on. Over 16 years on four futures markets it lost money after costs in all 92 hour and market tests, and about 1 in 4 trades won."
+    "text": "Not in the video's study: over 16 years on four futures markets it lost money after costs in all 92 hour and market tests, and about 1 in 4 trades won. Our own test of the same rules on a year of NQ 1-minute futures agreed: 320 trades lost 0.10R each after costs, no better than random entries in the same windows."
    }
   }
  ]
@@ -372,7 +373,7 @@
 <div class="sheet">
 
   <a class="back" href="/setups/">&lsaquo; All setups</a>
-  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-22">Nov 22, 2026</time></p><!-- /byline -->
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-30">Nov 30, 2026</time></p><!-- /byline -->
 
   <header class="top" data-candle-bg="silver-bullet">
     <div>
@@ -388,6 +389,7 @@
         <div><b>92 / 92</b><small>hour and market tests lost after costs</small></div>
         <div><b>1 in 4</b><small>trades won</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the ICT Silver Bullet?</h2><p>The Silver Bullet is an <a href="/setups/ict-made-simple.html">ICT</a> intraday model traded in three one-hour New York windows: 3 to 4 am, 10 to 11 am and 2 to 3 pm. Price sweeps an untouched level, a strong displacement candle leaves a fair value gap, and you place a limit at the gap's near edge, stop a tick past the sweep, and target the next untouched level.</p></section><!-- /define -->
@@ -438,7 +440,7 @@
           <h3>The sweep</h3>
           <ul>
             <li>A high is swept when a candle trades at least one tick above it. A low, at least one tick below. A wick is enough; an exact touch isn't.</li>
-            <li>Each level can be swept once, and only the window's first sweep on each side counts.</li>
+            <li>Each level can be swept once, and only the window's first sweep on each side counts. (The video says the window's first sweep; the indicator keeps the first one on each side.)</li>
             <li>A swept high starts the search for a short. A swept low, for a long.</li>
           </ul>
           <p class="why">The sweep is the stop run. On its own it isn't a signal; it only tells the indicator which way to look.</p>
@@ -450,7 +452,7 @@
         <div>
           <h3>Displacement leaves a gap</h3>
           <ul>
-            <li>A fair value gap the other way: three candles where the first and third don't overlap. The middle candle's body is at least 1 ATR(14).</li>
+            <li>A fair value gap the other way: three candles where the first and third don't overlap. The middle candle's body is at least 1 ATR(14). (The video doesn't give the ATR length; 14 is the indicator's default.)</li>
             <li>The gap is at least 0.1 ATR (and 2 ticks). All three candles are inside the window, and the gap can't start before the sweep.</li>
             <li>A swept high needs a gap down; a swept low needs a gap up. Only the first one per side in a window counts.</li>
           </ul>
@@ -527,8 +529,8 @@
   </div>
   <div class="liq">
     <div><b>Swing highs and lows</b><p>A high above the 5 candles before it and the 5 after. Marked once those 5 have closed, dropped after 300 candles.</p></div>
-    <div><b>Asia range</b><p>The high and low from 8 pm to midnight New York.</p></div>
-    <div><b>London range</b><p>The high and low from 2 to 5 am New York.</p></div>
+    <div><b>Asia range</b><p>The high and low from 8 pm to midnight New York (the indicator's hours; the video doesn't give them).</p></div>
+    <div><b>London range</b><p>The high and low from 2 to 5 am New York (the indicator's hours).</p></div>
     <div><b>Previous day</b><p>Yesterday's high and low, with the day starting at 6 pm.</p></div>
     <div><b>The hour before</b><p>The high and low of the clock hour just before the window.</p></div>
   </div>
@@ -632,6 +634,40 @@
     <aside class="live-side" aria-live="polite"></aside>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">On a year of NQ, the video's result held: it lost, like random entries</h2>
+    <p class="tested-lead">We ran the indicator's exact rules on a year of NQ 1-minute futures, overnight hours included. The three windows took 320 trades, won 29% and lost 0.10R a trade after costs. Random entries in the same windows, with the same stop and target, lost 0.07R. Like the video, the windows only looked a little better than the other 20 hours.</p>
+    <ul class="tested-stats">
+      <li><b>320</b><span>trades, NQ 1-minute, 1 year</span></li>
+      <li><b>29%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.10R</b><span>average per trade, after costs</span></li>
+      <li><b>&minus;0.07R</b><span>random entries, same windows, stop and target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>The three windows, NQ 1-minute</td><td>320</td><td>&minus;0.10R</td><td>&minus;0.07R</td></tr>
+        <tr><td>London, 3 to 4 am</td><td>123</td><td>&minus;0.28R</td><td>&minus;0.07R</td></tr>
+        <tr><td>AM, 10 to 11 am</td><td>104</td><td>&minus;0.03R</td><td>&minus;0.09R</td></tr>
+        <tr><td>PM, 2 to 3 pm</td><td>93</td><td>+0.07R</td><td>&minus;0.05R</td></tr>
+        <tr><td>The other 20 hours (Hour Scan)</td><td>2,273</td><td>&minus;0.18R</td><td>&ndash;</td></tr>
+        <tr><td>NQ 5-minute, the three windows</td><td>46</td><td>&minus;0.37R</td><td>&minus;0.22R</td></tr>
+        <tr><td>ES 1-minute, AM and PM (9:30 to 4 data only)</td><td>202</td><td>&minus;0.25R</td><td>&minus;0.25R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The video's chart, ES 5-minute on Oct 12, 2026: the same rules on our ES data mark a swing low swept in the AM window (10:05, 7,853) and in the PM window (14:05, 7,849.50), and no trade, as in the video.</li>
+      <li>The indicator, Silver Bullet [GBB], run in TradingView on ES 5-minute gave the same setups as our test code on Nov 20 to 25, 2026, down to the entry, stop and target (a 2:40 pm long on Nov 20 lost 1.02R).</li>
+      <li>69% of the trades hit the stop (the video: 73%). Of the setups whose order never filled, 60 of 72 would have reached the target first (the video: about 3 in 4).</li>
+      <li>Only 3 of the 23 hours made money: 2 am (+0.14R), 2 pm (+0.07R) and 4 am (+0.01R). With about 100 trades an hour, that's within luck. The first half of the year lost 0.25R a trade in the windows and the second half made 0.05R.</li>
+      <li>Untested: a market entry at the sweep (the video's idea), the Dow and gold futures, and the 16 years of the video's own test.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> NQ futures, 295 days from Oct 2025 to Nov 2026, 1-minute bars from 18:00 to 17:00 (Databento). The rules are the indicator's defaults, run bar by bar: windows 3:00, 10:00 and 14:00 New York; liquidity from swing highs and lows (5 bars each side, kept 300 bars), Asia 20:00 to 24:00, London 2:00 to 5:00, the previous day and the hour before the window; the window's first sweep per side; a gap the other way with a middle body of at least 1 ATR(14) and a gap of at least 0.1 ATR, inside the window and after the sweep; a limit at the near edge, filled on a trade a tick through it; stop a tick past the sweep's extreme; target the nearest untouched level at 1.5R or more, else skipped, 2R if none; out at the target, the stop (both in one bar is the stop) or an hour after the window; one trade per window; the first 5 days skipped. Costs as in the video: 2 ticks of slippage and $4.50 a round trip per contract. Random entries: 20 per trade, the open of a random 1-minute bar in the same window after the setup appeared, same side, stop and target distances and time stop. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <div class="section-head">
     <h2 class="ind-heading">Indicator for this setup</h2>
     <p class="ind-note">Add this to a TradingView chart on 1 to 15-minute bars. It marks the windows and the liquidity, the sweeps
@@ -661,7 +697,7 @@
     <div class="qa"><h3>What counts as a sweep?</h3><p>A candle trading at least one tick through an untouched level such as a swing high or low, a session range, or the previous day's high or low. A wick is enough; an exact touch isn't.</p></div>
     <div class="qa"><h3>What makes a valid fair value gap here?</h3><p>Three candles where the first and third don't overlap, a middle candle body of at least 1 ATR(14), a gap of at least 0.1 ATR, all inside the window and after the sweep.</p></div>
     <div class="qa"><h3>What is the Silver Bullet target?</h3><p>The nearest untouched level on the other side. If it's closer than 1.5 times the risk the setup is skipped, and with no level at all the target is 2R.</p></div>
-    <div class="qa"><h3>Does the Silver Bullet work?</h3><p>Not in the study this page is built on. Over 16 years on four futures markets it lost money after costs in all 92 hour and market tests, and about 1 in 4 trades won.</p></div>
+    <div class="qa"><h3>Does the Silver Bullet work?</h3><p>Not in the video's study: over 16 years on four futures markets it lost money after costs in all 92 hour and market tests, and about 1 in 4 trades won. Our own test of the same rules on a year of NQ 1-minute futures agreed: 320 trades lost 0.10R each after costs, no better than random entries in the same windows.</p></div>
   </div><!-- /faq -->
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">

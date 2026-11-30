@@ -304,6 +304,45 @@ PAGES = [
          "5-minute close the same morning, same side, stop and target distances."),
 },
 {
+ "path": "setups/silver-bullet.html", "name": "Silver Bullet", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "On a year of NQ, the video's result held: it lost, like random entries",
+ "lead": "We ran the indicator's exact rules on a year of NQ 1-minute futures, overnight hours included. The three windows "
+         "took 320 trades, won 29% and lost 0.10R a trade after costs. Random entries in the same windows, with the same "
+         "stop and target, lost 0.07R. Like the video, the windows only looked a little better than the other 20 hours.",
+ "stats": [["320", "trades, NQ 1-minute, 1 year"], ["29%", "win rate"], ["&minus;0.10R", "average per trade, after costs", "neg"],
+           ["&minus;0.07R", "random entries, same windows, stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The three windows, NQ 1-minute", "320", "&minus;0.10R", "&minus;0.07R"],
+                    ["London, 3 to 4 am", "123", "&minus;0.28R", "&minus;0.07R"],
+                    ["AM, 10 to 11 am", "104", "&minus;0.03R", "&minus;0.09R"],
+                    ["PM, 2 to 3 pm", "93", "+0.07R", "&minus;0.05R"],
+                    ["The other 20 hours (Hour Scan)", "2,273", "&minus;0.18R", None],
+                    ["NQ 5-minute, the three windows", "46", "&minus;0.37R", "&minus;0.22R"],
+                    ["ES 1-minute, AM and PM (9:30 to 4 data only)", "202", "&minus;0.25R", "&minus;0.25R"]]},
+ "notes": ["The video's chart, ES 5-minute on Oct 12, 2026: the same rules on our ES data mark a swing low swept in the "
+           "AM window (10:05, 7,853) and in the PM window (14:05, 7,849.50), and no trade, as in the video.",
+           "The indicator, Silver Bullet [GBB], run in TradingView on ES 5-minute gave the same setups as our test code "
+           "on Nov 20 to 25, 2026, down to the entry, stop and target (a 2:40 pm long on Nov 20 lost 1.02R).",
+           "69% of the trades hit the stop (the video: 73%). Of the setups whose order never filled, 60 of 72 would have "
+           "reached the target first (the video: about 3 in 4).",
+           "Only 3 of the 23 hours made money: 2 am (+0.14R), 2 pm (+0.07R) and 4 am (+0.01R). With about 100 trades an "
+           "hour, that's within luck. The first half of the year lost 0.25R a trade in the windows and the second half "
+           "made 0.05R.",
+           "Untested: a market entry at the sweep (the video's idea), the Dow and gold futures, and the 16 years of the "
+           "video's own test."],
+ "how": ("NQ futures, 295 days from Oct 2025 to Nov 2026, 1-minute bars from 18:00 to 17:00 (Databento). The rules are the "
+         "indicator's defaults, run bar by bar: windows 3:00, 10:00 and 14:00 New York; liquidity from swing highs and lows "
+         "(5 bars each side, kept 300 bars), Asia 20:00 to 24:00, London 2:00 to 5:00, the previous day and the hour before "
+         "the window; the window's first sweep per side; a gap the other way with a middle body of at least 1 ATR(14) and a gap "
+         "of at least 0.1 ATR, inside the window and after the sweep; a limit at the near edge, filled on a trade a tick through "
+         "it; stop a tick past the sweep's extreme; target the nearest untouched level at 1.5R or more, else skipped, 2R if none; "
+         "out at the target, the stop (both in one bar is the stop) or an hour after the window; one trade per window; the first "
+         "5 days skipped. Costs as in the video: 2 ticks of slippage and $4.50 a round trip per contract. Random entries: 20 per "
+         "trade, the open of a random 1-minute bar in the same window after the setup appeared, same side, stop and target "
+         "distances and time stop."),
+},
+{
  "path": "setups/look-above-and-fail.html", "name": "Look Above and Fail", "group": "Setups",
  "verdict": "none", "chip": "Worse than random entries",
  "headline": "On NQ with real order flow, it lost more than random entries",
