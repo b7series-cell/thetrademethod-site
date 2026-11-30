@@ -231,8 +231,8 @@
 <script src="/js/sb-anim.js?v=1" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
 <script src="/js/live-kit.js?v=3" defer></script>
-<script src="/js/examples/sb.js?v=1" defer></script><script src="/js/example-kit.js?v=2" defer></script>
-<script src="/js/sb-live.js?v=1" defer></script>
+<script src="/js/examples/sb.js?v=2" defer></script><script src="/js/example-kit.js?v=2" defer></script>
+<script src="/js/sb-live.js?v=2" defer></script>
 <style>
   /* the video */
   .video { position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; }
@@ -619,11 +619,14 @@
 
   <div class="section-head">
     <h2>Example: one winning long, 1-minute bars</h2>
-    <p>An example session run through the indicator's own rules, with the pre-market included. Inside the 10&ndash;11 am window, the
-    10:14 candle trades a few cents under the 9:47 low, the low of the hour before (the sweep). The next candle snaps up and leaves a gap,
-    the buy limit at the gap's top edge (100.62) fills on the pullback at 10:17, the stop sits a tick under the sweep at 100.35, and at 10:38 price
-    reaches the 9:34 high at 101.20, the nearest untouched level above: about +2R after slippage. The bars are made up to show the setup clearly.
-    They aren't a real ticker, and one clean winner is not a result: in the 16-year test above, most of these trades lost.</p>
+    <p>An example drawn at the video's ES prices (the S&amp;P 500 futures, Oct 12 to 14, 2026), run through the indicator's own rules with
+    the overnight hours included. Scroll back to Oct 12: the AM and PM windows each sweep a swing low, near 7,858 and 7,849.50, without a trade, as on
+    the video's chart. On Oct 14 the 2:00 pm candle trades under the low of the hour before (7,747), the next candle runs to 7,741, and a
+    strong candle up leaves a gap from 7,746 to 7,747.75. The buy limit at the gap's top edge (7,747.75) fills at 2:04, the stop sits a
+    tick under the sweep at 7,740.75, and the target is the high of the hour before the window, 7,780.25. Price gets within 7.5 points of
+    it and the trade is closed an hour after the window, at 7,771.75: +3.4R after slippage. (That morning's AM long was stopped out for &minus;1.1R.) The key prices of this trade are the real ones
+    our test took that day; the other bars are made up around the sessions' real highs and lows. One winner is not a result: in both
+    tests on this page, most of these trades lost.</p>
   </div>
   <section class="live" data-sb-live data-example data-symbol="QQQ" aria-label="Example chart with the Silver Bullet windows, sweeps, gaps, entries, stops and targets">
     <div class="live-main">

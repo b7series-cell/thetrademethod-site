@@ -324,9 +324,10 @@
       play = r.sweeps.some(function (w) { return w.bar >= nClosed - 12 && Math.floor(B[w.bar].et.min / 60) === hNY && B[w.bar].et.date === last.et.date; })
         ? "A level has been swept. Waiting for a gap the other way." : "Waiting for a sweep of a level that hasn't been hit yet.";
     } else {
-      var next = [10, 14].map(function (h) { return (h * 60 - tod + 1440) % 1440; }).filter(function (m) { return m > 0; }).sort(function (a, b) { return a - b; })[0];
+      var hasLdn = r.windows.some(function (w) { return w.row === 3; });   // futures data reaches the 3 am window; stock data doesn't
+      var next = (hasLdn ? [3, 10, 14] : [10, 14]).map(function (h) { return (h * 60 - tod + 1440) % 1440; }).filter(function (m) { return m > 0; }).sort(function (a, b) { return a - b; })[0];
       status = "No window open";
-      play = "Next window " + (next >= 60 ? Math.floor(next / 60) + "h " : "") + (next % 60) + "m from the last closed bar. The 3 am window needs overnight futures data; stocks have no bars then.";
+      play = "Next window " + (next >= 60 ? Math.floor(next / 60) + "h " : "") + (next % 60) + "m from the last closed bar." + (hasLdn ? "" : " The 3 am window needs overnight futures data; stocks have no bars then.");
     }
     var rows = MODE === "sb" ? [3, 10, 14] : Object.keys(r.stats).map(Number).sort(function (a, b) { return a - b; });
     var tN = 0, tW = 0, tNet = 0, tGross = 0;
@@ -399,7 +400,7 @@
     var asOf = (data.updated || Date.now() / 1000) - (data.delay_s != null ? data.delay_s : 900);
     var forming = !data.date && B[B.length - 1].ms / 1000 + MULT * 60 > asOf;
     var nClosed = forming ? B.length - 1 : B.length;
-    var opt = Object.assign({}, OPT, { hourScan: MODE === "hour" });
+    var opt = Object.assign({}, OPT, { hourScan: MODE === "hour" }, root.hasAttribute("data-example") && window.LIVE_EXAMPLE && window.LIVE_EXAMPLE.opt || {});   // an example may set its own tick
     var r = run(B, nClosed, MULT, opt);
 
     els.gate.hidden = true; root.classList.remove("gated");
