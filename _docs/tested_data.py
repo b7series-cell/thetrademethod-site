@@ -304,6 +304,52 @@ PAGES = [
          "5-minute close the same morning, same side, stop and target distances."),
 },
 {
+ "path": "setups/ten-am-orb.html", "name": "The 10 AM ORB", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "On a year of ES, waiting for 10:00 did no better than random entries",
+ "lead": "We coded the video's rules on 13 months of ES 5-minute bars: the 15-minute range, nothing before 9:45, a reaction "
+         "candle off the range high, low or 50% from 10:00 to 10:30 in the direction of the bias, the stop past that candle, "
+         "break-even at 1R, a 2R target, and no trading on high-impact news or FOMC days. It took 85 trades, won 26% and lost "
+         "0.07R a trade after costs. Random entries in the same window, same side and stop, lost 0.06R.",
+ "stats": [["85", "trades, ES 5-minute, 13 months"], ["26%", "win rate"], ["&minus;0.07R", "average per trade, after costs", "neg"],
+           ["&minus;0.06R", "random entries, same window, side and stop"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules, news days skipped", "85", "&minus;0.07R", "&minus;0.06R"],
+                    ["The same rules on high-impact news days", "95", "&minus;0.03R", "+0.03R"],
+                    ["&nbsp;&nbsp;days with a 10:00 release", "43", "&minus;0.09R", "&minus;0.10R"],
+                    ["&nbsp;&nbsp;days with an 8:30 release only", "43", "+0.06R", "+0.18R"],
+                    ["&nbsp;&nbsp;FOMC days", "13", "+0.02R", "+0.15R"],
+                    ["All days, news or not", "180", "&minus;0.05R", "&minus;0.02R"],
+                    ["Range days (no break by 10:30), news skipped", "19", "&minus;0.17R", "&minus;0.19R"],
+                    ["Plus the shakeout into 11:00 (10:50 to 11:05)", "91", "&minus;0.11R", "&minus;0.04R"],
+                    ["Bias = yesterday's direction, news skipped", "95", "&minus;0.02R", "+0.09R"],
+                    ["No bias, either side (the coach's old way)", "133", "+0.10R", "+0.12R"],
+                    ["3R target instead of 2R, news skipped", "85", "&minus;0.06R", "&minus;0.08R"]]},
+ "notes": ["The test takes the video's Nov 20, 2026 short: the 10:10 candle rejected the range high and the test sold "
+           "7,170 at 10:15 with the stop at 7,193; the 2R target, 7,124, was hit by 10:25, next to her 7,125.50 key level.",
+           "On Nov 24 it shorted 7,196.50 at 10:21 after the 10:00 rejection, with the stop above the 10:15 candle at 7,230.25; "
+           "price reached her 7,169.25 key level (0.8R) but not 2R, and the trade closed at break-even. On Nov 23 our bias said "
+           "down after a news-driven gap up, so it skipped her 50% long; without the bias it bought the 50% reaction at 10:00 "
+           "(7,249, stop 7,220.50) and made 2R.",
+           "Skipping the news days didn't help here: on the days she says to skip, the same rules lost a little less "
+           "(&minus;0.03R against &minus;0.07R). Days with a 10:00 release, which lands inside the entry window, were the "
+           "weakest group, but at 43 trades that's within luck. FOMC days are only 13 trades.",
+           "The bias is the hard part. The video never says how the larger point of view is set, so we tried two simple ones "
+           "(yesterday's close against its 20-day average, and yesterday's direction): both did no better than random, and "
+           "taking either side did slightly better than either bias.",
+           "85 trades over 13 months is a small sample, and the video's custom key levels and trend bands can't be coded, so "
+           "this tests the clock and the range, not her coach levels."],
+ "how": ("ES front-month futures, Oct 6, 2025 to Nov 25, 2026 (286 sessions), 1-minute bars from Databento built into 5-minute "
+         "bars. News days: every US high-impact event on the TradingView calendar, from our economic-calendar database "
+         "(146 of the days), plus FOMC decisions. The rules: the 9:30 to 9:45 range high, low and 50%; a 5-minute reaction candle "
+         "that touches one of those levels (within 1 point or 5% of the range, ours) and closes back on the bias side, from the "
+         "9:55 candle to the 10:25 candle; entry a tick past that candle from 10:00 to 10:30, filled on 1-minute bars; stop a tick "
+         "past its other end. Ours, where the video gives no number: the bias (yesterday's close against its 20-day average), "
+         "one trade a day, break-even at 1R, a 2R target, out at noon. Costs: a tick of slippage each side and $4.50 a round "
+         "trip. Random entries: 50 per trade, the open of a random 1-minute bar from 10:00 to 10:29 the same day, same side, "
+         "stop distance and exits."),
+},
+{
  "path": "setups/silver-bullet.html", "name": "Silver Bullet", "group": "Setups",
  "verdict": "none", "chip": "No better than random",
  "headline": "On a year of NQ and ES, the video's result held: it lost, like random entries",

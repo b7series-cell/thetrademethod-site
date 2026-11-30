@@ -210,13 +210,12 @@ FAQ = {
 },
 "/setups/ten-am-orb.html": {
  "q": "What is the 10 AM ORB?",
- "a": "The 10 AM ORB is an opening range breakout for ES and NQ futures that waits for the clock. You set a bias from the larger time frame before the open, take no trades between 9:30 and 9:45 ET when fakeouts are most common, and mark the high, low and 50% of the first 15 minutes. The first break in the direction of your bias is confirmation, not the entry. Around 10:00, when the real direction for the day usually shows, you enter on the retest of the range edge or a higher low (lower high for shorts), with the stop past the reaction and the target at the next key level.",
+ "a": "The 10 AM ORB is an opening range breakout for ES futures that waits for the clock. Set a bias before the open, take no trades from 9:30 to 9:45 ET, mark the high, low and 50% of the first 15 minutes, and enter around 10:00 on a retest that holds your way, stop past the reaction candle.",
  "faq": [
-  ("Why not trade the first break of the opening range?", "Because 9:30 to 9:45 is when volume is highest and big money is filling orders, and the easiest fills come from trapping breakout traders. The first break is often faked out in both directions before the real move starts, usually around 10:00."),
+  ("Why wait until 10:00 to trade the opening range?", "Because 9:30 to 9:45 is when volume is highest and big money is filling orders, and the easiest fills come from trapping breakout traders. The first break is often faked out before the real move starts, which the video says usually happens around 10:00. A break with your bias before then is confirmation, not the entry."),
   ("What is the 50% rule?", "When the opening range is very large, often from news, a break of its high or low comes too late. The halfway line of the range becomes the key level instead: in the direction of your bias, look for a reaction there and take a base hit back to the range edge."),
-  ("Where do the stop and target go?", "Just past the reaction candle or the retest low (high for shorts), or outside the 15-minute range. The coach in the video risks about $250 to $350 a trade, aims for 1:2 or 1:3, and moves the stop to break-even once the trade works."),
-  ("What happens at 11:00?", "The 1-hour candle prints at 11:00, and price often shakes out against the trend into it before the trend resumes. If nothing broke out of the range between 10:00 and 10:30, treat it as a range day and wait for the next hourly candle."),
-  ("When should you not trade it?", "Before 9:45, without a bias or against it, on level 3 news and FOMC days, and after the move has already run from the range."),
+  ("Where do the stop and target go?", "Just past the reaction candle or the retest low (high for shorts), or outside the 15-minute range. The coach in the video risks about $250 to $350 a trade, aims for 1:2 or 1:3 to the next key level, and moves the stop to break-even once the trade works."),
+  ("Does the 10 AM ORB work?", "Not in our test. On 13 months of ES 5-minute bars, the video's rules with high-impact news and FOMC days skipped took 85 trades, won 26% and lost 0.07R a trade after costs, about the same as random entries in the same window (-0.06R). Skipping news days didn't help: on those days the same rules lost 0.03R."),
  ],
 },
 "/setups/gamma-wall-footprint.html": {
