@@ -144,7 +144,7 @@ FAQ = {
   ("What counts as a sweep?", "A candle trading at least one tick through an untouched level such as a swing high or low, a session range, or the previous day's high or low. A wick is enough; an exact touch isn't."),
   ("What makes a valid fair value gap here?", "Three candles where the first and third don't overlap, a middle candle body of at least 1 ATR(14), a gap of at least 0.1 ATR, all inside the window and after the sweep."),
   ("What is the Silver Bullet target?", "The nearest untouched level on the other side. If it's closer than 1.5 times the risk the setup is skipped, and with no level at all the target is 2R."),
-  ("Does the Silver Bullet work?", "Not in the video's study: over 16 years on four futures markets it lost money after costs in all 92 hour and market tests, and about 1 in 4 trades won. Our own test of the same rules on a year of NQ 1-minute futures agreed: 320 trades lost 0.10R each after costs, no better than random entries in the same windows."),
+  ("Does the Silver Bullet work?", "Not in the video's study: over 16 years on four futures markets it lost money after costs in all 92 hour and market tests, and about 1 in 4 trades won. Our own test of the same rules on a year of NQ and ES 1-minute futures agreed: the windows lost 0.10R a trade on NQ and 0.26R on ES after costs, no better than random entries in the same windows."),
  ],
 },
 "/setups/ict-made-simple.html": {
