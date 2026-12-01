@@ -22,7 +22,7 @@ FAQ = {
  "faq": [
   ("How do you know it's a balance day?", "He reads it from session volume profiles on a bigger time frame: profiles sitting in the same area day after day mean balance, value moving day after day means a directional day. He doesn't give a mechanical rule. Our test calls it a balance day when each of the last two sessions' points of control sits inside the other's value area."),
   ("Where is the stop and target on the failed auction?", "The stop goes above the nearest liquidity, on his chart just above the tap high. The first target is always the point of control, and he needs at least 1.2R to it. In his gold example: short 3,661.63, stop 3,679.96, target 3,620.96, 2.22R."),
-  ("Where is the stop on the VWAP band fade?", "Just past the wick of the reversal candle plus 20 to 30%. He doesn't say whether that's of the body or the range; our test uses 25% of the touch candle's range. The target is the 1st standard-deviation band."),
+  ("Where is the stop on the VWAP band fade?", "Just past the wick of the reversal candle plus 20 to 30%. The audio isn't clear whether that's of the body or the range (it sounds like 'the candle body'); our test uses 25% of the touch candle's range. The target is the 1st standard-deviation band."),
   ("Do the three models work?", "Not in our test on 279 days of NQ futures with real order flow. The VWAP band fade lost 0.13R a trade on balance days (199 trades), less than random entries lost (0.24R) but still a loss. The failed auction found only 3 trades on balance days, too few to judge, and the gold sweep needs a heat map, so it wasn't tested."),
  ],
 },
