@@ -8,12 +8,12 @@
       into 11:00 → the target at the next key level, 2R.
    2. [data-tf-steps]  the six steps as a click-through stepper with a
       small chart per step.
-   3. [data-tf-plays]  the four trades from the video, replayed on
-      made-up bars.
+   3. [data-tf-plays]  the four trades from the video, on the real ES
+      5-minute bars of Nov 20, 23 and 24, 2026 (Databento).
    4. [data-tf-check]  is it a trade? five lamps.
    5. [data-tf-calc]   size it: contracts from a dollar risk, R, break-even.
 
-   Everything is scripted and labelled "Illustrative". No market data.
+   1, 2 and 5 are scripted and labelled "Illustrative"; 3 uses real bars.
    ===================================================================== */
 
 (function () {
@@ -509,50 +509,65 @@
   })();
 
   /* =====================================================================
-     3. The four trades from the video, on made-up bars
+     3. The four trades from the video, on the real ES 5-minute bars of Nov 20, 23 and 24, 2026
      ===================================================================== */
   function ema(B, n) { var k = 2 / (n + 1), e = B[0][3], out = []; B.forEach(function (b) { e = b[3] * k + e * (1 - k); out.push(e); }); return out; }
   var PLAYS = {
     reject: {
-      B: [[6900, 6907, 6898, 6905], [6905, 6906, 6895, 6898], [6898, 6903, 6897, 6902], [6902, 6911, 6901, 6910], [6910, 6915, 6909, 6914], [6914, 6918.5, 6913, 6917],
-          [6917, 6919.5, 6907, 6908], [6908, 6909, 6903, 6904], [6904, 6907, 6903, 6906], [6906, 6906.5, 6898, 6899], [6899, 6900, 6893, 6894], [6894, 6897, 6893, 6896],
-          [6896, 6896.5, 6888, 6889], [6889, 6890, 6884, 6885], [6885, 6888, 6884.5, 6887], [6887, 6888, 6885, 6886], [6886, 6889, 6885.5, 6888], [6888, 6889, 6883.5, 6884]],
-      pmin: 6876, pmax: 6926, orb30: true,
-      levels: [[6919.5, "KPL 6,919.50", C.teal, "8 5"], [6884, "KPL 6,884", C.teal, "8 5"]],
-      entry: [6, 6908, false], stop: 6920, exitAt: [13, 6884],
-      marks: [[3, 6911, "breaks the 15-min high", C.gold, -16, 3], [6, 6919.5, "10:00: rejected", C.dn, -16], [13, 6884, "+24 · 2R", C.cyan, 30]],
-      note: "<b>Rejected at 10:00, short.</b> The open broke above the 15-minute range, and anyone who bought that break had a scalp. But the 10:00 candle, the top of the 30-minute range, ran into a key level and got rejected hard. That's the trade: short " + "6,908, stop above the rejection at 6,920, target the next key level down at 6,884. +24 from a 12-point stop. The video's own example from that morning; the prices here are made up."
+      day: "Tue Nov 24, 2026",
+      B: [[7182.75, 7187, 7152.25, 7173.75], [7173.75, 7184, 7162, 7177], [7176.75, 7209.75, 7173.75, 7206.75], [7207, 7224.75, 7203, 7211.5], [7211.75, 7235.25, 7209, 7220.25], [7220.5, 7234, 7211.25, 7228.25],
+          [7228.5, 7240.75, 7220.25, 7235], [7235.25, 7236.25, 7201.25, 7219.75], [7219.75, 7228.5, 7207.5, 7227], [7227.25, 7230, 7196.75, 7199], [7199.25, 7211.25, 7187.5, 7193.75], [7193.75, 7195.75, 7169, 7178.75],
+          [7178.75, 7208, 7173.5, 7196], [7195.5, 7201.25, 7186.25, 7189.75], [7189.75, 7196, 7162.75, 7165.25], [7165, 7183, 7160.25, 7171], [7171, 7191, 7165, 7185.5], [7185.25, 7197.75, 7175.25, 7176.5]],
+      pmin: 7140, pmax: 7252, orb30: true,
+      levels: [[7233.25, "KPL 7,233.25", C.teal, "8 5"], [7169.25, "KPL 7,169.25", C.teal, "8 5"]],
+      entry: [7, 7220, false], stop: 7241, exitAt: [11, 7169.25],
+      marks: [[3, 7203, "breaks the 15-min high", C.gold, 26, 3], [6, 7240.75, "10:00: rejected", C.dn, -16], [11, 7169, "+50.75 · 2.4R", C.cyan, 30]],
+      note: "<b>Tue Nov 24, 2026: rejected at 10:00, short.</b> The open broke above the 15-minute range (7,209.75), and anyone who bought that break had a scalp. " +
+            "But the 10:00 candle, the top of the 30-minute range, ran into her key level at 7,233.25, topped at 7,240.75 and got rejected. Her words: risk goes above the reaction candle high. " +
+            "She doesn't say where she'd get in, so the entry here is ours: short as price breaks the 10:00 candle's low, 7,220, stop 7,241 above its high, target her next key level down, 7,169.25, " +
+            "reached at 10:25. +50.75 points from a 21-point stop, 2.4R. Real ES 5-minute bars."
     },
     half: {
-      B: [[6850, 6884, 6848, 6880], [6880, 6886, 6871, 6872], [6872, 6874, 6866, 6868], [6868, 6869, 6866, 6867.5], [6867.5, 6872, 6867, 6871.5], [6871.5, 6872.5, 6868.5, 6869.5],
-          [6869.5, 6874, 6869, 6873.5], [6873.5, 6877, 6872, 6876], [6876, 6877, 6873, 6874.5], [6874.5, 6880, 6874, 6879], [6879, 6883, 6878, 6882], [6882, 6885.5, 6880, 6884.5],
-          [6884.5, 6885, 6880, 6881], [6881, 6883, 6879, 6882], [6882, 6884, 6880.5, 6883]],
-      pmin: 6842, pmax: 6892,
+      day: "Mon Nov 23, 2026",
+      B: [[7277, 7281.75, 7217.75, 7217.75], [7217.75, 7224, 7187.5, 7188], [7188.25, 7208.75, 7167, 7204.25], [7204.25, 7222.5, 7199.25, 7221.75], [7221.5, 7237.5, 7196.75, 7226.25], [7226.25, 7248.75, 7220.75, 7243],
+          [7243, 7255.25, 7238, 7251], [7251.25, 7261, 7233.25, 7235.25], [7235.5, 7261, 7235.5, 7258.25], [7258.5, 7278.25, 7255.25, 7275.5], [7275.75, 7297.5, 7273.75, 7296.5], [7296.5, 7305.75, 7285.25, 7294.25],
+          [7294.25, 7313.25, 7293, 7294], [7294, 7306.75, 7289.75, 7304], [7303.75, 7306.25, 7280.5, 7282.75]],
+      pmin: 7158, pmax: 7322,
       levels: [],
-      entry: [4, 6871, true], stop: 6866, exitAt: [11, 6885],
-      marks: [[0, 6884, "news spike", C.gold, -14], [3, 6866, "at 50%", OR, 26], [5, 6868.5, "higher low · add", C.up, 26, 5.4], [11, 6886, "+14 · base hit", C.cyan, -16]],
-      note: "<b>A big range: the 50% rule.</b> A news headline made the opening range huge, so a break of its high would come far too late. Instead the halfway line is the level. The bias was bullish, price came back to 50% and reacted: long one contract on the reaction candle with the stop just under it, add a second on the higher low above 50%, and take the base hit back to the range high. +14 from a 5-point stop. Made-up prices."
+      entry: [5, 7237.75, true], stop: 7196.5, exitAt: [10, 7281.75],
+      marks: [[1, 7187.5, "news morning", C.gold, 26], [4, 7196.75, "reaction at 50%", OR, 26], [7, 7233.25, "higher low · add", C.up, 26, 7.4], [10, 7297.5, "+44 · base hit", C.cyan, -16]],
+      note: "<b>Mon Nov 23, 2026: a big range, the 50% rule, long.</b> A news morning made the opening range huge, 7,281.75 to 7,167, so a break of its high would come far too late. " +
+            "The halfway line, 7,224.38, is the level. The bias was bullish; at 9:50 price dipped through 50% and closed back above it, the reaction candle. " +
+            "Ours: long as it takes out that candle's high (7,237.75), stop under its low (7,196.50), add on the 10:05 higher low that held above 50%, " +
+            "and take the base hit back to the range high, 7,281.75, at 10:20. +44 points, about 1R on that wide stop. Real ES 5-minute bars; she didn't give her fill."
     },
     pre: {
-      B: [[6950, 6958, 6949, 6956], [6956, 6957, 6948, 6951], [6951, 6955, 6950, 6954], [6954, 6958.5, 6953, 6956], [6956, 6957, 6952, 6953], [6953, 6957.5, 6952.5, 6955.5],
-          [6955.5, 6956, 6949, 6950], [6950, 6951, 6945, 6946], [6946, 6949.5, 6945.5, 6948], [6948, 6948.5, 6941, 6942], [6942, 6943, 6937, 6938], [6938, 6942, 6937.5, 6941],
-          [6941, 6941.5, 6933, 6934], [6934, 6935, 6928, 6929], [6929, 6933, 6928.5, 6932], [6932, 6932.5, 6924, 6925], [6925, 6927, 6920, 6922], [6922, 6925, 6921, 6924]],
-      pmin: 6912, pmax: 6964, bands: true,
-      levels: [[6922, "KPL 6,922", C.teal, "8 5"]],
-      entry: [6, 6950, false], stop: 6959, exitAt: [16, 6922],
-      marks: [[3, 6958.5, "can't break the high", C.gold, -14], [8, 6949.5, "into the bands · add", C.dn, -14, 8.2], [11, 6942, "add", C.dn, -14], [16, 6920, "+28 · 3R", C.cyan, 28]],
-      note: "<b>The premarket pop fails, short.</b> Premarket pushed up into the open, but that move was grabbing liquidity, not starting a trend, and the larger bias was down. Price failed twice at the range high, so at 10:00 it's a short: target 50%, then the range low. It kept going. The trend bands turned red and stayed red, and every pullback into them was a place to add, not to panic. +28 from a 9-point stop. Made-up prices."
+      day: "Fri Nov 20, 2026",
+      B: [[7168.75, 7171, 7149, 7154], [7154, 7174.5, 7152, 7165.75], [7165.75, 7168, 7154, 7159.25], [7159.5, 7184, 7155.5, 7169.5], [7169.5, 7188.75, 7159, 7187], [7187, 7206, 7184.25, 7204.25],
+          [7204.25, 7216.75, 7186.75, 7199.75], [7200, 7201, 7183.5, 7185], [7185.25, 7192.75, 7170.25, 7171.5], [7171.5, 7175.5, 7145.25, 7145.25], [7145.25, 7160.5, 7129.25, 7129.5], [7129.75, 7139.5, 7121.25, 7138],
+          [7138, 7138.25, 7119.25, 7127], [7127.25, 7137.75, 7117, 7132.5], [7132.75, 7136.5, 7112.75, 7114.25], [7114.5, 7129.75, 7096.5, 7129.25], [7129, 7130, 7106.5, 7116.25], [7116.25, 7117.5, 7098.25, 7110.25]],
+      pmin: 7090, pmax: 7226, orb30: true, bands: true,
+      levels: [[7125.5, "KPL 7,125.50", C.teal, "8 5"]],
+      entry: [7, 7186.5, false], stop: 7217, exitAt: [11, 7125.5],
+      marks: [[6, 7216.75, "10:00: can't hold the high", C.gold, -14], [13, 7137.75, "pullback · add", C.dn, -14], [11, 7121.25, "+61 · 2R", C.cyan, 28, 11.6]],
+      note: "<b>Fri Nov 20, 2026: the premarket pop fails, short.</b> ES climbed in premarket and kept going after the open, but she reads that move as grabbing liquidity, not starting a trend. " +
+            "At 10:00 it poked to 7,216.75 above the 30-minute high and fell back: the short. Her targets: 50%, then the range low, and it kept going to her key level at 7,125.50. " +
+            "Ours: short under the 10:00 candle at 7,186.50, stop 7,217 above it; the target was hit at 10:25. +61 points from a 30.5-point stop, 2R. " +
+            "The trend bands turned red and every pullback into them was a place to add, not to panic. Real ES 5-minute bars."
     },
     eleven: {
-      B: [[6905, 6920, 6903, 6917], [6917, 6918, 6888, 6893], [6893, 6905, 6892, 6903], [6903, 6914, 6902, 6912], [6912, 6918, 6910, 6916], [6916, 6919.5, 6913, 6914],
-          [6914, 6915, 6908, 6909], [6909, 6910, 6904, 6905], [6905, 6906, 6900, 6901], [6901, 6909, 6900.5, 6906], [6906, 6907, 6901, 6902], [6902, 6903, 6897, 6898],
-          [6898, 6902, 6897, 6901], [6901, 6904.5, 6900, 6903], [6903, 6904, 6899, 6900], [6900, 6901, 6896, 6897], [6897, 6903, 6896.5, 6902], [6902, 6906, 6901, 6903],
-          [6903, 6904, 6897, 6898], [6898, 6899, 6893, 6894], [6894, 6896, 6891, 6892.5], [6892.5, 6894, 6889, 6890], [6890, 6893, 6889, 6891.5], [6891.5, 6892, 6888, 6889]],
-      pmin: 6882, pmax: 6926, bands: true,
-      levels: [[6892, "KPL 6,892", C.teal, "8 5"]],
-      entry: [18, 6902, false], stop: 6907, exitAt: [20, 6892],
-      marks: [[5, 6919.5, "can't break it", C.gold, -14], [8, 6900, "bands flip red", C.dn, 26], [13, 6904.5, "lower high", C.gold, -14], [17, 6906, "into 11:00", C.purple, -16], [20, 6891, "+10 · 2R", C.cyan, 28]],
-      note: "<b>The live trade: a shakeout into 11:00, short.</b> A wide range, so trade it inside: base hits from level to level. The bands flipped red, price lost the 50% line and printed lower highs under the range. Into 11:00 it pushed up to the 50% line, a classic shakeout while the 1-hour candle prints. Short with the risk just above that candle, target the next key level. In the video she risked $500 and closed it at +$1,000, 2R. Made-up prices."
+      day: "Tue Nov 24, 2026 (live)",
+      B: [[7182.75, 7187, 7152.25, 7173.75], [7173.75, 7184, 7162, 7177], [7176.75, 7209.75, 7173.75, 7206.75], [7207, 7224.75, 7203, 7211.5], [7211.75, 7235.25, 7209, 7220.25], [7220.5, 7234, 7211.25, 7228.25],
+          [7228.5, 7240.75, 7220.25, 7235], [7235.25, 7236.25, 7201.25, 7219.75], [7219.75, 7228.5, 7207.5, 7227], [7227.25, 7230, 7196.75, 7199], [7199.25, 7211.25, 7187.5, 7193.75], [7193.75, 7195.75, 7169, 7178.75],
+          [7178.75, 7208, 7173.5, 7196], [7195.5, 7201.25, 7186.25, 7189.75], [7189.75, 7196, 7162.75, 7165.25], [7165, 7183, 7160.25, 7171], [7171, 7191, 7165, 7185.5], [7185.25, 7197.75, 7175.25, 7176.5],
+          [7176.5, 7177, 7157.75, 7164], [7164.25, 7174.5, 7154.25, 7174.25], [7174.5, 7180.5, 7157.5, 7165.25], [7165, 7177.75, 7158, 7168.5], [7168.5, 7194.25, 7165, 7192.25], [7191.75, 7194.75, 7173.75, 7177]],
+      pmin: 7145, pmax: 7252, bands: true,
+      levels: [[7193.75, "30-min 50% 7,193.75", C.purple, "3 4"], [7169.25, "KPL 7,169.25", C.teal, "8 5"]],
+      entry: [17, 7188, false], stop: 7198.75, exitAt: [18, 7168],
+      marks: [[6, 7240.75, "10:00 high", C.gold, -14], [14, 7162.75, "bands flip red", C.dn, 26], [16, 7191, "lower high", C.gold, -14], [17, 7197.75, "into 11:00", C.purple, -16, 17.2], [18, 7157.75, "+20 · +$1,000", C.cyan, 28]],
+      note: "<b>Tue Nov 24, 2026, the live trade: a shakeout into 11:00, short.</b> A wide range, so trade it inside: base hits from level to level. " +
+            "The bands flipped red and price printed lower highs under the halfway line of the 30-minute range. Into 11:00 it pushed back up to that line, a shakeout while the 1-hour candle prints. " +
+            "At 10:58 she shorted one ES at about 7,188 with the stop at 7,198.75 ($525 at risk on her bracket) and a target at 7,153.75, then trailed and closed at about 7,168 just after 11:00 for +$1,000, about 1.9R. Real ES 5-minute bars."
     }
   };
 
@@ -606,9 +621,9 @@
         var hw = m[2].length * 3.4 * FS + 4, mx = Math.max(L.x0 + hw, Math.min(L.x1 - hw, x(m[0])));
         s += txt(mx, y(m[1]) + m[4] * FS, m[2], m[3], 12.5, "middle", 700, o);
       });
-      s += txt(16, 30 * FS, narrow ? "5-minute ES · made-up" : "5-minute ES · made-up bars drawn to match the trade in the video", C.faint, 12, "start");
+      s += txt(16, 30 * FS, narrow ? "ES 5-min · " + cs.day : "ES 5-minute · " + cs.day + " · real bars", C.faint, 12, "start");
       if (cur > e[0] + 0.6) s += txt(16, 50 * FS, (e[2] ? "long " : "short ") + pt(e[1]) + " · stop " + pt(cs.stop), e[2] ? C.up : C.dn, 12.5, "start", 700);
-      s += txt(W - 8, H - 8, "Illustrative", C.faint, 11, "end");
+      s += txt(W - 8, H - 8, "ES futures, CME (Databento)", C.faint, 11, "end");
       svg.innerHTML = s; FS = 1;
       note.innerHTML = cs.note;
       btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-case") === which ? "true" : "false"); });
@@ -684,7 +699,7 @@
     var PRE = {
       walk:   { risk: 350, ct: "50", side: "long", entry: 6856, stop: 6849, tgt: 6870 },
       goose:  { risk: 300, ct: "5", side: "long", entry: 6856, stop: 6849, tgt: 6877 },
-      live:   { risk: 500, ct: "50", side: "short", entry: 6902, stop: 6907, tgt: 6892 }
+      live:   { risk: 525, ct: "50", side: "short", entry: 7188.25, stop: 7198.75, tgt: 7153.75 }
     };
     function el(n) { return root.querySelector('[name="' + n + '"]'); }
     function v(n) { return parseFloat(el(n).value); }
