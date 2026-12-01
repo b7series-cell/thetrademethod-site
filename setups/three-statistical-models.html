@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Statistical Models: Value Area and VWAP Fades | The Trade Method</title>
+<meta name="description" content="Simeon's three models from IQ Capital: the failed auction to the POC, the gold round-number sweep and the VWAP 2nd-band fade, on real charts, with our NQ test.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/setups/three-statistical-models.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="Three Statistical Models: value area and VWAP band fades">
+<meta property="og:description" content="Simeon's three models from IQ Capital: the failed auction to the POC, the gold round-number sweep and the VWAP 2nd-band fade, on real charts, with our NQ test.">
+<meta property="og:url" content="https://thetrademethod.com/setups/three-statistical-models.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three Statistical Models: value area and VWAP band fades">
+<meta name="twitter:description" content="Simeon's three models from IQ Capital: the failed auction to the POC, the gold round-number sweep and the VWAP 2nd-band fade, on real charts, with our NQ test.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Three Statistical Models: value area and VWAP band fades",
+ "name": "Three Statistical Models",
+ "description": "Simeon's three models from IQ Capital: the failed auction to the POC, the gold round-number sweep and the VWAP 2nd-band fade, on real charts, with our NQ test.",
+ "url": "https://thetrademethod.com/setups/three-statistical-models.html",
+ "mainEntityOfPage": "https://thetrademethod.com/setups/three-statistical-models.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-01",
+ "inLanguage": "en",
+ "author": {"@type": "Person", "name": "Bryant", "url": "https://thetrademethod.com/about.html"},
+ "publisher": {"@type": "Organization", "name": "The Trade Method", "logo": {"@type": "ImageObject", "url": "https://thetrademethod.com/assets/apple-touch-icon.png"}},
+ "isPartOf": {"@type": "WebSite", "name": "The Trade Method", "url": "https://thetrademethod.com/"}
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(42px,6.2vw,78px); line-height:0.92; letter-spacing:-0.035em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--blue); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--blue); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--blue); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--blue); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- risk ---------- */
+  .risk { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+  .calc { font-family:var(--mono); font-size:14px; line-height:2.0; }
+  .calc .row { display:flex; justify-content:space-between; border-bottom:1px dotted #24384f; }
+  .calc .row b { font-weight:700; }
+  .calc .row.tot { border-bottom:none; border-top:2px solid var(--blue); color:var(--blue); font-weight:700; }
+  .warn { background:#1a1013; border:1px solid #5e2a30; border-radius:11px; padding:16px 18px; }
+  .warn h4 { margin:0 0 8px; color:var(--down); font-size:17px; }
+  .warn p { margin:0 0 10px; font-size:14px; }
+  .warn .big { font-family:var(--mono); font-size:15px; color:var(--down); font-weight:700; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #2a5f8f; background:#0b1826; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.risk,.rule { grid-template-columns:1fr; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+</style>
+<style>
+  .ribbon { grid-template-columns:repeat(6,1fr); }
+  .anim + .anim { margin-top:0; }
+  .sheet .tsm-main { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tsm-main > *, .panelrow > * { min-width:0; }
+  .stagegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sheet .stagegrid .stage { background:var(--charcoal); }
+  .panelrow { display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px; }
+  .stagegrid .sbs { border-radius:22px; }
+  .tsm-main + .anim { margin-top:44px; }
+  .stagegrid .sbs .timing { grid-template-columns:1fr; }
+  .panelrow .panel + .panel { margin-top:0; }
+  .panelrow .timing { grid-template-columns:1fr; }
+  @media (max-width:1100px) { .stagegrid, .panelrow { grid-template-columns:minmax(0,1fr); } .stagegrid { gap:0; } .sheet .stagegrid .stage { background:none; } .sheet .stagegrid .stage:nth-child(odd) { background:var(--charcoal); } }
+  .modelcards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modelcards .filter { border-top-color:var(--blue); }
+  .modelcards .filter.m2 { border-top-color:var(--gold); }
+  .modelcards .filter.m3 { border-top-color:var(--up); }
+  .ours { font-size:11px; font-family:var(--mono); color:var(--gold); border:1px solid #4a3a12; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  .svg-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .notstated { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .notstated li { margin-bottom:6px; }
+  @media (max-width:1100px) { .modelcards { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .svg-scroll svg { min-width:760px; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:1fr; }
+    .section-head { margin-top:36px; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=28">
+<link rel="stylesheet" href="/css/tested.css?v=3">
+<script src="/js/nav.js?v=54" defer></script>
+<script src="/js/site.js?v=95" defer></script>
+<script src="/js/anim-kit.js?v=2" defer></script>
+<script src="/js/tsm-anim.js?v=1" defer></script>
+<style>
+  /* video (same as relative-volume.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+</style>
+<link rel="stylesheet" href="/css/candle-bg.css?v=2">
+<script src="/js/candle-bg.js?v=52" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What are Simeon's three statistical models?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Three trades a trader called Simeon showed on IQ Capital. Model 1 fades a tap of the value area high or low back to the point of control on a balance day. Model 2 sells gold's run into a round-number zone after a big directional day. Model 3 fades a touch of the 2nd VWAP band back to the 1st band. Each waits for a second candle that shows the other side in control."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you know it's a balance day?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "He reads it from session volume profiles on a bigger time frame: profiles sitting in the same area day after day mean balance, value moving day after day means a directional day. He doesn't give a mechanical rule. Our test calls it a balance day when each of the last two sessions' points of control sits inside the other's value area."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is the stop and target on the failed auction?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The stop goes above the nearest liquidity, on his chart just above the tap high. The first target is always the point of control, and he needs at least 1.2R to it. In his gold example: short 3,661.63, stop 3,679.96, target 3,620.96, 2.22R."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is the stop on the VWAP band fade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Just past the wick of the reversal candle plus 20 to 30%. He doesn't say whether that's of the body or the range; our test uses 25% of the touch candle's range. The target is the 1st standard-deviation band."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do the three models work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in our test on 279 days of NQ futures with real order flow. The VWAP band fade lost 0.13R a trade on balance days (199 trades), less than random entries lost (0.24R) but still a loss. The failed auction found only 3 trades on balance days, too few to judge, and the gold sweep needs a heat map, so it wasn't tested."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Setups",
+   "item": "https://thetrademethod.com/setups/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Three Statistical Models",
+   "item": "https://thetrademethod.com/setups/three-statistical-models.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav></div>
+<div class="sheet">
+
+  <a class="back" href="/setups/">&lsaquo; All setups</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-01">Dec 1, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="three-statistical-models">
+    <div>
+      <p class="kicker">Balance-day order flow &middot; spot gold and Nasdaq &middot; 1, 5 and 15-minute &middot; from an IQ Capital interview with Simeon</p>
+      <h1>Three Statistical <span>Models</span></h1>
+    </div>
+    <div>
+      <p class="thesis">Markets spend most of their time in balance, so <em>first decide what kind of day it is.</em>
+      On a balance day, fade the edges of value back to the middle. After a big directional day in gold,
+      sell the run into a round-number zone. Every trade waits for a second candle that shows the other side in control.</p>
+      <div class="counts">
+        <div><b>3</b><small>models, one condition check first</small></div>
+        <div><b>1.2R</b><small>minimum reward-to-risk on Model 1</small></div>
+        <div><b>2nd</b><small>candle confirms; the touch alone never does</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Loses</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What are Simeon's three statistical models?</h2><p>Three trades a trader called Simeon showed on IQ Capital. Model 1 fades a tap of the value area high or low back to the point of control on a balance day. Model 2 sells gold's run into a round-number zone after a big directional day. Model 3 fades a touch of the 2nd VWAP band back to the 1st band. Each waits for a second candle that shows the other side in control.</p></section><!-- /define -->
+
+  <nav class="ribbon">
+    <div><div class="t">step 0</div><div class="n">Balance or directional?</div></div>
+    <div><div class="t">model 1</div><div class="n">Tap the value edge</div></div>
+    <div><div class="t">model 1</div><div class="n">2nd candle flips: target POC</div></div>
+    <div><div class="t">model 2</div><div class="n">Gold into a round number</div></div>
+    <div><div class="t">model 3</div><div class="n">Touch the 2nd VWAP band</div></div>
+    <div><div class="t">model 3</div><div class="n">Back to the 1st band</div></div>
+  </nav>
+
+  <section class="anim" data-tm-anim="tsm1" aria-label="Animated walkthrough of Model 1 on real spot gold 5-minute bars from the 6 PM session of Monday November 23, 2026: price climbs to the value area high at 3,678.49, the 8:45 PM candle taps it with positive delta, the 8:50 PM candle closes red with minus 2.41 thousand delta, the short at 3,661.63 with a stop at 3,679.96 targets the point of control at 3,620.96 for 2.22R and hits it at 1:05 AM, but the developing point of control at the time of entry was 3,658, which would have been only about 0.2R.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Model 1: the failed auction, on his gold trade</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="Model 1 on real spot gold 5-minute bars, Nov 23, 2026: tap of the value area high, red second candle, short 3,661.63, stop 3,679.96, target the POC 3,620.96, hit at 1:05 AM."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="main tsm-main">
+    <div class="stagegrid">
+      <section class="stage">
+        <div class="num">0</div>
+        <div>
+          <h3>Read the market condition first</h3>
+          <ul>
+            <li>Before any model, he reads the day with session volume profiles on a bigger time frame. Profiles sitting in the same area day after day (he gives three days around one price as an example) mean balance: buyers and sellers agree on a fair price.</li>
+            <li>Value moving up or down day after day is a directional day, price discovery. He says the market is in balance 70 to 80% of the time.</li>
+            <li>He doesn't give a mechanical rule for it. For our test and indicator, a balance day is one where each of the last two sessions' POCs sits inside the other's value area. <span class="ours">ours</span></li>
+          </ul>
+          <p class="why">Models 1 and 3 are for balance days only. Model 2 is the opposite: it needs a big directional day first.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>Model 1: price taps the edge of value</h3>
+          <ul>
+            <li>Use the session volume profile (he likes the New York session). Experienced traders use the 5-minute chart, newer ones the 15-minute.</li>
+            <li>Price pokes up to the value area high, often sweeping a liquidity level on the way. It doesn't need to close above it: &ldquo;Just tap it. That's enough.&rdquo;</li>
+            <li>His confirmation is a CVD divergence: price makes a higher high at the edge while cumulative delta makes a lower high. Buyers are pushing and price isn't moving. The auction is failing.</li>
+          </ul>
+          <p class="why">Inside a balance, value is where most of the volume agreed to trade. A poke outside that nobody follows through on tends to rotate back in.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Model 1: the second candle, then in</h3>
+          <ul>
+            <li>The tap is the first candle. The second candle has to show the other side in control: on the footprint, selling at the bottom of the candle and a negative total delta.</li>
+            <li>Enter at the close of that second candle, mostly with a market order (a limit when he isn't sure).</li>
+            <li>Longs are the mirror image at the value area low.</li>
+          </ul>
+          <p class="why">Waiting one candle costs a few points of price and keeps you out of the pokes that do keep going.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Model 1: stop past the liquidity, POC first</h3>
+          <ul>
+            <li>Stop above the nearest liquidity level or round number. On his chart: a conservative stop above the high, or an aggressive one at the end of the other candle.</li>
+            <li>The POC is always the first target. He says price reaches it 60 to 65% of the time once it's back inside value. The second exit, toward the other side of value, is his call on the 1-minute footprint.</li>
+            <li>At least 1.2R to the POC or no trade. He skipped one at 0.7R as &ldquo;not worth it.&rdquo; Works best on gold and the Nasdaq, he says, and not so well on the S&amp;P 500.</li>
+          </ul>
+          <p class="why">The 1.2R rule needs the POC as it stands when you enter. His example used the finished session profile; with the live one it would have been a skip (see the animation's last step).</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>Model 2: gold into a round-number zone</h3>
+          <ul>
+            <li>Only after a big directional day, and only on gold (&ldquo;especially for the gold guys&rdquo;). Map it on the 1-hour chart; don't chase a move that's already gone.</li>
+            <li>Find the &ldquo;business zone&rdquo; on the other side: a psychological level (the 800s, 850s, 900s), ideally with a heat-map level, an old profile or the previous day's liquidity there.</li>
+            <li>When price runs into it, drop to the 1 or 5-minute chart. CVD turns negative, aggression shows on the footprint: enter at the close of the second bearish 5-minute candle.</li>
+            <li>A tiny stop just past the zone, sized to the day's ATR. Target the nearest liquidity, the closest swing low. He expects a 35 to 40% win rate at 1:4 to 1:6, and three or four attempts before one works.</li>
+          </ul>
+          <p class="why">The stop is small because the zone is precise. Most attempts lose, and the ones that work pay for several.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Model 3: touch the 2nd VWAP band</h3>
+          <ul>
+            <li>Balance days only, a &ldquo;D-shaped&rdquo; profile. The 1-minute chart (beginners: 5-minute), session VWAP with its 1st and 2nd standard-deviation bands.</li>
+            <li>Price touches or closes beyond the 2nd band. Wait for the second candle and for sellers to take control (CVD, tape speed, delta, absorption). Then enter.</li>
+          </ul>
+          <p class="why">He says price comes back from the 2nd band to the 1st about 70% of the time, and that a session can give five to eight of these.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>Model 3: stop past the wick, target the 1st band</h3>
+          <ul>
+            <li>Stop just above the wick of the reversal candle, plus &ldquo;20, 30%&rdquo;. He doesn't say whether that's of the body or of the range. Our test uses 25% of the touch candle's range. <span class="ours">ours</span></li>
+            <li>The 1st band is the target, and most of the time the final one.</li>
+            <li>Not on trend days: his Nov 24-25 example shows price riding the band and stopping him out again and again.</li>
+          </ul>
+          <p class="why">The bands move with every candle, so the target does too. On a trend leg the 2nd band keeps climbing and a stop just past it gets taken.</p>
+        </div>
+      </section>
+      <div class="panel sbs">
+        <h4>Three models, side by side</h4>
+        <div class="timing">
+          <div><b>Model 1 &middot; balance</b><p>Tap of the value area high or low, second candle flips the delta. Target the POC, 1.2R minimum. Gold and Nasdaq, 5 or 15-minute.</p></div>
+          <div><b>Model 2 &middot; directional</b><p>Gold only. After a big move, sell the run into a round-number zone on the second bearish 5-minute candle. Tiny stop, 1:4 to 1:6.</p></div>
+          <div><b>Model 3 &middot; balance</b><p>Touch of the 2nd VWAP band, second candle shows sellers. Stop past the wick plus 20 to 30%, target the 1st band. 1-minute.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tsm-panels">
+      <div class="panel">
+        <h4>Model 2 on his gold chart: two attempts at the 3,700 zone</h4>
+        <p class="lead">Real spot gold 15-minute bars with the levels from his position tool. The first attempt is drawn on his chart as a loss (its entry time isn't shown, so its lines here only mark the levels). The second is the trade he walks through.</p>
+        <div class="svg-scroll">
+<svg viewBox="0 0 1180 560" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica Neue, Arial, sans-serif" role="img" aria-label="Spot gold on 15-minute bars from 6 AM Monday Nov 23 to 4 PM Tuesday Nov 24, 2026. A spike to 3,689.27 at 9:25 AM comes close to the 3,700 psychological level. The first attempt, a short at 3,617.70 with a stop at 3,644.85, is stopped out by the 8:45 spike. The second, a short at 3,672.23 around 10:00 with a stop at 3,705.05 above 3,700, reaches its 3,549.46 target on Tuesday afternoon, 3.74R.">
+<rect x="20" y="16" width="1140" height="528" rx="10" fill="#0c1626" stroke="#1b2a3e"/>
+<text x="36" y="40" fill="#7d93ad" font-size="14">Spot gold, 15-minute bars, New York time (real bars)</text>
+<line x1="72" x2="938" y1="470.1" y2="470.1" stroke="#1b2a3e"/>
+<text x="68" y="474.1" fill="#6d84a0" font-size="12" text-anchor="end">3,550</text>
+<line x1="72" x2="938" y1="407.7" y2="407.7" stroke="#1b2a3e"/>
+<text x="68" y="411.7" fill="#6d84a0" font-size="12" text-anchor="end">3,575</text>
+<line x1="72" x2="938" y1="345.3" y2="345.3" stroke="#1b2a3e"/>
+<text x="68" y="349.3" fill="#6d84a0" font-size="12" text-anchor="end">3,600</text>
+<line x1="72" x2="938" y1="283.0" y2="283.0" stroke="#1b2a3e"/>
+<text x="68" y="287.0" fill="#6d84a0" font-size="12" text-anchor="end">3,625</text>
+<line x1="72" x2="938" y1="220.6" y2="220.6" stroke="#1b2a3e"/>
+<text x="68" y="224.6" fill="#6d84a0" font-size="12" text-anchor="end">3,650</text>
+<line x1="72" x2="938" y1="158.3" y2="158.3" stroke="#1b2a3e"/>
+<text x="68" y="162.3" fill="#6d84a0" font-size="12" text-anchor="end">3,675</text>
+<line x1="72" x2="938" y1="95.9" y2="95.9" stroke="#1b2a3e"/>
+<text x="68" y="99.9" fill="#6d84a0" font-size="12" text-anchor="end">3,700</text>
+<line x1="362.3" x2="362.3" y1="50" y2="500" stroke="#2b4058" stroke-dasharray="3 4"/>
+<text x="80.0" y="522" fill="#6d84a0" font-size="12">Mon Nov 23</text>
+<text x="365.5" y="522" fill="#6d84a0" font-size="12">6 PM session</text>
+<text x="676.9" y="522" fill="#6d84a0" font-size="12">Tue Nov 24</text>
+<rect x="72" y="85.9" width="866" height="20.0" fill="#f4b942" opacity="0.10"/>
+<line x1="72" x2="938" y1="95.9" y2="95.9" stroke="#f4b942" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="80" y="87.9" fill="#f4b942" font-size="13" font-weight="700">3,700: the round number he sells under (his business zone)</text>
+<rect x="180.6" y="83.3" width="739.7" height="81.9" fill="#e0505a" opacity="0.13"/>
+<rect x="180.6" y="165.2" width="739.7" height="306.2" fill="#2ecf7a" opacity="0.08"/>
+<line x1="180.6" x2="920.3" y1="165.2" y2="165.2" stroke="#5aa9ff" stroke-width="1.6"/>
+<line x1="180.6" x2="920.3" y1="83.3" y2="83.3" stroke="#e0505a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="180.6" x2="920.3" y1="471.4" y2="471.4" stroke="#2ecf7a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="115.7" x2="154.6" y1="301.2" y2="301.2" stroke="#5aa9ff" stroke-width="1.6"/>
+<line x1="115.7" x2="154.6" y1="233.5" y2="233.5" stroke="#e0505a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="80.0" x2="80.0" y1="284.7" y2="295.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="77.7" y="284.9" width="4.6" height="8.6" fill="#e0505a"/>
+<line x1="86.5" x2="86.5" y1="288.1" y2="300.2" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="84.2" y="293.8" width="4.6" height="3.9" fill="#e0505a"/>
+<line x1="93.0" x2="93.0" y1="289.3" y2="298.5" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="90.7" y="290.2" width="4.6" height="5.9" fill="#2ecf7a"/>
+<line x1="99.5" x2="99.5" y1="289.2" y2="299.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="97.2" y="290.2" width="4.6" height="8.4" fill="#e0505a"/>
+<line x1="106.0" x2="106.0" y1="292.8" y2="309.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="103.7" y="298.4" width="4.6" height="9.9" fill="#e0505a"/>
+<line x1="112.4" x2="112.4" y1="306.9" y2="314.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="110.1" y="307.6" width="4.6" height="1.2" fill="#e0505a"/>
+<line x1="118.9" x2="118.9" y1="288.2" y2="313.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="116.6" y="300.6" width="4.6" height="8.2" fill="#2ecf7a"/>
+<line x1="125.4" x2="125.4" y1="297.6" y2="313.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="123.1" y="300.4" width="4.6" height="2.4" fill="#e0505a"/>
+<line x1="131.9" x2="131.9" y1="282.1" y2="310.2" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="129.6" y="292.9" width="4.6" height="9.1" fill="#2ecf7a"/>
+<line x1="138.4" x2="138.4" y1="266.5" y2="299.2" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="136.1" y="278.6" width="4.6" height="13.7" fill="#2ecf7a"/>
+<line x1="144.9" x2="144.9" y1="277.4" y2="309.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="142.6" y="278.5" width="4.6" height="19.9" fill="#e0505a"/>
+<line x1="151.4" x2="151.4" y1="196.5" y2="317.1" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="149.1" y="208.9" width="4.6" height="91.0" fill="#2ecf7a"/>
+<line x1="157.9" x2="157.9" y1="176.8" y2="230.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="155.6" y="178.6" width="4.6" height="30.9" fill="#2ecf7a"/>
+<line x1="164.4" x2="164.4" y1="122.7" y2="189.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="162.1" y="123.3" width="4.6" height="54.3" fill="#2ecf7a"/>
+<line x1="170.8" x2="170.8" y1="123.0" y2="190.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="168.5" y="123.6" width="4.6" height="59.2" fill="#e0505a"/>
+<line x1="177.3" x2="177.3" y1="153.0" y2="188.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="175.0" y="175.0" width="4.6" height="7.9" fill="#2ecf7a"/>
+<line x1="183.8" x2="183.8" y1="165.2" y2="202.1" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="181.5" y="176.4" width="4.6" height="21.7" fill="#e0505a"/>
+<line x1="190.3" x2="190.3" y1="143.3" y2="198.2" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="188.0" y="150.2" width="4.6" height="46.7" fill="#2ecf7a"/>
+<line x1="196.8" x2="196.8" y1="145.7" y2="173.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="194.5" y="152.5" width="4.6" height="16.4" fill="#e0505a"/>
+<line x1="203.3" x2="203.3" y1="164.5" y2="179.1" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="201.0" y="169.4" width="4.6" height="3.8" fill="#e0505a"/>
+<line x1="209.8" x2="209.8" y1="157.3" y2="182.2" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="207.5" y="170.8" width="4.6" height="3.5" fill="#2ecf7a"/>
+<line x1="216.3" x2="216.3" y1="156.0" y2="176.9" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="214.0" y="159.1" width="4.6" height="11.4" fill="#2ecf7a"/>
+<line x1="222.7" x2="222.7" y1="156.9" y2="199.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="220.4" y="159.2" width="4.6" height="30.9" fill="#e0505a"/>
+<line x1="229.2" x2="229.2" y1="164.6" y2="202.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="226.9" y="165.5" width="4.6" height="25.5" fill="#2ecf7a"/>
+<line x1="235.7" x2="235.7" y1="157.7" y2="193.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="233.4" y="165.3" width="4.6" height="16.1" fill="#e0505a"/>
+<line x1="242.2" x2="242.2" y1="175.7" y2="195.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="239.9" y="180.1" width="4.6" height="12.8" fill="#e0505a"/>
+<line x1="248.7" x2="248.7" y1="186.2" y2="215.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="246.4" y="191.8" width="4.6" height="22.3" fill="#e0505a"/>
+<line x1="255.2" x2="255.2" y1="210.3" y2="226.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="252.9" y="212.6" width="4.6" height="1.5" fill="#2ecf7a"/>
+<line x1="261.7" x2="261.7" y1="199.8" y2="214.6" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="259.4" y="202.7" width="4.6" height="10.8" fill="#2ecf7a"/>
+<line x1="268.2" x2="268.2" y1="202.7" y2="219.1" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="265.9" y="203.2" width="4.6" height="14.6" fill="#e0505a"/>
+<line x1="274.7" x2="274.7" y1="215.3" y2="229.4" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="272.4" y="217.5" width="4.6" height="6.8" fill="#e0505a"/>
+<line x1="281.1" x2="281.1" y1="209.2" y2="225.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="278.8" y="222.7" width="4.6" height="1.7" fill="#2ecf7a"/>
+<line x1="287.6" x2="287.6" y1="197.7" y2="229.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="285.3" y="208.6" width="4.6" height="14.6" fill="#2ecf7a"/>
+<line x1="294.1" x2="294.1" y1="202.1" y2="221.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="291.8" y="207.5" width="4.6" height="11.0" fill="#e0505a"/>
+<line x1="300.6" x2="300.6" y1="218.1" y2="249.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="298.3" y="218.1" width="4.6" height="26.2" fill="#e0505a"/>
+<line x1="307.1" x2="307.1" y1="235.8" y2="249.9" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="304.8" y="238.6" width="4.6" height="4.6" fill="#2ecf7a"/>
+<line x1="313.6" x2="313.6" y1="228.8" y2="250.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="311.3" y="239.9" width="4.6" height="4.5" fill="#e0505a"/>
+<line x1="320.1" x2="320.1" y1="233.3" y2="252.4" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="317.8" y="233.4" width="4.6" height="8.9" fill="#2ecf7a"/>
+<line x1="326.6" x2="326.6" y1="229.3" y2="249.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="324.3" y="234.3" width="4.6" height="12.3" fill="#e0505a"/>
+<line x1="333.1" x2="333.1" y1="246.7" y2="271.1" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="330.8" y="246.7" width="4.6" height="11.4" fill="#e0505a"/>
+<line x1="339.5" x2="339.5" y1="250.8" y2="260.3" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="337.2" y="254.1" width="4.6" height="3.4" fill="#2ecf7a"/>
+<line x1="346.0" x2="346.0" y1="252.4" y2="260.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="343.7" y="254.4" width="4.6" height="1.2" fill="#e0505a"/>
+<line x1="352.5" x2="352.5" y1="252.9" y2="265.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="350.2" y="255.4" width="4.6" height="7.0" fill="#e0505a"/>
+<line x1="359.0" x2="359.0" y1="254.9" y2="269.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="356.7" y="257.5" width="4.6" height="4.9" fill="#2ecf7a"/>
+<line x1="365.5" x2="365.5" y1="240.1" y2="272.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="363.2" y="244.3" width="4.6" height="26.3" fill="#e0505a"/>
+<line x1="372.0" x2="372.0" y1="259.1" y2="273.3" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="369.7" y="261.0" width="4.6" height="9.2" fill="#2ecf7a"/>
+<line x1="378.5" x2="378.5" y1="253.6" y2="278.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="376.2" y="260.3" width="4.6" height="16.3" fill="#e0505a"/>
+<line x1="385.0" x2="385.0" y1="266.9" y2="296.9" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="382.7" y="267.0" width="4.6" height="9.9" fill="#2ecf7a"/>
+<line x1="391.5" x2="391.5" y1="248.2" y2="282.4" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="389.2" y="256.5" width="4.6" height="10.9" fill="#2ecf7a"/>
+<line x1="397.9" x2="397.9" y1="226.4" y2="264.2" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="395.6" y="232.6" width="4.6" height="25.3" fill="#2ecf7a"/>
+<line x1="404.4" x2="404.4" y1="195.7" y2="237.8" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="402.1" y="202.8" width="4.6" height="29.8" fill="#2ecf7a"/>
+<line x1="410.9" x2="410.9" y1="171.5" y2="206.1" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="408.6" y="173.0" width="4.6" height="29.8" fill="#2ecf7a"/>
+<line x1="417.4" x2="417.4" y1="171.6" y2="213.5" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="415.1" y="171.6" width="4.6" height="22.5" fill="#e0505a"/>
+<line x1="423.9" x2="423.9" y1="166.7" y2="201.5" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="421.6" y="179.6" width="4.6" height="12.2" fill="#2ecf7a"/>
+<line x1="430.4" x2="430.4" y1="152.1" y2="189.6" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="428.1" y="154.6" width="4.6" height="22.2" fill="#2ecf7a"/>
+<line x1="436.9" x2="436.9" y1="150.8" y2="209.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="434.6" y="154.4" width="4.6" height="51.2" fill="#e0505a"/>
+<line x1="443.4" x2="443.4" y1="196.5" y2="233.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="441.1" y="196.6" width="4.6" height="9.2" fill="#2ecf7a"/>
+<line x1="449.8" x2="449.8" y1="194.5" y2="219.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="447.5" y="194.8" width="4.6" height="24.1" fill="#e0505a"/>
+<line x1="456.3" x2="456.3" y1="207.5" y2="229.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="454.0" y="221.6" width="4.6" height="7.1" fill="#e0505a"/>
+<line x1="462.8" x2="462.8" y1="227.4" y2="254.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="460.5" y="229.1" width="4.6" height="15.0" fill="#e0505a"/>
+<line x1="469.3" x2="469.3" y1="238.5" y2="269.6" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="467.0" y="245.1" width="4.6" height="18.5" fill="#e0505a"/>
+<line x1="475.8" x2="475.8" y1="253.1" y2="272.4" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="473.5" y="260.6" width="4.6" height="3.3" fill="#2ecf7a"/>
+<line x1="482.3" x2="482.3" y1="255.6" y2="273.2" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="480.0" y="261.8" width="4.6" height="5.8" fill="#e0505a"/>
+<line x1="488.8" x2="488.8" y1="257.7" y2="272.3" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="486.5" y="262.9" width="4.6" height="4.2" fill="#2ecf7a"/>
+<line x1="495.3" x2="495.3" y1="261.5" y2="272.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="493.0" y="264.1" width="4.6" height="2.9" fill="#e0505a"/>
+<line x1="501.8" x2="501.8" y1="261.1" y2="280.5" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="499.5" y="267.3" width="4.6" height="11.7" fill="#e0505a"/>
+<line x1="508.2" x2="508.2" y1="265.9" y2="285.2" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="505.9" y="266.5" width="4.6" height="12.5" fill="#2ecf7a"/>
+<line x1="514.7" x2="514.7" y1="252.3" y2="267.4" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="512.4" y="264.1" width="4.6" height="2.4" fill="#2ecf7a"/>
+<line x1="521.2" x2="521.2" y1="244.4" y2="270.4" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="518.9" y="253.0" width="4.6" height="10.9" fill="#2ecf7a"/>
+<line x1="527.7" x2="527.7" y1="246.9" y2="270.6" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="525.4" y="252.8" width="4.6" height="16.9" fill="#e0505a"/>
+<line x1="534.2" x2="534.2" y1="245.4" y2="273.8" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="531.9" y="257.1" width="4.6" height="13.8" fill="#2ecf7a"/>
+<line x1="540.7" x2="540.7" y1="256.3" y2="273.6" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="538.4" y="258.0" width="4.6" height="4.2" fill="#e0505a"/>
+<line x1="547.2" x2="547.2" y1="261.2" y2="299.4" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="544.9" y="262.8" width="4.6" height="10.6" fill="#e0505a"/>
+<line x1="553.7" x2="553.7" y1="271.1" y2="303.4" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="551.4" y="273.3" width="4.6" height="26.3" fill="#e0505a"/>
+<line x1="560.2" x2="560.2" y1="283.6" y2="311.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="557.9" y="285.4" width="4.6" height="14.6" fill="#2ecf7a"/>
+<line x1="566.6" x2="566.6" y1="265.9" y2="294.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="564.3" y="285.6" width="4.6" height="2.7" fill="#e0505a"/>
+<line x1="573.1" x2="573.1" y1="283.8" y2="298.6" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="570.8" y="288.3" width="4.6" height="3.0" fill="#e0505a"/>
+<line x1="579.6" x2="579.6" y1="287.5" y2="306.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="577.3" y="291.3" width="4.6" height="13.4" fill="#e0505a"/>
+<line x1="586.1" x2="586.1" y1="282.2" y2="308.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="583.8" y="285.3" width="4.6" height="18.3" fill="#2ecf7a"/>
+<line x1="592.6" x2="592.6" y1="282.2" y2="295.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="590.3" y="287.0" width="4.6" height="6.3" fill="#e0505a"/>
+<line x1="599.1" x2="599.1" y1="274.1" y2="300.1" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="596.8" y="294.9" width="4.6" height="1.2" fill="#2ecf7a"/>
+<line x1="605.6" x2="605.6" y1="282.8" y2="327.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="603.3" y="294.7" width="4.6" height="26.5" fill="#e0505a"/>
+<line x1="612.1" x2="612.1" y1="279.7" y2="322.5" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="609.8" y="282.1" width="4.6" height="39.2" fill="#2ecf7a"/>
+<line x1="618.5" x2="618.5" y1="273.1" y2="298.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="616.2" y="282.4" width="4.6" height="16.3" fill="#e0505a"/>
+<line x1="625.0" x2="625.0" y1="289.8" y2="307.8" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="622.7" y="291.8" width="4.6" height="6.2" fill="#2ecf7a"/>
+<line x1="631.5" x2="631.5" y1="288.3" y2="306.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="629.2" y="292.9" width="4.6" height="9.4" fill="#e0505a"/>
+<line x1="638.0" x2="638.0" y1="282.6" y2="302.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="635.7" y="286.2" width="4.6" height="16.2" fill="#2ecf7a"/>
+<line x1="644.5" x2="644.5" y1="284.4" y2="298.2" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="642.2" y="286.1" width="4.6" height="3.7" fill="#e0505a"/>
+<line x1="651.0" x2="651.0" y1="282.9" y2="298.1" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="648.7" y="288.1" width="4.6" height="1.9" fill="#2ecf7a"/>
+<line x1="657.5" x2="657.5" y1="283.7" y2="302.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="655.2" y="287.7" width="4.6" height="1.3" fill="#e0505a"/>
+<line x1="664.0" x2="664.0" y1="278.9" y2="294.9" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="661.7" y="287.9" width="4.6" height="1.2" fill="#2ecf7a"/>
+<line x1="670.5" x2="670.5" y1="271.9" y2="290.8" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="668.2" y="272.3" width="4.6" height="15.1" fill="#2ecf7a"/>
+<line x1="676.9" x2="676.9" y1="270.8" y2="288.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="674.6" y="273.3" width="4.6" height="10.8" fill="#e0505a"/>
+<line x1="683.4" x2="683.4" y1="269.7" y2="287.8" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="681.1" y="273.1" width="4.6" height="11.3" fill="#2ecf7a"/>
+<line x1="689.9" x2="689.9" y1="257.9" y2="279.8" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="687.6" y="260.1" width="4.6" height="14.7" fill="#2ecf7a"/>
+<line x1="696.4" x2="696.4" y1="252.7" y2="266.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="694.1" y="257.7" width="4.6" height="3.2" fill="#2ecf7a"/>
+<line x1="702.9" x2="702.9" y1="257.2" y2="291.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="700.6" y="257.2" width="4.6" height="32.1" fill="#e0505a"/>
+<line x1="709.4" x2="709.4" y1="276.4" y2="291.3" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="707.1" y="280.0" width="4.6" height="10.5" fill="#2ecf7a"/>
+<line x1="715.9" x2="715.9" y1="236.6" y2="281.4" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="713.6" y="237.4" width="4.6" height="43.3" fill="#2ecf7a"/>
+<line x1="722.4" x2="722.4" y1="229.6" y2="245.5" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="720.1" y="236.3" width="4.6" height="4.5" fill="#e0505a"/>
+<line x1="728.9" x2="728.9" y1="241.0" y2="282.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="726.6" y="241.5" width="4.6" height="25.3" fill="#e0505a"/>
+<line x1="735.3" x2="735.3" y1="264.5" y2="284.4" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="733.0" y="266.8" width="4.6" height="12.3" fill="#e0505a"/>
+<line x1="741.8" x2="741.8" y1="268.3" y2="304.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="739.5" y="278.2" width="4.6" height="25.2" fill="#e0505a"/>
+<line x1="748.3" x2="748.3" y1="287.9" y2="308.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="746.0" y="304.5" width="4.6" height="3.4" fill="#e0505a"/>
+<line x1="754.8" x2="754.8" y1="288.8" y2="312.1" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="752.5" y="303.7" width="4.6" height="4.7" fill="#2ecf7a"/>
+<line x1="761.3" x2="761.3" y1="293.7" y2="311.4" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="759.0" y="298.4" width="4.6" height="6.6" fill="#2ecf7a"/>
+<line x1="767.8" x2="767.8" y1="265.9" y2="308.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="765.5" y="275.4" width="4.6" height="23.1" fill="#2ecf7a"/>
+<line x1="774.3" x2="774.3" y1="267.0" y2="297.4" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="772.0" y="275.7" width="4.6" height="15.0" fill="#e0505a"/>
+<line x1="780.8" x2="780.8" y1="288.5" y2="341.2" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="778.5" y="290.8" width="4.6" height="47.7" fill="#e0505a"/>
+<line x1="787.3" x2="787.3" y1="337.5" y2="389.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="785.0" y="338.6" width="4.6" height="28.3" fill="#e0505a"/>
+<line x1="793.7" x2="793.7" y1="358.0" y2="396.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="791.4" y="365.9" width="4.6" height="23.8" fill="#e0505a"/>
+<line x1="800.2" x2="800.2" y1="373.9" y2="428.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="797.9" y="390.0" width="4.6" height="33.3" fill="#e0505a"/>
+<line x1="806.7" x2="806.7" y1="414.9" y2="436.3" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="804.4" y="421.3" width="4.6" height="5.1" fill="#e0505a"/>
+<line x1="813.2" x2="813.2" y1="415.5" y2="447.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="810.9" y="427.9" width="4.6" height="1.2" fill="#e0505a"/>
+<line x1="819.7" x2="819.7" y1="407.1" y2="434.5" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="817.4" y="408.4" width="4.6" height="20.7" fill="#2ecf7a"/>
+<line x1="826.2" x2="826.2" y1="408.3" y2="435.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="823.9" y="408.3" width="4.6" height="25.7" fill="#e0505a"/>
+<line x1="832.7" x2="832.7" y1="410.6" y2="439.8" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="830.4" y="419.1" width="4.6" height="15.5" fill="#2ecf7a"/>
+<line x1="839.2" x2="839.2" y1="418.3" y2="442.9" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="836.9" y="419.2" width="4.6" height="15.4" fill="#e0505a"/>
+<line x1="845.6" x2="845.6" y1="423.6" y2="440.7" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="843.3" y="425.9" width="4.6" height="8.4" fill="#2ecf7a"/>
+<line x1="852.1" x2="852.1" y1="423.4" y2="441.1" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="849.8" y="427.3" width="4.6" height="1.2" fill="#e0505a"/>
+<line x1="858.6" x2="858.6" y1="423.7" y2="441.4" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="856.3" y="429.3" width="4.6" height="9.3" fill="#e0505a"/>
+<line x1="865.1" x2="865.1" y1="436.7" y2="443.9" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="862.8" y="438.5" width="4.6" height="1.2" fill="#2ecf7a"/>
+<line x1="871.6" x2="871.6" y1="432.5" y2="459.0" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="869.3" y="439.2" width="4.6" height="15.0" fill="#e0505a"/>
+<line x1="878.1" x2="878.1" y1="449.9" y2="463.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="875.8" y="453.4" width="4.6" height="4.6" fill="#e0505a"/>
+<line x1="884.6" x2="884.6" y1="440.3" y2="460.6" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="882.3" y="445.0" width="4.6" height="14.4" fill="#2ecf7a"/>
+<line x1="891.1" x2="891.1" y1="435.3" y2="455.7" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="888.8" y="446.0" width="4.6" height="8.3" fill="#e0505a"/>
+<line x1="897.6" x2="897.6" y1="443.3" y2="458.2" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="895.3" y="447.9" width="4.6" height="6.0" fill="#2ecf7a"/>
+<line x1="904.0" x2="904.0" y1="446.9" y2="457.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="901.7" y="447.7" width="4.6" height="7.3" fill="#e0505a"/>
+<line x1="910.5" x2="910.5" y1="450.1" y2="466.0" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="908.2" y="451.4" width="4.6" height="3.3" fill="#2ecf7a"/>
+<line x1="917.0" x2="917.0" y1="450.6" y2="471.4" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="914.7" y="451.5" width="4.6" height="14.9" fill="#e0505a"/>
+<line x1="923.5" x2="923.5" y1="459.7" y2="478.8" stroke="#e0505a" stroke-width="1.1"/>
+<rect x="921.2" y="466.4" width="4.6" height="7.3" fill="#e0505a"/>
+<line x1="930.0" x2="930.0" y1="452.1" y2="478.9" stroke="#2ecf7a" stroke-width="1.1"/>
+<rect x="927.7" y="463.6" width="4.6" height="10.2" fill="#2ecf7a"/>
+<circle cx="151.4" cy="233.5" r="7" fill="none" stroke="#e0505a" stroke-width="2"/>
+<circle cx="164.4" cy="122.7" r="7" fill="none" stroke="#f4b942" stroke-width="2"/>
+<circle cx="183.8" cy="165.2" r="6" fill="#5aa9ff"/>
+<circle cx="917.0" cy="471.4" r="7" fill="none" stroke="#2ecf7a" stroke-width="2"/>
+<rect x="96" y="350.3370786516854" width="262" height="66" rx="7" fill="#0d1a2b" stroke="#e0505a" stroke-width="1.4"/>
+<text x="108" y="372.3370786516854" fill="#e0505a" font-size="13" font-weight="700">Attempt 1: stopped out</text>
+<text x="108" y="390.3370786516854" fill="#c8d8e8" font-size="13">Short 3,617.70, stop 3,644.85</text>
+<text x="108" y="408.3370786516854" fill="#c8d8e8" font-size="13">The 8:45 spike to 3,659.67 runs it</text>
+<line x1="300" y1="350.3" x2="147.4" y2="241.5" stroke="#e0505a" stroke-width="1.3"/>
+<line x1="171.4" y1="120.7" x2="520" y2="135.8" stroke="#f4b942" stroke-width="1.3"/>
+<rect x="520" y="113" width="250" height="66" rx="7" fill="#0d1a2b" stroke="#f4b942" stroke-width="1.4"/>
+<text x="532" y="135" fill="#f4b942" font-size="13" font-weight="700">Spike high 3,689.27 (9:25 AM)</text>
+<text x="532" y="153" fill="#c8d8e8" font-size="13">The rally runs into the zone,</text>
+<text x="532" y="171" fill="#c8d8e8" font-size="13">11 points short of 3,700</text>
+<rect x="950" y="135" width="200" height="66" rx="7" fill="#0d1a2b" stroke="#5aa9ff" stroke-width="1.4"/>
+<text x="962" y="157" fill="#5aa9ff" font-size="13" font-weight="700">Attempt 2: short 3,672.23</text>
+<text x="962" y="175" fill="#c8d8e8" font-size="13">about 10:00 AM, after the</text>
+<text x="962" y="193" fill="#c8d8e8" font-size="13">push into the zone fails</text>
+<rect x="950" y="21" width="200" height="48" rx="7" fill="#0d1a2b" stroke="#e0505a" stroke-width="1.4"/>
+<text x="962" y="43" fill="#e0505a" font-size="13" font-weight="700">Stop 3,705.05</text>
+<text x="962" y="61" fill="#c8d8e8" font-size="13">just above 3,700</text>
+<rect x="950" y="411" width="200" height="66" rx="7" fill="#0d1a2b" stroke="#2ecf7a" stroke-width="1.4"/>
+<text x="962" y="433" fill="#2ecf7a" font-size="13" font-weight="700">Target 3,549.46</text>
+<text x="962" y="451" fill="#c8d8e8" font-size="13">hit Tue 3:25 PM: 3.74R</text>
+<text x="962" y="469" fill="#c8d8e8" font-size="13">(highest after entry 3,681.02)</text>
+</svg>
+        </div>
+      </div>
+
+      <div class="panelrow">
+      <div class="panel">
+        <h4>The 1.2R check on his Model 1 trade</h4>
+        <p class="lead">Same entry and stop, two different POCs: the end-of-session one on his chart and the developing one at 8:50 PM.</p>
+        <div class="calc">
+          <div class="row"><span>Short (his position tool)</span><b>3,661.63</b></div>
+          <div class="row"><span>Stop, above the tap high</span><b>3,679.96 &middot; 18.33</b></div>
+          <div class="row"><span>Target: end-of-session POC 3,620.96</span><b>40.67 &middot; 2.22R</b></div>
+          <div class="row tot"><span>Target: live POC at 8:50 PM, 3,658.00</span><b>3.63 &middot; 0.20R</b></div>
+        </div>
+        <p class="lead" style="margin:12px 0 0">The host points out on the video that the value area in real time may have been lower. We checked it on TradingView's OANDA chart: the developing POC was 3,658.00 and the developing value area high 3,678.05.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="anim" data-tm-anim="tsm3" aria-label="Animated walkthrough of Model 3 on real NQ futures 1-minute bars, September 30, 2026, a balance day: VWAP with its 1st and 2nd standard deviation bands; price walks up the 2nd band from 9:55; a short at 30,863.25 at 10:02 with a stop at 30,880.75 is stopped at 10:06 for minus 1.03R; a second short at 30,864.25 at 10:08 with a stop at 30,886.25 reaches the 1st band at 30,827.72 at 10:11 for plus 1.64R.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Model 3: the 2nd-band fade, on real NQ bars</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="Model 3 on real NQ 1-minute bars, Sep 30, 2026: two 2nd-band shorts, one stopped, one back to the 1st band."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head">
+    <h2>The four filters</h2>
+    <p>The reasons not to take a trade, from the video and from what the charts showed.</p>
+  </div>
+  <div class="filters">
+    <div class="filter">
+      <h3>1 &nbsp;Models 1 and 3 on a trend day</h3>
+      <p>Both fade the edges of value. On a directional day the edges keep moving and price rides the bands. His own counterexample, the session into Nov 25, is a string of stop-outs.</p>
+      <p class="kill">Kills: fading a market that is going somewhere.</p>
+    </div>
+    <div class="filter">
+      <h3>2 &nbsp;Under 1.2R to the POC</h3>
+      <p>If the point of control is too close to the entry, there's no trade. Check it against the profile as it stands now, not the one the session will finish with.</p>
+      <p class="kill">Kills: a good-looking tap with nowhere to go.</p>
+    </div>
+    <div class="filter">
+      <h3>3 &nbsp;Entering on the touch</h3>
+      <p>Every model waits for the second candle to show the other side taking over. The tap or the band touch only tells you where to look.</p>
+      <p class="kill">Kills: shorting into buyers who are still winning.</p>
+    </div>
+    <div class="filter">
+      <h3>4 &nbsp;Model 2 off gold, or before a real move</h3>
+      <p>He built it for gold and says it isn't as good elsewhere. It also needs the big directional day first, and a zone on the other side, not a chase.</p>
+      <p class="kill">Kills: a sweep trade with no sweep behind it.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>His four example trades, checked on real bars</h2>
+    <p>The prices are from the position tool on his TradingView charts (OANDA). We checked each one against real bars: Massive spot gold for the gold trades, TradingView's own OANDA chart for the NAS100 session.</p>
+  </div>
+  <table>
+    <thead><tr><th>Trade</th><th>From the video</th><th>What the real bars show</th></tr></thead>
+    <tbody>
+      <tr><th>Model 1 &middot; gold 5-min, Mon Nov 23 evening</th>
+        <td class="txt">Short 3,661.63 after the 8:45 tap (+1.72K delta) and the red 8:50 candle (&minus;2.41K). Stop 3,679.96, target POC 3,620.96, 2.22R.</td>
+        <td class="txt">Target reached 1:05 AM; the highest price after the entry was 3,664.87. TradingView's lower-timeframe delta matches his footprint: +1,720 and &minus;2,415. The POC he used is the end-of-session one; live it was 3,658.00, about 0.2R.</td></tr>
+      <tr><th>Model 2 &middot; gold 15-min, attempt 1</th>
+        <td class="txt">Short 3,617.70, stop 3,644.85, target 3,530.16 (3.22R). Drawn as a loss.</td>
+        <td class="txt">The 8:45 AM spike to 3,659.67 on Nov 23 runs the stop.</td></tr>
+      <tr><th>Model 2 &middot; gold 15-min, attempt 2</th>
+        <td class="txt">Short 3,672.23 about 10:00 AM Nov 23, stop 3,705.05 just above 3,700, target 3,549.46 (3.74R).</td>
+        <td class="txt">The 10:00 candle's high was 3,672.24. Price got as high as 3,681.02, never near the stop, and reached the target Tue Nov 24 at 3:25 PM.</td></tr>
+      <tr><th>Model 3 &middot; NAS100 1-min, Nov 25 evening</th>
+        <td class="txt">Bands at 6:07 PM: VWAP 25,977.8, +1 25,989.4, +2 26,001.0. A push over the 2nd band at 6:42-6:44 PM, then a big red candle back to the 1st. No entry or stop prices given.</td>
+        <td class="txt">The bands match his to 0.1 point. Our indicator, with the balance filter off, shorts the 6:43 PM candle at 26,104 with a stop at 26,122.40 and reaches the 1st band at 6:46 PM: +2.25R. It also takes two losers in the 7:14-7:24 PM stretch where he says he lost.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-head">
+    <h2>What the video doesn't say</h2>
+    <p>These are left open in the video. Where our test or indicator needed an answer, it's marked <span class="ours">ours</span> on this page.</p>
+  </div>
+  <div class="panel">
+    <ul class="notstated">
+      <li>An exact rule for a balance day: how close the profiles must be, and over one, two or three days.</li>
+      <li>Whether Model 1 uses the developing profile, the prior day's, or a multi-day balance. His example uses the finished session profile.</li>
+      <li>How big a CVD divergence must be, and what counts as &ldquo;aggression&rdquo; on the footprint in numbers.</li>
+      <li>The time of day for Model 1 and how many trades a day.</li>
+      <li>For Model 2: how big a &ldquo;directional day&rdquo; is, how far a zone must be from the move, and the stop distance per ATR.</li>
+      <li>For Model 3: whether the extra 20 to 30% on the stop is of the body or the range, any minimum reward-to-risk, and the time of day.</li>
+      <li>Position size per trade. He only says to keep the same risk for the whole month and change it the next month.</li>
+    </ul>
+  </div>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/UTd7PiaOaGc" title="Simeon's three statistical models (IQ Capital video)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Simeon walks through all three models on gold and NAS100 charts with IQ Capital (49 minutes).</p>
+      <a class="more" href="https://www.youtube.com/watch?v=UTd7PiaOaGc" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Loses</span></div>
+    <h2 id="tested-h">Model 3 lost on balance days; Model 1 barely traded</h2>
+    <p class="tested-lead">Run with the video's rules on 279 days of NQ futures with real order flow, the VWAP band fade (Model 3) lost 0.13R a trade on balance days. That's less than random entries lost (0.24R), but still a loss. The failed auction (Model 1) found only 3 trades on balance days, too few to judge. Model 2 needs a heat map, so it wasn't tested.</p>
+    <ul class="tested-stats">
+      <li><b>199</b><span>Model 3 trades, NQ balance days, 1-minute</span></li>
+      <li><b>47%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.13R</b><span>average per trade, after costs</span></li>
+      <li><b class="neg">&minus;0.24R</b><span>random entries, same days, same stop size</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R</th></tr></thead>
+      <tbody>
+        <tr><td>Model 3, balance days (the video's rules)</td><td>199</td><td>&minus;0.13R</td></tr>
+        <tr><td>Model 3, first half / second half</td><td>&ndash;</td><td>&minus;0.31R / +0.13R</td></tr>
+        <tr><td>Model 3, every day</td><td>1,336</td><td>&minus;0.06R, random &minus;0.20R</td></tr>
+        <tr><td>Model 3, stop padding from the body, not the range</td><td>209</td><td>&minus;0.15R</td></tr>
+        <tr><td>Model 1, balance days, with the CVD divergence</td><td>3</td><td>&minus;1.05R</td></tr>
+        <tr><td>Model 1, every day, with the divergence</td><td>11</td><td>&minus;0.54R, random &minus;0.69R</td></tr>
+        <tr><td>Model 1, every day, tap candle with positive delta instead</td><td>27</td><td>+0.06R, random &minus;0.32R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>His 70% claim holds in a way: almost every 2nd-band touch (99%) got back to the 1st band by the close. But only about 47% got there before the stop, so the fade loses.</li>
+      <li>His 60 to 65% POC claim: after a tap and a second candle that flips the delta, price reached the POC before the stop 62% of the time on all days (224 cases), but only 49% on balance days. The 1.2R rule then removes most of them.</li>
+      <li>The NQ test is 9:30 to noon New York time with the developing profile. His examples are gold and NAS100 CFDs on the 6 PM session, and his gold trade used the finished session profile, which you can't know at the time.</li>
+      <li>With the balance filter off, our indicator takes his NAS100 2nd-band short on Nov 25 (+2.25R). His gold Model 1 trade passes every check except the CVD divergence and the 1.2R rule with the live POC.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 279 days of NQ futures, Oct 2025 to Nov 2026, with Databento trades for the footprint delta (38 balance days: each of the last two sessions' POCs inside the other's value area, our rule). Developing session profile from 9:30, 70% value area. Model 1 on 5-minute bars from 10:00, Model 3 on 1-minute bars from 9:35; second candle by noon, exits on 1-minute bars to 16:00, one trade at a time. 1 tick a side for costs. Random entries: 10 per trade, same day, same side, same stop and target distance. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">One TradingView script (Pine Script v6) for Models 1 and 3, built on the same rules as our test. It draws the developing value area and the VWAP bands, shades days that aren't in balance, marks each trade with its stop and target, and keeps a running tally. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Balance Day Models</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Model 1: after the profile has had 30 minutes, a candle that taps the value area high and closes back inside, with a CVD divergence, then a red candle with negative delta and selling in its lowest quarter: short at its close, stop above the two candles, target the POC, skipped under 1.2R. Model 3: a touch of the 2nd VWAP band, then a red candle with negative delta: short at its close, stop above the two candles plus 25% of the touch candle's range, target the 1st band. Longs are the mirror image.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The balance check (the last two POCs inside each other's value area), the divergence look-back of 6 candles, the &ldquo;lowest quarter&rdquo; and the 25% are ours. Delta comes from lower-timeframe volume signed by each bar's direction, a stand-in for his footprint; on his gold trade it matched his numbers. Model 2 needs a heat map and his read of the zone, so it isn't coded. Use the 1800-1700 session for gold and index CFDs, 0930-1600 for NQ cash hours.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/balance-day-models.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>How do you know it's a balance day?</h3><p>He reads it from session volume profiles on a bigger time frame: profiles sitting in the same area day after day mean balance, value moving day after day means a directional day. He doesn't give a mechanical rule. Our test calls it a balance day when each of the last two sessions' points of control sits inside the other's value area.</p></div>
+    <div class="qa"><h3>Where is the stop and target on the failed auction?</h3><p>The stop goes above the nearest liquidity, on his chart just above the tap high. The first target is always the point of control, and he needs at least 1.2R to it. In his gold example: short 3,661.63, stop 3,679.96, target 3,620.96, 2.22R.</p></div>
+    <div class="qa"><h3>Where is the stop on the VWAP band fade?</h3><p>Just past the wick of the reversal candle plus 20 to 30%. He doesn't say whether that's of the body or the range; our test uses 25% of the touch candle's range. The target is the 1st standard-deviation band.</p></div>
+    <div class="qa"><h3>Do the three models work?</h3><p>Not in our test on 279 days of NQ futures with real order flow. The VWAP band fade lost 0.13R a trade on balance days (199 trades), less than random entries lost (0.24R) but still a loss. The failed auction found only 3 trades on balance days, too few to judge, and the gold sweep needs a heat map, so it wasn't tested.</p></div>
+  </div><!-- /faq -->
+  <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
+  <div class="relgrid">
+    <a href="/setups/technical-catalyst-breakout.html"><span class="k">All session</span><h3>Technical Catalyst Breakout</h3><p>No headline needed.</p></a>
+    <a href="/setups/qqe-mod.html"><span class="k">All session</span><h3>QQE Mod + EMA 50</h3><p>Let the EMA 50 pick the side.</p></a>
+    <a href="/setups/hitchhiker-scalp.html"><span class="k">All session</span><h3>Hitchhiker Scalp</h3><p>Right direction, wrong entry is still a loss.</p></a>
+    <a href="/setups/liquidity-refill.html"><span class="k">All session</span><h3>Liquidity Refill</h3><p>When buyers take liquidity faster than sellers can refill it, price has one way to go.</p></a>
+  </div><!-- /related -->
+  <div class="rule">
+    <div>
+      <h2>Condition first. Then the edge. Then the second candle.</h2>
+      <p>All three models fade a move back toward where the market agreed on price. The work is knowing when the market is agreeing, and waiting for proof that the push has failed.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Read balance or directional before you look for a model.</li>
+        <li>Never enter on the touch. Wait for the second candle.</li>
+        <li>Check reward-to-risk against the profile as it stands now, and skip anything under 1.2R.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">From an IQ Capital interview with a trader introduced as Simeon (first name only), published Dec 1, 2026. The host says his fund reported 360% last year and 96% this year; we haven't checked those numbers. His win rates (60 to 65% to the POC, 35 to 40% on Model 2, 70% back to the 1st band) are from his own MultiCharts testing and aren't shown in the video. The balance-day rule, the divergence look-back, the 25% stop padding and the test are ours. Chart prices are from the video's OANDA charts; the bars in the animations and the Model 2 chart are real (Massive spot gold, Databento NQ futures). <a href="https://www.youtube.com/watch?v=UTd7PiaOaGc" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
+</div>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>

@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/three-statistical-models.html": {
+ "q": "What are Simeon's three statistical models?",
+ "a": "Three trades a trader called Simeon showed on IQ Capital. Model 1 fades a tap of the value area high or low back to the point of control on a balance day. Model 2 sells gold's run into a round-number zone after a big directional day. Model 3 fades a touch of the 2nd VWAP band back to the 1st band. Each waits for a second candle that shows the other side in control.",
+ "faq": [
+  ("How do you know it's a balance day?", "He reads it from session volume profiles on a bigger time frame: profiles sitting in the same area day after day mean balance, value moving day after day means a directional day. He doesn't give a mechanical rule. Our test calls it a balance day when each of the last two sessions' points of control sits inside the other's value area."),
+  ("Where is the stop and target on the failed auction?", "The stop goes above the nearest liquidity, on his chart just above the tap high. The first target is always the point of control, and he needs at least 1.2R to it. In his gold example: short 3,661.63, stop 3,679.96, target 3,620.96, 2.22R."),
+  ("Where is the stop on the VWAP band fade?", "Just past the wick of the reversal candle plus 20 to 30%. He doesn't say whether that's of the body or the range; our test uses 25% of the touch candle's range. The target is the 1st standard-deviation band."),
+  ("Do the three models work?", "Not in our test on 279 days of NQ futures with real order flow. The VWAP band fade lost 0.13R a trade on balance days (199 trades), less than random entries lost (0.24R) but still a loss. The failed auction found only 3 trades on balance days, too few to judge, and the gold sweep needs a heat map, so it wasn't tested."),
+ ],
+},
 "/setups/technical-catalyst-breakout.html": {
  "q": "What is a technical catalyst breakout?",
  "a": "A technical catalyst breakout is a breakout with no news behind it, where the level itself is the catalyst. From an SMB Capital video, the stock or ETF clears a 9 or 10 out of 10 higher-timeframe level it couldn't break for weeks, on elevated relative volume, with a volume spike on the breakout bar and buyers paying the offer.",

@@ -466,6 +466,29 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "three-statistical-models",
+    href:    "/setups/three-statistical-models.html",
+    nav:     "Three Statistical Models",
+    title:   "Three Statistical Models — Balance Days, Value Edges and VWAP Bands",
+    thesis:  "First decide if the market is in balance. Then three models: fade a tap of the value area high or low back to the POC once the second candle shows the other side in control, sell gold's run into a round-number zone after a big directional day, and fade a touch of the 2nd VWAP band back to the 1st. Stops just past the liquidity, at least 1.2R.",
+    session: "Gold and Nasdaq · 1, 5 and 15-minute",
+    group:   "day",
+    side:    "both",
+    stages:  7,
+    filters: 4,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Balance Day Models",
+        blurb: "Models 1 and 3 from the video: a two-day balance check, the developing session value area, the value-edge tap with the second-candle delta confirmation and a POC target that has to clear 1.2R, and the VWAP 2nd-band touch with the next red (or green) candle, stop past the wick and the 1st band as the target. Delta from lower-timeframe volume. Alerts.",
+        url:   "",
+        file:  "/pine/balance-day-models.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "anchored-vwap",
     href:    "/setups/anchored-vwap.html",
     nav:     "Anchored VWAP",

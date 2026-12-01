@@ -1156,6 +1156,28 @@
 
     /* Level Radar: key levels carry touch odds; a near one gets touched, a far one fades as the day runs out */
     /* Look above and fail: balance, a poke past an edge with aggression, back inside, to the other side (alternates long / short) */
+    /* Three statistical models: balance, tap the value area high, second candle sells (negative delta), short, POC target */
+    "three-statistical-models": {
+      profile: true,
+      story: function (st) {
+        var C, H, P, Lo;
+        return [
+          rep(1, function (st) {
+            closeLevels(st); C = st.price;
+            H = level(st, C + 4.2, "Value area high", PURPLE, true); P = level(st, C - 0.4, "POC \u00b7 first target", ORANGE); Lo = level(st, C - 4.2, "Value area low", PURPLE);
+            return bar(st, { to: C, n: 1.2, v: 0.5, mk: { t: "Balance day \u00b7 wait for an edge", col: SILK, below: true } });
+          }),
+          rep(10, function (st, k) { return bar(st, { to: k % 5 < 3 ? H.y - 1 : Lo.y + 1, pull: 0.35, n: 1.1, cap: H.y, flo: Lo.y, v: rnd(0.4, 0.7) }); }),
+          rep(2, function (st) { return bar(st, { to: H.y - 0.6, pull: 0.6, n: 0.4, cap: H.y, flo: Lo.y }); }),
+          rep(1, function (st) { return bar(st, { to: H.y + 0.1, pull: 0.9, n: 0.3, v: 0.9, pierce: true, flash: GREEN, mk: { t: "Tap the VAH \u00b7 +delta, no follow-through", col: GREEN } }); }),
+          rep(1, function (st) { H.col = RED; H.label = "Value area high \u00b7 auction failed"; return bar(st, { to: H.y - 1.4, pull: 1, n: 0.2, v: 1, flash: RED, mk: { t: "2nd candle red, \u2212delta \u00b7 short the close", col: RED, below: true } }); }),
+          rep(3, function (st) { return bar(st, { to: P.y, pull: 0.5, n: 0.4, v: 0.7 }); }),
+          rep(1, function (st) { return bar(st, { to: P.y - 0.2, pull: 0.9, n: 0.2, v: 0.6, mk: { t: "POC \u00b7 target hit", col: ORANGE, below: true } }); }),
+          rep(5, function (st) { return bar(st, { to: P.y + 0.6, pull: 0.3, n: 0.9, v: 0.4 }); })
+        ];
+      }
+    },
+
     "look-above-and-fail": {
       profile: true,
       story: function (st) {

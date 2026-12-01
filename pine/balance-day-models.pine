@@ -1,0 +1,307 @@
+//@version=6
+// =====================================================================
+// Balance Day Models — thetrademethod.com
+//
+// Two of the three models Simeon showed on IQ Capital (YouTube
+// UTd7PiaOaGc). Both are for balance (consolidation) days only.
+//
+//   Balance check  The last two sessions' POCs each sit inside the
+//                  other's value area (our rule: the video reads it by
+//                  eye, "profiles in the same area").
+//
+//   Model 1        Failed auction at the value area edge.
+//                  Developing session profile, 70% value area.
+//                  First candle: taps the value area high and closes
+//                  back inside, with a CVD divergence (a higher high
+//                  while CVD makes a lower high). Second candle: red,
+//                  negative delta, and selling in its lowest quarter.
+//                  Short at its close. Stop: above the two candles.
+//                  Target: the POC. Skip under 1.2R. Mirror at the
+//                  value area low.
+//
+//   Model 3        VWAP band fade. Session VWAP with 1 and 2 standard
+//                  deviation bands. A candle touches the 2nd band; the
+//                  next candle closes back the other way with delta on
+//                  its side. Enter at that close. Stop: past the two
+//                  candles plus 25% of the touch candle's range (the
+//                  video says 20-30%). Target: the 1st band.
+//
+//   Model 2 (the gold sweep after a directional day) needs a heat map
+//   and a read of "business zones", so it isn't coded here.
+//
+//   Delta comes from lower time frame bars signed by their direction
+//   (TradingView can't see real aggressor volume in Pine), so it is a
+//   stand-in for the footprint and CVD the video uses.
+//   The video's charts use the 18:00 New York session (gold, NAS100
+//   CFDs). Our NQ test used 9:30-16:00. Set the session to match.
+//   It marks trades. It does not place them.
+// =====================================================================
+indicator("Balance Day Models [TTM]", shorttitle = "BDM", overlay = true, max_lines_count = 300, max_labels_count = 300)
+
+// ---------------------------------------------------------------- inputs
+grpS = "Session and profile"
+sessIn  = input.session("1800-1700", "Session (New York)", group = grpS, tooltip = "1800-1700 for gold and index CFDs (the video). 0930-1600 for NQ/ES cash hours (our test).")
+rowPts  = input.float(0.0, "Row size (price)", minval = 0.0, group = grpS, tooltip = "0 = auto (about 1/40 of the 14-day average daily range).")
+vaPct   = input.float(70, "Value area %", minval = 50, maxval = 95, group = grpS)
+waitMin = input.int(30, "Let the profile develop (minutes)", minval = 0, maxval = 240, group = grpS)
+useBal  = input.bool(true, "Balance days only (last two POCs inside each other's value area)", group = grpS)
+ltfIn   = input.timeframe("1", "Delta from (lower time frame)", group = grpS)
+
+grp1 = "Model 1: failed auction"
+on1     = input.bool(true, "Show Model 1", group = grp1)
+divN    = input.int(6, "CVD divergence look-back (bars)", minval = 2, maxval = 30, group = grp1)
+useDiv  = input.bool(true, "Require the CVD divergence", group = grp1)
+useBot  = input.bool(true, "Require selling in the lowest quarter of the second candle", group = grp1)
+minR1   = input.float(1.2, "Minimum R to the POC", minval = 0, step = 0.1, group = grp1)
+
+grp3 = "Model 3: VWAP band fade"
+on3     = input.bool(true, "Show Model 3", group = grp3)
+m1      = input.float(1.0, "Target band (standard deviations)", minval = 0.5, step = 0.5, group = grp3)
+m2      = input.float(2.0, "Signal band (standard deviations)", minval = 1.0, step = 0.5, group = grp3)
+padPct  = input.float(25, "Stop: wick plus (% of the candle)", minval = 0, maxval = 100, group = grp3)
+showVW  = input.bool(true, "Show VWAP and bands", group = grp3)
+
+grpV = "Display"
+showVA  = input.bool(true, "Value area lines", group = grpV)
+showTrd = input.bool(true, "Stop and target lines", group = grpV)
+colEdge = input.color(color.rgb(255, 111, 181), "VAH / VAL", group = grpV)
+colPoc  = input.color(color.rgb(244, 185, 66), "POC", group = grpV)
+
+// ---------------------------------------------------------------- helpers
+TZ = "America/New_York"
+tick = syminfo.mintick
+inSess = not na(time(timeframe.period, sessIn, TZ))
+// a new session: the first bar in it, or the first bar at/after its start time (markets with no
+// bars in the break, e.g. gold 17:00-18:00, never leave the session on the chart)
+startMin = int(str.tonumber(str.substring(sessIn, 0, 2))) * 60 + int(str.tonumber(str.substring(sessIn, 2, 4)))
+nyMin = hour(time, TZ) * 60 + minute(time, TZ)
+newSess = inSess and (not inSess[1] or (nyMin >= startMin and nyMin[1] < startMin) or time - time[1] > 6 * 3600000)
+
+dailyRange = request.security(syminfo.tickerid, "D", ta.sma(high - low, 14)[1], lookahead = barmerge.lookahead_on)
+// row size is fixed at the session start (the daily bar can change mid-session on 24-hour markets)
+var float rowSize = na
+if newSess or na(rowSize)
+    rowSize := rowPts > 0 ? rowPts : math.max(tick, math.round_to_mintick(nz(dailyRange, 40 * tick) / 40))
+
+// delta stand-in: lower time frame bars' volume signed by direction; also where in the candle it traded
+ltfV = request.security_lower_tf(syminfo.tickerid, ltfIn, volume)
+ltfS = request.security_lower_tf(syminfo.tickerid, ltfIn, close > open ? 1.0 : close < open ? -1.0 : 0.0)
+ltfC = request.security_lower_tf(syminfo.tickerid, ltfIn, close)
+float dlt = 0.0
+float botD = 0.0
+float topD = 0.0
+loCut = low + 0.25 * (high - low)
+hiCut = high - 0.25 * (high - low)
+if ltfV.size() > 0 and ltfV.size() == ltfS.size() and ltfV.size() == ltfC.size()
+    for [i, v] in ltfV
+        float sv = nz(v) * ltfS.get(i)
+        dlt += sv
+        if ltfC.get(i) <= loCut
+            botD += sv
+        if ltfC.get(i) >= hiCut
+            topD += sv
+else
+    dlt := close > open ? volume : close < open ? -volume : 0.0
+    botD := dlt
+    topD := dlt
+
+var float cvd = 0.0
+if newSess
+    cvd := 0.0
+cvd += inSess ? dlt : 0.0
+
+// ---------------------------------------------------------------- developing profile + last two sessions
+var map<int, float> prof = map.new<int, float>()
+var int sessStart = na
+var float vah = na
+var float val = na
+var float poc = na
+var float p1h = na
+var float p1l = na
+var float p1c = na
+var float p2h = na
+var float p2l = na
+var float p2c = na
+
+if newSess
+    p2h := p1h
+    p2l := p1l
+    p2c := p1c
+    p1h := vah
+    p1l := val
+    p1c := poc
+    prof.clear()
+    sessStart := time
+    vah := na
+    val := na
+    poc := na
+
+if inSess and volume > 0
+    int lo = int(math.floor(low / rowSize))
+    int hi = int(math.floor((high - tick / 2) / rowSize))
+    int n = math.max(1, hi - lo + 1)
+    float share = volume / n
+    for k = lo to math.max(lo, hi)
+        prof.put(k, nz(prof.get(k)) + share)
+    keys = prof.keys()
+    float tot = 0.0
+    int pk = na
+    float pv = -1.0
+    int kmin = na
+    int kmax = na
+    for k in keys
+        v = prof.get(k)
+        tot += v
+        if v > pv
+            pv := v
+            pk := k
+        kmin := na(kmin) ? k : math.min(kmin, k)
+        kmax := na(kmax) ? k : math.max(kmax, k)
+    int a = pk
+    int b = pk
+    float acc = pv
+    while acc < vaPct / 100 * tot and (a > kmin or b < kmax)
+        float up = b < kmax ? nz(prof.get(b + 1)) : -1.0
+        float dn = a > kmin ? nz(prof.get(a - 1)) : -1.0
+        if up >= dn
+            b += 1
+            acc += math.max(up, 0)
+        else
+            a -= 1
+            acc += math.max(dn, 0)
+    poc := pk * rowSize + rowSize / 2
+    vah := (b + 1) * rowSize
+    val := a * rowSize
+
+developed = inSess and not na(sessStart) and (time - sessStart) >= waitMin * 60000
+balanced = not na(p1c) and not na(p2c) and p1c >= p2l and p1c <= p2h and p2c >= p1l and p2c <= p1h
+dayOK = not useBal or balanced
+
+// ---------------------------------------------------------------- the open trade (one at a time)
+var int tDir = 0
+var int tModel = 0
+var float tEntry = na
+var float tStop = na
+var float tTgt = na
+var line lStop = na
+var line lTgt = na
+var int nTrades = 0
+var int nWins = 0
+var float sumR = 0.0
+
+[vw, up1, dn1] = ta.vwap(hlc3, newSess, m1)
+[vw2, up2, dn2] = ta.vwap(hlc3, newSess, m2)
+
+float closedR = na
+if tDir != 0
+    bool hitStop = tDir == 1 ? low <= tStop : high >= tStop
+    // Model 3's target is the 1st band, which moves: use the band from the bar before
+    float tg = tModel == 3 ? (tDir == 1 ? dn1[1] : up1[1]) : tTgt
+    bool hitTgt = tModel == 3 ? (tDir == -1 ? low <= tg : high >= tg) : (tDir == -1 ? low <= tTgt : high >= tTgt)
+    float risk = math.abs(tEntry - tStop)
+    if hitStop
+        closedR := -1.0
+    else if hitTgt
+        closedR := (tg - tEntry) * tDir / risk
+    else if not inSess
+        closedR := (close[1] - tEntry) * tDir / risk
+    if showTrd and not na(lStop)
+        lStop.set_x2(bar_index)
+        lTgt.set_x2(bar_index)
+        if tModel == 3
+            lTgt.set_y2(tg)
+if not na(closedR)
+    nTrades += 1
+    sumR += closedR
+    if closedR > 0
+        nWins += 1
+    tDir := 0
+
+// ---------------------------------------------------------------- Model 1 signals (bar = the second candle)
+hhPrev = ta.highest(high, divN)[2]
+llPrev = ta.lowest(low, divN)[2]
+cvdHi = ta.highest(cvd, divN)[2]
+cvdLo = ta.lowest(cvd, divN)[2]
+bool m1Short = false
+bool m1Long = false
+float m1Stop = na
+if on1 and inSess and developed and dayOK and tDir == 0 and not na(vah[2]) and inSess[2]
+    // first candle (previous bar) taps the edge of the profile built before it and closes back inside
+    bool tapH = high[1] >= vah[2] and close[1] < vah[2]
+    bool tapL = low[1] <= val[2] and close[1] > val[2]
+    bool divH = not useDiv or (high[1] >= hhPrev and cvd[1] < cvdHi)
+    bool divL = not useDiv or (low[1] <= llPrev and cvd[1] > cvdLo)
+    bool confS = close < open and dlt < 0 and (not useBot or botD < 0)
+    bool confL = close > open and dlt > 0 and (not useBot or topD > 0)
+    if tapH and divH and confS
+        float stp = math.max(high, high[1]) + tick
+        float rr = (close - poc[2]) / (stp - close)
+        if poc[2] < close and rr >= minR1
+            m1Short := true
+            m1Stop := stp
+    else if tapL and divL and confL
+        float stp = math.min(low, low[1]) - tick
+        float rr = (poc[2] - close) / (close - stp)
+        if poc[2] > close and rr >= minR1
+            m1Long := true
+            m1Stop := stp
+
+// ---------------------------------------------------------------- Model 3 signals (bar = the second candle)
+bool m3Short = false
+bool m3Long = false
+float m3Stop = na
+if on3 and inSess and inSess[1] and dayOK and tDir == 0 and not m1Short and not m1Long and bar_index > 0 and not na(up2[1])
+    bool touchH = high[1] >= up2[1]
+    bool touchL = low[1] <= dn2[1]
+    float pad = padPct / 100 * (high[1] - low[1])
+    if touchH and close < open and dlt < 0 and close > up1
+        m3Short := true
+        m3Stop := math.ceil((math.max(high, high[1]) + pad) / tick - 1e-7) * tick
+    else if touchL and close > open and dlt > 0 and close < dn1
+        m3Long := true
+        m3Stop := math.floor((math.min(low, low[1]) - pad) / tick + 1e-7) * tick
+
+// open
+if m1Short or m1Long or m3Short or m3Long
+    tDir := (m1Long or m3Long) ? 1 : -1
+    tModel := (m1Short or m1Long) ? 1 : 3
+    tEntry := close
+    tStop := tModel == 1 ? m1Stop : m3Stop
+    tTgt := tModel == 1 ? poc[2] : (tDir == 1 ? dn1 : up1)
+    if showTrd
+        lStop := line.new(bar_index, tStop, bar_index + 1, tStop, color = color.rgb(255, 69, 58), style = line.style_dashed, width = 2)
+        lTgt := line.new(bar_index, tTgt, bar_index + 1, tTgt, color = color.rgb(48, 209, 88), style = line.style_dotted, width = 2)
+
+// ---------------------------------------------------------------- drawing
+pVah = plot(showVA and inSess and developed ? vah : na, "Value area high", colEdge, 2, plot.style_linebr)
+pVal = plot(showVA and inSess and developed ? val : na, "Value area low", colEdge, 2, plot.style_linebr)
+plot(showVA and inSess and developed ? poc : na, "POC", colPoc, 1, plot.style_linebr)
+fill(pVah, pVal, color.new(colEdge, 95), "Value area")
+plot(showVW and inSess ? vw : na, "VWAP", color.rgb(10, 132, 255), 1, plot.style_linebr)
+plot(showVW and inSess ? up1 : na, "VWAP +1 sd", color.rgb(48, 209, 88), 1, plot.style_linebr)
+plot(showVW and inSess ? dn1 : na, "VWAP -1 sd", color.rgb(48, 209, 88), 1, plot.style_linebr)
+plot(showVW and inSess ? up2 : na, "VWAP +2 sd", color.rgb(160, 140, 60), 1, plot.style_linebr)
+plot(showVW and inSess ? dn2 : na, "VWAP -2 sd", color.rgb(160, 140, 60), 1, plot.style_linebr)
+bgcolor(useBal and inSess and not balanced ? color.new(color.gray, 93) : na, title = "Not a balance day")
+
+plotshape(m1Short, "Model 1 short (failed auction)", shape.triangledown, location.abovebar, color.rgb(255, 69, 58), size = size.small, text = "M1")
+plotshape(m1Long, "Model 1 long (failed auction)", shape.triangleup, location.belowbar, color.rgb(48, 209, 88), size = size.small, text = "M1")
+plotshape(m3Short, "Model 3 short (band fade)", shape.triangledown, location.abovebar, color.rgb(255, 159, 10), size = size.small, text = "M3")
+plotshape(m3Long, "Model 3 long (band fade)", shape.triangleup, location.belowbar, color.rgb(255, 159, 10), size = size.small, text = "M3")
+
+var table tb = table.new(position.top_right, 2, 4, bgcolor = color.new(color.black, 20), border_width = 1)
+if barstate.islast
+    tb.cell(0, 0, "Balance day", text_color = color.white, text_size = size.small)
+    tb.cell(1, 0, balanced ? "yes" : "no", text_color = balanced ? color.lime : color.orange, text_size = size.small)
+    tb.cell(0, 1, "Trades on chart", text_color = color.white, text_size = size.small)
+    tb.cell(1, 1, str.tostring(nTrades), text_color = color.white, text_size = size.small)
+    tb.cell(0, 2, "Win rate", text_color = color.white, text_size = size.small)
+    tb.cell(1, 2, nTrades > 0 ? str.tostring(100.0 * nWins / nTrades, "#") + "%" : "-", text_color = color.white, text_size = size.small)
+    tb.cell(0, 3, "Average R (no costs)", text_color = color.white, text_size = size.small)
+    tb.cell(1, 3, nTrades > 0 ? str.tostring(sumR / nTrades, "#.##") : "-", text_color = color.white, text_size = size.small)
+
+// ---------------------------------------------------------------- alerts
+alertcondition(m1Short, "Model 1: failed auction short", "Failed auction at the value area high: short, target the POC.")
+alertcondition(m1Long, "Model 1: failed auction long", "Failed auction at the value area low: long, target the POC.")
+alertcondition(m3Short, "Model 3: band fade short", "Back from the upper 2nd VWAP band: short, target the 1st band.")
+alertcondition(m3Long, "Model 3: band fade long", "Back from the lower 2nd VWAP band: long, target the 1st band.")
