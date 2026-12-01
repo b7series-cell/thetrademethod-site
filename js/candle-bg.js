@@ -1476,6 +1476,25 @@
       }
     },
 
+    /* Markov regimes: the 20-day return labels every day Bull, Sideways or Bear */
+    "markov-regime": {
+      story: function (st) {
+        return [
+          rep(1, function (st) { session(st); return bar(st, { n: 0.4, v: 0.5, mk: { t: "20-day return +1% \u00b7 Sideways", col: SILK } }); }),
+          rep(5, function (st) { return bar(st, { d: 0.05, n: 0.9 }); }),
+          rep(1, function (st) { return bar(st, { d: 0.9, n: 0.3, v: 0.8, flash: GREEN, mk: { t: "Over +5% \u00b7 Bull", col: GREEN, below: true } }); }),
+          rep(6, function (st) { return bar(st, { d: 0.75, n: 0.6 }); }),
+          rep(1, function (st) { return bar(st, { d: 0.6, n: 0.3, mk: { t: "Bull stays Bull: sticky", col: GREEN, below: true } }); }),
+          rep(4, function (st) { return bar(st, { d: -0.1, n: 1 }); }),
+          rep(1, function (st) { divider(st); return bar(st, { d: -1.2, n: 0.3, v: 0.9, mk: { t: "Back inside \u00b15% \u00b7 Sideways", col: SILK } }); }),
+          rep(4, function (st) { return bar(st, { d: -0.8, n: 0.6 }); }),
+          rep(1, function (st) { return bar(st, { d: -1.2, n: 0.3, v: 1, flash: RED, mk: { t: "Under \u22125% \u00b7 Bear", col: RED } }); }),
+          rep(5, function (st) { return bar(st, { d: -0.6, n: 0.7 }); }),
+          rep(1, function (st) { return bar(st, { d: 0.2, n: 0.4, mk: { t: "Signal = Bull odds \u2212 Bear odds", col: BLUE } }); }),
+          rep(5, function (st) { return bar(st, { d: 0.3, n: 0.8 }); })
+        ];
+      }
+    },
     "portfolio-hedging": {
       story: function (st) {
         var K;
