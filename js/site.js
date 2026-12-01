@@ -148,6 +148,7 @@
     "/let-winners-run.html": ["none", "ATR trail lagged"],
     "/portfolio-hedging.html": ["thin", "Too little data"],
     "/markov-regime.html": ["none", "No better than random"],
+    "/pyramiding.html": ["none", "Adds worse than random"],
     "/famous-strategies/opening-range-breakout.html": ["mixed", "Small edge on QQQ"],
     "/famous-strategies/can-slim.html": ["mixed", "Slightly better than random"],
     "/famous-strategies/magic-formula.html": ["mixed", "Beat the average stock, not SPY"],
@@ -715,7 +716,7 @@
      each page's description and section headings, so a hit on a heading
      links straight to that section. Bump SEARCH_INDEX_URL's ?v= after
      rebuilding the index. */
-  var SEARCH_INDEX_URL = "/js/search-index.js?v=55";
+  var SEARCH_INDEX_URL = "/js/search-index.js?v=57";
   var searchDocs = null, searchIndexState = "";
 
   function searchBase() {

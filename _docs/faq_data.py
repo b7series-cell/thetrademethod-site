@@ -438,7 +438,7 @@ FAQ = {
   ("How is pyramiding different from martingale?", "Martingale adds bigger bets as a trade goes against you. Pyramiding adds smaller bets only after favorable movement and never goes past the original risk."),
   ("What do most traders get wrong when pyramiding?", "They undersize the first entry and oversize the adds, trying to get paid more because the trade is working."),
   ("Where does the stop go after an add?", "Up to the prior support the add came from. By the third entry you can hold your biggest position of the trade while risking less than on the first entry."),
-  ("Is open profit a cushion for a big add?", "No. Up 3R near target, add something like 0.5R and move the whole stop to the initial target, so the worst case is still up 2.5R."),
+  ("Does pyramiding into winners work?", "Not as a mechanical rule in our test. On 36,197 opening range trades across 30 stocks, the video's adds lost 0.39 of their own risk on average, while the same adds at random moments nearby broke even. The adds did create more big winners, 301 trades of 5R or more against 110, but most were stopped out quickly."),
  ],
 },
 "/covered-calls.html": {

@@ -989,6 +989,33 @@ PAGES = [
          "Random order: the same long, short and flat days shuffled, 500 runs a market. Sharpe on daily returns, 252 days a year for stocks and 365 for coins."),
 },
 
+{
+ "path": "pyramiding.html", "name": "Pyramiding Into Winners", "group": "Fundamentals",
+ "verdict": "none", "chip": "Adds worse than random",
+ "headline": "The adds did worse than the same adds at random times",
+ "lead": "We coded the video's adds on top of an opening range break: wait for a pullback, a small consolidation above the old high, then add half a risk unit on a break with more volume and move the whole stop up. On 30 stocks over five years of 2-minute bars, those adds lost money, while the same size adds at random moments nearby broke even.",
+ "stats": [["36,197", "opening range trades, 30 stocks, 2-minute"], ["&minus;0.39", "each add, in units of its own risk", "neg"],
+           ["+0.01", "same adds at random times"], ["&minus;0.040R", "a trade with the adds (&minus;0.014R without)", "neg"]],
+ "table": {"head": ["Test", "Result"],
+           "rows": [["Trades that got an add (10,903): first entry alone", "+0.74R"],
+                    ["The same trades with the video's adds", "+0.66R"],
+                    ["The same trades with random adds", "+0.87R"],
+                    ["Trades of 5R or more: without adds / with adds", "110 / 301"],
+                    ["Winners the adds turned into losers", "3,006"],
+                    ["Each add, stop not moved (CBRS table): video / random", "&minus;0.35 / &minus;0.02"]]},
+ "notes": ["The video's AMD trade comes out exactly: long 478.73 over the range with the stop at 468.20, one add at 493.84 at 10:46 with the stop at 489.21, out at the close for +4.5R, against +2.9R for the first entry alone. Same in TradingView with our indicator.",
+           "The adds did what the video says to the outcomes: more home runs (301 trades of 5R or more, against 110). But most adds were stopped out right away (76% of trades with adds), and that cost more than the home runs paid.",
+           "Worse than random in every year from 2021 to 2026, on all 30 stocks, long and short, and with every box and pullback setting we tried.",
+           "Not tested: the video's two questions before an add (still better than expected? would I take it on its own?) and the CBRS add against VWAP. Those are judgement calls, so this test can't say whether a trader making them does better."],
+ "how": ("1-minute bars built into 2-minute bars, regular hours, Nov 2021 to Nov 2026, 30 stocks and ETFs (our default list). "
+         "The video's rules: first entry an opening range break, 1R, stop past the other side of the range; adds 0.5R, then 0.25R, then 0.1R; "
+         "the add is a break of a small consolidation above the highs of the last pullback, on increased volume, stop under the consolidation; "
+         "the whole stop moves up to each add's stop; out at the stop or the close. Ours, because the video doesn't say: a 12-minute range "
+         "(how its AMD chart shades it), a pullback of at least a quarter of the run, a consolidation of at least 5 bars no taller than 0.5R, "
+         "volume above the 20-bar average, at most 3 adds, 2 bp a side. Random adds: the same number, sizes and stop distances, each at a random "
+         "moment within 30 minutes of the real add while the trade was in profit, 20 draws a trade."),
+},
+
 # ========================== FAMOUS STRATEGIES ==========================
 {
  "path": "famous-strategies/opening-range-breakout.html", "name": "Opening Range Breakout", "group": "Famous strategies",
