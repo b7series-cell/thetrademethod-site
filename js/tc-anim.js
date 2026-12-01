@@ -79,7 +79,8 @@
   /* ---------------------------------------------------------------------
      The shared numbers. Made up, built around the video's own levels:
      ETHA capped under 19.12 for over a month, RVOL over 2×, B size,
-     entry as 19.12 clears, out after the run to 19.60.
+     entry as 19.12 clears, a run to about 20.12 (the video's
+     1-minute chart; the transcript reads it as 1960), then the tape turns.
      --------------------------------------------------------------------- */
   var LEVEL = 19.12;
   /* daily closes over five weeks under the level; four days test it */
@@ -92,20 +93,20 @@
   });
   /* the breakout day, 1-minute bars, volume in thousands */
   var BARS = [
-    [18.92, 18.98, 18.89, 18.96, 60], [18.96, 19.01, 18.94, 18.99, 48], [18.99, 19.04, 18.97, 19.02, 44],   // 0-8  the drift up under the level
-    [19.02, 19.06, 18.99, 19.00, 40], [19.00, 19.05, 18.98, 19.04, 38], [19.04, 19.09, 19.02, 19.07, 46],
+    [18.86, 18.92, 18.84, 18.90, 60], [18.90, 18.96, 18.88, 18.94, 48], [18.94, 19.00, 18.92, 18.98, 44],   // 0-8  the drift up under the level
+    [18.98, 19.03, 18.95, 19.00, 40], [19.00, 19.05, 18.98, 19.04, 38], [19.04, 19.09, 19.02, 19.07, 46],
     [19.07, 19.11, 19.05, 19.06, 52], [19.06, 19.10, 19.04, 19.08, 42], [19.08, 19.11, 19.06, 19.10, 45],
-    [19.10, 19.22, 19.06, 19.20, 310],                                                                      // 9  the breakout bar
-    [19.20, 19.27, 19.18, 19.25, 220],                                                                      // 10
-    [19.25, 19.29, 19.21, 19.23, 120], [19.23, 19.31, 19.22, 19.29, 150],                                   // 11-12 a shallow dip, lighter volume
-    [19.29, 19.31, 19.25, 19.27, 90],  [19.27, 19.30, 19.24, 19.28, 70],  [19.28, 19.30, 19.25, 19.29, 65],  // 13-15 pause one
-    [19.29, 19.40, 19.28, 19.38, 240],                                                                      // 16 add one
-    [19.38, 19.45, 19.36, 19.43, 180],
-    [19.43, 19.47, 19.40, 19.42, 100], [19.42, 19.46, 19.40, 19.44, 80],  [19.44, 19.47, 19.41, 19.45, 75],  // 18-20 pause two
-    [19.45, 19.56, 19.44, 19.54, 260],                                                                      // 21 add two
-    [19.54, 19.60, 19.51, 19.58, 230],                                                                      // 22 the high
-    [19.58, 19.60, 19.52, 19.55, 190],                                                                      // 23 the tape turns: out
-    [19.55, 19.57, 19.48, 19.50, 170], [19.50, 19.53, 19.44, 19.47, 120], [19.47, 19.50, 19.41, 19.45, 90]
+    [19.10, 19.24, 19.06, 19.21, 330],                                                                      // 9  the breakout bar
+    [19.21, 19.47, 19.19, 19.45, 380],                                                                      // 10 the vertical candle
+    [19.45, 19.50, 19.40, 19.48, 160], [19.48, 19.58, 19.47, 19.56, 170],                                   // 11-12 a shallow dip, lighter volume
+    [19.56, 19.63, 19.55, 19.60, 90],  [19.60, 19.62, 19.55, 19.58, 70],  [19.58, 19.62, 19.56, 19.61, 65],  // 13-15 pause one (the video's 19.55-19.63)
+    [19.61, 19.78, 19.60, 19.76, 280],                                                                      // 16 add one
+    [19.76, 19.88, 19.73, 19.86, 210],
+    [19.86, 19.90, 19.82, 19.84, 110], [19.84, 19.89, 19.81, 19.87, 85],  [19.87, 19.90, 19.83, 19.88, 80],  // 18-20 pause two
+    [19.88, 20.02, 19.87, 20.00, 300],                                                                      // 21 add two
+    [20.00, 20.12, 19.97, 20.06, 260],                                                                      // 22 the high (the video's chart: about 20.12)
+    [20.06, 20.08, 19.95, 19.97, 210],                                                                      // 23 the tape turns: out
+    [19.97, 20.00, 19.86, 19.88, 170], [19.88, 19.91, 19.79, 19.82, 130], [19.82, 19.85, 19.74, 19.76, 100]  // the fade, to about 19.75
   ];
   var BRK = 9, DIP = 11, P1 = [13, 15], ADD1 = 16, P2 = [18, 20], ADD2 = 21, TOP = 22, TURN = 23;
   function lo(a, b) { var m = 1e9; for (var i = a; i <= b; i++) m = Math.min(m, BARS[i][2]); return m; }
@@ -113,7 +114,7 @@
   var ENTRY = 19.13, BLOW = BARS[BRK][2], OBVIOUS = +(BLOW - 0.01).toFixed(2), STOP = +(OBVIOUS - 0.01).toFixed(2), RISK = +(ENTRY - STOP).toFixed(2);
   var P1HI = hi(P1[0], P1[1]), P1LO = lo(P1[0], P1[1]), P2HI = hi(P2[0], P2[1]), P2LO = lo(P2[0], P2[1]);
   var ADDP1 = +(P1HI + 0.01).toFixed(2), ADDP2 = +(P2HI + 0.01).toFixed(2), TR1 = +(P1LO - 0.01).toFixed(2), TR2 = +(P2LO - 0.01).toFixed(2);
-  var EXIT = BARS[TURN][3], HIGH = BARS[TOP][1], RVOL = 2.1;
+  var EXIT = BARS[TURN][3], HIGH = BARS[TOP][1], RVOL = 2.16;
   var MORN = 0; for (var mi = 0; mi < BRK; mi++) MORN += BARS[mi][4]; MORN /= BRK;
   var SPIKE = BARS[BRK][4] / MORN;
   var WIN1 = EXIT - ENTRY, WIN2 = EXIT - ADDP1, WIN3 = EXIT - ADDP2, R1 = WIN1 / RISK;
@@ -155,7 +156,7 @@
       return n ? { W: 440, H: 930, dx0: 14, dx1: 300, dyt: 212, dyb: 372, dTag: 306, x0: 14, x1: 300, yt: 450, yb: 790, vt: 816, vb: 890, xAx: 434, xTag: 306, cx: 14, cy: 14, bx: 306, by: 404 }
                : { W: 1180, H: 620, dx0: 24, dx1: 300, dyt: 172, dyb: 560, dTag: 306, x0: 380, x1: 1000, yt: 172, yb: 470, vt: 496, vb: 570, xAx: 1172, xTag: 1010, cx: 24, cy: 14, bx: 1010, by: 30 };
     }
-    var PMIN = 18.84, PMAX = 19.68, DMIN = 17.0, DMAX = 19.78;
+    var PMIN = 18.80, PMAX = 20.20, DMIN = 17.0, DMAX = 20.25;
 
     function frame(T, L) {
       var s = "", k, p;
@@ -194,7 +195,7 @@
       var VMAX = 340; function vy(v) { return L.vb - v / VMAX * (L.vb - L.vt); }
       s += '<g opacity="' + aM.toFixed(3) + '">';
       s += txt(L.x0, L.yt - 16 * FS, "1-minute · breakout day", C.dim, 12, "start", 600);
-      for (p = 18.9; p <= 19.6 + 1e-9; p += 0.1) s += hl(L.x0, L.x1, y(p), "rgba(255,255,255,0.05)", null, 1) + (L.narrow ? "" : txt(L.xAx, y(p) + 4, p.toFixed(2), C.faint, 11, "end"));
+      for (p = 18.9; p <= 20.1 + 1e-9; p += 0.2) s += hl(L.x0, L.x1, y(p), "rgba(255,255,255,0.05)", null, 1) + (L.narrow ? "" : txt(L.xAx, y(p) + 4, p.toFixed(2), C.faint, 11, "end"));
       s += txt(L.x0, L.vt - 6, "Volume", C.faint, 11, "start");
 
       /* the level */
@@ -372,13 +373,14 @@
        [19.02, 19.05, 18.97, 18.99], [18.99, 19.03, 18.95, 19.01]]
     ];
     var NB = HEAD.length + 10, BI = HEAD.length - 1, OUTI = HEAD.length + 2, STOPI = HEAD.length + 4, SCR = 19.11;
-    var PMIN = 18.90, PMAX = 19.50, W = 560, H = 340, x0 = 22, x1 = 420, yt = 78, yb = 316;
+    var PMIN = 18.90, PMAXS = [19.95, 19.50], W = 560, H = 340, x0 = 22, x1 = 420, yt = 78, yb = 316;
     var T = 0, LOOP = 9.5, raf = 0, lastNow = 0, on = false;
 
     function frame(T, which) {
       FS = svgs[0].clientWidth > 0 && svgs[0].clientWidth < 440 ? 1.45 : 1.15;
       var dx = (x1 - x0) / (NB - 0.5), wB = dx * 0.6, s = "";
       function x(i) { return x0 + dx * (i + 0.5); }
+      var PMAX = PMAXS[which];
       function y(p) { return yb - (p - PMIN) / (PMAX - PMIN) * (yb - yt); }
       var bars = HEAD.concat(ENDS[which]), shown = Math.min(NB, Math.floor(T / 0.5) + 1), pr = (T % 0.5) / 0.5;
       if (REDUCED) { shown = NB; pr = 1; }
@@ -519,7 +521,7 @@
     var svg = fig.querySelector("svg");
 
     /* the daily closes on the left, the breakout day on the right; both scaled so the level sits at the same height */
-    var W = 560, H = 300, YL = 150, DS = 52, MS = 230, dxa = 22, dxb = 196, mxa = 236, mxb = 470;
+    var W = 560, H = 300, YL = 150, DS = 52, MS = 110, dxa = 22, dxb = 196, mxa = 236, mxb = 470;
     function dX(i) { return dxa + i * (dxb - dxa) / (DCL.length - 1); }
     function dY(p) { return YL - (p - LEVEL) * DS; }
     function mX(i) { return mxa + i * (mxb - mxa) / (CL.length - 1); }
@@ -543,7 +545,7 @@
       if (k === 1) { s += leg(0, BRK - 1, c); s += t(mxa, 252, "RVOL " + RVOL + "× going in", c, "start", 700); }
       if (k === 2) {
         s += leg(BRK - 1, BRK, c); s += ring(mX(BRK), mY(CL[BRK]), 8, c, 2.4);
-        var vb = 268; for (var i = 0; i <= BRK + 2; i++) { var h = BARS[i][4] / 310 * 40; s += rect(mX(i) - 3, vb - h, 6, h, i === BRK ? c : "#3a3a3c", 1); }
+        var vb = 268; for (var i = 0; i <= BRK + 2; i++) { var h = BARS[i][4] / BARS[BRK + 1][4] * 40; s += rect(mX(i) - 3, vb - h, 6, h, i === BRK ? c : "#3a3a3c", 1); }
         s += t(mX(BRK) + 10, vb - 30, BARS[BRK][4] + "k", c, "start", 700);
       }
       if (k === 3) { s += leg(BRK, 12, c); s += ring(mX(DIP), mY(CL[DIP]), 7, c, 2); s += t(mX(DIP), mY(CL[DIP]) + 24, "shallow dip", c, "middle", 600); }

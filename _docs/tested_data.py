@@ -163,6 +163,37 @@ PAGES = [
          "this page's indicator (the give, range and go thresholds are ours, set so it takes the video's DKNG trade), 5 bp a side."),
 },
 {
+ "path": "setups/technical-catalyst-breakout.html", "name": "Technical Catalyst Breakout", "group": "Setups",
+ "verdict": "mixed", "chip": "Beat random, broke even",
+ "headline": "Better than random entries, but about break-even after costs",
+ "lead": "Run with the video's rules on every US stock and ETF that broke a multi-week daily ceiling over five years, it lost "
+         "0.02R a trade after costs (+0.21R before). Random entries on the same days with the same stop size lost 0.21R. It takes the "
+         "video's ETHA trade: in at 19.14, stop 19.08, out at 19.85 on the 2-minute rule.",
+ "stats": [["1,695", "trades, stocks and ETFs, 1-minute"], ["33%", "win rate"], ["&minus;0.02R", "average per trade, after costs"],
+           ["&minus;0.21R", "random entries, same days, same stop size"]],
+ "table": {"head": ["Version", "Trades", "Avg R"],
+           "rows": [["The video's rules", "1,695", "&minus;0.02R"],
+                    ["Same, before costs", "1,695", "+0.21R"],
+                    ["Before June 2024 / after", "708 / 987", "+0.07R / &minus;0.08R"],
+                    ["Breakouts before 10:00 / later", "1,153 / 542", "+0.04R / &minus;0.14R"],
+                    ["No RVOL check (an eighth of the days)", "1,529", "&minus;0.27R, random &minus;0.26R"],
+                    ["No volume-spike check (a quarter of the days)", "407", "&minus;0.10R, random &minus;0.17R"],
+                    ["Random entry 9:31 to 15:30, same days, same stop size in %", "1,695", "&minus;0.21R"],
+                    ["The video's trade: ETHA, Sep 11, 2026 (buy 19.14, stop 19.08, one add at 19.64)", "1", "+10R (capped)"]]},
+ "notes": ["The RVOL check is what separates it from random. Without it, the same breakouts did no better than random entries. "
+           "10,578 of the breaks (about six in seven) came without RVOL of 2&times; and were skipped.",
+           "Most trades lose small: the median is a 0.32R loss, 589 were closed when price fell back under the level, and 251 were stopped out. "
+           "The 10 best trades made 100R, so the result depends on the few that run like ETHA.",
+           "The volume spike didn't help. Trades that got one within 3 bars averaged &minus;0.29R. The 493 that didn't were scratched at the "
+           "third bar's close and averaged +0.65R.",
+           "Two rules are ours. When the breakout candle gives a 1 or 2 cent stop, the stop goes under the base before the break (446 trades). "
+           "The 2-minute low exit starts once that low is above the entry. The 9 out of 10 grade, the tape and the market check can't be coded."],
+ "how": ("15,640 days from 2,745 US stocks and ETFs, Jan 2022 to Nov 2026, delisted ones included: price $5 or more, $20M traded a day, and a "
+         "25-day daily ceiling tested 3 or more times within 0.3% over at least 10 days, broken intraday from an open at or under it. 1-minute bars, "
+         "RVOL against the same minute of the 10 days before. Rules coded line for line from this page's indicator (the thresholds are ours, "
+         "set so it takes the video's ETHA trade), 2 bp a side, results capped at +10R."),
+},
+{
  "path": "setups/anchored-vwap.html", "name": "Anchored VWAP", "group": "Setups",
  "verdict": "none", "chip": "Loses",
  "headline": "Loses, though the earnings anchor beats a random one",

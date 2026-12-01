@@ -21,9 +21,10 @@ FAQ = {
  "a": "A technical catalyst breakout is a breakout with no news behind it, where the level itself is the catalyst. From an SMB Capital video, the stock or ETF clears a 9 or 10 out of 10 higher-timeframe level it couldn't break for weeks, on elevated relative volume, with a volume spike on the breakout bar and buyers paying the offer.",
  "faq": [
   ("What makes a level 9 out of 10?", "A multi-week or multi-month ceiling on the daily chart that kept turning price away. A 6 or 7 inside a sloppy range is a pass, and a random intraday line isn't a level at all."),
-  ("How much relative volume does a technical breakout need?", "It has to be elevated going in. In the ETHA example full-day relative volume was over two times normal. A monthly ceiling attempted on normal or half volume is a red flag and no trade."),
+  ("How much relative volume does a technical breakout need?", "It has to be elevated going in. In the ETHA example full-day relative volume was over two times normal: the video's chart shows 97.2M shares against a 20-day average of 45.1M, or 2.16 times. A monthly ceiling attempted on normal or half volume is a red flag and no trade."),
   ("Where does the stop go on a technical catalyst breakout?", "Under the breakout candle, and never right on a round number. Give it a penny more, 9, 14 or 24 cents instead of 10, 20 or 25, to stay out of random liquidity sweeps."),
   ("When do you exit?", "On one of three defined signals: a break of the prior 2-minute bar low, a breakdown of a clean consolidation, or a clear shift on the tape. If it never gets going, scratch it at break-even or a two-cent loss."),
+  ("Does the technical catalyst breakout work?", "In our test it beat random entries but only broke even after costs. On 1,695 breakouts of multi-week daily ceilings in US stocks and ETFs, Jan 2022 to Nov 2026, the video's rules lost 0.02R a trade after costs (+0.21R before) with a 33% win rate, while random entries on the same days with the same stop size lost 0.21R. The RVOL check made the difference: without it the breakouts did no better than random. The rules take the video's ETHA trade, in at 19.14 and out at 19.85."),
  ],
 },
 "/setups/nine-ema-continuation.html": {
