@@ -548,6 +548,16 @@ FAQ = {
   ("Does hedging with QQQ puts work?", "It helped a little in our test, but no more than buying puts on random days. On real QQQ option prices from late 2024 to November 2026, the video's rules cut the two big drops by about 2 points and paid for themselves. Same-sized puts bought on random days did as well, and two years of data is too little to judge."),
  ],
 },
+"/markov-regime.html": {
+ "q": "What is a Markov regime model in trading?",
+ "a": "A Markov regime model labels every day Bull, Sideways or Bear, here from its 20-day return (over +5%, under -5%, or between), counts how often each state turns into each other state the next day, and turns those counts into a 3x3 table of odds. Only today's state sets tomorrow's odds, and the trade is Bull odds minus Bear odds.",
+ "faq": [
+  ("How do you read a Markov transition matrix?", "Rows are today's state, columns are tomorrow's, and each row adds up to 100%. Find today's row and read across: in the video's example, a Bull day is followed by Bull 80% of the time, Sideways 15% and Bear 5%. The diagonal shows how sticky each state is."),
+  ("What is the stationary distribution of a Markov chain?", "It's the long-run share of days in each state, where every row of the table ends up after you multiply it by itself many times. In the video's example table it's about 36% Bull, 26% Sideways and 38% Bear. It stops depending on today's state, which is why far-out forecasts carry no signal."),
+  ("What is walk-forward backtesting?", "Testing a strategy the way you would have traded it: on each day, rebuild the model from past data only, take that day's signal, and score it on the next day. It stops the backtest from learning from the future, which makes ordinary backtests look better than they are."),
+  ("Does the Markov regime strategy work?", "Not on stocks in our test. With the video's own walk-forward rules over 10 years, 32 stocks and ETFs averaged a Sharpe of 0.30, against 0.27 for the same long and short days in random order and 0.73 for just holding. Bitcoin, the video's example, did beat random order and edged out holding, but XRP lost 36% a year."),
+ ],
+},
 "/recession-investing.html": {
  "q": "How should you invest during a recession?",
  "a": "Decide what you'll do before it happens, then follow it. The danger in a recession is less the drop, which has been temporary almost every time, than selling in a panic. Set your emergency fund, what happens to your regular and extra contributions, and a concrete rebalancing trigger while you're calm.",
