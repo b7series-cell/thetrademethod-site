@@ -196,6 +196,36 @@ PAGES = [
          "set so it takes the video's ETHA trade), 2 bp a side, results capped at +10R."),
 },
 {
+ "path": "setups/three-statistical-models.html", "name": "Three Statistical Models", "group": "Setups",
+ "verdict": "none", "chip": "Loses",
+ "headline": "Model 3 lost on balance days; Model 1 barely traded",
+ "lead": "Run with the video's rules on 279 days of NQ futures with real order flow, the VWAP band fade (Model 3) lost 0.13R a trade on "
+         "balance days. That's less than random entries lost (0.24R), but still a loss. The failed auction (Model 1) found only 3 trades on "
+         "balance days, too few to judge. Model 2 needs a heat map, so it wasn't tested.",
+ "stats": [["199", "Model 3 trades, NQ balance days, 1-minute"], ["47%", "win rate"], ["&minus;0.13R", "average per trade, after costs", "neg"],
+           ["&minus;0.24R", "random entries, same days, same stop size", "neg"]],
+ "table": {"head": ["Version", "Trades", "Avg R"],
+           "rows": [["Model 3, balance days (the video's rules)", "199", "&minus;0.13R"],
+                    ["Model 3, first half / second half", "", "&minus;0.31R / +0.13R"],
+                    ["Model 3, every day", "1,336", "&minus;0.06R, random &minus;0.20R"],
+                    ["Model 3, stop padding from the body, not the range", "209", "&minus;0.15R"],
+                    ["Model 1, balance days, with the CVD divergence", "3", "&minus;1.05R"],
+                    ["Model 1, every day, with the divergence", "11", "&minus;0.54R, random &minus;0.69R"],
+                    ["Model 1, every day, tap candle with positive delta instead", "27", "+0.06R, random &minus;0.32R"]]},
+ "notes": ["His 70% claim holds in a way: almost every 2nd-band touch (99%) got back to the 1st band by the close. "
+           "But only about 47% got there before the stop, so the fade loses.",
+           "His 60 to 65% POC claim: after a tap and a second candle that flips the delta, price reached the POC before the stop 62% of the "
+           "time on all days (224 cases), but only 49% on balance days. The 1.2R rule then removes most of them.",
+           "The NQ test is 9:30 to noon New York time with the developing profile. His examples are gold and NAS100 CFDs on the 6 PM session, "
+           "and his gold trade used the finished session profile, which you can't know at the time.",
+           "With the balance filter off, our indicator takes his NAS100 2nd-band short on Nov 25 (+2.25R). His gold Model 1 trade passes every check except the CVD "
+           "divergence and the 1.2R rule with the live POC."],
+ "how": ("279 days of NQ futures, Oct 2025 to Nov 2026, with Databento trades for the footprint delta (38 balance days: each of the last "
+         "two sessions' POCs inside the other's value area, our rule). Developing session profile from 9:30, 70% value area. Model 1 on "
+         "5-minute bars from 10:00, Model 3 on 1-minute bars from 9:35; second candle by noon, exits on 1-minute bars to 16:00, one trade at a "
+         "time. 1 tick a side for costs. Random entries: 10 per trade, same day, same side, same stop and target distance."),
+},
+{
  "path": "setups/anchored-vwap.html", "name": "Anchored VWAP", "group": "Setups",
  "verdict": "none", "chip": "Loses",
  "headline": "Loses, though the earnings anchor beats a random one",
