@@ -1,0 +1,157 @@
+//@version=6
+// =====================================================================
+// Markov Regime Matrix — thetrademethod.com
+//
+// Lewis Jackson's "hedge fund method" (framework credited to Roan,
+// @RohOnChain), on a daily chart:
+//
+//   1. Label every day by its 20-day return:
+//        Bull     more than +5%
+//        Bear     less than -5%
+//        Sideways anything between
+//   2. Count every today -> tomorrow change, using only days up to
+//      today (walk-forward), and turn the counts into a 3x3 table.
+//   3. Signal = chance tomorrow is Bull minus chance it's Bear, read
+//      from today's row. Above 0 = long, below 0 = short, 0 = flat.
+//   4. The long-run mix: the table multiplied by itself until it stops
+//      changing (the stationary distribution).
+//
+// Same rules as the video's Python skill (markov_regime.py) and our
+// backtest: simple 20-day return, 252 labelled days before the first
+// signal, the signal uses transitions up to yesterday.
+//
+// Fixes vs the Pine shown in the video: there, the table printed the
+// Sideways/Bull/Bear rows under Bull/Bear/Side headings (fixed in the
+// author's repo on May 20, 2026), and the LONG-RUN MIX is still printed
+// under the wrong headings. Here every number sits under its own state.
+//
+// Ours: the long/flat/short markers, the signal line in the data
+// window, the alerts, the option to use the log return (the video's
+// Pine) instead of the simple return (the video's Python).
+// It marks and alerts. It does not place trades.
+// =====================================================================
+indicator("Markov Regime Matrix [TTM]", shorttitle = "Markov", overlay = true, max_labels_count = 300)
+
+grpL = "Regime rules (the video)"
+win      = input.int(20, "Lookback (bars)", minval = 2, group = grpL)
+thBull   = input.float(5.0, "Bull above (%)", step = 0.5, group = grpL)
+thBear   = input.float(5.0, "Bear below minus (%)", step = 0.5, group = grpL)
+retType  = input.string("Simple (video's Python)", "20-day return", options = ["Simple (video's Python)", "Log (video's Pine)"], group = grpL)
+minTrain = input.int(252, "Labelled days before the first signal", minval = 20, group = grpL, tooltip = "The video's Python walk-forward waits for 252 labelled days.")
+
+grpV = "Display"
+showBg   = input.bool(true, "Regime background", group = grpV)
+showMk   = input.bool(true, "Long / flat / short markers", group = grpV)
+showTbl  = input.bool(true, "Table", group = grpV)
+tblPos   = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = grpV)
+tblSize  = input.string("Normal", "Table text", options = ["Small", "Normal", "Large"], group = grpV)
+
+// state codes: 0 = Bear, 1 = Sideways, 2 = Bull (same as the Python)
+r20 = retType == "Log (video's Pine)" ? math.log(close / close[win]) : close / close[win] - 1
+state = na(r20) ? int(na) : r20 > thBull / 100 ? 2 : r20 < -thBear / 100 ? 0 : 1
+
+stName(s) => s == 2 ? "Bull" : s == 0 ? "Bear" : "Sideways"
+stCol(s) => s == 2 ? #30d158 : s == 0 ? #ff453a : #8e8e93
+
+// transition counts, flattened [from * 3 + to]
+var counts = array.new_float(9, 0.0)
+var int nLab = 0
+
+rowTotal(f) => array.get(counts, f * 3) + array.get(counts, f * 3 + 1) + array.get(counts, f * 3 + 2)
+prob(f, t) =>
+    tot = rowTotal(f)
+    tot > 0 ? array.get(counts, f * 3 + t) / tot : 0.0
+
+// signal for today, from transitions up to yesterday (walk-forward, as the Python)
+prevState = state[1]
+float sig = na
+float pBull = na
+float pBear = na
+float pSide = na
+if not na(state)
+    nLab += 1
+    if nLab > minTrain
+        pBull := prob(state, 2)
+        pBear := prob(state, 0)
+        pSide := prob(state, 1)
+        sig := pBull - pBear
+    // then add the change yesterday -> today
+    if not na(prevState)
+        idx = prevState * 3 + state
+        array.set(counts, idx, array.get(counts, idx) + 1)
+
+pos = na(sig) ? int(na) : sig > 0 ? 1 : sig < 0 ? -1 : 0
+
+bgcolor(showBg and not na(state) ? color.new(stCol(state), 90) : na, title = "Regime")
+
+posChanged = not na(pos) and (na(pos[1]) or pos != pos[1])
+plotshape(showMk and posChanged and pos == 1, "Long", shape.triangleup, location.belowbar, #30d158, size = size.tiny, text = "L")
+plotshape(showMk and posChanged and pos == -1, "Short", shape.triangledown, location.abovebar, #ff453a, size = size.tiny, text = "S")
+plotshape(showMk and posChanged and pos == 0, "Flat", shape.circle, location.abovebar, #8e8e93, size = size.tiny, text = "flat")
+
+plot(r20 * 100, "20-day return %", display = display.data_window)
+plot(state, "State (0 Bear, 1 Side, 2 Bull)", display = display.data_window)
+plot(sig * 100, "Signal (Bull - Bear, %)", display = display.data_window)
+plot(pos, "Position (1 long, 0 flat, -1 short)", display = display.data_window)
+
+alertcondition(posChanged and pos == 1, "Signal turns long", "Markov: Bull minus Bear turned positive (long).")
+alertcondition(posChanged and pos == -1, "Signal turns short", "Markov: Bull minus Bear turned negative (short).")
+alertcondition(posChanged and pos == 0, "Signal turns flat", "Markov: Bull and Bear odds are equal (flat).")
+alertcondition(not na(state) and not na(prevState) and state != prevState, "Regime changes", "Markov: the 20-day regime changed.")
+
+// ---------- table ----------
+tPos = tblPos == "Top right" ? position.top_right : tblPos == "Bottom right" ? position.bottom_right : tblPos == "Top left" ? position.top_left : position.bottom_left
+tSz = tblSize == "Small" ? size.small : tblSize == "Large" ? size.large : size.normal
+var table tb = table.new(tPos, 4, 9, bgcolor = color.new(#0b0f14, 5), frame_color = color.new(#3a3a3c, 0), frame_width = 1, border_width = 1, border_color = color.new(#0b0f14, 5))
+
+pct(x) => na(x) ? "–" : str.tostring(math.round(x * 100)) + "%"
+
+if showTbl and barstate.islast
+    // full-history matrix (every change through today), for the table
+    P = array.new_float(9, 0.0)
+    for f = 0 to 2
+        for t = 0 to 2
+            array.set(P, f * 3 + t, prob(f, t))
+    // long-run mix: start even, multiply by P 200 times
+    v0 = 1.0 / 3.0
+    v1 = 1.0 / 3.0
+    v2 = 1.0 / 3.0
+    for _i = 1 to 200
+        n0 = v0 * array.get(P, 0) + v1 * array.get(P, 3) + v2 * array.get(P, 6)
+        n1 = v0 * array.get(P, 1) + v1 * array.get(P, 4) + v2 * array.get(P, 7)
+        n2 = v0 * array.get(P, 2) + v1 * array.get(P, 5) + v2 * array.get(P, 8)
+        v0 := n0
+        v1 := n1
+        v2 := n2
+    hdr = color.new(#a1a1a6, 0)
+    table.cell(tb, 0, 0, "Today → tomorrow", text_color = hdr, text_size = tSz)
+    order = array.from(2, 1, 0) // display Bull, Sideways, Bear
+    for c = 0 to 2
+        s = array.get(order, c)
+        table.cell(tb, c + 1, 0, stName(s), text_color = stCol(s), text_size = tSz)
+    for r = 0 to 2
+        f = array.get(order, r)
+        table.cell(tb, 0, r + 1, stName(f) + (f == state ? "  ◀ today" : ""), text_color = stCol(f), text_size = tSz, text_halign = text.align_left)
+        for c = 0 to 2
+            t = array.get(order, c)
+            diag = f == t
+            table.cell(tb, c + 1, r + 1, pct(array.get(P, f * 3 + t)), text_color = diag ? color.white : color.new(color.white, 40), bgcolor = diag ? color.new(stCol(f), 70) : na, text_size = tSz)
+    table.cell(tb, 0, 4, "Long-run mix", text_color = hdr, text_size = tSz, text_halign = text.align_left)
+    table.cell(tb, 1, 4, pct(v2), text_color = stCol(2), text_size = tSz)
+    table.cell(tb, 2, 4, pct(v1), text_color = stCol(1), text_size = tSz)
+    table.cell(tb, 3, 4, pct(v0), text_color = stCol(0), text_size = tSz)
+    // tomorrow from today's row (full history), and the signal
+    float tb2 = na
+    if not na(state)
+        tb2 := array.get(P, state * 3 + 2) - array.get(P, state * 3)
+    table.cell(tb, 0, 5, "Today", text_color = hdr, text_size = tSz, text_halign = text.align_left)
+    table.cell(tb, 1, 5, na(state) ? "–" : stName(state), text_color = na(state) ? hdr : stCol(state), text_size = tSz)
+    table.cell(tb, 2, 5, "20-day", text_color = hdr, text_size = tSz)
+    table.cell(tb, 3, 5, na(r20) ? "–" : str.tostring(r20 * 100, "#.0") + "%", text_color = color.white, text_size = tSz)
+    table.cell(tb, 0, 6, "Signal (Bull − Bear)", text_color = hdr, text_size = tSz, text_halign = text.align_left)
+    table.cell(tb, 1, 6, na(tb2) ? "–" : (tb2 > 0 ? "+" : "") + str.tostring(math.round(tb2 * 100)) + "%", text_color = na(tb2) ? hdr : tb2 > 0 ? stCol(2) : tb2 < 0 ? stCol(0) : stCol(1), text_size = tSz)
+    table.cell(tb, 2, 6, "Bias", text_color = hdr, text_size = tSz)
+    table.cell(tb, 3, 6, na(tb2) ? "–" : tb2 > 0 ? "Long" : tb2 < 0 ? "Short" : "Flat", text_color = color.white, text_size = tSz)
+    table.cell(tb, 0, 7, "Days counted", text_color = hdr, text_size = tSz, text_halign = text.align_left)
+    table.cell(tb, 1, 7, str.tostring(nLab), text_color = color.white, text_size = tSz)
+    table.cell(tb, 0, 8, "Daily chart. Odds, not a forecast.", text_color = hdr, text_size = size.tiny, text_halign = text.align_left)

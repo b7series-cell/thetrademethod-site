@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markov Regime Trading: Bull, Bear and Sideways Odds | The Trade Method</title>
+<meta name="description" content="Markov regime trading labels each day bull, bear or sideways from its 20-day return, turns the changes into odds, and trades bull minus bear. We tested it.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/markov-regime.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="Markov Regime Trading: Bull, Bear and Sideways Odds">
+<meta property="og:description" content="Markov regime trading labels each day bull, bear or sideways from its 20-day return, turns the changes into odds, and trades bull minus bear. We tested it.">
+<meta property="og:url" content="https://thetrademethod.com/markov-regime.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markov Regime Trading: Bull, Bear and Sideways Odds">
+<meta name="twitter:description" content="Markov regime trading labels each day bull, bear or sideways from its 20-day return, turns the changes into odds, and trades bull minus bear. We tested it.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Markov Regime Trading: Bull, Bear and Sideways Odds",
+ "name": "Markov Regimes",
+ "description": "Lewis Jackson's Markov regime model (framework credited to Roan): label every day Bull, Sideways or Bear from its 20-day return (over +5%, under -5%), count the day-to-day changes into a 3x3 table of odds, read only today's row, and trade Bull odds minus Bear odds, tested walk-forward. Our test of the video's own rules on 32 stocks and ETFs and two coins over 10 years: no better than random order on stocks; Bitcoin was the exception.",
+ "url": "https://thetrademethod.com/markov-regime.html",
+ "mainEntityOfPage": "https://thetrademethod.com/markov-regime.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-01",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Bryant",
+  "url": "https://thetrademethod.com/about.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "The Trade Method",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://thetrademethod.com/assets/apple-touch-icon.png"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "The Trade Method",
+  "url": "https://thetrademethod.com/"
+ }
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(38px,5.6vw,66px); line-height:0.98; letter-spacing:-0.03em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--up); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--up); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--up); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--up); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters (reused as gut-check cards) ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #22855a; background:#0b1c17; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.rule { grid-template-columns:1fr; }
+    .ribbon, .ribbon.eight { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=28">
+<link rel="stylesheet" href="/css/tested.css?v=3">
+<style>
+  /* ---------- page-only rules (after apple.css so they win) ---------- */
+  .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
+  .calc .row span { color:var(--mute); }
+  .calc .row b { font-family:var(--mono-font); font-weight:600; text-align:right; }
+  .calc .row.tot b { color:var(--up); }
+  .panel ul.plain { margin:0; padding-left:18px; color:var(--silk); font-size:14.5px; }
+  .panel ul.plain li { margin-bottom:6px; }
+  .panel a.more { font-size:15px; }
+
+  /* video */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video ol { margin:0 0 16px; padding-left:20px; color:var(--mute); font-size:15px; }
+  .video ol li { margin-bottom:4px; }
+  .video ol b { font-family:var(--mono-font); font-weight:500; color:var(--ash); font-size:13px; margin-right:6px; }
+  .video a.more { font-size:15px; }
+
+  /* two- and three-way comparisons */
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .pair div { background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pair .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pair b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pair p { margin:0; color:var(--mute); font-size:14px; }
+  .pair .yes { background:rgba(48,209,88,0.12); } .pair .yes b { color:var(--up); }
+  .pair .care { background:rgba(255,159,10,0.12); } .pair .care b { color:var(--orange); }
+
+  /* card grids */
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .four.six { grid-template-columns:repeat(3,1fr); }
+  .four > div, .four > a { background:var(--charcoal); border-radius:22px; padding:18px 18px 20px; border-top:3px solid var(--tc, var(--up)); color:inherit; text-decoration:none; display:block; }
+  .four > a:hover h3 { text-decoration:underline; }
+  .four .k { font-family:var(--mono-font); font-size:12px; color:var(--tc, var(--up)); }
+  .four h3 { margin:6px 0 8px; font-size:20px; }
+  .four p { margin:0 0 6px; color:var(--silk); font-size:15px; }
+  .four small { display:block; color:var(--ash); font-size:13.5px; }
+
+  /* a pulled quote from the video */
+  .qb { margin:0; padding:18px 20px; background:var(--raised); border-radius:18px; color:var(--silk); font-size:16px; line-height:1.5; }
+  .qb b { color:var(--up); }
+
+  /* the animations redraw for a phone, so no sideways scrolling */
+  .sheet .anim svg { min-width:0; }
+  .sheet .anim { margin:0 0 56px; }
+  .section-head + .anim { margin-top:8px; }
+
+  /* the way back: five cards, or a stepper once js/sp-anim.js runs */
+  .sp-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .sheet .sp-steps .stage, .sheet .sp-steps .stage:first-child { padding:22px 20px; background:var(--charcoal); border-radius:22px; align-content:start; }
+  .sp-steps.is-stepper { display:block; background:var(--charcoal); border-radius:28px; padding:28px 28px 30px; --gs:#2997ff; }
+  .gs-bar { display:grid; grid-template-columns:repeat(5,1fr); position:relative; margin:0 0 28px; }
+  .gs-line { position:absolute; left:10%; right:10%; top:21px; height:2px; background:#3a3a3c; }
+  .gs-line i { display:block; height:100%; width:0; background:var(--up); transition:width .35s ease; }
+  .gs-step { position:relative; background:none; border:0; padding:0; color:var(--ash,#86868b); font:inherit; font-size:14px; cursor:pointer; text-align:center; }
+  .gs-step b { display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin:0 auto 8px; border-radius:50%;
+               background:#2c2c2e; border:2px solid #2c2c2e; color:#f5f5f7; font-size:17px; position:relative; z-index:1; transition:all .25s ease; }
+  .gs-step.is-done b { background:#123d22; border-color:var(--up); color:var(--up); }
+  .gs-step.is-on b { background:var(--gs); border-color:var(--gs); color:#000; box-shadow:0 0 0 6px color-mix(in srgb, var(--gs) 22%, transparent); }
+  .gs-step.is-on { color:#f5f5f7; font-weight:600; }
+  .gs-step:focus-visible b { outline:2px solid #2997ff; outline-offset:3px; }
+  .gs-body { display:grid; grid-template-columns:1fr 1.1fr; gap:30px; align-items:center; }
+  .gs-tag { margin:0 0 4px; font-family:var(--mono); font-size:12px; color:var(--gs); letter-spacing:0.04em; text-transform:uppercase; }
+  .sheet .sp-steps.is-stepper .stage, .sheet .sp-steps.is-stepper .stage:first-child { background:none; padding:0; border:0; margin:0; border-radius:0; }
+  .sheet .sp-steps.is-stepper .stage .num { display:none; }
+  .sheet .sp-steps.is-stepper .stage[hidden] { display:none; }
+  .sheet .sp-steps.is-stepper .stage .why { border-left-color:var(--gs); }
+  .gs-nav { display:flex; gap:10px; margin-top:20px; }
+  .gs-prev { background:#2c2c2e; color:#f5f5f7; }
+  .gs-prev:hover { background:#3a3a3c; }
+  .gs-nav button:disabled { opacity:0.35; cursor:default; }
+  .gs-chart { background:#141416; border-radius:18px; padding:10px; }
+  .sp-steps + .four { margin-top:28px; }
+  .sp-steps + .section-head { margin-top:56px; }
+
+  @media (max-width:1100px) {
+    .video { grid-template-columns:1fr; }
+    .four, .four.six { grid-template-columns:repeat(2,1fr); }
+    .sp-steps { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:900px) {
+    .gs-body { grid-template-columns:1fr; gap:20px; }
+    .gs-chart { order:-1; }
+  }
+  @media (max-width:680px) {
+    /* breathing room around each walkthrough on small screens */
+    .sheet .anim { margin:44px 0 60px; padding:22px 14px 20px; }
+    .section-head + .anim { margin-top:24px; }
+    .sheet .anim + .main, .sheet .anim + .four { margin-top:8px; }
+    .sheet .main + .anim, .sheet .four + .anim { margin-top:56px; }
+    .sheet .anim + .section-head { margin-top:8px; }
+    .anim-head { margin-bottom:18px; }
+    .anim-chips { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; scrollbar-width:none; }
+    .anim-chips::-webkit-scrollbar { display:none; }
+    .anim-chips button { flex:0 0 auto; }
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .four, .four.six, .pair, .sp-steps { grid-template-columns:1fr; }
+    .calc .row { flex-direction:column; gap:2px; }
+    .calc .row b { text-align:left; }
+    .sp-steps.is-stepper { padding:20px 14px 22px; border-radius:22px; }
+    .gs-step span { display:none; }
+    .gs-step b { width:36px; height:36px; font-size:15px; }
+    .gs-line { top:17px; }
+    .gs-bar { margin-bottom:20px; }
+    .sheet .section-head + .sp-steps { margin-top:24px; }
+  }
+
+  @media (min-width:1101px) { .ribbon.eight { grid-template-columns:repeat(8,1fr); } }
+
+  /* calculator */
+  .calc-in { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+  .calc-in label { font-size:12px; color:var(--ash); display:block; }
+  .calc-in input { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                   padding:9px 11px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .calc-in input:focus { outline:2px solid #2997ff; outline-offset:1px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .presets .pill { font-size:13px; padding:6px 14px; }
+
+  /* the one-line invalidation */
+  .plan { margin:0; padding:16px 18px; background:var(--raised); border-radius:18px; font-family:var(--mono-font); font-size:13.5px; color:var(--silk); white-space:pre-wrap; line-height:1.6; }
+
+  /* pick your stop */
+  .pick { text-align:left; font:inherit; color:inherit; border:2px solid transparent; cursor:pointer; background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pick:hover { border-color:#3a3a3c; }
+  .pick.is-on { border-color:#2997ff; }
+  .pick .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pick b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pick p { margin:0; color:var(--mute); font-size:14px; }
+  .pick-out { margin-top:14px; color:var(--silk); font-size:15px; }
+  .pick-out:empty { display:none; }
+  .pick-out p { margin:0 0 6px; }
+  [data-sp-pick] { margin:0 0 28px; }
+
+  /* calculators */
+  .calc-out { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .calc-out div { background:var(--raised); border-radius:14px; padding:10px 12px; }
+  .calc-out span { display:block; font-size:12px; color:var(--ash); }
+  .calc-out b { font-family:var(--mono-font); font-weight:600; font-size:18px; }
+  .meter { position:relative; height:12px; background:#2c2c2e; border-radius:6px; margin:14px 0 6px; overflow:hidden; }
+  .meter i { position:absolute; left:0; top:0; bottom:0; background:#ff9f0a; border-radius:6px; transition:width .3s ease; }
+  .calc-note { margin:8px 0 0; color:var(--mute); font-size:14px; }
+  .ev-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .ev-grid fieldset { border:0; margin:0; padding:12px; background:var(--raised); border-radius:16px; display:grid; gap:8px; }
+  .ev-grid legend { float:left; width:100%; font-weight:600; font-size:15px; margin-bottom:2px; }
+  .ev-grid label { font-size:12px; color:var(--ash); display:block; }
+  .ev-grid input { width:100%; margin-top:4px; background:#1d1d1f; color:var(--silk); border:1px solid #3a3a3c; border-radius:10px; padding:8px 10px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .ev-res { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ev-res div { background:var(--raised); border-radius:14px; padding:10px 12px; border-left:3px solid #3a3a3c; }
+  .ev-res div.best { border-left-color:#30d158; }
+  .ev-res span { display:block; font-size:12px; color:var(--ash); }
+  .ev-res b { font-family:var(--mono-font); font-size:18px; font-weight:600; }
+  .table-wrap { overflow-x:auto; }
+  @media (max-width:680px) {
+    .calc-out { grid-template-columns:1fr 1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr 1fr !important; }
+    .ev-grid, .ev-res { grid-template-columns:1fr; }
+    .pick-out { font-size:14.5px; }
+    table { font-size:13px; } th, td { padding:8px 8px; }
+    .table-wrap table { min-width:640px; }
+    .table-wrap caption { max-width:340px; }
+  }
+</style>
+<style>
+  /* ---------- shared with futures-basics ---------- */
+  .filters.six { grid-template-columns:repeat(3,1fr); }
+  .calc-in select { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                    padding:9px 11px; font:inherit; font-size:15px; }
+  .presets .pill.is-on { background:#2997ff; color:#000; }
+  .calc-out.three { grid-template-columns:repeat(3,1fr); }
+  .sp-steps + .video { margin-top:72px; }
+  @media (max-width:1100px) { .filters.six { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) {
+    .filters.six { grid-template-columns:1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr !important; }
+    .calc-out.three { grid-template-columns:1fr 1fr; }
+    .sp-steps + .video { margin-top:56px; }
+  }
+</style>
+<style>
+  /* ---------- basics pages (bx-anim.js) ---------- */
+  .filters.three { grid-template-columns:repeat(3,1fr); }
+  .filters.four { grid-template-columns:repeat(4,1fr); }
+  .four.two { grid-template-columns:repeat(2,1fr); }
+  .video ol.plain { list-style:disc; }
+  .table-wrap td.txt b { color:var(--silk); }
+  [data-bx-pick] .pair { margin-top:0; }
+  [data-bx-pick] .pick-out { margin-top:16px; }
+  @media (max-width:1100px) { .filters.four { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) {
+    .filters.three, .filters.four, .four.two { grid-template-columns:1fr; }
+    [data-bx-pick] .pair { grid-template-columns:1fr; }
+  }
+</style>
+<script src="/js/nav.js?v=54" defer></script>
+<script src="/js/site.js?v=96" defer></script>
+<script src="/js/mk-anim.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/candle-bg.css?v=2">
+<script src="/js/candle-bg.js?v=52" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a Markov regime model in trading?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Markov regime model labels every day Bull, Sideways or Bear, here from its 20-day return (over +5%, under -5%, or between), counts how often each state turns into each other state the next day, and turns those counts into a 3x3 table of odds. Only today's state sets tomorrow's odds, and the trade is Bull odds minus Bear odds."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you read a Markov transition matrix?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rows are today's state, columns are tomorrow's, and each row adds up to 100%. Find today's row and read across: in the video's example, a Bull day is followed by Bull 80% of the time, Sideways 15% and Bear 5%. The diagonal shows how sticky each state is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the stationary distribution of a Markov chain?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It's the long-run share of days in each state, where every row of the table ends up after you multiply it by itself many times. In the video's example table it's about 36% Bull, 26% Sideways and 38% Bear. It stops depending on today's state, which is why far-out forecasts carry no signal."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is walk-forward backtesting?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Testing a strategy the way you would have traded it: on each day, rebuild the model from past data only, take that day's signal, and score it on the next day. It stops the backtest from learning from the future, which makes ordinary backtests look better than they are."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the Markov regime strategy work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not on stocks in our test. With the video's own walk-forward rules over 10 years, 32 stocks and ETFs averaged a Sharpe of 0.30, against 0.27 for the same long and short days in random order and 0.73 for just holding. Bitcoin, the video's example, did beat random order and edged out holding, but XRP lost 36% a year."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Fundamentals",
+   "item": "https://thetrademethod.com/fundamentals/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Markov Regime Trading",
+   "item": "https://thetrademethod.com/markov-regime.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav data-title="Markov Regimes"></div>
+<div class="sheet">
+
+  <a class="back" href="/fundamentals/">&lsaquo; Fundamentals</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-01">Dec 1, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="markov-regime">
+    <div>
+      <p class="kicker">Fundamentals &middot; from Lewis Jackson's "I Re-Created A Quant Trading Strategy With Claude Code"</p>
+      <h1>Markov <span>Regimes</span></h1>
+    </div>
+    <div>
+      <p class="thesis">Put a number on the market's mood. Label every day Bull, Sideways or Bear from its last 20 days, count what each state turned into the next day, and you get the odds for tomorrow from today alone.
+      <em>Trade the odds, not the feeling.</em></p>
+      <div class="counts">
+        <div><b>3</b><small>states: Bull, Sideways, Bear</small></div>
+        <div><b>20</b><small>days of return per label</small></div>
+        <div><b>&plusmn;5%</b><small>the line between them</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a Markov regime model in trading?</h2><p>A Markov regime model labels every day Bull, Sideways or Bear, here from its 20-day return (over +5%, under -5%, or between), counts how often each state turns into each other state the next day, and turns those counts into a 3x3 table of odds. Only today's state sets tomorrow's odds, and the trade is Bull odds minus Bear odds.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="The Markov method, in five ideas">
+    <div><div class="t">label</div><div class="n">20-day return over +5% or under &minus;5%</div></div>
+    <div><div class="t">count</div><div class="n">A 3x3 table of tomorrow's odds</div></div>
+    <div><div class="t">look ahead</div><div class="n">Multiply the table by itself</div></div>
+    <div><div class="t">trade</div><div class="n">Bull odds minus Bear odds</div></div>
+    <div><div class="t">test</div><div class="n">Walk forward: past data only</div></div>
+  </nav>
+
+  <div class="section-head" id="states">
+    <h2>Label every day: Bull, Sideways or Bear</h2>
+    <p>Lewis Jackson's starting point, from a quant called Roan: traders go on feelings ("I've got a good feeling about Bitcoin"); quants put a number on them. Here the number is the last 20 days' return, and it gives every day one of three labels.</p>
+  </div>
+  <section class="anim" data-mk-anim="label" aria-label="A made-up daily price path with its 20-day return underneath. Days with a 20-day return over plus 5 percent are shaded green for Bull, under minus 5 percent red for Bear, and everything between grey for Sideways. The first 20 days have no label.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">From price to labels</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 560" role="img" aria-label="A price line with each day shaded by its regime, and the 20-day return with lines at plus and minus 5 percent."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="four">
+    <div style="--tc:#30d158"><span class="k">20-day return over +5%</span><h3>Bull</h3><p>The last 20 days added up to a gain of more than 5%.</p><small>The video: twenty days of +1% is about +20%, Bull.</small></div>
+    <div style="--tc:#8e8e93"><span class="k">between &minus;5% and +5%</span><h3>Sideways</h3><p>Anything in between.</p><small>Usually the most common label on a quiet stock.</small></div>
+    <div style="--tc:#ff453a"><span class="k">20-day return under &minus;5%</span><h3>Bear</h3><p>The last 20 days lost more than 5%.</p><small>The video: "negative 5% or greater", meaning &minus;5, &minus;6 and so on.</small></div>
+    <div style="--tc:#2997ff"><span class="k">first 20 days</span><h3>No label</h3><p>The first day with 20 days behind it is the first one labelled.</p><small>Then every day, all the way to today.</small></div>
+  </div>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>The rule, exactly</h3>
+          <ul>
+            <li>Use <b>daily</b> bars and the return over the last <b>20 days</b>.</li>
+            <li>The video's second example: 15 days up 1% and 5 days down 1% is about <b>+10%</b>, still Bull.</li>
+            <li>The video's own code labels Bull at more than +5% and Bear at less than &minus;5%, on the plain 20-day return (close over the close 20 days ago). Its TradingView script uses the log return instead. At &plusmn;5% the two are almost the same.</li>
+          </ul>
+          <p class="why">The video admits the &plusmn;5% line is a human choice: "We decided that." That's what the hidden Markov model at the end tries to fix.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>Why only three states</h4>
+        <p class="lead">Fewer labels mean more days in each, so the counts in the next step mean something.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>Any asset</b><p>Bitcoin in the video; Tesla and XRP futures on the TradingView demo; SPY in the Claude Code demo.</p></div>
+          <div><b>Not a forecast</b><p>A label only says what the last 20 days did. The odds come next.</p></div>
+          <div><b>Same idea as a regime filter</b><p>Reading the backdrop first is also the point of <a href="/auction-market-theory.html">auction market theory</a> and of missing a regime change in <a href="/seven-trading-traps.html">the seven trading traps</a>.</p></div>
+          <div><b>Not stated</b><p>What to do with gaps, splits or a thin history. The video's code uses adjusted daily closes.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="matrix">
+    <h2>Count the changes into a 3x3 table</h2>
+    <p>The Markov property: where the market goes next depends only on where it is today. The video's analogy: the road to New York from Ohio is the same whether you started in Little Rock or Nebraska. So all you need is a count of what each state turned into the next day.</p>
+  </div>
+  <section class="anim" data-mk-anim="matrix" aria-label="The video's teaching example: after 20 Bull days, 16 were Bull, 3 Sideways and 1 Bear; after 20 Sideways days, 4 Bull, 10 Sideways and 6 Bear; after 20 Bear days, 1 Bull, 4 Sideways and 15 Bear. Divided by 20 they become 80, 15 and 5 percent; 20, 50 and 30 percent; 5, 20 and 75 percent.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The transition matrix</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="A 3 by 3 grid of counts turning into percentages, with the diagonal highlighted."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>How to read it</h3>
+          <ul>
+            <li>Rows are <b>today</b>, columns are <b>tomorrow</b>. Each row adds up to <b>100%</b>: something has to happen tomorrow.</li>
+            <li>Find today's row and read across. That's all the model uses.</li>
+            <li>The diagonal is <b>persistence</b>, or stickiness: the odds of staying put. In the video, Bull and Bear are both sticky, which is where "the trend is your friend" comes from.</li>
+          </ul>
+          <p class="why">"They're not saying tomorrow will be a bull state. They're saying there's an 80% chance." Odds, not a call.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>Teaching numbers, not a market</h4>
+        <p class="lead">The 16 / 3 / 1 table at 7:13 is the video's made-up example, with 20 days in each row.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>Real tables are lopsided</b><p>A real history has hundreds or thousands of days per row, and far more Sideways days on most stocks.</p></div>
+          <div><b>Other slides differ</b><p>Two later slides show other stickiness numbers (35/32/34% and 80/55/72%). They're illustrations too.</p></div>
+          <div><b>The real thing</b><p>Bitcoin's actual table, from the video's TradingView demo, is <a href="#bitcoin">further down</a>: 90% of Bull days were followed by another Bull day.</p></div>
+          <div><b>How much history</b><p>The video's code counts 10 years by default; its TradingView script counts every bar on the chart.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="ahead">
+    <h2>Look further ahead: multiply the table by itself</h2>
+    <p>For the odds two days out, multiply the table by itself; three days, by itself again. No new math is needed. The further out you go, the less today matters, and every starting point ends up at the same long-run mix.</p>
+  </div>
+  <section class="anim" data-mk-anim="power" aria-label="Three stacked bars, one for each starting state, showing the odds of Bull, Sideways and Bear after 1, 2, 3, 5, 10 and 28 days using the video's teaching table. Starting Bull: 80, 15 and 5 percent after one day, 67 percent Bull after two. By 28 days every row is about 36 percent Bull, 26 percent Sideways and 38 percent Bear.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The odds fade to a long-run mix</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 500" role="img" aria-label="Stacked bars converging to the same mix as the number of days grows."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Two corrections to the video's math</h3>
+          <ul>
+            <li><b>Two days out is 67%, not 64%.</b> The slide's 0.8 &times; 0.8 = 0.64 is only the path that stays Bull both days. Bull &rarr; Sideways &rarr; Bull (0.15 &times; 0.20 = 3%) and Bull &rarr; Bear &rarr; Bull (0.05 &times; 0.05 = 0.25%) also end Bull, and squaring the table counts them.</li>
+            <li><b>28 days out isn't 0.2% odds.</b> The video says far-out odds turn into tiny, equal slivers. They don't: every row settles on the same mix, here about 36% Bull, 26% Sideways and 38% Bear. That's the <b>stationary distribution</b>. The video's conclusion still holds: once the rows match, today tells you nothing.</li>
+          </ul>
+          <p class="why">So the signal lives in the short run, a day or a few days ahead, while today's row still differs from the long-run mix.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>The long-run mix, in plain words</h4>
+        <p class="lead">It's the share of days each state gets over a long stretch, whatever state you start in.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>Teaching table</b><p>About 36% Bull, 26% Sideways, 38% Bear (our math, from the 7:13 table).</p></div>
+          <div><b>Bitcoin, May 2026</b><p>42% Bull, 29% Sideways, 29% Bear (Bitstamp daily bars, the video's chart).</p></div>
+          <div><b>It isn't tomorrow</b><p>The video reads its TradingView "long-run mix" as tomorrow's odds. Tomorrow comes from today's row only.</p></div>
+          <div><b>How it's found</b><p>Multiply the table by itself until it stops changing (the video's TradingView script: 50 times).</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="signal">
+    <h2>Turn it into a trade: Bull odds minus Bear odds</h2>
+    <p>After all the math, one subtraction. Take tomorrow's Bull odds from today's row, subtract tomorrow's Bear odds, and the sign is the direction. In the video, the bigger the number, the more money goes in.</p>
+  </div>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>The signal</h3>
+          <ul>
+            <li>The video's example: 65% Bull, 20% Bear, 15% Sideways. <b>65 &minus; 20 = +45%</b>: go long.</li>
+            <li>Its short example: 32% Bull, 70% Bear: <b>&minus;38%</b>, go short. (Those odds add to 102%, so they're just for show.)</li>
+            <li>Size: "each quant and hedge fund will have their own calculation". The video gives no formula, and its code trades the direction only: fully long, fully short, or flat when the odds are equal.</li>
+          </ul>
+          <p class="why">The signal only changes when today's label changes, or when the counts shift enough to flip a row. On a stock that's often weeks apart.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel calc" data-mk-calc="signal">
+        <h4>Signal calculator</h4>
+        <p class="lead">Pick an example or type today's row: tomorrow's Bull and Bear odds. Sideways is the rest.</p>
+        <div class="presets" role="group" aria-label="Examples">
+          <button type="button" class="pill" data-preset='{"bull":"65","bear":"20"}'>Video: +45%</button>
+          <button type="button" class="pill" data-preset='{"bull":"80","bear":"5"}'>Video's table, Bull day</button>
+          <button type="button" class="pill" data-preset='{"bull":"13","bear":"13"}'>Bitcoin, May 19, 2026</button>
+        </div>
+        <div class="calc-in" style="grid-template-columns:repeat(3,1fr)">
+          <label>Bull tomorrow %<input name="bull" type="number" step="any" min="0" max="100" value="65" inputmode="decimal"></label>
+          <label>Bear tomorrow %<input name="bear" type="number" step="any" min="0" max="100" value="20" inputmode="decimal"></label>
+          <label>Account $<input name="acct" type="number" step="any" min="0" value="10000" inputmode="decimal"></label>
+        </div>
+        <div data-calc-out></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="walk-forward">
+    <h2>Test it walk-forward, or it cheats</h2>
+    <p>A normal backtest builds the table from all the data, then pretends to trade 2020 with a table that already knows 2021. A walk-forward test rebuilds the table every day from the days before it only. The video: "I'm not entirely sure I still do [understand it]". Here's what its code does.</p>
+  </div>
+  <div class="main">
+    <div>
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>What the video's code does</h3>
+          <ul>
+            <li>Wait for <b>252</b> labelled days (about a year) before the first trade.</li>
+            <li>Each day: build the table from the past days only, read today's row, take <b>long, short or flat</b> from the sign of Bull minus Bear.</li>
+            <li>Hold it for <b>one day</b>, close to close, then do it all again with one more day counted.</li>
+            <li>Report the Sharpe ratio and the worst drop. No costs, no stops.</li>
+          </ul>
+          <p class="why">That's the test we ran, on 34 markets, with 1 bp of cost each time the position changes. The results are in <a href="#tested">We tested it</a> below.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>The hidden Markov model (step 10)</h4>
+        <p class="lead">The video's last step drops the &plusmn;5% labels and lets the data find its own three states.</p>
+        <div class="timing" style="grid-template-columns:1fr 1fr">
+          <div><b>The idea</b><p>Like a babysitter who learns each child's personality by watching. The model groups days by how returns behave, with no labels given.</p></div>
+          <div><b>In the code</b><p>A 3-state Gaussian hidden Markov model on daily returns, states named Bear, Sideways and Bull by their average return.</p></div>
+          <div><b>The rule</b><p>"When they confirm each other, that gives you the green light": trade when the hidden state agrees with the &plusmn;5% label.</p></div>
+          <div><b>Not stated</b><p>How to combine the two in a rule. The code only describes the hidden states; it doesn't trade them, so we didn't test this part.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="bitcoin">
+    <h2>The Bitcoin example, read the right way</h2>
+    <p>At 25:40 the video loads its TradingView script on Bitcoin's daily chart (Bitstamp, mid-May 2026). We rebuilt the same chart from Bitstamp's daily closes through May 19, 2026 and got every number on the screen, but under different labels: the script printed its rows and columns in the wrong order. The author's repo fixed the 3x3 table on May 20; the long-run mix is still mislabelled there.</p>
+  </div>
+  <div class="panel table-wrap">
+    <table>
+      <caption>Bitcoin daily, Bitstamp, all history through May 19, 2026. Rows = today, columns = tomorrow.</caption>
+      <thead><tr><th>Today</th><th>Bull</th><th>Sideways</th><th>Bear</th><th>What the video's screen called it</th></tr></thead>
+      <tbody>
+        <tr><th>Bull</th><td><b>90%</b></td><td>10%</td><td>0%</td><td class="txt">the "BEAR" row</td></tr>
+        <tr><th>Sideways</th><td>13%</td><td><b>74%</b></td><td>13%</td><td class="txt">the "BULL" row</td></tr>
+        <tr><th>Bear</th><td>1%</td><td>12%</td><td><b>87%</b></td><td class="txt">the "SIDE" row</td></tr>
+        <tr><th>Long-run mix</th><td>42%</td><td>29%</td><td>29%</td><td class="txt">shown as Bull 29%, Bear 42%, Side 29%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="four">
+    <div style="--tc:#8e8e93"><span class="k">May 19, 2026</span><h3>Bitcoin was Sideways</h3><p>Its 20-day return was inside &plusmn;5% (close about $76,757).</p><small>So tomorrow's odds come from the Sideways row.</small></div>
+    <div style="--tc:#f4b942"><span class="k">tomorrow, from today's row</span><h3>13% Bull, 13% Bear</h3><p>Signal about 0: no real edge either way.</p><small>Our walk-forward version: +0.5%, a hair long.</small></div>
+    <div style="--tc:#ff453a"><span class="k">the video's read</span><h3>"42% bear"</h3><p>That 42% is the long-run share of Bull days, not tomorrow's Bear odds.</p><small>Tomorrow's odds come from today's row, never from the long-run mix.</small></div>
+    <div style="--tc:#30d158"><span class="k">the real stickiness</span><h3>Bull stays Bull 90%</h3><p>On Bitcoin, Bull days were the stickiest, and Bull never went straight to Bear.</p><small>Bear stayed Bear 87%, Sideways 74%.</small></div>
+  </div>
+
+  <div class="section-head" id="method">
+    <h2>The method in five steps</h2>
+    <p>Click through it. Our <a href="#indicator">indicator</a> does all five on any daily chart in TradingView.</p>
+  </div>
+  <div class="sp-steps" data-mk-steps="method">
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>Label every day</h3>
+          <ul>
+            <li>20-day return over +5%: Bull. Under &minus;5%: Bear. Otherwise Sideways.</li>
+            <li>Daily bars, from the 20th day of history to today.</li>
+          </ul>
+          <p class="why">The label is a number, not a feeling.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Count the changes</h3>
+          <ul>
+            <li>For each state, count what the next day was.</li>
+            <li>Divide each row by its total: a 3x3 table of odds, each row 100%.</li>
+          </ul>
+          <p class="why">The diagonal shows how sticky each state is.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Read today's row</h3>
+          <ul>
+            <li>Only today's state matters: that's the Markov property.</li>
+            <li>Its row is tomorrow's odds of Bull, Sideways and Bear.</li>
+          </ul>
+          <p class="why">Not the long-run mix: that's where every row ends up far in the future.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>Bull minus Bear</h3>
+          <ul>
+            <li>Positive: long. Negative: short. Equal: flat.</li>
+            <li>The video sizes up with a bigger number but gives no formula.</li>
+          </ul>
+          <p class="why">The video's example: 65% &minus; 20% = +45%, long.</p>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Walk it forward</h3>
+          <ul>
+            <li>Rebuild the table every day from past days only, and score tomorrow.</li>
+            <li>Compare it with random timing and with just holding before you trust it.</li>
+          </ul>
+          <p class="why">Our test did exactly that. See the results below.</p>
+        </div>
+      </section>
+  </div>
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">No better than random on stocks, and far behind holding</h2>
+    <p class="tested-lead">We ran the video's own walk-forward rules on 32 stocks and ETFs and two coins over 10 years of daily bars. On stocks it did no better than the same long and short days in random order, and it trailed simply holding on 29 of 32. Bitcoin, the video's own chart, was the exception.</p>
+    <ul class="tested-stats">
+      <li><b>32</b><span>stocks and ETFs, daily, 2017 to 2026</span></li>
+      <li><b>0.30</b><span>average Sharpe, video rules</span></li>
+      <li><b>0.27</b><span>same days in random order</span></li>
+      <li><b class="pos">0.73</b><span>just holding</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Market, video rules</th><th scope="col">Sharpe</th><th scope="col">Random order</th><th scope="col">Holding</th><th scope="col">A year</th><th scope="col">Worst drop</th></tr></thead>
+      <tbody>
+        <tr><td>SPY (the skill's demo)</td><td>0.01</td><td>0.34</td><td>0.77</td><td>&minus;1.5% (hold +13.6%)</td><td>&minus;46% (hold &minus;34%)</td></tr>
+        <tr><td>QQQ</td><td>0.19</td><td>0.56</td><td>0.81</td><td>+1.6% (hold +18.1%)</td><td>&minus;44% (hold &minus;35%)</td></tr>
+        <tr><td>32 stocks and ETFs, average</td><td>0.30</td><td>0.27</td><td>0.73</td><td>+6.9% (hold +24.5%)</td><td>&minus;64% (hold &minus;56%)</td></tr>
+        <tr><td>Bitcoin (the video's chart)</td><td>0.79</td><td>0.19</td><td>0.75</td><td>+35.5% (hold +32.0%)</td><td>&minus;68% (hold &minus;83%)</td></tr>
+        <tr><td>XRP (also in the video)</td><td>0.09</td><td>&minus;0.24</td><td>0.60</td><td>&minus;36.4% (hold +13.4%)</td><td>&minus;99% (hold &minus;83%)</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>15 of the 32 stocks and ETFs beat the middle of 500 random orderings, none beat 95% of them, and 5 landed in the worst 5%. That's what a coin flip looks like.</li>
+      <li>Bitcoin beat 98% of the random orderings and edged out holding, with a smaller worst drop. One market isn't a pattern: XRP, the other coin in the video, lost 36% a year on the same rules.</li>
+      <li>Sizing by the signal (the video says a bigger number means more money; the formula is ours) didn't change the picture: an average Sharpe of 0.16 on stocks, against 0.10 for random order and 0.73 for holding.</li>
+      <li>The video's TradingView example checks out once the labels are fixed. Bitstamp's daily Bitcoin through May 19, 2026 gives exactly the table on screen, and our indicator reproduces it in TradingView. Read with the right labels, Bitcoin was Sideways that day, with 13% odds of Bull and 13% of Bear tomorrow: no real signal, not the bearish read in the video.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Daily closes adjusted for splits and dividends from Yahoo Finance (the source the video's skill uses), Dec 2016 to Nov 30, 2026: our 32 test tickers plus Bitcoin and XRP. The video's code rules: 20-day return over +5% Bull, under &minus;5% Bear, else Sideways; the 3x3 table rebuilt every day from past days only, after 252 labelled days; long when the Bull odds beat the Bear odds, short when they're lower, flat when equal; held one day, close to close. Our code follows the video's Python line for line. Ours: 1 bp per unit of position change. Random order: the same long, short and flat days shuffled, 500 runs a market. Sharpe on daily returns, 252 days a year for stocks and 365 for coins. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <div class="section-head" id="indicator">
+    <h2 class="ind-heading">Indicator for this page</h2>
+    <p class="ind-note">Add it to any daily chart in TradingView. It shades each day Bull, Sideways or Bear, marks when the signal turns long, flat or short, and shows the 3x3 table, the long-run mix and today's signal with every number under its own label. It does not place trades.</p>
+  </div>
+  <ul class="ind-list">
+    <li class="ind-card">
+      <div class="ind-card-top">
+        <h3 class="ind-name">Markov Regime Matrix</h3>
+        <span class="ind-alerts">alerts</span>
+      </div>
+      <p class="ind-blurb">The video's rules: 20-day return over +5% Bull, under &minus;5% Bear, else Sideways; transitions counted from past days only; signal = tomorrow's Bull odds minus Bear odds from today's row, after 252 labelled days (the same rules as our test). The table puts every number under its own state, fixing the shuffled labels in the video's script. On Bitstamp's Bitcoin through May 19, 2026 it gives the video's numbers in TradingView: 90% Bull to Bull, 74% Sideways to Sideways, 87% Bear to Bear. Option to use the log return like the video's script. Alerts when the signal or the regime changes. Ours: the markers and alerts.</p>
+      <div class="ind-links">
+        <a class="ind-link ind-link--quiet" href="/pine/markov-regime.pine" download>Download source (.pine)</a>
+      </div>
+    </li>
+  </ul>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/ZVMTeDBmSrI" title="I Re-Created A Quant Trading Strategy With Claude Code (video)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Lewis Jackson's 27-minute walk through the "hedge fund method" (uploaded May 19, 2026), from a thread by the quant Roan, with a Claude Code skill and a TradingView script.</p>
+      <ol class="plain">
+        <li>States: Bull, Sideways, Bear</li>
+        <li>The Markov property</li>
+        <li>The transition matrix and stickiness</li>
+        <li>Squaring the matrix and the stationary distribution</li>
+        <li>Signals: Bull minus Bear</li>
+        <li>Walk-forward backtesting</li>
+        <li>The hidden Markov model</li>
+        <li>Installing the Claude skill and the TradingView script</li>
+      </ol>
+      <a class="more" href="https://www.youtube.com/watch?v=ZVMTeDBmSrI" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>How do you read a Markov transition matrix?</h3><p>Rows are today's state, columns are tomorrow's, and each row adds up to 100%. Find today's row and read across: in the video's example, a Bull day is followed by Bull 80% of the time, Sideways 15% and Bear 5%. The diagonal shows how sticky each state is.</p></div>
+    <div class="qa"><h3>What is the stationary distribution of a Markov chain?</h3><p>It's the long-run share of days in each state, where every row of the table ends up after you multiply it by itself many times. In the video's example table it's about 36% Bull, 26% Sideways and 38% Bear. It stops depending on today's state, which is why far-out forecasts carry no signal.</p></div>
+    <div class="qa"><h3>What is walk-forward backtesting?</h3><p>Testing a strategy the way you would have traded it: on each day, rebuild the model from past data only, take that day's signal, and score it on the next day. It stops the backtest from learning from the future, which makes ordinary backtests look better than they are.</p></div>
+    <div class="qa"><h3>Does the Markov regime strategy work?</h3><p>Not on stocks in our test. With the video's own walk-forward rules over 10 years, 32 stocks and ETFs averaged a Sharpe of 0.30, against 0.27 for the same long and short days in random order and 0.73 for just holding. Bitcoin, the video's example, did beat random order and edged out holding, but XRP lost 36% a year.</p></div>
+  </div><!-- /faq -->
+  <div class="rule">
+    <div>
+      <h2>Odds, not a forecast.</h2>
+      <p>A Markov table turns the last 20 days into a number you can check, which beats a gut feeling. But a clean idea isn't an edge: on stocks, our walk-forward test of the video's own rules did no better than random timing and far worse than holding. Test it on your market before you trade it.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Label each day from its 20-day return.</li>
+        <li>Read tomorrow's odds from today's row only.</li>
+        <li>Bull minus Bear sets the direction.</li>
+        <li>The long-run mix is not tomorrow.</li>
+        <li>Walk it forward, then compare with random and with holding.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">Built from Lewis Jackson's video "I Re-Created A Quant Trading Strategy With Claude Code (Insanely Cool)" (May 19, 2026), which credits the framework to Roan (@RohOnChain), and from the video's public code (github.com/jackson-video-resources/markov-hedge-fund-method: the Python skill and the TradingView script): the three states (20 days, &plusmn;5%, with the +20% and +10% examples), the Markov property, the 3x3 transition matrix (the 16/3/1, 4/10/6, 1/4/15 teaching example), stickiness, squaring the matrix (0.8 &times; 0.8), the 28-day stationary distribution, the signal (65% &minus; 20% = +45%; 32% &minus; 70%), walk-forward backtesting (252 days, sign of the signal, one day), the hidden Markov model and the Bitcoin, XRP and Tesla TradingView demo. Ours: the made-up price path, the two-day 67% and the 36/26/38 long-run mix (our math on the video's table), the corrected Bitcoin labels (rebuilt from Bitstamp daily closes and checked in TradingView), the signal calculator's scaled size, the indicator's markers and alerts, and the test.</p>
+</div>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>

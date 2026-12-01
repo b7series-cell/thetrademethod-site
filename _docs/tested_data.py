@@ -179,6 +179,7 @@ PAGES = [
                     ["No RVOL check (an eighth of the days)", "1,529", "&minus;0.27R, random &minus;0.26R"],
                     ["No volume-spike check (a quarter of the days)", "407", "&minus;0.10R, random &minus;0.17R"],
                     ["Random entry 9:31 to 15:30, same days, same stop size in %", "1,695", "&minus;0.21R"],
+                    ["Short side, our mirror (the video only trades the long): a break under a multi-week floor", "1,364", "&minus;0.04R, random &minus;0.14R"],
                     ["The video's trade: ETHA, Sep 11, 2026 (buy 19.14, stop 19.08, one add at 19.64)", "1", "+10R (capped)"]]},
  "notes": ["The RVOL check is what separates it from random. Without it, the same breakouts did no better than random entries. "
            "10,578 of the breaks (about six in seven) came without RVOL of 2&times; and were skipped.",
@@ -187,7 +188,8 @@ PAGES = [
            "The volume spike didn't help. Trades that got one within 3 bars averaged &minus;0.29R. The 493 that didn't were scratched at the "
            "third bar's close and averaged +0.65R.",
            "Two rules are ours. When the breakout candle gives a 1 or 2 cent stop, the stop goes under the base before the break (446 trades). "
-           "The 2-minute low exit starts once that low is above the entry. The 9 out of 10 grade, the tape and the market check can't be coded."],
+           "The 2-minute low exit starts once that low is above the entry. The 9 out of 10 grade, the tape and the market check can't be coded.",
+           "Shorts are our mirror of the rules, not the video's. On 1,364 breaks under a multi-week floor they lost 0.04R a trade after costs (+0.15R before) against &minus;0.14R for random shorts on the same days: better than random, like the long side, but by about half as much."],
  "how": ("15,640 days from 2,745 US stocks and ETFs, Jan 2022 to Nov 2026, delisted ones included: price $5 or more, $20M traded a day, and a "
          "25-day daily ceiling tested 3 or more times within 0.3% over at least 10 days, broken intraday from an open at or under it. 1-minute bars, "
          "RVOL against the same minute of the 10 days before. Rules coded line for line from this page's indicator (the thresholds are ours, "
@@ -960,6 +962,31 @@ PAGES = [
          "of each quarter, one hedge at a time, thirds sold at 2x, 3.5x and 5x, out 10 days before the end date, 0.75% of the "
          "portfolio a quarter (3% a year), fills at the close, sale money back into QQQ, no commissions. Random days: the same put "
          "and exits on a random day each quarter, 6 runs."),
+},
+
+{
+ "path": "markov-regime.html", "name": "Markov Regimes", "group": "Fundamentals",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "No better than random on stocks, and far behind holding",
+ "lead": "We ran the video's own walk-forward rules on 32 stocks and ETFs and two coins over 10 years of daily bars. On stocks it did no "
+         "better than the same long and short days in random order, and it trailed simply holding on 29 of 32. Bitcoin, the video's own chart, was the exception.",
+ "stats": [["32", "stocks and ETFs, daily, 2017 to 2026"], ["0.30", "average Sharpe, video rules"], ["0.27", "same days in random order"],
+           ["0.73", "just holding", "pos"]],
+ "table": {"head": ["Market, video rules", "Sharpe", "Random order", "Holding", "A year", "Worst drop"],
+           "rows": [["SPY (the skill's demo)", "0.01", "0.34", "0.77", "&minus;1.5% (hold +13.6%)", "&minus;46% (hold &minus;34%)"],
+                    ["QQQ", "0.19", "0.56", "0.81", "+1.6% (hold +18.1%)", "&minus;44% (hold &minus;35%)"],
+                    ["32 stocks and ETFs, average", "0.30", "0.27", "0.73", "+6.9% (hold +24.5%)", "&minus;64% (hold &minus;56%)"],
+                    ["Bitcoin (the video's chart)", "0.79", "0.19", "0.75", "+35.5% (hold +32.0%)", "&minus;68% (hold &minus;83%)"],
+                    ["XRP (also in the video)", "0.09", "&minus;0.24", "0.60", "&minus;36.4% (hold +13.4%)", "&minus;99% (hold &minus;83%)"]]},
+ "notes": ["15 of the 32 stocks and ETFs beat the middle of 500 random orderings, none beat 95% of them, and 5 landed in the worst 5%. That's what a coin flip looks like.",
+           "Bitcoin beat 98% of the random orderings and edged out holding, with a smaller worst drop. One market isn't a pattern: XRP, the other coin in the video, lost 36% a year on the same rules.",
+           "Sizing by the signal (the video says a bigger number means more money; the formula is ours) didn't change the picture: an average Sharpe of 0.16 on stocks, against 0.10 for random order and 0.73 for holding.",
+           "The video's TradingView example checks out once the labels are fixed. Bitstamp's daily Bitcoin through May 19, 2026 gives exactly the table on screen, and our indicator reproduces it in TradingView. Read with the right labels, Bitcoin was Sideways that day, with 13% odds of Bull and 13% of Bear tomorrow: no real signal, not the bearish read in the video."],
+ "how": ("Daily closes adjusted for splits and dividends from Yahoo Finance (the source the video's skill uses), Dec 2016 to Nov 30, 2026: "
+         "our 32 test tickers plus Bitcoin and XRP. The video's code rules: 20-day return over +5% Bull, under &minus;5% Bear, else Sideways; "
+         "the 3x3 table rebuilt every day from past days only, after 252 labelled days; long when the Bull odds beat the Bear odds, short when "
+         "they're lower, flat when equal; held one day, close to close. Our code follows the video's Python line for line. Ours: 1 bp per unit of position change. "
+         "Random order: the same long, short and flat days shuffled, 500 runs a market. Sharpe on daily returns, 252 days a year for stocks and 365 for coins."),
 },
 
 # ========================== FAMOUS STRATEGIES ==========================
