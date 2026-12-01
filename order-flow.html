@@ -27,21 +27,21 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order Flow for Beginners — four things to read | The Trade Method</title>
-<meta name="description" content="Order flow for beginners: what a footprint chart shows and the four things to read (large orders, clusters, delta, imbalances) at a volume profile POC.">
+<title>Order Flow Trading for Beginners: 4 Things to Read | The Trade Method</title>
+<meta name="description" content="Order flow trading for beginners: a footprint shows every trade at the bid and ask. Read four things, only at a volume profile level, plus our ES test.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://thetrademethod.com/order-flow.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Trade Method">
-<meta property="og:title" content="Order Flow for Beginners — four things to read">
-<meta property="og:description" content="Order flow for beginners: what a footprint chart shows and the four things to read (large orders, clusters, delta, imbalances) at a volume profile POC.">
+<meta property="og:title" content="Order Flow Trading for Beginners: 4 Things to Read">
+<meta property="og:description" content="Order flow trading for beginners: a footprint shows every trade at the bid and ask. Read four things, only at a volume profile level, plus our ES test.">
 <meta property="og:url" content="https://thetrademethod.com/order-flow.html">
 <meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Order Flow for Beginners — four things to read">
-<meta name="twitter:description" content="Order flow for beginners: what a footprint chart shows and the four things to read (large orders, clusters, delta, imbalances) at a volume profile POC.">
+<meta name="twitter:title" content="Order Flow Trading for Beginners: 4 Things to Read">
+<meta name="twitter:description" content="Order flow trading for beginners: a footprint shows every trade at the bid and ask. Read four things, only at a volume profile level, plus our ES test.">
 <meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -56,13 +56,13 @@
 {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Order Flow for Beginners — read four things, at one level",
+ "headline": "Order Flow Trading for Beginners: 4 Things to Read",
  "name": "Order Flow for Beginners",
  "description": "Order flow for beginners: what a footprint chart shows, the data you need, the four things to read (large orders, volume clusters, delta, imbalances) and how to use it as confirmation at a volume profile point of control, with the absorption setup.",
  "url": "https://thetrademethod.com/order-flow.html",
  "mainEntityOfPage": "https://thetrademethod.com/order-flow.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-01",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -196,6 +196,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=28">
+<link rel="stylesheet" href="/css/tested.css?v=3">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -313,8 +314,8 @@
   }
 </style>
 <script src="/js/nav.js?v=54" defer></script>
-<script src="/js/site.js?v=96" defer></script>
-<script src="/js/of-anim.js?v=1" defer></script>
+<script src="/js/site.js?v=97" defer></script>
+<script src="/js/of-anim.js?v=2" defer></script>
 <link rel="stylesheet" href="/css/candle-bg.css?v=2">
 <script src="/js/candle-bg.js?v=16" defer></script>
 <!-- faq-ld --><script type="application/ld+json">
@@ -348,10 +349,10 @@
   },
   {
    "@type": "Question",
-   "name": "Why futures and not spot forex?",
+   "name": "Does the order flow absorption setup work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Footprints need accurate volume at every price, which needs a central exchange. Futures have one, so everyone sees the same data. Spot forex doesn't, so read the currency future instead."
+    "text": "We coded the video's absorption setup on a year of ES futures order flow: price comes back to yesterday's point of control and a footprint there shows unusually heavy volume on both the bid and the ask. It came up only 7 times in 288 mornings and averaged -0.33R, against -0.50R for random entries. That's too few trades to judge."
    }
   },
   {
@@ -399,7 +400,7 @@
 <div class="sheet">
 
   <a class="back" href="/fundamentals/">&lsaquo; Fundamentals</a>
-  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-22">Nov 22, 2026</time></p><!-- /byline -->
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-01">Dec 1, 2026</time></p><!-- /byline -->
 
   <header class="top" data-candle-bg="order-flow">
     <div>
@@ -414,6 +415,7 @@
         <div><b>1</b><small>instrument to start with</small></div>
         <div><b>1 week</b><small>of watching before a trade</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-thin" href="#tested"><i aria-hidden="true"></i>Tested: <b>Too little data</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is order flow?</h2><p>Order flow is the record of every executed trade inside each candle, split into trades at the bid and at the ask. A candle only shows four prices, while a footprint chart shows volume at every price inside it: where buyers and sellers were active, where big players traded and who was more aggressive.</p></section><!-- /define -->
@@ -430,7 +432,7 @@
     <h2>What order flow shows you</h2>
     <p>A standard candle only shows where it opened, where it closed, the high and the low. Order flow lets you see inside each candle: the trades that were actually executed at each price, split into the bid and the ask. The chart that shows it is called a footprint.</p>
   </div>
-  <section class="anim" data-of-anim="inside" aria-label="Illustrative made-up 30-minute candle on an index future, opened up into a footprint: contracts traded at the bid and at the ask at each price, 121 at the ask at 5,402.00 and 70 at the bid at 5,400.50, a high volume node of 239 contracts at 5,401.50, and a delta of plus 138.">
+  <section class="anim" data-of-anim="inside" aria-label="Illustrative made-up 30-minute candle on an index future, opened up into a footprint: contracts traded at the bid and at the ask at each price, 121 at the bid and 70 at the ask at 5,402.00, a high volume node of 239 contracts at 5,401.50, and a delta of plus 68.">
     <div class="anim-head">
       <div>
         <p class="anim-n"></p>
@@ -589,7 +591,7 @@
           <ul>
             <li>A selling imbalance shows on the bid: aggressive sellers. A buying imbalance shows on the ask: aggressive buyers.</li>
             <li>A common default is 300%: one side at least 3 times the other. Many platforms compare diagonally (the bid at one price against the ask one tick higher); the idea is the same.</li>
-            <li>Stacked imbalances (three or more on top of each other) tell a story. A single one usually doesn't.</li>
+            <li><a href="/stacked-imbalances.html">Stacked imbalances</a> (three or more on top of each other) tell a story. A single one usually doesn't.</li>
           </ul>
           <p class="why">Selling imbalances cluster in downtrends, buying imbalances in uptrends.</p>
         </div>
@@ -608,7 +610,7 @@
         <h4>Delta, worked out</h4>
         <p class="lead">Delta for one footprint, and cumulative delta for the day.</p>
         <div class="calc">
-          <div class="row"><span>Delta = ask &minus; bid, per footprint</span><b>e.g. +138</b></div>
+          <div class="row"><span>Delta = ask &minus; bid, per footprint</span><b>e.g. +68</b></div>
           <div class="row"><span>Footprint 1, 2, 3 deltas</span><b>+30, +100, &minus;50</b></div>
           <div class="row tot"><span>Cumulative delta after footprint 3</span><b>+80</b></div>
         </div>
@@ -642,7 +644,7 @@
         <div>
           <h3>Mark the point of control</h3>
           <ul>
-            <li>A volume profile is a histogram of volume at each price. Where it's widest, the most volume traded: the point of control.</li>
+            <li>A volume profile is a histogram of volume at each price (more in <a href="/auction-market-theory.html">auction market theory</a>). Where it's widest, the most volume traded: the point of control.</li>
             <li>Mark it. It's a strong level to trade from.</li>
             <li>Price hits it from below: resistance, look for shorts. Price hits it from above: support, look for longs.</li>
           </ul>
@@ -665,10 +667,10 @@
     <div>
       <div class="panel">
         <h4>Why the point of control holds</h4>
-        <p class="lead">Two forces push price away when it comes back, and they push the same way.</p>
+        <p class="lead">The video gives two reasons, and they work together when price comes back.</p>
         <div class="pair">
-          <div class="yes"><span class="k">reason 1</span><b>The big players defend it</b><p>The heaviest volume traded there, so that's where institutions built positions. When price returns, they defend them.</p></div>
-          <div class="yes"><span class="k">reason 2</span><b>The other side gets out</b><p>Traders on the wrong side don't want a fight with strong buyers or sellers. Closing a short means buying, which adds to the push.</p></div>
+          <div class="yes"><span class="k">reason 1</span><b>Big players traded there</b><p>The heaviest volume traded at that price, and heavy volume means big players, institutions.</p></div>
+          <div class="yes"><span class="k">reason 2</span><b>They defend it</b><p>The big players who were active there defend their positions when price pulls back, and push it away from the area.</p></div>
         </div>
       </div>
       <div class="panel">
@@ -996,9 +998,58 @@
   <div class="faq">
     <div class="qa"><h3>What does the bid and ask side of a footprint mean?</h3><p>The bid side is aggressive sellers hitting market orders or passive limit buyers getting filled. The ask side is aggressive buyers or passive limit sellers. You can't know which for certain, so context decides the best guess.</p></div>
     <div class="qa"><h3>What do you need to read order flow?</h3><p>A platform that draws footprint charts, such as NinjaTrader, TradingView's volume footprint or Sierra Chart, and level 1 data for one exchange: executed trades with the bid and ask they traded at.</p></div>
-    <div class="qa"><h3>Why futures and not spot forex?</h3><p>Footprints need accurate volume at every price, which needs a central exchange. Futures have one, so everyone sees the same data. Spot forex doesn't, so read the currency future instead.</p></div>
+    <div class="qa"><h3>Does the order flow absorption setup work?</h3><p>We coded the video's absorption setup on a year of ES futures order flow: price comes back to yesterday's point of control and a footprint there shows unusually heavy volume on both the bid and the ask. It came up only 7 times in 288 mornings and averaged &minus;0.33R, against &minus;0.50R for random entries. That's too few trades to judge.</p></div>
     <div class="qa"><h3>Where should a beginner read order flow?</h3><p>Only at a level you already marked. A big print in the middle of nowhere is a guess; heavy prints right at support or resistance are a reasonable read.</p></div>
   </div><!-- /faq -->
+  <!--tested:start-->
+  <section class="tested v-thin" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Too little data</span></div>
+    <h2 id="tested-h">The absorption setup at the point of control: too few trades to judge</h2>
+    <p class="tested-lead">We coded the video's absorption setup on a year of ES order flow: price leaves yesterday's point of control, comes back, and a footprint at the level shows unusually heavy volume on both the bid and the ask. It came up only 7 times in 288 mornings. It lost less than random entries, but 7 trades can't tell you anything.</p>
+    <ul class="tested-stats">
+      <li><b>7</b><span>trades, ES 5-minute footprints</span></li>
+      <li><b>29%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.33R</b><span>average per trade</span></li>
+      <li><b>&minus;0.50R</b><span>random entries, same days, stop and target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>The video's rules: yesterday's POC, both sides 3&times; average</td><td>7</td><td>&minus;0.33R</td><td>&minus;0.50R</td></tr>
+        <tr><td>Same touches, no order-flow trigger</td><td>68</td><td>&minus;0.21R</td><td>&ndash;</td></tr>
+        <tr><td>POCs of the last 10 sessions, 3&times;</td><td>21</td><td>&minus;0.24R</td><td>&minus;0.43R</td></tr>
+        <tr><td>Yesterday's POC, 2&times; average</td><td>12</td><td>+0.08R</td><td>&minus;0.53R</td></tr>
+        <tr><td>POCs of the last 10 sessions, 2&times;</td><td>51</td><td>+0.07R</td><td>&minus;0.47R</td></tr>
+        <tr><td>Same 10-session touches, no trigger</td><td>310</td><td>&minus;0.46R</td><td>&ndash;</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The video's two charts can't be rerun: they're euro (6E) and yen (6J) futures with no dates or prices on screen, and our order flow is ES only. So the test can't take the video's trade.</li>
+      <li>The video gives no stop and no target. Ours: a tick past the zone or the footprint, and 2R. With a 1R or 3R target the 7 trades averaged &minus;0.61R.</li>
+      <li>The looser versions all lost less than random entries, and the 2&times; versions made a little. We picked 3&times; before running it; 2&times; only looks better after the fact, and 51 trades is still too few to call it an edge.</li>
+      <li>The average stop was about 3 points, so half a point of costs takes a big share of every trade. Order flow at a level is a confirmation tool in the video, not a stand-alone strategy.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> ES front-month futures, Oct 6, 2025 to Nov 25, 2026 (288 sessions), 9:30 to 12:00 ET, from Databento CME trades with the real buy and sell side of every print, built into 5-minute footprints. Level: yesterday's cash session (9:30 to 16:00) point of control from 5-minute bars, each bar's volume spread over its range (ours), with a zone of 1 point either side (ours). Price must spend 30 minutes completely above or below the zone first (ours, from the book's whole 30-minute footprint), then the first touch only. From above: long. From below: short. Absorption: within 30 minutes of the touch, a footprint whose busiest price is inside the zone, with the bid and the ask there each at least 3 times the average one-side cell of the last 12 footprints (ours: the video's unusually heavy), closing back on the level's side. Entry at that footprint's close, stop a tick past the zone or the footprint, target 2R, out by 12:00 (ours). Entries 10:00 to 11:30, half a point a round trip for costs. Random entries: 20 per trade, a random 5-minute close the same day, same side, stop distance and target. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <div class="section-head" id="indicator">
+    <h2 class="ind-heading">Indicator for this page</h2>
+    <p class="ind-note">Add it to a 5-minute futures chart in TradingView (ES by default). It draws yesterday's point of control, waits for price to leave and come back, and marks the absorption footprint at the level. It needs a TradingView plan with footprint data. It does not place trades.</p>
+  </div>
+  <ul class="ind-list">
+    <li class="ind-card">
+      <div class="ind-card-top">
+        <h3 class="ind-name">Order Flow Absorption at the POC</h3>
+        <span class="ind-alerts">alerts</span>
+      </div>
+      <p class="ind-blurb">The video's absorption setup with the same rules as our test: yesterday's point of control with a 1-point zone, 30 minutes away from it first, then the first touch. From above it looks for a long, from below a short. The signal is a footprint whose busiest price is in the zone with the bid and the ask there each at least 3&times; the average cell, closing back on the level's side. Entry at that close, stop a tick past the zone, target 2R. Ours: the zone, the 30 minutes, the 3&times;, the stop and the target; all are settings. TradingView keeps footprint history only for recent sessions, so older days show the level but no signals. Alerts on entries and exits.</p>
+      <div class="ind-links">
+        <a class="ind-link ind-link--quiet" href="/pine/order-flow-absorption.pine" download>Download source (.pine)</a>
+      </div>
+    </li>
+  </ul>
+
   <div class="rule">
     <div>
       <h2>Without a level, order flow is just noise.</h2>
@@ -1015,7 +1066,7 @@
     </div>
   </div>
 
-  <p class="src">Built from Trader Dale's beginner video on order flow trading and his book <i>Order Flow: Trading Setups</i>: the four things to read, order flow as confirmation at a volume profile point of control, the absorption setup, the four confirmations, the level-finding setups and trade management. Product offers, prices and promotions in the video and book are left out. Every footprint, bar and number in the walkthroughs is made up for illustration except the 121, 70, 514 and 1,025 contract examples quoted from the video. It's shared for education, not as trading advice.</p>
+  <p class="src">Built from Trader Dale's beginner video on order flow trading and his book <i>Order Flow: Trading Setups</i>: the four things to read, order flow as confirmation at a volume profile point of control, the absorption setup, the four confirmations, the level-finding setups and trade management. Product offers, prices and promotions in the video and book are left out. Every footprint, bar and number in the walkthroughs is made up for illustration except the numbers from the video: 121 and 70 at one price (as on its slide), and the absorption footprint's 514 at the bid, 1,025 at the ask and +587 delta. Ours: the test, the indicator and their settings (the zone, the 30 minutes away, the 3&times; average cell, the stop and the 2R target; the video gives no stop or target). It's shared for education, not as trading advice.</p>
 </div>
 <footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
 
