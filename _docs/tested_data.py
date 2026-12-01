@@ -179,6 +179,7 @@ PAGES = [
                     ["No RVOL check (an eighth of the days)", "1,529", "&minus;0.27R, random &minus;0.26R"],
                     ["No volume-spike check (a quarter of the days)", "407", "&minus;0.10R, random &minus;0.17R"],
                     ["Random entry 9:31 to 15:30, same days, same stop size in %", "1,695", "&minus;0.21R"],
+                    ["Short side, our mirror (the video only trades the long): a break under a multi-week floor", "1,364", "&minus;0.04R, random &minus;0.14R"],
                     ["The video's trade: ETHA, Sep 11, 2026 (buy 19.14, stop 19.08, one add at 19.64)", "1", "+10R (capped)"]]},
  "notes": ["The RVOL check is what separates it from random. Without it, the same breakouts did no better than random entries. "
            "10,578 of the breaks (about six in seven) came without RVOL of 2&times; and were skipped.",
@@ -187,7 +188,8 @@ PAGES = [
            "The volume spike didn't help. Trades that got one within 3 bars averaged &minus;0.29R. The 493 that didn't were scratched at the "
            "third bar's close and averaged +0.65R.",
            "Two rules are ours. When the breakout candle gives a 1 or 2 cent stop, the stop goes under the base before the break (446 trades). "
-           "The 2-minute low exit starts once that low is above the entry. The 9 out of 10 grade, the tape and the market check can't be coded."],
+           "The 2-minute low exit starts once that low is above the entry. The 9 out of 10 grade, the tape and the market check can't be coded.",
+           "Shorts are our mirror of the rules, not the video's. On 1,364 breaks under a multi-week floor they lost 0.04R a trade after costs (+0.15R before) against &minus;0.14R for random shorts on the same days: better than random, like the long side, but by about half as much."],
  "how": ("15,640 days from 2,745 US stocks and ETFs, Jan 2022 to Nov 2026, delisted ones included: price $5 or more, $20M traded a day, and a "
          "25-day daily ceiling tested 3 or more times within 0.3% over at least 10 days, broken intraday from an open at or under it. 1-minute bars, "
          "RVOL against the same minute of the 10 days before. Rules coded line for line from this page's indicator (the thresholds are ours, "
