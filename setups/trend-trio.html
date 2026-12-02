@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Trio Strategy: 3 Free Trend Indicators Tested | The Trade Method</title>
+<meta name="description" content="The Trend Trio strategy trades NQ futures with SuperTrend, Ultimate MA and AlphaTrend. His trades checked to the dollar, and our test against random entries.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/setups/trend-trio.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="Trend Trio: three free trend indicators, one NQ contract">
+<meta property="og:description" content="The Trend Trio strategy trades NQ futures with SuperTrend, Ultimate MA and AlphaTrend. His trades checked to the dollar, and our test against random entries.">
+<meta property="og:url" content="https://thetrademethod.com/setups/trend-trio.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trend Trio: three free trend indicators, one NQ contract">
+<meta name="twitter:description" content="The Trend Trio strategy trades NQ futures with SuperTrend, Ultimate MA and AlphaTrend. His trades checked to the dollar, and our test against random entries.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Trend Trio: three free trend indicators, one NQ contract",
+ "name": "Trend Trio",
+ "description": "The Trend Trio strategy trades NQ futures with SuperTrend, Ultimate MA and AlphaTrend. His trades checked to the dollar, and our test against random entries.",
+ "url": "https://thetrademethod.com/setups/trend-trio.html",
+ "mainEntityOfPage": "https://thetrademethod.com/setups/trend-trio.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-02",
+ "inLanguage": "en",
+ "author": {"@type": "Person", "name": "Bryant", "url": "https://thetrademethod.com/about.html"},
+ "publisher": {"@type": "Organization", "name": "The Trade Method", "logo": {"@type": "ImageObject", "url": "https://thetrademethod.com/assets/apple-touch-icon.png"}},
+ "isPartOf": {"@type": "WebSite", "name": "The Trade Method", "url": "https://thetrademethod.com/"}
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(42px,6.2vw,78px); line-height:0.92; letter-spacing:-0.035em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--blue); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--blue); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--blue); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--blue); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- risk ---------- */
+  .risk { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+  .calc { font-family:var(--mono); font-size:14px; line-height:2.0; }
+  .calc .row { display:flex; justify-content:space-between; border-bottom:1px dotted #24384f; }
+  .calc .row b { font-weight:700; }
+  .calc .row.tot { border-bottom:none; border-top:2px solid var(--blue); color:var(--blue); font-weight:700; }
+  .warn { background:#1a1013; border:1px solid #5e2a30; border-radius:11px; padding:16px 18px; }
+  .warn h4 { margin:0 0 8px; color:var(--down); font-size:17px; }
+  .warn p { margin:0 0 10px; font-size:14px; }
+  .warn .big { font-family:var(--mono); font-size:15px; color:var(--down); font-weight:700; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #2a5f8f; background:#0b1826; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.risk,.rule { grid-template-columns:1fr; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+</style>
+<style>
+  .ribbon { grid-template-columns:repeat(6,1fr); }
+  .anim + .anim { margin-top:0; }
+  .sheet .tsm-main { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tsm-main > *, .panelrow > * { min-width:0; }
+  .stagegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sheet .stagegrid .stage { background:var(--charcoal); }
+  .panelrow { display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px; }
+  .stagegrid .sbs { border-radius:22px; }
+  .tsm-main + .anim { margin-top:44px; }
+  .stagegrid .sbs .timing { grid-template-columns:1fr; }
+  .panelrow .panel + .panel { margin-top:0; }
+  .panelrow .timing { grid-template-columns:1fr; }
+  @media (max-width:1100px) { .stagegrid, .panelrow { grid-template-columns:minmax(0,1fr); } .stagegrid { gap:0; } .sheet .stagegrid .stage { background:none; } .sheet .stagegrid .stage:nth-child(odd) { background:var(--charcoal); } }
+  .modelcards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modelcards .filter { border-top-color:var(--blue); }
+  .modelcards .filter.m2 { border-top-color:var(--gold); }
+  .modelcards .filter.m3 { border-top-color:var(--up); }
+  .ours { font-size:11px; font-family:var(--mono); color:var(--gold); border:1px solid #4a3a12; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  .svg-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .notstated { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .notstated li { margin-bottom:6px; }
+  @media (max-width:1100px) { .modelcards { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .svg-scroll svg { min-width:760px; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:1fr; }
+    .section-head { margin-top:36px; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=28">
+<link rel="stylesheet" href="/css/tested.css?v=3">
+<script src="/js/nav.js?v=55" defer></script>
+<script src="/js/site.js?v=99" defer></script>
+<script src="/js/anim-kit.js?v=2" defer></script>
+<script src="/js/tt-anim.js?v=1" defer></script>
+<style>
+  /* video (same as relative-volume.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+</style>
+<style>
+  .panelrow.two { grid-template-columns:1fr 1fr; }
+  .sbs.four .timing { grid-template-columns:1fr 1fr; }
+  .top10 { margin:0; padding-left:22px; font-size:14px; color:var(--dim); }
+  .top10 li { margin-bottom:5px; }
+  .top10 b { color:var(--ink); }
+  .used { font-size:11px; font-family:var(--mono); color:var(--up); border:1px solid #1f5a3a; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  a.clip { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap; }
+  a.clip:hover { text-decoration:underline; }
+  .section-head p a { color:var(--blue); }
+  .tblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tblwrap + .panelrow { margin-top:22px; }
+  .tlist td { white-space:nowrap; }
+  @media (max-width:1100px) { .panelrow.two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:680px) { .sbs.four .timing { grid-template-columns:1fr; } .tblwrap table { min-width:640px; } .tblwrap table.tlist { min-width:760px; } }
+</style>
+<link rel="stylesheet" href="/css/candle-bg.css?v=2">
+<script src="/js/candle-bg.js?v=53" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Trend Trio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Trend Trio is a trend-following system for NQ futures from the Technical Trading channel. Three free TradingView indicators, SuperTrend, Ultimate MA and AlphaTrend, give four setups on the 1-minute chart, with signals from 2-minute to 1-hour bars. One contract, one trade at a time: the first setup to signal owns the trade and its exit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens when two setups signal at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only one contract is ever on. Whichever setup signals first takes the trade and also decides the exit; the others wait until the position is flat. On Aug 4, 2026 a SuperTrend buy at 3:05 PM had to wait because the Ultimate MA trade from 6 AM was still open."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What settings does the Trend Trio use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SuperTrend ATR 10 with multiplier 2 (from his chart legend), Ultimate MA and Chandelier Exit at their defaults (SMA 20; 22 and 3.0), Sling Shot EMAs 38 and 62, ADX 14 at 20 or more, the 1-hour 200 EMA. AlphaTrend isn't shown: period 14 with multiplier 2 on the 2-minute and 1 on the 1-hour reproduce his trades."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where are the stops?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SuperTrend trades have a stop 2 times the 5-minute ATR below the entry, and 1-hour AlphaTrend trades 2 times the 1-hour ATR. The Ultimate MA exits on the 4-minute Chandelier Exit, and the 2-minute AlphaTrend on the opposite signal or at 4 PM. The ATR length isn't given; we use 14."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the Trend Trio work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In our test on NQ futures from Oct 2025 to Nov 2026, one contract, the video's rules made $144,110 over 796 trades after fees, $181 a trade (+$171 with a tick of slippage), with 39% winners and a worst drop of $23,862. Random entries at the same times lost $7 a trade. That year overlaps the data the system was built on."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Setups",
+   "item": "https://thetrademethod.com/setups/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Trend Trio Strategy",
+   "item": "https://thetrademethod.com/setups/trend-trio.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav></div>
+<div class="sheet">
+
+  <a class="back" href="/setups/">&lsaquo; All setups</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-02">Dec 2, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="trend-trio">
+    <div>
+      <p class="kicker">NQ futures &middot; trades on the 1-minute chart, signals from 2-minute to 1-hour &middot; one contract &middot; from the Technical Trading channel</p>
+      <h1>Trend <span>Trio</span></h1>
+    </div>
+    <div>
+      <p class="thesis">Three free trend indicators, four setups, one contract. <em>Whichever setup signals first owns the trade and its exit;</em>
+      the others wait until you're flat. It loses about six trades in ten and makes its money on the days the trend runs all afternoon.</p>
+      <div class="counts">
+        <div><b>4</b><small>setups from 3 free indicators</small></div>
+        <div><b>1</b><small>NQ contract, one trade at a time</small></div>
+        <div><b>10/10</b><small>rows of his trade list matched on real bars</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-edge" href="#tested"><i aria-hidden="true"></i>Tested: <b>Beat random entries</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the Trend Trio?</h2><p>The Trend Trio is a trend-following system for NQ futures from the Technical Trading channel. Three free TradingView indicators, SuperTrend, Ultimate MA and AlphaTrend, give four setups on the 1-minute chart, with signals from 2-minute to 1-hour bars. One contract, one trade at a time: the first setup to signal owns the trade and its exit.</p></section><!-- /define -->
+
+  <nav class="ribbon">
+    <div><div class="t">setup 1</div><div class="n">SuperTrend 5m, long</div></div>
+    <div><div class="t">setup 2</div><div class="n">Ultimate MA 4m, long</div></div>
+    <div><div class="t">setup 3</div><div class="n">AlphaTrend 2m, both ways</div></div>
+    <div><div class="t">setup 4</div><div class="n">AlphaTrend 1h, both ways</div></div>
+    <div><div class="t">the rule</div><div class="n">First signal owns the trade</div></div>
+    <div><div class="t">the exit</div><div class="n">Its own exit, or 4 PM</div></div>
+  </nav>
+
+  <section class="anim" data-tm-anim="tt1" aria-label="Animated walkthrough of setup 1 on real NQ futures 5-minute bars, Thursday June 11, 2026: the 5-minute SuperTrend turns up at 7:45 AM before the 9:30 window, at 9:50 and 12:10 with the 15-minute SuperTrend red, all skipped; at 1:30 PM both are green inside the window, long 29,697.75 with a stop at 29,496.68, out at the 4 PM open at 30,067.75 for plus 370 points, $7,396 after fees.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Setup 1: the SuperTrend trade on June 11</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 5-minute bars, June 11, 2026, with the 5-minute SuperTrend and a 15-minute SuperTrend strip: three skipped buy signals, then a long at 1:30 PM from 29,697.75 to 30,067.75 at 4 PM, plus 370 points."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="main tsm-main">
+    <div class="stagegrid">
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>One contract, and the first signal owns it</h3>
+          <ul>
+            <li>Every setup trades one NQ (Nasdaq 100 E-mini) contract on the 1-minute chart. Each has its own signal, its own filter and its own exit, so any of the four can open a trade.</li>
+            <li>Only one trade is ever on. &ldquo;Whichever indicator signals first takes the trade, and it also decides the exit.&rdquo; The others wait until you're flat again.</li>
+            <li>The signals come from bigger charts (2, 4, 5, 15 minutes and 1 hour), because on the 1-minute SuperTrend &ldquo;flips all the time&rdquo;: 23 times in one session against 5 on the 5-minute.</li>
+          </ul>
+          <p class="why">A signal counts when its bigger bar closes, and the trade fills at the next 1-minute open. That timing isn't stated; it's the one that reproduces his trades. <span class="ours">found from his trades</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Setup 1: SuperTrend 5-minute, long only</h3>
+          <ul>
+            <li>Signal: the 5-minute SuperTrend (Kivanc Ozbilgic) turns up. His chart legend shows ATR 10, multiplier 2.</li>
+            <li>Filter: the 15-minute SuperTrend is green too. Entries only from 9:30 to 3:30 New York time.</li>
+            <li>Stop: 2 &times; the 5-minute ATR below the entry. Exit when the 5-minute flips to sell, at the stop, or at 4 PM.</li>
+          </ul>
+          <p class="why">On its own, he says, this made about $35,000 in the last 12 months and about $200,000 over 16 years, but it lost money in 3 of those years. The ATR length isn't given; we use 14. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Setup 2: Ultimate MA 4-minute, long only, any hour</h3>
+          <ul>
+            <li>Signal: the 4-minute Ultimate MA (Chris Moody) turns green, meaning it's rising.</li>
+            <li>Filter: on the 15-minute chart the fast EMA is above the slow one, from Chris Moody's Sling Shot (EMA 38 and 62 on his chart).</li>
+            <li>Exit: the 4-minute Chandelier Exit (everget) turns down. No stop and no time exit: this one trades day and night.</li>
+            <li>His status panel also shows the Chandelier's direction, and his trades only open when it's up. Without that check, his trade list doesn't match. <span class="ours">found from his trades</span></li>
+          </ul>
+          <p class="why">It's the busiest setup: 554 of our 796 trades. Most are small overnight losers; a few, like his Aug 4 trade, run all day.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>Setup 3: AlphaTrend 2-minute, long and short</h3>
+          <ul>
+            <li>Signal: the 2-minute AlphaTrend (Kivanc Ozbilgic) gives a buy or sell. It's a trend line that only moves when price and money flow agree, and goes flat in chop.</li>
+            <li>Filter: ADX(14) on the same 2-minute chart is 20 or more. Entries only from 9:30 to 11:30 New York time.</li>
+            <li>Exit: the opposite signal, or 4 PM. No stop is mentioned for this setup.</li>
+          </ul>
+          <p class="why">The AlphaTrend settings aren't shown. A multiplier of 2 (period 14) is the one that reproduces his Jul 31 and Nov 2 trades. <span class="ours">found from his trades</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Setup 4: AlphaTrend 1-hour, long and short</h3>
+          <ul>
+            <li>Signal: the 1-hour AlphaTrend gives a buy or sell, to catch the bigger moves of the day.</li>
+            <li>Filter: the 1-hour 200 EMA. Long only above it, short only below. Entries from 10 AM to 3 PM.</li>
+            <li>Stop: 2 &times; the 1-hour ATR (224 points on his example). Exit on the opposite signal, the stop, or 4 PM.</li>
+          </ul>
+          <p class="why">He tested nine candidates for this last slot on older data, Jan 2011 to Nov 2025 split in two halves. Only the 1-hour AlphaTrend made the system better in both. Its default multiplier of 1 reproduces his Oct 16 trade.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>What a normal stretch looks like</h3>
+          <ul>
+            <li>About 6 in 10 trades lose. &ldquo;The winners are just bigger.&rdquo;</li>
+            <li>Of the 10 trades on his own trade list, 8 lose between $149 and $1,324. One of the 2 winners makes $11,606.</li>
+            <li>Fees ($2.14 a side) are in every number he shows. Slippage isn't.</li>
+          </ul>
+          <p class="why">If you can't sit through a string of small losses waiting for one trend day, this system will be hard to follow.</p>
+        </div>
+      </section>
+      <div class="panel sbs four">
+        <h4>Four setups, side by side</h4>
+        <div class="timing">
+          <div><b>1 &middot; SuperTrend 5m</b><p>Long. 15m SuperTrend green, 9:30 to 3:30. Stop 2 &times; ATR(5m). Out on the 5m sell, the stop or 4 PM.</p></div>
+          <div><b>2 &middot; Ultimate MA 4m</b><p>Long, any hour. 15m EMA 38 over 62. Out when the 4m Chandelier Exit turns down.</p></div>
+          <div><b>3 &middot; AlphaTrend 2m</b><p>Long and short. 2m ADX 20 or more, 9:30 to 11:30. Out on the opposite signal or 4 PM.</p></div>
+          <div><b>4 &middot; AlphaTrend 1h</b><p>Long above the 1h EMA 200, short below, 10 to 3. Stop 2 &times; ATR(1h). Out on the opposite signal, the stop or 4 PM.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="anim" data-tm-anim="tt2" aria-label="Animated walkthrough of one day of the whole system on real NQ futures 5-minute bars, Monday November 2, 2026: the Ultimate MA long at 6:24 AM loses $869, the SuperTrend long at 10:15 loses $244, and at 11:00 the 2-minute AlphaTrend sells with ADX about 27; the short from 28,726.75 runs to the 4 PM exit at 28,137.50 for plus 589.25 points, $11,781. The day ends up $10,667.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The whole system on Nov 2: two losers, one big short</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 5-minute bars, Nov 2, 2026, with the 2-minute AlphaTrend and its ADX: Ultimate MA long minus $869, SuperTrend long minus $244, AlphaTrend 2m short plus $11,781, day plus $10,667."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head">
+    <h2>How he picked the three</h2>
+    <p>The indicators weren't chosen by hand. He started from the most popular trend scripts on TradingView and kept what survived.</p>
+  </div>
+  <div class="panelrow two">
+    <div class="panel">
+      <h4>The top 10 trend indicators by boosts</h4>
+      <p class="lead">From his screen at 0:54. Traded as they come (buy on buy, sell on sell) on NQ over five years, 8 of the 10 lost money.</p>
+      <ol class="top10">
+        <li><b>SuperTrend</b> &middot; KivancOzbilgic <span class="used">setup 1</span></li>
+        <li>UT Bot Alerts &middot; QuantNomad</li>
+        <li>TMA Overlay &middot; ArtyFXC</li>
+        <li><b>Ultimate MA</b> &middot; ChrisMoody <span class="used">setup 2</span></li>
+        <li>ML Adaptive SuperTrend &middot; AlgoAlpha</li>
+        <li>SuperTrend AI &middot; LuxAlgo</li>
+        <li>Chandelier Exit &middot; everget <span class="used">exit, setup 2</span></li>
+        <li>CM Sling Shot &middot; ChrisMoody <span class="used">filter, setup 2</span></li>
+        <li><b>AlphaTrend</b> &middot; KivancOzbilgic <span class="used">setups 3 and 4</span></li>
+        <li>Pivot Point Supertrend &middot; LonesomeTheBlue</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h4>Then he added the rules</h4>
+      <div class="timing">
+        <div><b>27,000+ scripts scanned</b><p>Top 500 read, almost 100 that follow the trend.</p></div>
+        <div><b>230,000+ setups backtested</b><p>Time windows, filters from higher timeframes, stops and exits, on NQ data back to 2011, one contract, real fees.</p></div>
+        <div><b>Must work on unseen years</b><p>A setup only made the cut if it also worked on years it was never tuned on. The survivors were put together into one system.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>What keeps each setup out</h2>
+    <p>Most of the work is done by the filters. On June 11 they skipped three SuperTrend buys that, by his numbers, would have lost about $5,550 between them.</p>
+  </div>
+  <div class="filters">
+    <div class="filter">
+      <h3>1 &nbsp;Time windows</h3>
+      <p>SuperTrend 9:30 to 3:30, AlphaTrend 2m 9:30 to 11:30, AlphaTrend 1h 10 to 3. Only Ultimate MA trades overnight.</p>
+      <p class="kill">Kills: the 7:45 AM SuperTrend buy on June 11 (about &minus;$1,150).</p>
+    </div>
+    <div class="filter">
+      <h3>2 &nbsp;The 15-minute trend</h3>
+      <p>SuperTrend longs need the 15-minute SuperTrend green. Ultimate MA longs need the 15-minute EMA 38 over the 62.</p>
+      <p class="kill">Kills: the 9:50 and 12:10 buys on June 11 (about &minus;$1,100 and &minus;$3,299).</p>
+    </div>
+    <div class="filter">
+      <h3>3 &nbsp;ADX 20 on the 2-minute</h3>
+      <p>The 2-minute AlphaTrend only trades when its own ADX(14) says there's a trend. On Nov 2 it was about 27 at the 11:00 sell.</p>
+      <p class="kill">Kills: morning signals in a market going sideways.</p>
+    </div>
+    <div class="filter">
+      <h3>4 &nbsp;The 1-hour 200 EMA</h3>
+      <p>The 1-hour AlphaTrend only buys above it and only sells below it.</p>
+      <p class="kill">Kills: fading the bigger trend on the hourly chart.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>His example trades, checked on real bars</h2>
+    <p>We rebuilt the four setups and ran them on Databento NQ 1-minute bars, back-adjusted at each contract roll like his &ldquo;B-ADJ&rdquo; chart. Every trade he shows comes out the same. The &#9654; links open the video at that moment.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Trade</th><th>From the video</th><th>Our rebuild on real bars</th></tr></thead>
+    <tbody>
+      <tr><th>Thu Jun 11, 2026 &middot; SuperTrend long <a class="clip" href="https://www.youtube.com/watch?v=7gx3OPJYazQ&amp;t=147s" target="_blank" rel="noopener">&#9654; 2:27</a></th>
+        <td class="txt">Skips at 7:45, 9:50 and about 12:10. In at 1:30 PM, held to 4 PM: +370 points, +$7,396.</td>
+        <td class="txt">Same three skips. Long 29,697.75, out 30,067.75 at 4 PM: +370.00 points, +$7,396.</td></tr>
+      <tr><th>Tue Aug 4, 2026 &middot; Ultimate MA long <a class="clip" href="https://www.youtube.com/watch?v=7gx3OPJYazQ&amp;t=276s" target="_blank" rel="noopener">&#9654; 4:36</a></th>
+        <td class="txt">In about 6 AM, the Chandelier turns down at 4:16 PM: about $15,000 (+$14,951 on his chart). A SuperTrend buy at 3:05 PM has to wait.</td>
+        <td class="txt">Long 29,371.25 at 6:04 AM, out 30,119.00 at 4:16 PM: +747.75 points, +$14,951.</td></tr>
+      <tr><th>Mon Nov 2, 2026 &middot; Ultimate MA long <a class="clip" href="https://www.youtube.com/watch?v=7gx3OPJYazQ&amp;t=389s" target="_blank" rel="noopener">&#9654; 6:29</a></th>
+        <td class="txt">Loses about $870 (&minus;$869 on his trade list, 6:24 AM).</td>
+        <td class="txt">Long 28,788.00 at 6:24, out 28,744.75 at 7:04: &minus;43.25 points, &minus;$869.</td></tr>
+      <tr><th>Mon Nov 2, 2026 &middot; SuperTrend long</th>
+        <td class="txt">Loses about $240 (&minus;12.00 points, &minus;$244 on his chart).</td>
+        <td class="txt">Long 28,770.00 at 10:15, out 28,758.00 at 10:55 on the 5-minute sell: &minus;$244.</td></tr>
+      <tr><th>Mon Nov 2, 2026 &middot; AlphaTrend 2m short <a class="clip" href="https://www.youtube.com/watch?v=7gx3OPJYazQ&amp;t=398s" target="_blank" rel="noopener">&#9654; 6:38</a></th>
+        <td class="txt">Sells at 11, held to 4 PM: +589.25 points, +$11,781. His panel: today +$10,667, 3 trades.</td>
+        <td class="txt">Short 28,726.75 at 11:00, out 28,137.50 at 4 PM: +589.25 points, +$11,781. Day: +$10,667.</td></tr>
+      <tr><th>Fri Oct 16, 2026 &middot; AlphaTrend 1h short <a class="clip" href="https://www.youtube.com/watch?v=7gx3OPJYazQ&amp;t=413s" target="_blank" rel="noopener">&#9654; 6:53</a></th>
+        <td class="txt">Sold short at 11, held to 4 PM: about $9,600. Stop 2 &times; ATR(1h) = 224 points.</td>
+        <td class="txt">Short 29,862.00 at 11:00, out 29,379.75 at 4 PM: +482.25 points, +$9,641.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="section-head">
+    <h2>His trade list, row by row</h2>
+    <p>The video flashes ten rows of the strategy's trade list at 8:01 (<a href="https://www.youtube.com/watch?v=7gx3OPJYazQ&amp;t=481s" target="_blank" rel="noopener">&#9654; watch</a>). All ten come out of our rebuild to the dollar, after fees. Prices are back-adjusted, like his chart.</p>
+  </div>
+  <div class="tblwrap"><table class="tlist">
+    <thead><tr><th>Entry (New York)</th><th>Setup</th><th>Side</th><th>In &rarr; out</th><th>Points</th><th>His list</th><th>Ours</th></tr></thead>
+    <tbody>
+      <tr><td>Fri Jun 12 13:04</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>30,285.00 &rarr; 30,865.50</td><td class="pos">+580.50</td><td class="pos">+$11,606</td><td class="pos">+$11,606</td></tr>
+      <tr><td>Tue Jun 30 23:28</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>30,731.50 &rarr; 30,707.00</td><td class="neg">&minus;24.50</td><td class="neg">&minus;$494</td><td class="neg">&minus;$494</td></tr>
+      <tr><td>Fri Jul 31 09:46</td><td class="txt">AlphaTrend 2m</td><td class="txt">Short</td><td>28,726.75 &rarr; 28,669.75</td><td class="pos">+57.00</td><td class="pos">+$1,136</td><td class="pos">+$1,136</td></tr>
+      <tr><td>Mon Aug 3 23:36</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>29,290.50 &rarr; 29,254.50</td><td class="neg">&minus;36.00</td><td class="neg">&minus;$724</td><td class="neg">&minus;$724</td></tr>
+      <tr><td>Mon Aug 17 03:36</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>30,594.50 &rarr; 30,577.50</td><td class="neg">&minus;17.00</td><td class="neg">&minus;$344</td><td class="neg">&minus;$344</td></tr>
+      <tr><td>Thu Sep 3 07:16</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>29,463.25 &rarr; 29,404.00</td><td class="neg">&minus;59.25</td><td class="neg">&minus;$1,189</td><td class="neg">&minus;$1,189</td></tr>
+      <tr><td>Sun Sep 27 19:52</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>30,843.75 &rarr; 30,830.50</td><td class="neg">&minus;13.25</td><td class="neg">&minus;$269</td><td class="neg">&minus;$269</td></tr>
+      <tr><td>Tue Oct 6 18:48</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>31,496.00 &rarr; 31,488.75</td><td class="neg">&minus;7.25</td><td class="neg">&minus;$149</td><td class="neg">&minus;$149</td></tr>
+      <tr><td>Mon Oct 26 18:08</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>29,493.50 &rarr; 29,427.50</td><td class="neg">&minus;66.00</td><td class="neg">&minus;$1,324</td><td class="neg">&minus;$1,324</td></tr>
+      <tr><td>Mon Nov 2 06:24</td><td class="txt">Ultimate MA 4m</td><td class="txt">Long</td><td>28,788.00 &rarr; 28,744.75</td><td class="neg">&minus;43.25</td><td class="neg">&minus;$869</td><td class="neg">&minus;$869</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="section-head">
+    <h2>His numbers next to ours</h2>
+    <p>His results run back to 2011. Our NQ bars start in October 2025, so we can only check his last 12 months (Nov 5, 2025 to Nov 5, 2026) directly. They come out within a few trades and about 2%.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Last 12 months, one contract, after fees</th><th>His video</th><th>Our rebuild</th></tr></thead>
+    <tbody>
+      <tr><th>SuperTrend alone</th><td>141 trades, 43% win, +$34,715</td><td>141 trades, 42% win, +$33,880</td></tr>
+      <tr><th>SuperTrend + Ultimate MA</th><td>+$62,431</td><td>629 trades, +$61,671</td></tr>
+      <tr><th>All four setups</th><td>712 trades, 39% win, +$123,258</td><td>707 trades, 39% win, +$121,184</td></tr>
+      <tr><th>TradingView check</th><td class="txt">Over TradingView's 3 years of 1-minute history, 2,164 of 2,178 trades the same as his own code; the differences fall on roll days. Tester: about $350,000, profit factor about 1.3.</td><td class="txt">Our indicator on TradingView's NQ1! chart (Nov 8 to 24, 2026, all the 1-minute history our account sees) matches our rebuild trade for trade: 36 trades, 590.55 points.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="panelrow two">
+    <div class="panel">
+      <h4>His 16 years, 2011 to 2026 (not checked yet)</h4>
+      <div class="calc">
+        <div class="row"><span>SuperTrend alone</span><b>+$202,239</b></div>
+        <div class="row"><span>+ Ultimate MA (10,617 trades, 35% win)</span><b>+$438,776</b></div>
+        <div class="row"><span>All four (12,112 trades, 37% win)</span><b>+$687,668</b></div>
+        <div class="row"><span>Worst drop, all four</span><b>about $29,000</b></div>
+        <div class="row"><span>Buy and hold one contract</span><b>+$454,846</b></div>
+        <div class="row tot"><span>Buy and hold worst drop</span><b>&minus;$127,415</b></div>
+      </div>
+      <p class="lead" style="margin:12px 0 0">Every one of the 16 years is green, he says, and the system is ahead of buy and hold over every period he checked, though holding wins some years, like 2023.</p>
+    </div>
+    <div class="warn">
+      <h4>The limits he gives himself</h4>
+      <p>&ldquo;Fees are in every number. Slippage is not.&rdquo; One tick of slippage on every entry and exit costs $10 a trade, and takes the 16 years from about $690,000 to about $570,000 (+$566,548).</p>
+      <p>&ldquo;It loses more often than it wins.&rdquo; About 6 in 10 trades lose.</p>
+      <p>A $29,000 drop on one full contract is a lot for most accounts. The micro contract (MNQ) is a tenth of the size.</p>
+      <p class="big">Every rule was built on past data.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>What the video doesn't say</h2>
+    <p>Where our rebuild needed a number the video doesn't give, we used the script default or the value that reproduces his trades. Those are marked <span class="ours">ours</span> or <span class="ours">found from his trades</span> on this page.</p>
+  </div>
+  <div class="panel">
+    <ul class="notstated">
+      <li><b>The ATR length for the 2 &times; ATR stops.</b> Not given. We use 14. <span class="ours">ours</span></li>
+      <li><b>The AlphaTrend settings.</b> Never on screen. Multiplier 2 (period 14) on the 2-minute chart and the default multiplier 1 on the 1-hour chart reproduce his trades. Other settings don't.</li>
+      <li><b>The Chandelier-up condition on setup 2.</b> Only his status panel shows it (&ldquo;Ultimate MA rising &middot; exit &#9650; &middot; 15m &#9650;&rdquo;, 4:40). Without it the setup buys earlier than his trade list does.</li>
+      <li><b>Ultimate MA and Chandelier Exit settings.</b> Not shown. The script defaults (SMA 20; 22 and 3.0) reproduce his trades.</li>
+      <li><b>How the 4 PM exit fills.</b> Not stated. Exiting at the open of the 4:00 PM bar matches his June 11 and Nov 2 trades.</li>
+      <li><b>A stop for setup 3.</b> None is mentioned, so none is used.</li>
+      <li><b>Contract rolls.</b> He uses a back-adjusted chart and says his few mismatches with TradingView fall on roll days. We back-adjust at each roll the same way.</li>
+      <li><b>His 16-year numbers.</b> Not shown trade by trade, so we haven't checked them yet. We're pulling NQ history back to 2011 to do that.</li>
+    </ul>
+  </div>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/7gx3OPJYazQ" title="Best TradingView Strategy? 3 Free Trend Indicators Combined (Technical Trading)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Technical Trading builds the Trend Trio one indicator at a time, replays the example days and checks it in TradingView's strategy tester (11 minutes).</p>
+      <a class="more" href="https://www.youtube.com/watch?v=7gx3OPJYazQ" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!--tested:start-->
+  <section class="tested v-edge" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Beat random entries</span></div>
+    <h2 id="tested-h">Made money on a year of NQ, far ahead of random entries</h2>
+    <p class="tested-lead">Run with the video's rules on 13 months of NQ futures, one contract, the four setups made $144,110 after fees, $181 a trade, and stayed ahead with a tick of slippage. Random entries at the same times, same side and same stop lost $7 a trade. This year overlaps the data the system was built on, so it isn't a clean out-of-sample test.</p>
+    <ul class="tested-stats">
+      <li><b>796</b><span>trades, NQ futures, 1-minute, one contract</span></li>
+      <li><b>39%</b><span>win rate</span></li>
+      <li><b class="pos">+$181</b><span>average per trade, after fees</span></li>
+      <li><b class="neg">&minus;$7</b><span>random entries, same times, same side and stop</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg per trade</th></tr></thead>
+      <tbody>
+        <tr><td>The video's rules, Oct 2025 to Nov 2026 (+$144,110)</td><td>796</td><td>+$181</td></tr>
+        <tr><td>With 1 tick of slippage on every entry and exit</td><td>796</td><td>+$171</td></tr>
+        <tr><td>First half / second half</td><td>398 / 398</td><td>+$228 / +$134</td></tr>
+        <tr><td>SuperTrend 5m / Ultimate MA 4m</td><td>109 / 554</td><td>+$126 / +$53</td></tr>
+        <tr><td>AlphaTrend 2m / AlphaTrend 1h</td><td>105 / 28</td><td>+$715 / +$923</td></tr>
+        <tr><td>Longs / shorts</td><td>705 / 91</td><td>+$79 / +$975</td></tr>
+        <tr><td>Random entries: same clock time, side, bars held and stop</td><td>7,960</td><td>&minus;$7 (&minus;$17 with slippage)</td></tr>
+        <tr><td>Buy and hold one contract over the test</td><td>&ndash;</td><td>+$13,510 total, worst drop &minus;$132,235</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Worst drop $23,862, profit factor 1.28, 10 of 14 months positive. Six trades in ten lost; the 2-minute AlphaTrend shorts made most of the money.</li>
+      <li>His own trades come out of our rebuild to the dollar: the June 11, Aug 4, Oct 16 and Nov 2 examples and all 10 rows of his trade list. His last 12 months: 707 trades and +$121,184 in our rebuild, against 712 and +$123,258 in the video.</li>
+      <li>The test year is inside the 16 years he built the system on, and three settings (the AlphaTrend multipliers and the Chandelier-up check) were found by matching his trades. A test on years he didn't show trade by trade is next.</li>
+      <li>The 14-bar ATR for the stops is ours. Fees are $2.14 a side, as in his numbers.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Databento NQ 1-minute bars, Oct 2025 to Nov 2026, front month, back-adjusted at the four contract rolls. The four setups coded from the video; each signal counts at the close of its bigger bar and fills at the next 1-minute open, one contract, one trade at a time, first signal wins. Fees $2.14 a side, $20 a point. Random entries: 10 per trade on random days at the same clock time, same side, same number of bars held and same stop distance, out by 4 PM where the setup is. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">One TradingView script (Pine Script v6) that runs all four setups on a 1-minute NQ1! chart with the same rules as our test. It marks each entry and exit with the setup's name and the points made, draws the stop, and shows which setup is in the trade. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Trend Trio</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">SuperTrend 5m (ATR 10, multiplier 2) with the 15-minute filter and the 9:30 to 3:30 window; Ultimate MA 4m with the 15-minute EMA 38/62 and the 4-minute Chandelier Exit; AlphaTrend 2m with ADX 20 and the 9:30 to 11:30 window; AlphaTrend 1h with the 200 EMA and the 10 to 3 window. One trade at a time, first signal wins, out by 4 PM except setup 2. Each setup can be switched off.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The 14-bar ATR for the stops is ours; the AlphaTrend multipliers and the Chandelier-up check were found from his trades. On TradingView's NQ1! 1-minute chart it matched our rebuild trade for trade (Nov 8 to 24, 2026). Use the back-adjusted continuous chart, as he does.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/trend-trio.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>What happens when two setups signal at once?</h3><p>Only one contract is ever on. Whichever setup signals first takes the trade and also decides the exit; the others wait until the position is flat. On Aug 4, 2026 a SuperTrend buy at 3:05 PM had to wait because the Ultimate MA trade from 6 AM was still open.</p></div>
+    <div class="qa"><h3>What settings does the Trend Trio use?</h3><p>SuperTrend ATR 10 with multiplier 2 (from his chart legend), Ultimate MA and Chandelier Exit at their defaults (SMA 20; 22 and 3.0), Sling Shot EMAs 38 and 62, ADX 14 at 20 or more, the 1-hour 200 EMA. AlphaTrend isn't shown: period 14 with multiplier 2 on the 2-minute and 1 on the 1-hour reproduce his trades.</p></div>
+    <div class="qa"><h3>Where are the stops?</h3><p>SuperTrend trades have a stop 2 times the 5-minute ATR below the entry, and 1-hour AlphaTrend trades 2 times the 1-hour ATR. The Ultimate MA exits on the 4-minute Chandelier Exit, and the 2-minute AlphaTrend on the opposite signal or at 4 PM. The ATR length isn't given; we use 14.</p></div>
+    <div class="qa"><h3>Does the Trend Trio work?</h3><p>In our test on NQ futures from Oct 2025 to Nov 2026, one contract, the video's rules made $144,110 over 796 trades after fees, $181 a trade (+$171 with a tick of slippage), with 39% winners and a worst drop of $23,862. Random entries at the same times lost $7 a trade. That year overlaps the data the system was built on.</p></div>
+  </div><!-- /faq -->
+  <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
+  <div class="relgrid">
+    <a href="/setups/technical-catalyst-breakout.html"><span class="k">All session</span><h3>Technical Catalyst Breakout</h3><p>No headline needed.</p></a>
+    <a href="/setups/three-statistical-models.html"><span class="k">All session</span><h3>Three Statistical Models</h3><p>First decide if the market is in balance.</p></a>
+    <a href="/setups/qqe-mod.html"><span class="k">All session</span><h3>QQE Mod + EMA 50</h3><p>Let the EMA 50 pick the side.</p></a>
+    <a href="/setups/hitchhiker-scalp.html"><span class="k">All session</span><h3>Hitchhiker Scalp</h3><p>Right direction, wrong entry is still a loss.</p></a>
+  </div><!-- /related -->
+  <div class="rule">
+    <div>
+      <h2>One contract. First signal wins. Let the trend days pay.</h2>
+      <p>Traded as they come, 8 of the 10 most popular trend indicators lost money on NQ. The filters keep each one to the part of the day and the direction where it worked, and the one-trade rule keeps them from stacking risk.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Take the signal from the bigger chart, the trade on the 1-minute.</li>
+        <li>Whichever setup fires first owns the trade and its exit.</li>
+        <li>Expect six losers in ten, and size for a $29,000 drop per full contract.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">From &ldquo;Best TradingView Strategy? 3 Free Trend Indicators Combined&rdquo; on the Technical Trading YouTube channel (no presenter name given), published Nov 7, 2026. The indicators are free scripts on TradingView by Kivanc Ozbilgic (SuperTrend, AlphaTrend), Chris Moody (Ultimate MA, CM Sling Shot) and everget (Chandelier Exit). His 16-year and 3-year results are from his screens; we've checked his example trades, his trade list and his last 12 months. The bars in the animations and the rebuild are real (Databento NQ futures, back-adjusted). The 14-bar ATR and the test are ours. <a href="https://www.youtube.com/watch?v=7gx3OPJYazQ" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
+</div>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>
