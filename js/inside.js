@@ -53,13 +53,30 @@
   /* B: tabs drive the panel, auto-advance until touched */
   document.querySelectorAll(".ib").forEach(function (root) {
     var tabs = root.querySelectorAll(".ib-tabs button"), slides = root.querySelectorAll(".ib-slide"), i = 0, t;
+    tabs.forEach(function (b, k) {
+      var s = slides[k]; if (!s) return;
+      b.id = b.id || "ib-tab-" + k; s.id = s.id || "ib-slide-" + k;
+      b.setAttribute("aria-controls", s.id); s.setAttribute("role", "tabpanel"); s.setAttribute("aria-labelledby", b.id);
+    });
+    function stop() { clearInterval(t); root.classList.add("paused"); }
     function go(n, user) {
       i = n;
-      tabs.forEach(function (b, k) { b.classList.toggle("on", k === n); b.setAttribute("aria-selected", k === n); });
-      slides.forEach(function (s, k) { s.classList.toggle("on", k === n); });
+      tabs.forEach(function (b, k) { b.classList.toggle("on", k === n); b.setAttribute("aria-selected", k === n); b.tabIndex = k === n ? 0 : -1; });
+      slides.forEach(function (s, k) { s.classList.toggle("on", k === n); if (k === n) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true"); });
       if (user) { var b = tabs[n]; b.parentNode.parentNode.scrollTo({ left: b.parentNode.offsetLeft - 16, behavior: "smooth" }); }
     }
-    tabs.forEach(function (b, k) { b.addEventListener("click", function () { clearInterval(t); root.classList.add("paused"); go(k, true); }); });
+    tabs.forEach(function (b, k) {
+      b.addEventListener("click", function () { stop(); go(k, true); });
+      b.addEventListener("keydown", function (e) {               // arrow keys move between tabs
+        var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        var n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : d ? (k + d + tabs.length) % tabs.length : -1;
+        if (n < 0) return;
+        e.preventDefault(); stop(); go(n, true); tabs[n].focus();
+      });
+    });
+    root.addEventListener("focusin", stop);                       // keyboard users: stop auto-advance
+    root.addEventListener("mouseenter", function () { clearInterval(t); });
+    root.addEventListener("mouseleave", function () { if (!root.classList.contains("paused") && !reduce) { clearInterval(t); t = setInterval(function () { go((i + 1) % tabs.length); }, 5000); } });
     go(0);
     if (!reduce) t = setInterval(function () { go((i + 1) % tabs.length); }, 5000);
   });

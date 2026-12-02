@@ -306,6 +306,8 @@
       root.classList.add("gmenu-open");
       btn.setAttribute("aria-expanded", "true");
       btn.setAttribute("aria-label", "Close menu");
+      var first = panel.querySelector("a, button, input");
+      if (first) first.focus();
     }
     function close(keepFocus) {
       if (!isOpen()) return;
@@ -326,7 +328,15 @@
       var s = document.querySelector(".gnav-search");
       if (s) s.click();
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) close(true); });
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { close(true); return; }
+      if (e.key !== "Tab") return;                                 // keep Tab inside the open menu (and its button)
+      var f = [btn].concat(Array.prototype.slice.call(panel.querySelectorAll("a, button, input")));
+      var i = f.indexOf(document.activeElement), n = f.length;
+      e.preventDefault();
+      f[i < 0 ? 0 : (i + (e.shiftKey ? n - 1 : 1)) % n].focus();
+    });
     /* rotating a tablet or widening the window past the breakpoint */
     var mq = window.matchMedia ? window.matchMedia("(min-width: 761px)") : null;
     if (mq) {
@@ -366,17 +376,17 @@
     if (!el) return;
     var cols = ["open", "day", "swing"].map(function (g) {
       var list = live.filter(function (s) { return groupOf(s) === g; });
-      return "<div><h4>" + esc(GROUPS[g].short) + "</h4>" +
+      return "<div><h2>" + esc(GROUPS[g].short) + "</h2>" +
         list.map(function (s) { return '<a href="' + esc(s.href) + '">' + esc(s.nav) + "</a>"; }).join("") + "</div>";
     }).join("") +
-      '<div><h4>Basics</h4><a href="/basics/">Start here</a>' +
-      '<h4 style="margin-top:18px">Fundamentals</h4>' +
+      '<div><h2>Basics</h2><a href="/basics/">Start here</a>' +
+      '<h2 style="margin-top:18px">Fundamentals</h2>' +
       FUNDAMENTALS.map(function (f) { return '<a href="' + esc(f.href) + '">' + esc(f.title) + "</a>"; }).join("") +
-      '<h4 style="margin-top:18px">Famous strategies</h4>' +
+      '<h2 style="margin-top:18px">Famous strategies</h2>' +
       STRAT_LIVE.map(function (x) { return '<a href="' + esc(x.href) + '">' + esc(x.title) + "</a>"; }).join("") +
       '<a href="/famous-strategies/">All strategies</a>' +
-      '<h4 style="margin-top:18px">Tested</h4><a href="/tested-results.html">Our test results</a>' +
-      '<h4 style="margin-top:18px">Blog</h4>' +
+      '<h2 style="margin-top:18px">Tested</h2><a href="/tested-results.html">Our test results</a>' +
+      '<h2 style="margin-top:18px">Blog</h2>' +
       POSTS.slice(0, 3).map(function (b) { return '<a href="' + esc(b.href) + '">' + esc(b.title) + "</a>"; }).join("") +
       '<a href="/blog/">All posts</a>' + "</div>";
     el.innerHTML =
@@ -1002,11 +1012,68 @@
     else window.addEventListener("load", go);
   }
 
+  /* Accessibility: "Skip to content" link + a main landmark on pages built without <main> */
+  function renderSkip() {
+    var m = document.querySelector("main") || document.querySelector("body > .sheet");
+    if (!m) return;
+    if (m.tagName !== "MAIN") m.setAttribute("role", "main");
+    if (!m.id) m.id = "main";
+    if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1");
+    m.style.outline = "none";
+    var a = document.createElement("a");
+    a.className = "skip-link"; a.href = "#" + m.id; a.textContent = "Skip to content";
+    document.body.insertBefore(a, document.body.firstChild);
+    var ln = document.querySelector(".lnav");
+    if (ln && !ln.hasAttribute("role")) { ln.setAttribute("role", "navigation"); ln.setAttribute("aria-label", "This page"); }
+    var pr = document.querySelector(".promo");
+    if (pr && !pr.hasAttribute("role")) { pr.setAttribute("role", "region"); pr.setAttribute("aria-label", "Announcement"); }
+  }
+
+  /* Accessibility: headings that skip a level are announced one level down
+     (an h4 straight after an h2 reads as level 3), and asides inside the main
+     content stop being separate landmarks. Runs again for content drawn later. */
+  function fixLandmarks() {
+    var m = document.querySelector("main, [role=main]");
+    if (!m) return;
+    var prev = 1;
+    Array.prototype.forEach.call(m.querySelectorAll("h1, h2, h3, h4, h5, h6"), function (h) {
+      if (h.closest("[hidden], [aria-hidden=true]")) return;
+      var lv = h.hasAttribute("aria-level") ? +h.getAttribute("aria-level") : +h.tagName.charAt(1);
+      if (lv > prev + 1 && h.getAttribute("data-a11y-lv") !== "keep") {
+        lv = prev + 1; h.setAttribute("role", "heading"); h.setAttribute("aria-level", lv);
+      }
+      prev = lv;
+    });
+    /* sideways-scrolling charts and tables: reachable by keyboard, each with its own name */
+    var n = 0;
+    Array.prototype.forEach.call(m.querySelectorAll("div, table, pre"), function (el) {
+      if (el.hasAttribute("tabindex") || el.scrollWidth <= el.clientWidth + 1) return;
+      var ox = getComputedStyle(el).overflowX;
+      if (ox !== "auto" && ox !== "scroll") return;
+      if (el.querySelector("a, button, input, select, textarea, [tabindex]")) return;
+      n += 1;
+      var sec = el.closest("section, .panel, article"), h = sec ? sec.querySelector("h2, h3, h4, [aria-label]") : null;
+      var name = h ? (h.getAttribute("aria-label") || h.textContent).trim().slice(0, 60) : "";
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "region");
+      el.setAttribute("aria-label", "Scrollable " + (el.tagName === "TABLE" || el.querySelector("table") ? "table" : "area") + " " + n + (name ? ": " + name : ""));
+    });
+    /* a field whose visible label is hidden at this screen size keeps a name */
+    Array.prototype.forEach.call(document.querySelectorAll("label[for]"), function (lb) {
+      var f = document.getElementById(lb.getAttribute("for"));
+      if (f && !f.hasAttribute("aria-label") && getComputedStyle(lb).display === "none") f.setAttribute("aria-label", lb.textContent.trim());
+    });
+    Array.prototype.forEach.call(m.querySelectorAll("aside:not([role])"), function (a) {
+      a.setAttribute("role", a.hasAttribute("aria-label") || a.hasAttribute("aria-labelledby") ? "region" : "none");
+    });
+  }
+
   function boot() {
     renderGnav();
     renderMenu();
     renderLnav();
     renderFooter();
+    renderSkip();
     renderPromo();
     renderStats();
     renderSessions();
@@ -1021,6 +1088,8 @@
     renderHeroChart();
     renderDisclaimer();
     registerServiceWorker();
+    fixLandmarks();
+    window.addEventListener("load", function () { setTimeout(fixLandmarks, 300); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
