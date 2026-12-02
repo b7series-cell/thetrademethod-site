@@ -964,6 +964,41 @@ PAGES = [
  "how": "TradingView backtest of 13 large caps on daily bars, 2010 to 2026, 1 bp a side.",
 },
 {
+ "path": "order-flow.html", "name": "Order Flow for Beginners", "group": "Fundamentals",
+ "verdict": "thin", "chip": "Too little data",
+ "headline": "The absorption setup at the point of control: too few trades to judge",
+ "lead": "We coded the video's absorption setup on a year of ES order flow: price leaves yesterday's point of control, comes back, "
+         "and a footprint at the level shows unusually heavy volume on both the bid and the ask. It came up only 7 times in 288 "
+         "mornings. It lost less than random entries, but 7 trades can't tell you anything.",
+ "stats": [["7", "trades, ES 5-minute footprints"], ["29%", "win rate"], ["&minus;0.33R", "average per trade", "neg"],
+           ["&minus;0.50R", "random entries, same days, stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules: yesterday's POC, both sides 3&times; average", "7", "&minus;0.33R", "&minus;0.50R"],
+                    ["Same touches, no order-flow trigger", "68", "&minus;0.21R", ""],
+                    ["POCs of the last 10 sessions, 3&times;", "21", "&minus;0.24R", "&minus;0.43R"],
+                    ["Yesterday's POC, 2&times; average", "12", "+0.08R", "&minus;0.53R"],
+                    ["POCs of the last 10 sessions, 2&times;", "51", "+0.07R", "&minus;0.47R"],
+                    ["Same 10-session touches, no trigger", "310", "&minus;0.46R", ""]]},
+ "notes": ["The video's two charts can't be rerun: they're euro (6E) and yen (6J) futures with no dates or prices on screen, and our "
+           "order flow is ES only. So the test can't take the video's trade.",
+           "The video gives no stop and no target. Ours: a tick past the zone or the footprint, and 2R. With a 1R or 3R target the "
+           "7 trades averaged &minus;0.61R.",
+           "The looser versions all lost less than random entries, and the 2&times; versions made a little. We picked 3&times; "
+           "before running it; 2&times; only looks better after the fact, and 51 trades is still too few to call it an edge.",
+           "The average stop was about 3 points, so half a point of costs takes a big share of every trade. Order flow at a level "
+           "is a confirmation tool in the video, not a stand-alone strategy."],
+ "how": ("ES front-month futures, Oct 6, 2025 to Nov 25, 2026 (288 sessions), 9:30 to 12:00 ET, from Databento CME trades with "
+         "the real buy and sell side of every print, built into 5-minute footprints. Level: yesterday's cash session (9:30 to 16:00) "
+         "point of control from 5-minute bars, each bar's volume spread over its range (ours), with a zone of 1 point either side "
+         "(ours). Price must spend 30 minutes completely above or below the zone first (ours, from the book's whole 30-minute "
+         "footprint), then the first touch only. From above: long. From below: short. Absorption: within 30 minutes of the touch, "
+         "a footprint whose busiest price is inside the zone, with the bid and the ask there each at least 3 times the average "
+         "one-side cell of the last 12 footprints (ours: the video's unusually heavy), closing back on the level's side. Entry at "
+         "that footprint's close, stop a tick past the zone or the footprint, target 2R, out by 12:00 (ours). Entries 10:00 to "
+         "11:30, half a point a round trip for costs. Random entries: 20 per trade, a random 5-minute close the same day, same "
+         "side, stop distance and target."),
+},
+{
  "path": "portfolio-hedging.html", "name": "Portfolio Hedging", "group": "Fundamentals",
  "verdict": "thin", "chip": "Too little data",
  "headline": "It softened two crashes, but no more than random days",
