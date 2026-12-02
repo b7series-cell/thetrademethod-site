@@ -270,6 +270,8 @@
   a.clip { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap; }
   a.clip:hover { text-decoration:underline; }
   .section-head p a { color:var(--blue); }
+  .calc .row small { font-weight:400; color:var(--dim); }
+  .calc .row small.neg { color:var(--down); }
   .tblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
   .tblwrap + .panelrow { margin-top:22px; }
   .tlist td { white-space:nowrap; }
@@ -320,7 +322,7 @@
    "name": "Does the Trend Trio work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "In our test on NQ futures from Oct 2025 to Nov 2026, one contract, the video's rules made $144,110 over 796 trades after fees, $181 a trade (+$171 with a tick of slippage), with 39% winners and a worst drop of $23,862. Random entries at the same times lost $7 a trade. That year overlaps the data the system was built on."
+    "text": "It beat random entries in our test on NQ futures from 2011 to Nov 2026: 12,142 trades, 37% winners, +$652,883 after fees on one contract, $54 a trade against $4 for random entries, within about 5% of his own total. Almost all of it came after mid-2018. From 2011 to mid-2018 it made $10 a trade, and one tick of slippage turns that into a small loss. It's also the history the system was built on."
    }
   }
  ]
@@ -621,29 +623,42 @@
 
   <div class="section-head">
     <h2>His numbers next to ours</h2>
-    <p>His results run back to 2011. Our NQ bars start in October 2025, so we can only check his last 12 months (Nov 5, 2025 to Nov 5, 2026) directly. They come out within a few trades and about 2%.</p>
+    <p>We pulled NQ 1-minute bars back to January 2011 and ran our rebuild over the same 16 years. It lands within 5 to 10% of every headline number he shows, and the trade counts within half a percent.</p>
   </div>
   <div class="tblwrap"><table>
-    <thead><tr><th>Last 12 months, one contract, after fees</th><th>His video</th><th>Our rebuild</th></tr></thead>
+    <thead><tr><th>One contract, after fees</th><th>His video</th><th>Our rebuild</th></tr></thead>
     <tbody>
-      <tr><th>SuperTrend alone</th><td>141 trades, 43% win, +$34,715</td><td>141 trades, 42% win, +$33,880</td></tr>
-      <tr><th>SuperTrend + Ultimate MA</th><td>+$62,431</td><td>629 trades, +$61,671</td></tr>
-      <tr><th>All four setups</th><td>712 trades, 39% win, +$123,258</td><td>707 trades, 39% win, +$121,184</td></tr>
-      <tr><th>TradingView check</th><td class="txt">Over TradingView's 3 years of 1-minute history, 2,164 of 2,178 trades the same as his own code; the differences fall on roll days. Tester: about $350,000, profit factor about 1.3.</td><td class="txt">Our indicator on TradingView's NQ1! chart (Nov 8 to 24, 2026, all the 1-minute history our account sees) matches our rebuild trade for trade: 36 trades, 590.55 points.</td></tr>
+      <tr><th>16 years, all four setups</th><td>12,112 trades, 37% win, +$687,668, worst drop about $29,000, every year green</td><td>12,142 trades, 37% win, +$652,883, worst drop $29,067, every year green</td></tr>
+      <tr><th>16 years, 1 tick of slippage each way</th><td>+$566,548</td><td>+$531,463</td></tr>
+      <tr><th>16 years, SuperTrend alone</th><td>+$202,239, 3 red years, worst drop $24,819</td><td>2,297 trades, +$182,052, 3 red years, worst drop $23,100</td></tr>
+      <tr><th>16 years, SuperTrend + Ultimate MA</th><td>10,617 trades, 35% win, +$438,776, 2 red years</td><td>10,743 trades, 35% win, +$409,657, 2 red years</td></tr>
+      <tr><th>TradingView's 3 years (Nov 2023 to Nov 2026)</th><td>Tester: 2,200 trades, +$356,309, profit factor 1.34. 2,164 of 2,178 trades the same as his own code; the rest fall on roll days.</td><td>2,198 trades, +$326,836, profit factor 1.32</td></tr>
+      <tr><th>Last 12 months (Nov 5, 2025 to Nov 5, 2026)</th><td>712 trades, 39% win, +$123,258. SuperTrend alone 141 trades, +$34,715; with Ultimate MA +$62,431.</td><td>707 trades, 39% win, +$121,184. SuperTrend alone 141 trades, +$33,880; with Ultimate MA +$61,671.</td></tr>
+      <tr><th>Our indicator on TradingView</th><td class="txt">&ndash;</td><td class="txt">On TradingView's NQ1! chart (Nov 8 to 24, 2026, all the 1-minute history our account sees) it matches our rebuild trade for trade: 36 trades, 590.55 points.</td></tr>
     </tbody>
   </table></div>
   <div class="panelrow two">
     <div class="panel">
-      <h4>His 16 years, 2011 to 2026 (not checked yet)</h4>
+      <h4>Year by year in our rebuild: after fees / with 1 tick of slippage</h4>
       <div class="calc">
-        <div class="row"><span>SuperTrend alone</span><b>+$202,239</b></div>
-        <div class="row"><span>+ Ultimate MA (10,617 trades, 35% win)</span><b>+$438,776</b></div>
-        <div class="row"><span>All four (12,112 trades, 37% win)</span><b>+$687,668</b></div>
-        <div class="row"><span>Worst drop, all four</span><b>about $29,000</b></div>
-        <div class="row"><span>Buy and hold one contract</span><b>+$454,846</b></div>
-        <div class="row tot"><span>Buy and hold worst drop</span><b>&minus;$127,415</b></div>
+        <div class="row"><span>2011</span><b>+$1,950 <small class="neg">/ &minus;$5,870</small></b></div>
+        <div class="row"><span>2012</span><b>+$4,239 <small class="neg">/ &minus;$3,801</small></b></div>
+        <div class="row"><span>2013</span><b>+$224 <small class="neg">/ &minus;$8,086</small></b></div>
+        <div class="row"><span>2014</span><b>+$6,478 <small class="neg">/ &minus;$1,842</small></b></div>
+        <div class="row"><span>2015</span><b>+$5,388 <small class="neg">/ &minus;$1,882</small></b></div>
+        <div class="row"><span>2016</span><b>+$8,536 <small class="">/ +$866</small></b></div>
+        <div class="row"><span>2017</span><b>+$7,834 <small class="neg">/ &minus;$656</small></b></div>
+        <div class="row"><span>2018</span><b>+$56,915 <small class="">/ +$49,885</small></b></div>
+        <div class="row"><span>2019</span><b>+$30,800 <small class="">/ +$23,180</small></b></div>
+        <div class="row"><span>2020</span><b>+$44,076 <small class="">/ +$36,326</small></b></div>
+        <div class="row"><span>2021</span><b>+$17,196 <small class="">/ +$9,376</small></b></div>
+        <div class="row"><span>2022</span><b>+$111,747 <small class="">/ +$104,987</small></b></div>
+        <div class="row"><span>2023</span><b>+$36,405 <small class="">/ +$29,035</small></b></div>
+        <div class="row"><span>2024</span><b>+$78,315 <small class="">/ +$70,945</small></b></div>
+        <div class="row"><span>2025</span><b>+$143,507 <small class="">/ +$136,117</small></b></div>
+        <div class="row"><span>2026 (to Nov 24)</span><b>+$99,272 <small class="">/ +$92,882</small></b></div>
       </div>
-      <p class="lead" style="margin:12px 0 0">Every one of the 16 years is green, he says, and the system is ahead of buy and hold over every period he checked, though holding wins some years, like 2023.</p>
+      <p class="lead" style="margin:12px 0 0">Every year is green after fees, as he says, though 2013 only by $224. With one tick of slippage, six of the seven years from 2011 to 2017 lose. Almost all the money comes after mid-2018.</p>
     </div>
     <div class="warn">
       <h4>The limits he gives himself</h4>
@@ -651,6 +666,7 @@
       <p>&ldquo;It loses more often than it wins.&rdquo; About 6 in 10 trades lose.</p>
       <p>A $29,000 drop on one full contract is a lot for most accounts. The micro contract (MNQ) is a tenth of the size.</p>
       <p class="big">Every rule was built on past data.</p>
+      <p>Buy and hold one contract over the 16 years: +$454,846 on his screen, +$404,730 in ours (to Nov 24, 2026), with a worst drop of about $130,000 in both.</p>
     </div>
   </div>
 
@@ -667,7 +683,7 @@
       <li><b>How the 4 PM exit fills.</b> Not stated. Exiting at the open of the 4:00 PM bar matches his June 11 and Nov 2 trades.</li>
       <li><b>A stop for setup 3.</b> None is mentioned, so none is used.</li>
       <li><b>Contract rolls.</b> He uses a back-adjusted chart and says his few mismatches with TradingView fall on roll days. We back-adjust at each roll the same way.</li>
-      <li><b>His 16-year numbers.</b> Not shown trade by trade, so we haven't checked them yet. We're pulling NQ history back to 2011 to do that.</li>
+      <li><b>His 16-year trades.</b> Not shown trade by trade, only totals. Our rebuild on NQ bars from 2011 matches the totals within 5 to 10%.</li>
     </ul>
   </div>
 
@@ -686,34 +702,37 @@
   <!--tested:start-->
   <section class="tested v-edge" id="tested" aria-labelledby="tested-h">
     <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Beat random entries</span></div>
-    <h2 id="tested-h">Made money on a year of NQ, far ahead of random entries</h2>
-    <p class="tested-lead">Run with the video's rules on 13 months of NQ futures, one contract, the four setups made $144,110 after fees, $181 a trade, and stayed ahead with a tick of slippage. Random entries at the same times, same side and same stop lost $7 a trade. This year overlaps the data the system was built on, so it isn't a clean out-of-sample test.</p>
+    <h2 id="tested-h">Beat random entries over 16 years, but almost all of it since 2018</h2>
+    <p class="tested-lead">Run with the video's rules on NQ futures from January 2011 to November 2026, one contract, the four setups made $652,883 after fees, $54 a trade, against $4 for random entries at the same times. That's within about 5% of his own total. But from 2011 to mid-2018 it made only $10 a trade, and one tick of slippage turns that stretch into a small loss.</p>
     <ul class="tested-stats">
-      <li><b>796</b><span>trades, NQ futures, 1-minute, one contract</span></li>
-      <li><b>39%</b><span>win rate</span></li>
-      <li><b class="pos">+$181</b><span>average per trade, after fees</span></li>
-      <li><b class="neg">&minus;$7</b><span>random entries, same times, same side and stop</span></li>
+      <li><b>12,142</b><span>trades, NQ futures, 1-minute, 2011 to 2026</span></li>
+      <li><b>37%</b><span>win rate</span></li>
+      <li><b class="pos">+$54</b><span>average per trade, after fees</span></li>
+      <li><b>+$4</b><span>random entries, same times, same side and stop</span></li>
     </ul>
     <div class="tested-table-wrap"><table>
       <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg per trade</th></tr></thead>
       <tbody>
-        <tr><td>The video's rules, Oct 2025 to Nov 2026 (+$144,110)</td><td>796</td><td>+$181</td></tr>
-        <tr><td>With 1 tick of slippage on every entry and exit</td><td>796</td><td>+$171</td></tr>
-        <tr><td>First half / second half</td><td>398 / 398</td><td>+$228 / +$134</td></tr>
-        <tr><td>SuperTrend 5m / Ultimate MA 4m</td><td>109 / 554</td><td>+$126 / +$53</td></tr>
-        <tr><td>AlphaTrend 2m / AlphaTrend 1h</td><td>105 / 28</td><td>+$715 / +$923</td></tr>
-        <tr><td>Longs / shorts</td><td>705 / 91</td><td>+$79 / +$975</td></tr>
-        <tr><td>Random entries: same clock time, side, bars held and stop</td><td>7,960</td><td>&minus;$7 (&minus;$17 with slippage)</td></tr>
-        <tr><td>Buy and hold one contract over the test</td><td>&ndash;</td><td>+$13,510 total, worst drop &minus;$132,235</td></tr>
+        <tr><td>The video's rules, Jan 2011 to Nov 2026 (+$652,883)</td><td>12,142</td><td>+$54</td></tr>
+        <tr><td>With 1 tick of slippage on every entry and exit (+$531,463)</td><td>12,142</td><td>+$44</td></tr>
+        <tr><td>His two halves: Jan 2011 to Jun 2018 / Jul 2018 to Nov 2025</td><td>5,966 / 5,476</td><td>+$10 / +$91</td></tr>
+        <tr><td>Same halves, with 1 tick of slippage</td><td>5,966 / 5,476</td><td>&minus;$0.3 / +$81</td></tr>
+        <tr><td>Random entries, same halves</td><td>17,891 / 16,428</td><td>+$3 / &minus;$5</td></tr>
+        <tr><td>Oct 2025 to Nov 2026 (our first test)</td><td>796</td><td>+$181</td></tr>
+        <tr><td>SuperTrend 5m / Ultimate MA 4m</td><td>1,551 / 8,579</td><td>+$81 / +$25</td></tr>
+        <tr><td>AlphaTrend 2m / AlphaTrend 1h</td><td>1,700 / 312</td><td>+$117 / +$356</td></tr>
+        <tr><td>Longs / shorts</td><td>10,818 / 1,324</td><td>+$40 / +$170</td></tr>
+        <tr><td>Random entries: same clock time, side, bars held and stop</td><td>36,418</td><td>+$4</td></tr>
+        <tr><td>Buy and hold one contract over the test</td><td>&ndash;</td><td>+$404,730 total, worst drop &minus;$132,235</td></tr>
       </tbody>
     </table></div>
     <ul class="tested-notes">
-      <li>Worst drop $23,862, profit factor 1.28, 10 of 14 months positive. Six trades in ten lost; the 2-minute AlphaTrend shorts made most of the money.</li>
-      <li>His own trades come out of our rebuild to the dollar: the June 11, Aug 4, Oct 16 and Nov 2 examples and all 10 rows of his trade list. His last 12 months: 707 trades and +$121,184 in our rebuild, against 712 and +$123,258 in the video.</li>
-      <li>The test year is inside the 16 years he built the system on, and three settings (the AlphaTrend multipliers and the Chandelier-up check) were found by matching his trades. A test on years he didn't show trade by trade is next.</li>
-      <li>The 14-bar ATR for the stops is ours. Fees are $2.14 a side, as in his numbers.</li>
+      <li>Every calendar year is positive after fees (2013 by $224). With one tick of slippage, 2011 to 2015 and 2017 lose; 2018 to 2026 all make money. Worst drop $29,067, profit factor 1.24.</li>
+      <li>It matches his screens closely: 12,142 trades and +$652,883 against his 12,112 and +$687,668; SuperTrend alone +$182,052 against +$202,239 (3 red years in both); TradingView's 3 years 2,198 trades and +$326,836 against his 2,200 and +$356,309. His example trades and all 10 rows of his trade list match to the dollar.</li>
+      <li>This is the same history he built the system on, and three settings (the AlphaTrend multipliers and the Chandelier-up check) were found by matching his trades, so it shows the rebuild is right, not that the edge will last. The 14-bar ATR for the stops is ours.</li>
+      <li>Fees are $2.14 a side, as in his numbers.</li>
     </ul>
-    <p class="tested-how"><b>How we tested.</b> Databento NQ 1-minute bars, Oct 2025 to Nov 2026, front month, back-adjusted at the four contract rolls. The four setups coded from the video; each signal counts at the close of its bigger bar and fills at the next 1-minute open, one contract, one trade at a time, first signal wins. Fees $2.14 a side, $20 a point. Random entries: 10 per trade on random days at the same clock time, same side, same number of bars held and same stop distance, out by 4 PM where the setup is. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+    <p class="tested-how"><b>How we tested.</b> Databento NQ 1-minute bars (front month), Jan 2011 to Nov 24, 2026, about 5.4 million bars, back-adjusted at each of the 63 contract rolls. The four setups coded from the video; each signal counts at the close of its bigger bar and fills at the next 1-minute open, one contract, one trade at a time, first signal wins. Fees $2.14 a side, $20 a point. Random entries: 3 per trade on random days at the same clock time, same side, same number of bars held and same stop distance, out by 4 PM where the setup is. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
   </section>
   <!--tested:end-->
 
@@ -740,7 +759,7 @@
     <div class="qa"><h3>What happens when two setups signal at once?</h3><p>Only one contract is ever on. Whichever setup signals first takes the trade and also decides the exit; the others wait until the position is flat. On Aug 4, 2026 a SuperTrend buy at 3:05 PM had to wait because the Ultimate MA trade from 6 AM was still open.</p></div>
     <div class="qa"><h3>What settings does the Trend Trio use?</h3><p>SuperTrend ATR 10 with multiplier 2 (from his chart legend), Ultimate MA and Chandelier Exit at their defaults (SMA 20; 22 and 3.0), Sling Shot EMAs 38 and 62, ADX 14 at 20 or more, the 1-hour 200 EMA. AlphaTrend isn't shown: period 14 with multiplier 2 on the 2-minute and 1 on the 1-hour reproduce his trades.</p></div>
     <div class="qa"><h3>Where are the stops?</h3><p>SuperTrend trades have a stop 2 times the 5-minute ATR below the entry, and 1-hour AlphaTrend trades 2 times the 1-hour ATR. The Ultimate MA exits on the 4-minute Chandelier Exit, and the 2-minute AlphaTrend on the opposite signal or at 4 PM. The ATR length isn't given; we use 14.</p></div>
-    <div class="qa"><h3>Does the Trend Trio work?</h3><p>In our test on NQ futures from Oct 2025 to Nov 2026, one contract, the video's rules made $144,110 over 796 trades after fees, $181 a trade (+$171 with a tick of slippage), with 39% winners and a worst drop of $23,862. Random entries at the same times lost $7 a trade. That year overlaps the data the system was built on.</p></div>
+    <div class="qa"><h3>Does the Trend Trio work?</h3><p>It beat random entries in our test on NQ futures from 2011 to Nov 2026: 12,142 trades, 37% winners, +$652,883 after fees on one contract, $54 a trade against $4 for random entries, within about 5% of his own total. Almost all of it came after mid-2018. From 2011 to mid-2018 it made $10 a trade, and one tick of slippage turns that into a small loss. It's also the history the system was built on.</p></div>
   </div><!-- /faq -->
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
@@ -763,7 +782,7 @@
     </div>
   </div>
 
-  <p class="src">From &ldquo;Best TradingView Strategy? 3 Free Trend Indicators Combined&rdquo; on the Technical Trading YouTube channel (no presenter name given), published Nov 7, 2026. The indicators are free scripts on TradingView by Kivanc Ozbilgic (SuperTrend, AlphaTrend), Chris Moody (Ultimate MA, CM Sling Shot) and everget (Chandelier Exit). His 16-year and 3-year results are from his screens; we've checked his example trades, his trade list and his last 12 months. The bars in the animations and the rebuild are real (Databento NQ futures, back-adjusted). The 14-bar ATR and the test are ours. <a href="https://www.youtube.com/watch?v=7gx3OPJYazQ" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
+  <p class="src">From &ldquo;Best TradingView Strategy? 3 Free Trend Indicators Combined&rdquo; on the Technical Trading YouTube channel (no presenter name given), published Nov 7, 2026. The indicators are free scripts on TradingView by Kivanc Ozbilgic (SuperTrend, AlphaTrend), Chris Moody (Ultimate MA, CM Sling Shot) and everget (Chandelier Exit). His 16-year and 3-year results are from his screens; we've checked his example trades, his trade list, his last 12 months and his 16-year totals. The bars in the animations and the rebuild are real (Databento NQ futures, back-adjusted). The 14-bar ATR and the test are ours. <a href="https://www.youtube.com/watch?v=7gx3OPJYazQ" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
 </main>
 <footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
 
