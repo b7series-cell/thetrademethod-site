@@ -1027,12 +1027,44 @@
     if (ln && !ln.hasAttribute("role")) { ln.setAttribute("role", "navigation"); ln.setAttribute("aria-label", "This page"); }
     var pr = document.querySelector(".promo");
     if (pr && !pr.hasAttribute("role")) { pr.setAttribute("role", "region"); pr.setAttribute("aria-label", "Announcement"); }
-    /* sideways-scrolling charts and tables: reachable by keyboard */
-    Array.prototype.forEach.call(document.querySelectorAll(".anim-scroll, .table-wrap, .post-table, .tscroll"), function (el) {
-      if (el.scrollWidth > el.clientWidth + 1 && !el.hasAttribute("tabindex")) {
-        el.setAttribute("tabindex", "0");
-        if (!el.hasAttribute("role")) { el.setAttribute("role", "region"); el.setAttribute("aria-label", "Scrollable content"); }
+  }
+
+  /* Accessibility: headings that skip a level are announced one level down
+     (an h4 straight after an h2 reads as level 3), and asides inside the main
+     content stop being separate landmarks. Runs again for content drawn later. */
+  function fixLandmarks() {
+    var m = document.querySelector("main, [role=main]");
+    if (!m) return;
+    var prev = 1;
+    Array.prototype.forEach.call(m.querySelectorAll("h1, h2, h3, h4, h5, h6"), function (h) {
+      if (h.closest("[hidden], [aria-hidden=true]")) return;
+      var lv = h.hasAttribute("aria-level") ? +h.getAttribute("aria-level") : +h.tagName.charAt(1);
+      if (lv > prev + 1 && h.getAttribute("data-a11y-lv") !== "keep") {
+        lv = prev + 1; h.setAttribute("role", "heading"); h.setAttribute("aria-level", lv);
       }
+      prev = lv;
+    });
+    /* sideways-scrolling charts and tables: reachable by keyboard, each with its own name */
+    var n = 0;
+    Array.prototype.forEach.call(m.querySelectorAll("div, table, pre"), function (el) {
+      if (el.hasAttribute("tabindex") || el.scrollWidth <= el.clientWidth + 1) return;
+      var ox = getComputedStyle(el).overflowX;
+      if (ox !== "auto" && ox !== "scroll") return;
+      if (el.querySelector("a, button, input, select, textarea, [tabindex]")) return;
+      n += 1;
+      var sec = el.closest("section, .panel, article"), h = sec ? sec.querySelector("h2, h3, h4, [aria-label]") : null;
+      var name = h ? (h.getAttribute("aria-label") || h.textContent).trim().slice(0, 60) : "";
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "region");
+      el.setAttribute("aria-label", "Scrollable " + (el.tagName === "TABLE" || el.querySelector("table") ? "table" : "area") + " " + n + (name ? ": " + name : ""));
+    });
+    /* a field whose visible label is hidden at this screen size keeps a name */
+    Array.prototype.forEach.call(document.querySelectorAll("label[for]"), function (lb) {
+      var f = document.getElementById(lb.getAttribute("for"));
+      if (f && !f.hasAttribute("aria-label") && getComputedStyle(lb).display === "none") f.setAttribute("aria-label", lb.textContent.trim());
+    });
+    Array.prototype.forEach.call(m.querySelectorAll("aside:not([role])"), function (a) {
+      a.setAttribute("role", a.hasAttribute("aria-label") || a.hasAttribute("aria-labelledby") ? "region" : "none");
     });
   }
 
@@ -1056,6 +1088,8 @@
     renderHeroChart();
     renderDisclaimer();
     registerServiceWorker();
+    fixLandmarks();
+    window.addEventListener("load", function () { setTimeout(fixLandmarks, 300); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

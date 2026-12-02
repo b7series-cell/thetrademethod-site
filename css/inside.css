@@ -21,7 +21,7 @@
 .ib { display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:28px; align-items:stretch; }
 .ib-tabs { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
 .ib-tabs button { all:unset; box-sizing:border-box; width:100%; cursor:pointer; display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:18px; color:var(--ash); font-size:19px; font-weight:600; transition:background .25s,color .25s; position:relative; overflow:hidden; }
-.ib-tabs button .n { font-size:13px; color:#6e6e73; width:18px; }
+.ib-tabs button .n { font-size:13px; color:#98989d; width:18px; }
 .ib-tabs button.on { background:var(--charcoal); color:var(--silk); }
 .ib-tabs button.on .n { color:var(--link); }
 .ib-tabs button .prog { position:absolute; left:0; bottom:0; height:2px; background:var(--link); width:0; }
@@ -58,3 +58,5 @@
   .ib-body p { font-size:16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ib-tabs button.on .prog { animation:none; } .ib-slide.on { animation:none; } }
+
+.ib-tabs button:focus-visible { outline:2px solid var(--link); outline-offset:-2px; }
