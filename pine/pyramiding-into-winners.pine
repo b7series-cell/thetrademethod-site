@@ -1,0 +1,247 @@
+//@version=6
+// =====================================================================
+// Pyramiding Into Winners — thetrademethod.com
+// https://thetrademethod.com/pyramiding.html
+//
+// The rules from SMB Capital's video "The Prop Trading Technique that
+// Will Make You Dangerously Good", the same ones our test uses
+// (pyr_backtest.py). Numbers marked (ours) are our stand-ins where the
+// video gives none. Made for 2-minute charts, regular hours only.
+//
+//   1. First entry  An opening range break, 1R. The range is the first
+//                   12 minutes (ours: how the video's AMD chart shades
+//                   it). Entry one cent through the range (ours), stop one
+//                   cent past the other side: "your stop goes below the
+//                   low of the range". First break of the day only.
+//   2. The add      Price runs, pulls back at least 25% of the run (ours),
+//                   then closes back above the run's high. From the next
+//                   bar a small "puppy dog" consolidation builds above that
+//                   high: at least 5 bars (ours), no lower than the high
+//                   minus 0.1R, no taller than 0.5R (ours). The add is the
+//                   first close above the box on volume above the 20-bar
+//                   average ("a break on increased volume"), stop one cent
+//                   under the box ("below the low of the consolidation").
+//   3. Size         0.5R, then 0.25R, then 0.1R, the lowest tier (video).
+//                   At most 3 adds (ours).
+//   4. Stop         The whole position's stop moves to each add's stop
+//                   (video), only when that is in your favor.
+//   5. Exit         The stop, else the close (video: CBRS "a low of day
+//                   style close"; AMD's exit isn't stated).
+//
+//   The table answers the video's question before every add: "what is
+//   my total risk in the position?" It shows shares for your $ risk unit
+//   and the whole position's P&L if the stop is hit now. Negative risk =
+//   profit locked in. It does not place trades.
+//
+//   The two questions the video asks before an add (is the idea still
+//   valid and better than expected? would I take it on its own?) are
+//   judgement calls, not coded. Check them yourself.
+//
+//   The video's examples, checked in TradingView: AMD Nov 9, 2026 takes
+//   the long at 478.73, stop 468.20, and the one add at 493.84 at 10:46,
+//   stop 489.21 (video: 478 / 468, add 493 / 489), +4.5R at the close.
+//   CBRS Oct 12, 2026 takes the short at 155.58 at 9:46 (video 155.50),
+//   but its stop is the range high, 161.21: the video rounded to a
+//   tighter 157.50. The video's CBRS add was a turn against VWAP, which
+//   is a judgement call and isn't coded; the box rule adds later, 148.10.
+//
+//   Our test (30 stocks, 2-minute bars, Nov 2021 to Nov 2026): the adds
+//   lost 0.39 of their own risk on average, against about break-even
+//   for the same adds at random times. See the page for the details.
+// =====================================================================
+indicator("Pyramiding Into Winners", shorttitle = "Pyramiding", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+riskUsd  = input.float(1000, "Risk unit, 1R ($)", minval = 1)
+orMin    = input.int(12, "Opening range (minutes)", minval = 1)
+pbPct    = input.float(0.25, "Pullback: share of the run (ours)", minval = 0.01, step = 0.05)
+tolR     = input.float(0.10, "Box may dip under the high by (R, ours)", minval = 0, step = 0.05)
+boxMaxR  = input.float(0.50, "Box no taller than (R, ours)", minval = 0.05, step = 0.05)
+minBox   = input.int(5, "Box at least (bars, ours)", minval = 1)
+volLen   = input.int(20, "Volume average (bars)", minval = 1)
+tier1    = input.float(0.5, "First add (R)", step = 0.05)
+tier2    = input.float(0.25, "Second add (R)", step = 0.05)
+tier3    = input.float(0.1, "Third add and lowest tier (R)", step = 0.05)
+maxAdds  = input.int(3, "Most adds (ours)", minval = 0, maxval = 3)
+showTbl  = input.bool(true, "Show the position table")
+
+tz = "America/New_York"
+mod = hour(time, tz) * 60 + minute(time, tz)
+modClose = hour(time_close, tz) * 60 + minute(time_close, tz)
+inSess = mod >= 570 and mod < 960
+newDay = inSess and (not inSess[1] or dayofmonth(time, tz) != dayofmonth(time[1], tz))
+lastBar = inSess and modClose >= 960
+vavg = ta.sma(volume, volLen)[1]
+
+var float orh = na
+var float orl = na
+var bool tradedToday = false
+var int side = 0
+var float e0 = na
+var float st0 = na
+var float risk0 = na
+var float stp = na
+var float Hm = na
+var float refm = na
+var bool pulled = false
+var float P = na
+var int boxStart = na
+var float bh = na
+var float bl = na
+var int nAdds = 0
+var array<float> addPx = array.new<float>()
+var array<float> addSt = array.new<float>()
+var array<float> addTier = array.new<float>()
+var float lastR = na
+
+tierOf(int k) => k == 0 ? tier1 : k == 1 ? tier2 : tier3
+
+closeTrade(float x) =>
+    float r = side * (x - e0) / risk0
+    for k = 0 to array.size(addPx) - 1 by 1
+        if array.size(addPx) > 0
+            float px = array.get(addPx, k)
+            r += array.get(addTier, k) * side * (x - px) / math.abs(px - array.get(addSt, k))
+    r
+
+if newDay
+    orh := high
+    orl := low
+    tradedToday := false
+    side := 0
+    nAdds := 0
+    array.clear(addPx), array.clear(addSt), array.clear(addTier)
+else if inSess and mod < 570 + orMin
+    orh := math.max(orh, high)
+    orl := math.min(orl, low)
+
+float entryMark = na
+float addMark = na
+bool exitNow = false
+float exitPx = na
+
+// ---- manage an open trade (from the bar after entry) ----
+if side != 0 and inSess
+    bool hit = side == 1 ? low <= stp : high >= stp
+    if hit
+        exitPx := side == 1 ? math.min(open, stp) : math.max(open, stp)
+        exitNow := true
+    else if lastBar
+        exitPx := close
+        exitNow := true
+    else if nAdds < maxAdds
+        float hi_ = side == 1 ? high : -low
+        float lo_ = side == 1 ? low : -high
+        float cl = side * close
+        if na(boxStart)
+            if not pulled
+                if hi_ > Hm
+                    Hm := hi_
+                else if Hm > refm and Hm - lo_ >= pbPct * (Hm - refm)
+                    pulled := true
+                    P := Hm
+            else if cl > P
+                boxStart := bar_index + 1
+                bh := na
+                bl := na
+        else if bar_index >= boxStart
+            int nb = bar_index - boxStart
+            if nb >= minBox and cl > bh and not na(vavg) and volume > vavg
+                float ast = bl - 0.01
+                if cl - ast > 0
+                    float actual = side == 1 ? ast : -ast
+                    float tier = tierOf(nAdds)
+                    array.push(addPx, close), array.push(addSt, actual), array.push(addTier, tier)
+                    nAdds += 1
+                    stp := side == 1 ? math.max(stp, actual) : math.min(stp, actual)
+                    addMark := close
+                    float sh = tier * riskUsd / math.abs(close - actual)
+                    label.new(bar_index, side == 1 ? high : low, "add " + str.tostring(tier) + "R\n" + str.tostring(close, format.mintick) + " / stop " + str.tostring(actual, format.mintick) + "\n" + str.tostring(math.floor(sh)) + " sh",
+                         style = side == 1 ? label.style_label_down : label.style_label_up, color = color.new(#30d158, 15), textcolor = color.black, size = size.small)
+                refm := cl
+                Hm := hi_
+                pulled := false
+                P := na
+                boxStart := na
+            else
+                float nbh = na(bh) ? hi_ : math.max(bh, hi_)
+                float nbl = na(bl) ? lo_ : math.min(bl, lo_)
+                if nbl < P - tolR * risk0 or nbh - nbl > boxMaxR * risk0
+                    boxStart := na
+                    pulled := false
+                    Hm := math.max(Hm, hi_)
+                else
+                    bh := nbh
+                    bl := nbl
+
+// ---- the first entry ----
+if side == 0 and not tradedToday and inSess and mod >= 570 + orMin and not lastBar and not newDay
+    bool up = high > orh
+    bool dn = low < orl
+    if up and dn
+        tradedToday := true
+    else if up or dn
+        tradedToday := true
+        side := up ? 1 : -1
+        e0 := up ? math.max(open, orh + 0.01) : math.min(open, orl - 0.01)
+        st0 := up ? orl - 0.01 : orh + 0.01
+        risk0 := math.abs(e0 - st0)
+        stp := st0
+        Hm := up ? high : -low
+        refm := side * e0
+        pulled := false
+        P := na
+        boxStart := na
+        entryMark := e0
+        label.new(bar_index, up ? low : high, (up ? "long " : "short ") + str.tostring(e0, format.mintick) + " · 1R\nstop " + str.tostring(st0, format.mintick) + " · " + str.tostring(math.floor(riskUsd / risk0)) + " sh",
+             style = up ? label.style_label_up : label.style_label_down, color = color.new(up ? #0a84ff : #ff453a, 10), textcolor = color.white, size = size.small)
+        if (up and low <= st0) or (dn and high >= st0)
+            exitPx := st0
+            exitNow := true
+
+if exitNow
+    lastR := closeTrade(exitPx)
+    label.new(bar_index, side == 1 ? high : low, "out " + str.tostring(exitPx, format.mintick) + "\n" + (lastR >= 0 ? "+" : "") + str.tostring(lastR, "#.##") + "R",
+         style = side == 1 ? label.style_label_down : label.style_label_up, color = color.new(lastR >= 0 ? #30d158 : #ff453a, 30), textcolor = color.white, size = size.small)
+    side := 0
+
+plot(inSess and mod >= 570 + orMin ? orh : na, "Range high", color.new(color.gray, 40), 1, plot.style_linebr)
+plot(inSess and mod >= 570 + orMin ? orl : na, "Range low", color.new(color.gray, 40), 1, plot.style_linebr)
+plot(side != 0 or exitNow ? stp : na, "Whole stop", color.new(#ff453a, 0), 2, plot.style_linebr)
+plot(entryMark, "Entry", color.new(#0a84ff, 0), 4, plot.style_circles, display = display.data_window)
+plot(addMark, "Add", color.new(#30d158, 0), 4, plot.style_circles)
+plot(exitNow ? lastR : na, "Trade R", display = display.data_window)
+alertcondition(not na(entryMark), "First entry", "Pyramiding: opening range break entry (1R)")
+alertcondition(not na(addMark), "Add", "Pyramiding: add signal (smaller than the last)")
+
+// ---- the position table: total risk before you click ----
+var table tb = table.new(position.top_right, 4, 6, bgcolor = color.new(#1c1c1e, 5), border_width = 1, border_color = color.new(#3a3a3c, 0))
+if showTbl and barstate.islast
+    table.clear(tb, 0, 0, 3, 5)
+    table.cell(tb, 0, 0, "Leg", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 0, "Entry", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 2, 0, "Risk", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 3, 0, "Shares", text_color = color.gray, text_size = size.small)
+    if side != 0
+        table.cell(tb, 0, 1, "First", text_color = color.white, text_size = size.small)
+        table.cell(tb, 1, 1, str.tostring(e0, format.mintick), text_color = color.white, text_size = size.small)
+        table.cell(tb, 2, 1, "1R", text_color = color.white, text_size = size.small)
+        table.cell(tb, 3, 1, str.tostring(math.floor(riskUsd / risk0)), text_color = color.white, text_size = size.small)
+        float atStop = 0.0
+        atStop += side * (stp - e0) / risk0
+        for k = 0 to 2 by 1
+            if k < array.size(addPx)
+                float px = array.get(addPx, k)
+                float t = array.get(addTier, k)
+                float d = math.abs(px - array.get(addSt, k))
+                atStop += t * side * (stp - px) / d
+                table.cell(tb, 0, 2 + k, "Add " + str.tostring(k + 1), text_color = color.white, text_size = size.small)
+                table.cell(tb, 1, 2 + k, str.tostring(px, format.mintick), text_color = color.white, text_size = size.small)
+                table.cell(tb, 2, 2 + k, str.tostring(t) + "R", text_color = color.white, text_size = size.small)
+                table.cell(tb, 3, 2 + k, str.tostring(math.floor(t * riskUsd / d)), text_color = color.white, text_size = size.small)
+        table.cell(tb, 0, 5, "If stopped at " + str.tostring(stp, format.mintick), text_color = color.white, text_size = size.small)
+        table.merge_cells(tb, 0, 5, 1, 5)
+        table.cell(tb, 2, 5, (atStop >= 0 ? "+" : "") + str.tostring(atStop, "#.##") + "R", text_color = atStop >= 0 ? #30d158 : #ff453a, text_size = size.small)
+        table.cell(tb, 3, 5, (atStop >= 0 ? "+$" : "-$") + str.tostring(math.abs(atStop * riskUsd), "#,###"), text_color = atStop >= 0 ? #30d158 : #ff453a, text_size = size.small)
+    else
+        table.cell(tb, 0, 1, "No open trade" + (na(lastR) ? "" : " · last " + (lastR >= 0 ? "+" : "") + str.tostring(lastR, "#.##") + "R"), text_color = color.gray, text_size = size.small)
+        table.merge_cells(tb, 0, 1, 3, 1)

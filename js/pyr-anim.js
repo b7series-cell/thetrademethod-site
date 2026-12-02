@@ -484,7 +484,7 @@
       { at: 3.6, title: "A lot of checks in favor", text: "The trade works, and the variables say this could be a trending day up. Add right here? Not really. Some people take a 9 EMA continuation, but he likes the structure to be built first." },
       { at: 7.2, title: "The puppy dog", text: "A pullback, then a small “puppy dog” consolidation above the highs of that pullback. Tight and quiet, on light volume. Now there's a structure to stand on." },
       { at: 10.6, title: "Break on volume: add 0.5R", text: "It breaks on increased volume. Add around 493, stop 489 under the consolidation low: 4 points. Not a full $1,000 risk unit, half: $500 of risk is 125 shares." },
-      { at: 14, title: "The whole stop to 489", text: "Now 225 shares, all with the stop at 489. Lose those 4 points from 493 and that's $900, which stings. But you started at 478, so a stop at 489 still leaves the trade up money." },
+      { at: 14, title: "The whole stop to 489", text: "Now 225 shares, all with the stop at 489. If it's hit, the 125 added at 493 lose 4 points, −$500. But the first 100 came in at 478, so they make 11 points, +$1,100. The whole position is still up $600." },
       { at: 17.6, title: "If it works, you're up a lot", text: "No random size increases, no adding without a plan. Half-sizing all the way up lets you keep adding while protecting against giving back too much open P&L, and protecting your mindset." }
     ];
     return {
@@ -495,7 +495,7 @@
         var cnt = track([[0, 1], [3.4, 7], [7, 18], [10.4, 29], [11, 30], [17.4, 30], [21.4, N]], T), bw = (g.x1 - g.x0) / N * 0.62;
         var last = Math.min(N - 1, Math.ceil(cnt));
         s += axis(g, lo, hi, 10, Y, 0);
-        s += txt(g.x0, g.y0 - 14, n ? "AMD · 5-min (made up)" : "AMD · 5-minute bars (made up, prices from the video)", C.faint, 12, "start", 600);
+        s += txt(g.x0, g.y0 - 14, n ? "AMD · 2-min · Nov 9, 2026 (redrawn)" : "AMD · 2-minute · Nov 9, 2026 (redrawn bars, prices from the video)", C.faint, 12, "start", 600);
         s += volBars(V, X, g, cnt, bw, T >= 10.6 ? [29] : []);
         var ro = fade(T, 0.2, 0.4);
         if (ro > 0) { s += rect(X(0) - bw, Y(478), X(5) - X(0) + 2 * bw, Y(468) - Y(478), C.blue, 3, 0.14 * ro); post += tag(X(0) - bw, Y(478) - 14, n ? "range" : "opening range", C.blue, ro * (1 - fade(T, 0.6, 0.3)), "start"); }
@@ -534,7 +534,7 @@
         s += note2(g, ["Checks in favor", "Could be a trend day. Add", "now? Not really. Let the", "structure build first."], C.grey, win(T, 3.8, 7.2));
         s += note2(g, ["The puppy dog", "Pullback, then a tight", "consolidation above its", "highs, on light volume."], C.cyan, win(T, 7.4, 10.6));
         s += note2(g, ["Break on volume: 0.5R", "Add 493, stop 489: 4 pts.", "$500 of risk, not $1,000:", "125 shares."], C.up, win(T, 10.8, 14));
-        s += note2(g, ["Stop all 225 to 489", "Lose 4 pts from 493: −$900.", "But 489 is above the 478", "entry: still up money."], C.dn, win(T, 14.2, 17.6));
+        s += note2(g, ["Stop all 225 to 489", "Add: 125 × −4 = −$500.", "First: 100 × +11 = +$1,100.", "If it's hit: still +$600."], C.dn, win(T, 14.2, 17.6));
         s += note2(g, ["If it works", "You're up a lot. Half-size", "every add and you can keep", "adding without the giveback."], C.up, fade(T, 17.8, 0.4));
         return s + stamp(L);
       }
@@ -575,7 +575,7 @@
         var cnt = track([[0, 1], [3.4, 7], [6.6, 17], [10, 25], [10.4, 26], [13.6, 26], [17.4, N]], T), bw = (g.x1 - g.x0) / N * 0.62;
         var up = Math.ceil(cnt), last = Math.min(N - 1, up);
         s += axis(g, lo, hi, 2, Y, 0);
-        s += txt(g.x0, g.y0 - 14, n ? "CBRS · 5-min (made up)" : "CBRS · 5-minute bars (made up, prices from the video)", C.faint, 12, "start", 600);
+        s += txt(g.x0, g.y0 - 14, n ? "CBRS · 2-min · Oct 12, 2026 (redrawn)" : "CBRS · 2-minute · Oct 12, 2026 (redrawn bars, prices from the video)", C.faint, 12, "start", 600);
         s += line(g.x0, Y(160), g.x1, Y(160), C.grey, 1.6, "5 4");
         post += tag(g.x1 - 4, Y(160) - 14, n ? "IPO price 160" : "IPO price 160 · broken", C.grey, 1, "end");
         s += poly(linePts(N, X, Y, VW, up), C.gold, 2, null, 0.9);
