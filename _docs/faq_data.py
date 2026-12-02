@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/trend-trio.html": {
+ "q": "What is the Trend Trio?",
+ "a": "The Trend Trio is a trend-following system for NQ futures from the Technical Trading channel. Three free TradingView indicators, SuperTrend, Ultimate MA and AlphaTrend, give four setups on the 1-minute chart, with signals from 2-minute to 1-hour bars. One contract, one trade at a time: the first setup to signal owns the trade and its exit.",
+ "faq": [
+  ("What happens when two setups signal at once?", "Only one contract is ever on. Whichever setup signals first takes the trade and also decides the exit; the others wait until the position is flat. On Aug 4, 2026 a SuperTrend buy at 3:05 PM had to wait because the Ultimate MA trade from 6 AM was still open."),
+  ("What settings does the Trend Trio use?", "SuperTrend ATR 10 with multiplier 2 (from his chart legend), Ultimate MA and Chandelier Exit at their defaults (SMA 20; 22 and 3.0), Sling Shot EMAs 38 and 62, ADX 14 at 20 or more, the 1-hour 200 EMA. AlphaTrend isn't shown: period 14 with multiplier 2 on the 2-minute and 1 on the 1-hour reproduce his trades."),
+  ("Where are the stops?", "SuperTrend trades have a stop 2 times the 5-minute ATR below the entry, and 1-hour AlphaTrend trades 2 times the 1-hour ATR. The Ultimate MA exits on the 4-minute Chandelier Exit, and the 2-minute AlphaTrend on the opposite signal or at 4 PM. The ATR length isn't given; we use 14."),
+  ("Does the Trend Trio work?", "In our test on NQ futures from Oct 2025 to Nov 2026, one contract, the video's rules made $144,110 over 796 trades after fees, $181 a trade (+$171 with a tick of slippage), with 39% winners and a worst drop of $23,862. Random entries at the same times lost $7 a trade. That year overlaps the data the system was built on."),
+ ],
+},
 "/setups/three-statistical-models.html": {
  "q": "What are Simeon's three statistical models?",
  "a": "Three trades a trader called Simeon showed on IQ Capital. Model 1 fades a tap of the value area high or low back to the point of control on a balance day. Model 2 sells gold's run into a round-number zone after a big directional day. Model 3 fades a touch of the 2nd VWAP band back to the 1st band. Each waits for a second candle that shows the other side in control.",

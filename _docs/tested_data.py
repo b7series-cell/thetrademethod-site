@@ -196,6 +196,35 @@ PAGES = [
          "set so it takes the video's ETHA trade), 2 bp a side, results capped at +10R."),
 },
 {
+ "path": "setups/trend-trio.html", "name": "Trend Trio", "group": "Setups",
+ "verdict": "edge", "chip": "Beat random entries", "dollars": True,
+ "headline": "Made money on a year of NQ, far ahead of random entries",
+ "lead": "Run with the video's rules on 13 months of NQ futures, one contract, the four setups made $144,110 after fees, "
+         "$181 a trade, and stayed ahead with a tick of slippage. Random entries at the same times, same side and same stop lost $7 a trade. "
+         "This year overlaps the data the system was built on, so it isn't a clean out-of-sample test.",
+ "stats": [["796", "trades, NQ futures, 1-minute, one contract"], ["39%", "win rate"], ["+$181", "average per trade, after fees", "pos"],
+           ["&minus;$7", "random entries, same times, same side and stop", "neg"]],
+ "table": {"head": ["Version", "Trades", "Avg per trade"],
+           "rows": [["The video's rules, Oct 2025 to Nov 2026 (+$144,110)", "796", "+$181"],
+                    ["With 1 tick of slippage on every entry and exit", "796", "+$171"],
+                    ["First half / second half", "398 / 398", "+$228 / +$134"],
+                    ["SuperTrend 5m / Ultimate MA 4m", "109 / 554", "+$126 / +$53"],
+                    ["AlphaTrend 2m / AlphaTrend 1h", "105 / 28", "+$715 / +$923"],
+                    ["Longs / shorts", "705 / 91", "+$79 / +$975"],
+                    ["Random entries: same clock time, side, bars held and stop", "7,960", "&minus;$7 (&minus;$17 with slippage)"],
+                    ["Buy and hold one contract over the test", "&ndash;", "+$13,510 total, worst drop &minus;$132,235"]]},
+ "notes": ["Worst drop $23,862, profit factor 1.28, 10 of 14 months positive. Six trades in ten lost; the 2-minute AlphaTrend shorts made most of the money.",
+           "His own trades come out of our rebuild to the dollar: the June 11, Aug 4, Oct 16 and Nov 2 examples and all 10 rows of his trade list. "
+           "His last 12 months: 707 trades and +$121,184 in our rebuild, against 712 and +$123,258 in the video.",
+           "The test year is inside the 16 years he built the system on, and three settings (the AlphaTrend multipliers and the Chandelier-up check) "
+           "were found by matching his trades. A test on years he didn't show trade by trade is next.",
+           "The 14-bar ATR for the stops is ours. Fees are $2.14 a side, as in his numbers."],
+ "how": ("Databento NQ 1-minute bars, Oct 2025 to Nov 2026, front month, back-adjusted at the four contract rolls. The four setups coded "
+         "from the video; each signal counts at the close of its bigger bar and fills at the next 1-minute open, one contract, one trade at a "
+         "time, first signal wins. Fees $2.14 a side, $20 a point. Random entries: 10 per trade on random days at the same clock time, same side, "
+         "same number of bars held and same stop distance, out by 4 PM where the setup is."),
+},
+{
  "path": "setups/three-statistical-models.html", "name": "Three Statistical Models", "group": "Setups",
  "verdict": "none", "chip": "Loses",
  "headline": "Model 3 lost on balance days; Model 1 barely traded",

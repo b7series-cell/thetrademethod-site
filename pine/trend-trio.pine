@@ -1,0 +1,256 @@
+//@version=6
+// =====================================================================
+// Trend Trio — thetrademethod.com
+//
+// The four-setup trend system from Technical Trading's video "Best
+// TradingView Strategy? 3 Free Trend Indicators Combined" (YouTube
+// 7gx3OPJYazQ), rebuilt from the rules shown in the video. Put it on a
+// 1-minute NQ1! chart (back-adjusted). One contract, one trade at a
+// time: whichever setup signals first owns the trade and its exit.
+//
+//   1  SuperTrend 5m (KivancOzbilgic, ATR 10, multiplier 2), long only.
+//      5m SuperTrend turns up, 15m SuperTrend green, entries 9:30 to
+//      3:30 New York. Stop 2 x ATR(5m). Exit: 5m sell, stop or 4 pm.
+//   2  Ultimate MA 4m (ChrisMoody, SMA 20), long only, any hour.
+//      4m Ultimate MA turns green, 15m EMA 38 above EMA 62 (Sling Shot),
+//      4m Chandelier Exit (everget, 22 / 3) up.
+//      Exit: 4m Chandelier Exit turns down.
+//   3  AlphaTrend 2m (KivancOzbilgic, period 14, multiplier 2), long and
+//      short. 2m BUY/SELL, 2m ADX(14) >= 20, entries 9:30 to 11:30.
+//      Exit: opposite signal or 4 pm.
+//   4  AlphaTrend 1h (multiplier 1), long and short. 1h BUY/SELL, long
+//      only above the 1h EMA 200, short only below, entries 10 am to
+//      3 pm. Stop 2 x ATR(1h). Exit: opposite signal, stop or 4 pm.
+//
+// Settings the video doesn't show: the ATR length for the stops (14,
+// ours), the AlphaTrend multipliers (2 on the 2m, 1 on the 1h) and the
+// Chandelier-up condition on setup 2. The last two were found by
+// matching his trade list; with them this reproduces his June 11,
+// Aug 4, Oct 16 and Nov 2, 2026 trades to the dollar on our data.
+//
+// Higher time frame values are read when that bar closes; the order
+// fills at the next 1-minute open (the alert fires on the bar that
+// closes the higher time frame bar). It marks trades. It does not
+// place them.
+// =====================================================================
+indicator("Trend Trio [TTM]", shorttitle = "Trend Trio", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+// ---------------------------------------------------------------- inputs
+g1 = "Setups (switch each on or off)"
+on1 = input.bool(true, "1. SuperTrend 5m", group = g1)
+on2 = input.bool(true, "2. Ultimate MA 4m", group = g1)
+on3 = input.bool(true, "3. AlphaTrend 2m", group = g1)
+on4 = input.bool(true, "4. AlphaTrend 1h", group = g1)
+g2 = "Indicator settings"
+stLen   = input.int(10, "SuperTrend ATR length", group = g2)
+stMult  = input.float(2.0, "SuperTrend multiplier", step = 0.1, group = g2)
+umaLen  = input.int(20, "Ultimate MA length (SMA)", group = g2)
+ceLen   = input.int(22, "Chandelier Exit length", group = g2)
+ceMult  = input.float(3.0, "Chandelier Exit multiplier", step = 0.1, group = g2)
+umaCe   = input.bool(true, "Setup 2 needs the Chandelier up", group = g2)
+atLen   = input.int(14, "AlphaTrend period", group = g2)
+at2Mult = input.float(2.0, "AlphaTrend 2m multiplier", step = 0.1, group = g2)
+at60Mult = input.float(1.0, "AlphaTrend 1h multiplier", step = 0.1, group = g2)
+adxMin  = input.int(20, "2m ADX(14) at least", group = g2)
+atrLen  = input.int(14, "ATR length for the 2 x ATR stops (ours)", group = g2)
+g3 = "Display"
+showLbl = input.bool(true, "Entry and exit labels", group = g3)
+showTbl = input.bool(true, "Status table", group = g3)
+tz = "America/New_York"
+
+// ---------------------------------------------------------------- indicator math (runs on each higher time frame)
+f_supertrend(int p, float m) =>
+    a = ta.atr(p)
+    up = hl2 - m * a
+    up1 = nz(up[1], up)
+    up := close[1] > up1 ? math.max(up, up1) : up
+    dn = hl2 + m * a
+    dn1 = nz(dn[1], dn)
+    dn := close[1] < dn1 ? math.min(dn, dn1) : dn
+    var int trend = 1
+    trend := trend == -1 and close > dn1 ? 1 : trend == 1 and close < up1 ? -1 : trend
+    trend
+
+f_chandelier(int len, float m) =>
+    a = m * ta.atr(len)
+    ls = ta.highest(close, len) - a
+    lsp = nz(ls[1], ls)
+    ls := close[1] > lsp ? math.max(ls, lsp) : ls
+    ss = ta.lowest(close, len) + a
+    ssp = nz(ss[1], ss)
+    ss := close[1] < ssp ? math.min(ss, ssp) : ss
+    var int dir = 1
+    dir := close > ssp ? 1 : close < lsp ? -1 : dir
+    dir
+
+f_alphatrend(float coeff, int ap) =>
+    atrA = ta.sma(ta.tr(true), ap)
+    upT = low - atrA * coeff
+    dnT = high + atrA * coeff
+    float at = 0.0
+    at := ta.mfi(hlc3, ap) >= 50 ? (upT < nz(at[1]) ? nz(at[1]) : upT) : (dnT > nz(at[1]) ? nz(at[1]) : dnT)
+    rb = ta.crossover(at, at[2])
+    rs = ta.crossunder(at, at[2])
+    var int last = 0
+    b = rb and last != 1
+    s = rs and last != -1
+    last := rb ? 1 : rs ? -1 : last
+    [b, s]
+
+f5() =>
+    t = f_supertrend(stLen, stMult)
+    [t, t[1], ta.atr(atrLen), time]
+f15() =>
+    [f_supertrend(stLen, stMult), ta.ema(close, 38) > ta.ema(close, 62)]
+f4() =>
+    m = ta.sma(close, umaLen)
+    g = m >= m[2]
+    d = f_chandelier(ceLen, ceMult)
+    [g, g[1], d, d[1], time]
+f2() =>
+    [b, s] = f_alphatrend(at2Mult, atLen)
+    [_, _, adx] = ta.dmi(14, 14)
+    [b, s, adx, time]
+f60() =>
+    [b, s] = f_alphatrend(at60Mult, atLen)
+    [b, s, close, ta.ema(close, 200), ta.atr(atrLen), time]
+
+[st5, st5p, atr5, t5] = request.security(syminfo.tickerid, "5", f5(), lookahead = barmerge.lookahead_off)
+[st15, ema15up]       = request.security(syminfo.tickerid, "15", f15(), lookahead = barmerge.lookahead_off)
+[ug, ugp, ce, cep, t4] = request.security(syminfo.tickerid, "4", f4(), lookahead = barmerge.lookahead_off)
+[b2, s2, adx2, t2]    = request.security(syminfo.tickerid, "2", f2(), lookahead = barmerge.lookahead_off)
+[b60, s60, c60, e200, atr60, t60] = request.security(syminfo.tickerid, "60", f60(), lookahead = barmerge.lookahead_off)
+
+// a higher time frame bar closed on this chart bar
+new5 = t5 != t5[1]
+new4 = t4 != t4[1]
+new2 = t2 != t2[1]
+new60 = t60 != t60[1]
+
+// ---------------------------------------------------------------- clock (time of the next bar's open = this bar's close)
+mNow  = hour(time, tz) * 60 + minute(time, tz)
+mNext = hour(time_close, tz) * 60 + minute(time_close, tz)
+flatBar = mNow < 960 and mNext >= 960
+
+// ---------------------------------------------------------------- position state
+var int   pSetup = 0      // 0 = flat
+var int   pSide  = 0
+var float pEntry = na
+var float pStop  = na
+var int   qAct   = 0      // pending order for the next bar open: 1 enter, 2 exit
+var int   qSetup = 0
+var int   qSide  = 0
+var float qStopD = na
+var string qWhy  = ""
+var float dayPnl = 0.0
+var int   dayN   = 0
+names = array.from("", "SuperTrend 5m", "Ultimate MA 4m", "AlphaTrend 2m", "AlphaTrend 1h")
+
+if ta.change(dayofmonth(time, tz)) != 0 and mNow >= 18 * 60
+    dayPnl := 0.0
+    dayN := 0
+
+closeTrade(float px, string why) =>
+    pts = (px - pEntry) * pSide
+    if showLbl
+        label.new(bar_index, pSide == 1 ? high : low, str.tostring(pts, "+#.##;-#.##") + " pts\n" + why,
+             style = pSide == 1 ? label.style_label_down : label.style_label_up, size = size.small,
+             color = pts >= 0 ? color.new(color.teal, 10) : color.new(color.red, 10), textcolor = color.white)
+    pts
+
+// 1) fill the pending order at this bar's open
+if qAct == 2 and pSetup != 0
+    pts = closeTrade(open, qWhy)
+    dayPnl += pts * syminfo.pointvalue
+    dayN += 1
+    alert(array.get(names, pSetup) + " exit " + qWhy + " at " + str.tostring(open), alert.freq_once_per_bar)
+    pSetup := 0
+    pSide := 0
+    pEntry := na
+    pStop := na
+else if qAct == 1 and pSetup == 0
+    pSetup := qSetup
+    pSide := qSide
+    pEntry := open
+    pStop := na(qStopD) ? na : open - qSide * qStopD
+    if showLbl
+        label.new(bar_index, qSide == 1 ? low : high, (qSide == 1 ? "Long · " : "Short · ") + array.get(names, qSetup),
+             style = qSide == 1 ? label.style_label_up : label.style_label_down, size = size.small,
+             color = qSide == 1 ? color.new(color.green, 0) : color.new(color.red, 0), textcolor = color.white)
+qAct := 0
+
+// 2) stop inside this bar
+if pSetup != 0 and not na(pStop)
+    hit = pSide == 1 ? low <= pStop : high >= pStop
+    if hit
+        px = pSide == 1 ? math.min(open, pStop) : math.max(open, pStop)
+        pts = closeTrade(px, "stop")
+        dayPnl += pts * syminfo.pointvalue
+        dayN += 1
+        alert(array.get(names, pSetup) + " stopped at " + str.tostring(px), alert.freq_once_per_bar)
+        pSetup := 0
+        pSide := 0
+        pEntry := na
+        pStop := na
+
+// 3) signals at this bar's close (only on confirmed bars)
+if barstate.isconfirmed
+    if pSetup != 0
+        if (pSetup == 1 or pSetup == 3 or pSetup == 4) and flatBar
+            qAct := 2
+            qWhy := "4 pm"
+        else if pSetup == 1 and new5 and st5 == -1 and st5p == 1
+            qAct := 2
+            qWhy := "5m SuperTrend sell"
+        else if pSetup == 2 and new4 and ce == -1 and cep == 1
+            qAct := 2
+            qWhy := "Chandelier down"
+        else if pSetup == 3 and new2 and ((pSide == 1 and s2) or (pSide == -1 and b2))
+            qAct := 2
+            qWhy := "opposite signal"
+        else if pSetup == 4 and new60 and ((pSide == 1 and s60) or (pSide == -1 and b60))
+            qAct := 2
+            qWhy := "opposite signal"
+    else
+        if on1 and new5 and st5 == 1 and st5p == -1 and st15 == 1 and mNext >= 570 and mNext < 930
+            qAct := 1
+            qSetup := 1
+            qSide := 1
+            qStopD := 2 * atr5
+        else if on2 and new4 and ug and not ugp and (not umaCe or ce == 1) and ema15up
+            qAct := 1
+            qSetup := 2
+            qSide := 1
+            qStopD := na
+        else if on3 and new2 and (b2 or s2) and adx2 >= adxMin and mNext >= 570 and mNext < 690
+            qAct := 1
+            qSetup := 3
+            qSide := b2 ? 1 : -1
+            qStopD := na
+        else if on4 and new60 and (b60 or s60) and mNext >= 600 and mNext <= 900 and ((b60 and c60 > e200) or (s60 and c60 < e200))
+            qAct := 1
+            qSetup := 4
+            qSide := b60 ? 1 : -1
+            qStopD := 2 * atr60
+        if qAct == 1
+            alert(array.get(names, qSetup) + (qSide == 1 ? " BUY" : " SELL") + " at the next bar's open", alert.freq_once_per_bar_close)
+
+// ---------------------------------------------------------------- drawing
+plot(pSetup != 0 ? pStop : na, "Stop", color.new(color.red, 0), 1, plot.style_linebr)
+plot(pSetup != 0 ? pEntry : na, "Entry", color.new(color.gray, 30), 1, plot.style_linebr)
+bgcolor(pSetup != 0 ? (pSide == 1 ? color.new(color.green, 93) : color.new(color.red, 93)) : na, title = "In a trade")
+
+var table tb = table.new(position.top_right, 2, 6, bgcolor = color.new(color.black, 25), border_width = 1)
+if showTbl and barstate.islast
+    table.cell(tb, 0, 0, "TREND TRIO", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, syminfo.ticker + " · " + timeframe.period, text_color = color.gray, text_size = size.small)
+    table.cell(tb, 0, 1, "Position", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 1, pSetup == 0 ? "Flat" : (pSide == 1 ? "Long · " : "Short · ") + array.get(names, pSetup), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 2, "SuperTrend 5m / 15m", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 2, (st5 == 1 ? "up" : "down") + " / " + (st15 == 1 ? "green" : "red"), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 3, "Ultimate MA 4m · exit · 15m", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 3, (ug ? "rising" : "falling") + " · " + (ce == 1 ? "up" : "down") + " · " + (ema15up ? "up" : "down"), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 4, "2m ADX / 1h vs EMA 200", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 4, str.tostring(adx2, "#") + " / " + (c60 > e200 ? "above" : "below"), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 5, "Today", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 5, str.tostring(dayPnl, "+$#,###;-$#,###") + " · " + str.tostring(dayN) + " trades", text_color = color.white, text_size = size.small)

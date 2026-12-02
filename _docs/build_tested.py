@@ -64,8 +64,9 @@ def section(p):
         o.append('  <ul class="tested-notes">')
         o += ['    <li>%s</li>' % n for n in p["notes"]]
         o.append('  </ul>')
-    o.append('  <p class="tested-how"><b>How we tested.</b> %s +1R means a trade won what it risked. Past results don\'t '
-             'promise future ones. <a href="%s">Every test result &rsaquo;</a></p>' % (p["how"], OVERVIEW))
+    rnote = "" if p.get("dollars") else " +1R means a trade won what it risked."  # dollar-based tests (one futures contract) skip the R note
+    o.append('  <p class="tested-how"><b>How we tested.</b> %s%s Past results don\'t '
+             'promise future ones. <a href="%s">Every test result &rsaquo;</a></p>' % (p["how"], rnote, OVERVIEW))
     o.append('</section>')
     o.append('<!--tested:end-->')
     return "\n".join("  " + l if l else l for l in o) + "\n\n"

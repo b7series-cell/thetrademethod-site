@@ -466,6 +466,29 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "trend-trio",
+    href:    "/setups/trend-trio.html",
+    nav:     "Trend Trio",
+    title:   "Trend Trio — Three Free Trend Indicators, One NQ Contract",
+    thesis:  "One contract, and the first signal owns it. Three free TradingView trend indicators give four setups on NQ futures: SuperTrend 5m and Ultimate MA 4m for longs, AlphaTrend on the 2-minute and the 1-hour both ways, each with its own filter and exit. The others wait until you're flat. Six trades in ten lose; the trend days pay.",
+    session: "NQ futures · 1-minute, signals 2-minute to 1-hour",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 4,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Trend Trio",
+        blurb: "All four setups from the video on a 1-minute NQ1! chart: SuperTrend 5m with the 15-minute filter, Ultimate MA 4m with the Sling Shot EMAs and the Chandelier Exit, AlphaTrend 2m with ADX 20, AlphaTrend 1h with the 200 EMA, their time windows, 2 x ATR stops and the 4 PM exit. One trade at a time, first signal wins. Entry and exit labels, a status table and alerts.",
+        url:   "",
+        file:  "/pine/trend-trio.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "three-statistical-models",
     href:    "/setups/three-statistical-models.html",
     nav:     "Three Statistical Models",

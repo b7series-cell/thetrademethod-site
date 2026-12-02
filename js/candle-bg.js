@@ -8,7 +8,7 @@
    Scenes are listed in SCENES below. Each one has:
      init(st)       optional, once
      story(st)      returns the next chapter: [[count, fn(st, k)], …]; fn returns bar(st, {...})
-     ind            indicators to compute: ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, qqe, vavg, avwap
+     ind            indicators to compute: st (SuperTrend), ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, qqe, vavg, avwap
                     (avwap: anchored from the bar a story marks with st.anchorNext = true, source low)
      lines, bands   series drawn through the chart
      floor          "vol" (default), "macd", "qqe" or "rvol"
@@ -1156,6 +1156,30 @@
 
     /* Level Radar: key levels carry touch odds; a near one gets touched, a far one fades as the day runs out */
     /* Look above and fail: balance, a poke past an edge with aggression, back inside, to the other side (alternates long / short) */
+    /* Trend Trio: SuperTrend flips down in chop, a filtered buy, the trend runs, out at 4 PM; then a short day */
+    "trend-trio": {
+      ind: ["st"],
+      lines: [{ k: "stl", w: 2.6, glow: true, slope: true, dir: "stUp", label: "SuperTrend 5m" }],
+      story: function (st) {
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); return bar(st, { d: -0.4, n: 0.8, mk: { t: "Signals from the bigger charts", col: SILK, below: true } }); }),
+          rep(6, function (st) { return bar(st, { d: -1.1, n: 0.9, v: rnd(0.4, 0.7) }); }),
+          rep(5, function (st) { return bar(st, { d: rnd(-0.6, 0.6), n: 1.1 }); }),
+          rep(1, function (st) { return bar(st, { d: 2.6, n: 0.3, v: 0.9, flash: GREEN, mk: { t: "SuperTrend up \u00b7 15m green \u00b7 long", col: GREEN, below: true } }); }),
+          rep(3, function (st) { return bar(st, { d: 1.2, n: 0.6, v: 0.7 }); }),
+          rep(1, function (st) { return bar(st, { d: 0.9, n: 0.5, mk: { t: "First signal owns the trade", col: SILK } }); }),
+          rep(10, function (st) { return bar(st, { d: 0.75, n: 0.9 }); }),
+          rep(1, function (st) { return bar(st, { d: 0.4, n: 0.4, v: 0.8, mk: { t: "4 PM \u00b7 out", col: BLUE } }); }),
+          rep(1, function (st) { session(st); return bar(st, { d: -0.6, n: 0.6 }); }),
+          rep(4, function (st) { return bar(st, { d: rnd(-0.5, 0.5), n: 1 }); }),
+          rep(1, function (st) { return bar(st, { d: -2.6, n: 0.3, v: 0.9, flash: RED, mk: { t: "AlphaTrend 2m sells \u00b7 ADX over 20 \u00b7 short", col: RED } }); }),
+          rep(12, function (st) { return bar(st, { d: -0.8, n: 0.9 }); }),
+          rep(1, function (st) { return bar(st, { d: -0.3, n: 0.4, v: 0.8, mk: { t: "4 PM \u00b7 out", col: BLUE, below: true } }); }),
+          rep(4, function (st) { return bar(st, { d: rnd(-0.4, 0.6), n: 1 }); })
+        ];
+      }
+    },
+
     /* Three statistical models: balance, tap the value area high, second candle sells (negative delta), short, POC target */
     "three-statistical-models": {
       profile: true,
@@ -1753,6 +1777,17 @@
       var cand = hh - 2.6 * I.atr;
       I.stop = I.stop == null || q.c < I.stop ? cand : Math.max(I.stop, cand); q.stop = I.stop;
     }
+    if (IND.indexOf("st") >= 0) {
+      /* SuperTrend, multiplier 2 on the running ATR: a line under price in an uptrend, over it in a downtrend */
+      var mid = (q.h + q.l) / 2, ub = mid + 2 * I.atr, lb = mid - 2 * I.atr, pc = n > 1 ? cs[n - 2].c : q.c;
+      if (I.stU == null) { I.stU = ub; I.stL = lb; I.stUp = true; }
+      else {
+        I.stL = (lb > I.stL || pc < I.stL) ? lb : I.stL;
+        I.stU = (ub < I.stU || pc > I.stU) ? ub : I.stU;
+        if (I.stUp && q.c < I.stL) I.stUp = false; else if (!I.stUp && q.c > I.stU) I.stUp = true;
+      }
+      q.stl = I.stUp ? I.stL : I.stU; q.stUp = I.stUp;
+    }
     if (IND.indexOf("sar") >= 0) {
       if (I.sar == null) { I.up = true; I.sar = q.l - 1; I.ep = q.h; I.af = 0.02; }
       else {
@@ -2002,7 +2037,8 @@
       ctx.save(); ctx.lineWidth = ln.w || 2; ctx.lineJoin = "round"; if (ln.dash) ctx.setLineDash([6, 6]);
       if (ln.slope) {
         for (var j = 1; j < pts.length; j++) {
-          var colS = pts[j].v >= pts[j - 1].v ? GREEN : RED, aa = fog(pts[j].z);
+          if (ln.dir && cs[pts[j].i] && cs[pts[j - 1].i] && cs[pts[j].i][ln.dir] !== cs[pts[j - 1].i][ln.dir]) continue;
+          var colS = ln.dir ? (cs[pts[j].i] && cs[pts[j].i][ln.dir] ? GREEN : RED) : (pts[j].v >= pts[j - 1].v ? GREEN : RED), aa = fog(pts[j].z);
           ctx.strokeStyle = "rgba(" + colS + "," + aa + ")"; if (ln.glow) { ctx.shadowColor = "rgba(" + colS + ",.8)"; ctx.shadowBlur = 10; }
           ctx.beginPath(); ctx.moveTo(pts[j - 1].x, pts[j - 1].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
         }
@@ -2013,7 +2049,7 @@
         ctx.beginPath(); pts.forEach(function (p, j2) { (j2 && !(ln.brk && cs[p.i] && cs[p.i][ln.brk])) ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }); ctx.stroke();
       }
       ctx.restore();
-      if (ln.label) { var lp = pts[Math.max(0, pts.length - (narrow ? 6 : 10))]; tags.push({ x: lp.x, y: lp.y + 26, text: ln.label, col: ln.col || (pts[pts.length - 1].v >= pts[pts.length - 2].v ? GREEN : RED) }); }
+      if (ln.label) { var lp = pts[Math.max(0, pts.length - (narrow ? 6 : 10))], lq = ln.dir && cs[lp.i]; tags.push({ x: lp.x, y: lp.y + (lq && !lq[ln.dir] ? -26 : 26), text: ln.label, col: ln.col || (ln.dir ? (lq && lq[ln.dir] ? GREEN : RED) : (pts[pts.length - 1].v >= pts[pts.length - 2].v ? GREEN : RED)) }); }
     });
 
     /* stop dots */
