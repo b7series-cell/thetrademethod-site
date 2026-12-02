@@ -306,6 +306,8 @@
       root.classList.add("gmenu-open");
       btn.setAttribute("aria-expanded", "true");
       btn.setAttribute("aria-label", "Close menu");
+      var first = panel.querySelector("a, button, input");
+      if (first) first.focus();
     }
     function close(keepFocus) {
       if (!isOpen()) return;
@@ -326,7 +328,15 @@
       var s = document.querySelector(".gnav-search");
       if (s) s.click();
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) close(true); });
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { close(true); return; }
+      if (e.key !== "Tab") return;                                 // keep Tab inside the open menu (and its button)
+      var f = [btn].concat(Array.prototype.slice.call(panel.querySelectorAll("a, button, input")));
+      var i = f.indexOf(document.activeElement), n = f.length;
+      e.preventDefault();
+      f[i < 0 ? 0 : (i + (e.shiftKey ? n - 1 : 1)) % n].focus();
+    });
     /* rotating a tablet or widening the window past the breakpoint */
     var mq = window.matchMedia ? window.matchMedia("(min-width: 761px)") : null;
     if (mq) {
@@ -366,17 +376,17 @@
     if (!el) return;
     var cols = ["open", "day", "swing"].map(function (g) {
       var list = live.filter(function (s) { return groupOf(s) === g; });
-      return "<div><h4>" + esc(GROUPS[g].short) + "</h4>" +
+      return "<div><h2>" + esc(GROUPS[g].short) + "</h2>" +
         list.map(function (s) { return '<a href="' + esc(s.href) + '">' + esc(s.nav) + "</a>"; }).join("") + "</div>";
     }).join("") +
-      '<div><h4>Basics</h4><a href="/basics/">Start here</a>' +
-      '<h4 style="margin-top:18px">Fundamentals</h4>' +
+      '<div><h2>Basics</h2><a href="/basics/">Start here</a>' +
+      '<h2 style="margin-top:18px">Fundamentals</h2>' +
       FUNDAMENTALS.map(function (f) { return '<a href="' + esc(f.href) + '">' + esc(f.title) + "</a>"; }).join("") +
-      '<h4 style="margin-top:18px">Famous strategies</h4>' +
+      '<h2 style="margin-top:18px">Famous strategies</h2>' +
       STRAT_LIVE.map(function (x) { return '<a href="' + esc(x.href) + '">' + esc(x.title) + "</a>"; }).join("") +
       '<a href="/famous-strategies/">All strategies</a>' +
-      '<h4 style="margin-top:18px">Tested</h4><a href="/tested-results.html">Our test results</a>' +
-      '<h4 style="margin-top:18px">Blog</h4>' +
+      '<h2 style="margin-top:18px">Tested</h2><a href="/tested-results.html">Our test results</a>' +
+      '<h2 style="margin-top:18px">Blog</h2>' +
       POSTS.slice(0, 3).map(function (b) { return '<a href="' + esc(b.href) + '">' + esc(b.title) + "</a>"; }).join("") +
       '<a href="/blog/">All posts</a>' + "</div>";
     el.innerHTML =
@@ -1002,11 +1012,36 @@
     else window.addEventListener("load", go);
   }
 
+  /* Accessibility: "Skip to content" link + a main landmark on pages built without <main> */
+  function renderSkip() {
+    var m = document.querySelector("main") || document.querySelector("body > .sheet");
+    if (!m) return;
+    if (m.tagName !== "MAIN") m.setAttribute("role", "main");
+    if (!m.id) m.id = "main";
+    if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1");
+    m.style.outline = "none";
+    var a = document.createElement("a");
+    a.className = "skip-link"; a.href = "#" + m.id; a.textContent = "Skip to content";
+    document.body.insertBefore(a, document.body.firstChild);
+    var ln = document.querySelector(".lnav");
+    if (ln && !ln.hasAttribute("role")) { ln.setAttribute("role", "navigation"); ln.setAttribute("aria-label", "This page"); }
+    var pr = document.querySelector(".promo");
+    if (pr && !pr.hasAttribute("role")) { pr.setAttribute("role", "region"); pr.setAttribute("aria-label", "Announcement"); }
+    /* sideways-scrolling charts and tables: reachable by keyboard */
+    Array.prototype.forEach.call(document.querySelectorAll(".anim-scroll, .table-wrap, .post-table, .tscroll"), function (el) {
+      if (el.scrollWidth > el.clientWidth + 1 && !el.hasAttribute("tabindex")) {
+        el.setAttribute("tabindex", "0");
+        if (!el.hasAttribute("role")) { el.setAttribute("role", "region"); el.setAttribute("aria-label", "Scrollable content"); }
+      }
+    });
+  }
+
   function boot() {
     renderGnav();
     renderMenu();
     renderLnav();
     renderFooter();
+    renderSkip();
     renderPromo();
     renderStats();
     renderSessions();
