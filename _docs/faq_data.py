@@ -417,7 +417,7 @@ FAQ = {
  "faq": [
   ("What does the bid and ask side of a footprint mean?", "The bid side is aggressive sellers hitting market orders or passive limit buyers getting filled. The ask side is aggressive buyers or passive limit sellers. You can't know which for certain, so context decides the best guess."),
   ("What do you need to read order flow?", "A platform that draws footprint charts, such as NinjaTrader, TradingView's volume footprint or Sierra Chart, and level 1 data for one exchange: executed trades with the bid and ask they traded at."),
-  ("Why futures and not spot forex?", "Footprints need accurate volume at every price, which needs a central exchange. Futures have one, so everyone sees the same data. Spot forex doesn't, so read the currency future instead."),
+  ("Does the order flow absorption setup work?", "We coded the video's absorption setup on a year of ES futures order flow: price comes back to yesterday's point of control and a footprint there shows unusually heavy volume on both the bid and the ask. It came up only 7 times in 288 mornings and averaged -0.33R, against -0.50R for random entries. That's too few trades to judge."),
   ("Where should a beginner read order flow?", "Only at a level you already marked. A big print in the middle of nowhere is a guess; heavy prints right at support or resistance are a reasonable read."),
  ],
 },

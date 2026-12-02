@@ -260,11 +260,11 @@
     return { stages: cfg.stages, end: cfg.end, frame: frame, size: size };
   }
   /* a horizontal zone across the strip */
-  function band(g, lo, hi, col, op, label, below) {
+  function band(g, lo, hi, col, op, label, below, right) {
     if (op <= 0) return "";
     var ya = g.Y(hi) - g.rh / 2, yb = g.Y(lo) + g.rh / 2;
     return '<g opacity="' + op.toFixed(3) + '"><rect x="' + (g.x0 - 10).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + (g.x1 - g.x0 + 10).toFixed(1) + '" height="' + (yb - ya).toFixed(1) + '" fill="' + col + '" fill-opacity="0.13" stroke="' + col + '" stroke-opacity="0.55" stroke-dasharray="5 4"/></g>' +
-      (label ? tag(g.x0 - 4, below ? yb + 14 * FS : ya - 12, label, col, op, "start") : "");
+      (label ? tag(right ? g.x1 : g.x0 - 4, below ? yb + 14 * FS : ya - 12, label, col, op, right ? "end" : "start") : "");
   }
 
   /* =====================================================================
@@ -272,14 +272,14 @@
      ===================================================================== */
   function insideSpec() {
     var F = finish({ o: 2, c: 9, lo: 0, hi: 11, cells: {
-      11: [4, 9], 10: [18, 26], 9: [35, 48], 8: [52, 121], 7: [61, 88], 6: [96, 143],
-      5: [70, 92], 4: [44, 58], 3: [38, 31], 2: [70, 22], 1: [24, 15], 0: [9, 6] } });
+      11: [4, 9], 10: [18, 26], 9: [35, 48], 8: [121, 70], 7: [61, 88], 6: [96, 143],
+      5: [70, 92], 4: [44, 58], 3: [38, 31], 2: [20, 22], 1: [24, 15], 0: [9, 6] } });
     var A = 0, B = 0;
     for (var t = F.lo; t <= F.hi; t++) { B += F.cells[t][0]; A += F.cells[t][1]; }
     var ST = [
       { at: 0, title: "A candle: four prices", text: "A normal candle tells you where it opened, where it closed, the high and the low. That's about it." },
       { at: 3.4, title: "Open it up", text: "A footprint shows every executed trade inside that candle, at each price: contracts that traded at the bid on the left, at the ask on the right." },
-      { at: 7, title: "121 at the ask, 70 at the bid", text: "At this price 121 contracts traded at the ask. Lower down, 70 traded at the bid. Real, executed volume at every price level." },
+      { at: 7, title: "121 at the bid, 70 at the ask", text: "At this one price, 121 contracts traded at the bid and 70 at the ask: the numbers on the video's slide. Real, executed volume at every price level." },
       { at: 10.4, title: "Where the volume sat", text: "Add the two sides together and you see how the volume was spread inside the candle: heavy through the middle and upper half, thin at the edges. No other indicator shows you that." },
       { at: 13.6, title: "The high volume node", text: "The single busiest price in the footprint gets outlined. It's the most important place in that candle: where the big orders were." },
       { at: 16.6, title: "Delta", text: "Under the footprint: everything at the ask minus everything at the bid. Positive, so buyers were the aggressive side in this candle." }
@@ -314,8 +314,8 @@
         s += drawFP(F, fX, fW, Y, rh, fade(T, 3.4, 0.3), {
           fs: n ? 13 : 13.5,
           rowProg: function (t) { return clamp01((T - 3.6 - t * 0.16) / 0.5); },
-          rowOp: function (t) { var dimIt = win(T, 7, 10.4) * (t === 8 || t === 2 ? 0 : 0.6); return 1 - dimIt; },
-          mark: function (t) { var w7 = win(T, 7.2, 10.4); return w7 > 0.5 ? (t === 8 ? C.up : t === 2 ? C.dn : null) : null; },
+          rowOp: function (t) { var dimIt = win(T, 7, 10.4) * (t === 8 ? 0 : 0.6); return 1 - dimIt; },
+          mark: function (t) { var w7 = win(T, 7.2, 10.4); return w7 > 0.5 ? (t === 8 ? C.blue : null) : null; },
           hvn: fade(T, 13.6, 0.5), delta: fade(T, 16.6, 0.5), deltaY: y1 + 30
         });
         /* volume at each price, a mini profile beside the footprint */
@@ -332,7 +332,7 @@
         var g = { n: n, nx: nx, y0: y0 };
         s += note(g, ["Four prices", "Open, high, low, close.", "Nothing about who traded", "or how much, at each price."], C.dim, win(T, 0.8, 3.4), y0);
         s += note(g, ["Bid · left column", "Market sells hit the bid", "(and resting limit buys fill).", "Ask · right column", "Market buys lift the ask."], C.blue, win(T, 3.8, 7), y0);
-        s += note(g, ["Real executed volume", "121 contracts at the ask", "at " + px(8) + ".", "70 contracts at the bid", "at " + px(2) + "."], C.up, win(T, 7.2, 10.4), y0);
+        s += note(g, ["Real executed volume", "At " + px(8) + ":", "121 contracts at the bid,", "70 contracts at the ask.", "Both sides, one price."], C.blue, win(T, 7.2, 10.4), y0);
         s += note(g, ["Volume at each price", "Bid + ask, per row.", "Busy in the middle and", "upper half, thin at the edges."], C.grey, win(T, 10.6, 13.6), y0);
         s += note(g, ["High volume node", (F.cells[F.hvn][0] + F.cells[F.hvn][1]) + " contracts at " + px(F.hvn) + ".", "The busiest price in this", "footprint: big orders sat here."], C.gold, win(T, 13.8, 16.6), y0);
         s += note(g, ["Delta = ask − bid", A + " at the ask − " + B + " at the bid", "= " + sgn(A - B) + ". Buyers were", "the aggressive side."], C.up, fade(T, 16.8, 0.4), y0);
@@ -391,7 +391,7 @@
         if (cl > 0) {
           var xa = g.X(1) - g.w / 2 - 8, xb = g.X(2) + g.w / 2 + 8, ya = g.Y(14) - g.rh / 2 - 3, yb = g.Y(11) + g.rh / 2 + 3;
           s += frameRect(xa, ya, xb - xa, yb - ya, C.orange, 2, cl, 6);
-          s += tag((xa + xb) / 2, yb + 14, "Volume cluster", C.orange, cl, "middle");
+          s += tag(g.X(2) - g.w / 2, yb + 14, "Volume cluster", C.orange, cl, "start");
         }
         s += note(g, ["Volume clusters", "Total volume (bid + ask).", "Brighter = heavier. A block", "across several prices and two", "footprints: institutions", "building a position."], C.orange, win(T, 9.4, 13), g.y0);
         /* 3: the divergence */
@@ -520,7 +520,7 @@
       fp(26, 21, 20, 27, 41, { vol: 80, bias: 0.38 }),
       fp(21, 15, 14, 22, 42, { vol: 86, bias: 0.37 }),
       fp(15, 10, 8, 16, 43, { vol: 90, bias: 0.37 }),
-      fp(10, 11, 6, 13, 44, { vol: 92, bias: 0.55, peak: 8, set: { 7: [514, 1025], 6: [41, 55], 8: [168, 201] } }),
+      fp(10, 11, 6, 13, 44, { vol: 92, bias: 0.55, peak: 8, set: { 7: [514, 1025], 6: [34, 55], 8: [168, 201] } }),
       fp(11, 17, 10, 18, 45, { vol: 84, bias: 0.6 }),
       fp(17, 22, 16, 23, 46, { vol: 78, bias: 0.6 })
     ];
@@ -558,7 +558,7 @@
         s += note(g, ["Absorption", "Buyers absorb the selling", "pressure. Price stops falling", "and holds one level. It can", "take a few minutes to build."], C.gold, win(T, 10.6, 13.4), g.y0);
         var dl = win(T, 13.4, 15.8);
         if (dl > 0) s += frameRect(g.X(3) - g.slot / 2 + 4, g.deltaY - 18, g.slot - 8, 26, C.up, 2, dl, 8);
-        s += note(g, ["Bonus confirmation", "Three negative deltas,", "then " + sgn(F[3].delta) + " on the", "absorption footprint."], C.up, win(T, 13.6, 15.8), g.y0);
+        s += note(g, ["Bonus confirmation", "Negative deltas, then", sgn(F[3].delta) + " on the absorption", "footprint, as in the video."], C.up, win(T, 13.6, 15.8), g.y0);
         var lg = fade(T, 15.8, 0.4);
         if (lg > 0) {
           s += pill(g.X(3), g.Y(F[3].hi) - g.rh * 1.1, "Long", C.up, lg, "middle");
@@ -590,11 +590,11 @@
       fps: [fp(8, 15, 7, 16, 54, { vol: 60, bias: 0.6 }), fp(15, 13, 12, 18, 55, { vol: 60, bias: 0.5, set: { 16: [486, 455] } }), fp(13, 7, 6, 14, 56, { vol: 60, bias: 0.4 })],
       lo: 3, hi: 19, at: [0.3, 1.2, 3.2], dur: 0.8, stages: [], end: 5,
       title: "Confirmation 2 · absorption",
-      under: function (T, g) { return band(g, 15, 17, C.orange, 1, "Resistance zone", true); },
+      under: function (T, g) { return band(g, 15, 17, C.orange, 1, "Resistance zone", false); },
       look: function (T, i) { return { maxVol: 600, delta: 0, hvn: i === 1 ? fade(T, 1.8, 0.4) : 0 }; },
       overlay: function (T, g) {
         return note(g, ["Absorption", "Unusually heavy volume on", "the bid AND the ask in the", "zone. The buying pressure", "is being absorbed."], C.orange, fade(T, 1.8, 0.4), g.y0) +
-          tag(g.X(1), g.Y(16) - g.rh * 1.6, "486 × 455", C.gold, fade(T, 1.8, 0.4), "middle");
+          tag(g.X(1) + g.w / 2 + 8, g.Y(16), "486 × 455", C.gold, fade(T, 1.8, 0.4), "start");
       }
     });
     var AGG = strip({
@@ -602,7 +602,7 @@
       lo: 3, hi: 19, at: [0.3, 1.2, 3.2], dur: 0.8, stages: [], end: 5,
       title: "Confirmation 3 · aggressive orders and delta",
       deltaLabel: function () { return 1; },
-      under: function (T, g) { return band(g, 14, 17, C.dn, 1, "Resistance zone", true); },
+      under: function (T, g) { return band(g, 14, 17, C.dn, 1, "Resistance zone", false); },
       look: function (T, i) { return { maxVol: 340, delta: fade(T, 0.6, 0.4), mark: i === 1 ? function (t) { return t >= 14 && t <= 16 && T >= 1.8 ? C.dn : null; } : null }; },
       overlay: function (T, g) {
         return note(g, ["Aggressive sellers", "In resistance: big numbers", "on the BID, sellers hitting", "it with market orders.", "Delta turns clearly negative."], C.dn, fade(T, 1.8, 0.4), g.y0);
@@ -751,7 +751,7 @@
         s += t(170, py + 30 * F, "POC from above = support", C.gold, 12, "start", 700);
         s += t(170, py + 54 * F, "confirm on the footprint, then long", C.up, 12, "start", 600);
       }
-      s += t(narrow ? 30 : 22, H - 8, "Illustrative", C.faint, 11, "start", 400);
+      s += t(W - 22, H - 8, "Illustrative", C.faint, 11, "end", 400);
       return s;
     }
     function show(k, focus) {
