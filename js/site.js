@@ -146,6 +146,7 @@
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],
     "/let-winners-run.html": ["none", "ATR trail lagged"],
+    "/order-flow.html": ["thin", "Too little data"],
     "/portfolio-hedging.html": ["thin", "Too little data"],
     "/markov-regime.html": ["none", "No better than random"],
     "/pyramiding.html": ["none", "Adds worse than random"],
