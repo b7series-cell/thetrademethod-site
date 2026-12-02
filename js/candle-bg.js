@@ -2069,9 +2069,9 @@
   if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
 
   /* ---------- loop ---------- */
-  var PER = 620, lastT = 0, running = true;
+  var PER = 620, lastT = 0, running = true, paused = false;
   function frame(t) {
-    if (!running) return;
+    if (!running || paused) return;
     var dt = Math.min(64, t - (lastT || t)); lastT = t;
     progress += dt / PER;
     if (progress >= 1) {
@@ -2098,8 +2098,24 @@
   if (reduce) return;
   new IntersectionObserver(function (e) {
     var vis = e[0].isIntersecting;
-    if (vis && !running) { running = true; lastT = 0; requestAnimationFrame(frame); }
+    if (vis && !running && !paused) { running = true; lastT = 0; requestAnimationFrame(frame); }
     running = vis;
   }).observe(root);
   requestAnimationFrame(frame);
+
+  /* Pause / play control for the moving background (WCAG 2.2.2) */
+  var pb = document.createElement("button");
+  pb.type = "button"; pb.className = "cbg-pause";
+  function label() {
+    pb.setAttribute("aria-pressed", paused ? "true" : "false");
+    pb.innerHTML = paused
+      ? '<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1l9 5-9 5z" fill="currentColor"/></svg>Play animation'
+      : '<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg>Pause animation';
+  }
+  pb.addEventListener("click", function () {
+    paused = !paused; label();
+    if (!paused && running) { lastT = 0; requestAnimationFrame(frame); }
+  });
+  label();
+  host.appendChild(pb);
 })();

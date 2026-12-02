@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 spec = importlib.util.spec_from_file_location("tested_data", os.path.join(ROOT, "_docs", "tested_data.py"))
 D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
 
-CSS_V = 3
+CSS_V = 4
 CSS_LINK = '<link rel="stylesheet" href="/css/tested.css?v=%d">' % CSS_V
 TODAY = datetime.date.today().isoformat()
 OVERVIEW = "/tested-results.html"
@@ -185,7 +185,7 @@ def overview():
     body = f"""<body>
 
 <div data-gnav></div>
-<div class="sheet">
+<main class="sheet">
 
   <a class="back" href="/">&lsaquo; Home</a>
 
@@ -230,7 +230,7 @@ def overview():
     tested from bars. Each page lists its own caveats. Past results don't promise future ones, and nothing here is trading advice.</p>
   </section>
 
-</div>
+</main>
 <footer class="gfoot" data-gfooter></footer>
 
 </body>
