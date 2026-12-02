@@ -18,7 +18,7 @@ import html
 import importlib.util, os, re, sys, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = {"KITV": "1", "CBGV": "35", "SITEV": "98", "CSSV": "28", "DATE": "2026-11-17"}
+V = {"KITV": "1", "CBGV": "54", "SITEV": "101", "CSSV": "29", "DATE": "2026-11-17"}
 
 
 def esc(s):
@@ -77,7 +77,7 @@ def build(spec):
     for k, v in rep.items():
         head = head.replace("{{%s}}" % k, v)
     b = []
-    b.append('<body>\n\n<div data-gnav></div>\n<div data-lnav data-title="%s"></div>\n<div class="sheet">\n\n  <a class="back" href="/famous-strategies/">&lsaquo; Famous strategies</a>\n\n' % esc(S["name"]))
+    b.append('<body>\n\n<div data-gnav></div>\n<div data-lnav data-title="%s"></div>\n<main class="sheet">\n\n  <a class="back" href="/famous-strategies/">&lsaquo; Famous strategies</a>\n\n' % esc(S["name"]))
     b.append('  <header class="top" data-candle-bg="%s">\n    <div>\n      <p class="kicker">%s</p>\n      <h1>%s</h1>\n    </div>\n    <div>\n      <p class="thesis">%s\n      <em>%s</em></p>\n      <div class="counts">\n'
              % (S["slug"], S["kicker"], S["h1"], S["thesis"], S["thesis_em"]))
     for c in S["counts"]:
@@ -141,7 +141,7 @@ def build(spec):
     b.append('  <div class="section-head" id="sources">\n    <h2>Sources</h2>\n    <p>The papers and books behind every figure on this page.</p>\n  </div>\n  <ol class="cites">\n')
     for c in S["sources"]:
         b.append("    <li>%s</li>\n" % c)
-    b.append('  </ol>\n\n  <p class="src">%s</p>\n</div>\n<footer class="gfoot" data-gfooter></footer>\n\n</body>\n</html>\n' % S["src"])
+    b.append('  </ol>\n\n  <p class="src">%s</p>\n</main>\n<footer class="gfoot" data-gfooter></footer>\n\n</body>\n</html>\n' % S["src"])
     out = head + "".join(b)
     open(os.path.join(ROOT, "famous-strategies", S["slug"] + ".html"), "w").write(out)
     return out
