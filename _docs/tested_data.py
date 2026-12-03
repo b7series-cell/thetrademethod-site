@@ -1060,28 +1060,31 @@ PAGES = [
 
 {
  "path": "sector-breadth.html", "name": "Sector Breadth", "group": "Fundamentals",
- "verdict": "none", "chip": "Narrow days didn't fade",
- "headline": "Narrow up days didn't fade any more than other up days",
- "lead": "The video says a move carried by a few names is likely to fade. On five years of daily closes, the days SPY rose while the "
-         "equal-weight RSP was flat to red did no worse over the next three sessions than any other up day. The video's own caution held: "
-         "narrow markets can stay narrow.",
- "stats": [["151", "narrow up days, Nov 2021 to Nov 2026"], ["+0.10%", "SPY over the next 3 sessions"], ["+0.01%", "all up days, same 3 sessions"],
-           ["44%", "narrow days that gave back ground in 3 sessions"]],
- "table": {"head": ["Day type (close to close)", "Days", "Next day", "Next 3 sessions", "Lower after 3 sessions"],
-           "rows": [["All days", "1,255", "+0.04%", "+0.12%", "44%"],
-                    ["All SPY up days", "664", "+0.01%", "+0.01%", "45%"],
-                    ["Narrow up: SPY up, RSP flat to red", "151", "+0.04%", "+0.10%", "44%"],
-                    ["Narrow, 8 or more of 11 sectors red", "36", "+0.16%", "+0.28%", "47%"],
-                    ["Broad up: SPY and RSP up", "513", "+0.00%", "&minus;0.01%", "45%"],
-                    ["Broad, 10 or 11 sectors green", "218", "&minus;0.06%", "&minus;0.03%", "44%"]]},
+ "verdict": "mixed", "chip": "Only the breakout warning held",
+ "headline": "Narrow days didn't fade and stalls didn't end the move, but breakouts without tech failed more often",
+ "lead": "We tested the video's three lessons on five years of SPY, RSP and sector ETF data. Narrow up days did no worse over the next "
+         "three sessions than other up days, and a stall in the weighted breadth line didn't mean the day's move was done. The third lesson "
+         "held up a little: breakouts over the prior day's high without tech and semis fell back under more often.",
+ "stats": [["44%", "breakouts without tech + semis that closed back under", "neg"], ["36%", "breakouts with them"],
+           ["+0.05%", "SPY from a breadth stall to the close (824 days)"], ["+0.10%", "SPY 3 sessions after a narrow up day (151)"]],
+ "table": {"head": ["Lesson and test", "Count", "Result", "Compared with"],
+           "rows": [["1 · Narrow up day (SPY up, RSP flat to red): SPY next 3 sessions", "151", "+0.10%", "all up days +0.01%"],
+                    ["1 · Narrow, 8 or more of 11 sectors red", "36", "+0.28%", "broad up days &minus;0.01%"],
+                    ["2 · First stall in the weighted line: SPY from the mark to the close", "824", "+0.05%", "still expanding at the same time +0.04%"],
+                    ["2 · Days SPY closed above the stall mark", "824", "56%", "random up-line bar to close &minus;0.21%"],
+                    ["3 · Breakout without tech + semis: closed back under", "81", "44%", "with them 36% (235)"],
+                    ["3 · Breakout without tech + semis: SPY to the close", "81", "&minus;0.08%", "with them +0.08%"]]},
  "notes": ["Every number in the video's four examples matches real closes to the hundredth: Aug 27 (SPY +0.66%, RSP &minus;0.30%, 3 sessions &minus;1.21%), Nov 9 (+2.37% and +2.27%), Aug 28 (SPY &minus;0.23%, tech &minus;1.55%, semis &minus;3.47%) and Jul 30 (+1.68%, then +4.0% in 3 sessions).",
-           "Against random up days of the same count, the narrow days' 3-session result sat at the 76th percentile: a little better, not worse, and well within chance.",
-           "No year backed the fade: narrow days beat broad ones over three sessions in 2022, 2024 and 2026, and trailed them in 2023 and 2025.",
-           "This tests the daily rule only. The video's two intraday lessons (a broad move that flattens turns to chop, a breakout without tech and semis fails) need 5-minute sector bars and are not in this result yet."],
- "how": ("Daily closes for SPY, RSP and the 11 SPDR sector ETFs, Nov 22, 2021 to Nov 27, 2026 (1,255 days with three sessions after them). "
-         "The video's rule: SPY up and RSP flat to red is a narrow move. Ours, because the video gives no number: flat = RSP up no more than 0.10% "
-         "(with 0.00% the answer is the same: +0.13% over 3 sessions on 113 days). Outcome: SPY's close-to-close change over the next 1 and 3 sessions. "
-         "Random: 5,000 draws of the same number of up days. No trades, no costs: this checks whether the label predicts anything."),
+           "The test takes the video's Aug 28 breakout: SPY's first close over the Aug 27 high (772.36) came at 9:40 with semis below their open, and SPY closed back under it, at 769.34. The 11:45 bar closed back under at 772.29, the time the video gives.",
+           "On Nov 9 our stall mark fires at 11:25. The video says SPY chopped for the rest of the day; on the real bars it stalled for an hour, then rose another 0.41% to the close.",
+           "Lesson 3 is a small edge on a small sample: in a shuffle test the 8-point gap in failures came up by chance 11% of the time, and the 0.16% gap in returns 4% of the time. By year, failures ran higher without tech in 2022, 2025 and 2026 but not in 2023 or 2024; returns were lower in every year but 2025.",
+           "Narrow days against random up days of the same count sat at the 76th percentile: a little better, not worse. No year backed the fade."],
+ "how": ("Lesson 1: daily closes for SPY, RSP and the 11 SPDR sector ETFs, Nov 22, 2021 to Nov 27, 2026 (1,255 days). Narrow = SPY up and RSP flat to red (the video's rule); "
+         "flat = RSP up no more than 0.10% (ours; with 0.00% the answer is the same). Lessons 2 and 3: 5-minute bars for the same ETFs plus SMH, Dec 6, 2021 to Dec 3, 2026 (1,254 days, half days skipped). "
+         "Weighted breadth = each sector ETF's change from the open, weighted by the video's weights (ours for financials, health care, industrials, staples, energy). "
+         "Stall (ours, the video gives no measure) = the line above zero and no new high for 30 minutes, first time each day. "
+         "Breakout (ours) = SPY's first 5-minute close above the prior day's high, not at the open and before 3:30; with tech = XLK and SMH both above their open at that bar. "
+         "No trades, no costs: this checks whether each read predicts anything."),
 },
 
 {

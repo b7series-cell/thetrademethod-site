@@ -586,6 +586,7 @@ FAQ = {
   ("How much of the S&P 500 is technology?", "About 36% in late 2026, per the video. Add consumer discretionary (about 9.6%) and communication services (about 8.8%) and three sectors make up roughly 54% of the index, and the 10 biggest stocks about 37%. Utilities, real estate and materials are only about 2% each."),
   ("Which sector ETFs should you watch for the S&P 500?", "Nick Salvatore looks at XLK (tech), SMH (semis) and XLC (communication services) first: if those three are pulling, the S&P tends to follow. Then the rate-sensitive ones like XLRE for what bonds are doing to stocks. Sort the list by change from the open, not from the overnight gap."),
   ("Do narrow market days fade?", "Not reliably, in our test. Over five years of daily closes, the 151 days SPY rose while RSP was flat to red did no worse over the next three sessions than other up days (+0.10% against +0.01%). The video says the same thing in the end: narrow markets can stay narrow for a long time."),
+  ("Should I trust a breakout that tech and semis don't join?", "Be more careful with it. In our test on five years of 5-minute bars, when SPY first closed above the prior day's high without both XLK and SMH above their open, it closed back under 44% of the time, against 36% when they were with it, and finished the day 0.08% lower instead of 0.08% higher. A small edge on 81 cases, not a rule to short."),
  ],
 },
 "/recession-investing.html": {
