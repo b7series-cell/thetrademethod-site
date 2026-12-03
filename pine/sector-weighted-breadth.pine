@@ -1,0 +1,240 @@
+//@version=6
+// =====================================================================
+// Sector Weighted Breadth — thetrademethod.com
+//
+// From Nick Salvatore's SMB Capital video "Once You Use This Indicator,
+// You Won't Get Fooled Again" (Nov 28, 2026). Put it on a SPY chart
+// (5-minute works well, regular hours) in its own pane.
+//
+// What the video shows:
+//   * Each sector ETF's change FROM THE OPEN, "not from the overnight
+//     gap" (his sector watchlist, 5:08).
+//   * "Weighted breadth": sector ETF % change from the open, weighted
+//     by approximate S&P 500 sector weights. All lines rising together
+//     = broad; lines flattening = the trend is running out of gas,
+//     usually chop (5:52).
+//   * SPY up and RSP (equal weight) flat to red = narrow, a big name is
+//     carrying it (6:14).
+//   * If price breaks out but tech and semis don't come with it, be very
+//     suspicious of the breakout (9:25). His example: Aug 28, 2026, SPY
+//     over the Aug 27 high with XLK never green and SMH heading to -3.47%.
+//
+// Weights: the video gives Tech 36, Consumer Discretionary 9.6,
+// Communication 8.8, and ~2 each for Utilities, Real Estate, Materials.
+// OURS (not in the video): Financials 13, Health Care 9, Industrials 8,
+// Staples 5, Energy 3. Change them in the settings. SMH is shown in the
+// table (he watches it) but isn't one of the 11 sectors, so it's left
+// out of the weighted line unless you give it a weight.
+//
+// Also ours: the "flat" band for RSP (0.10%), the flattening rule
+// (no new session high in the weighted line for N bars), the breakout
+// rule (SPY closes above the prior day's high while XLK and SMH are not
+// both green from the open), the markers, colors and alerts.
+// The video gives no entry, stop or target. This reads the market; it
+// does not place trades.
+// =====================================================================
+indicator("Sector Weighted Breadth [TTM]", shorttitle = "Sector Breadth", overlay = false, max_labels_count = 200)
+
+grpS = "Symbols"
+sSPY = input.symbol("AMEX:SPY", "S&P 500 (cap weight)", group = grpS)
+sRSP = input.symbol("AMEX:RSP", "S&P 500 equal weight", group = grpS)
+sSMH = input.symbol("NASDAQ:SMH", "Semis (watched, not a sector)", group = grpS)
+
+grpW = "Sector weights (%)"
+wXLK  = input.float(36.0, "XLK Technology (video)", minval = 0, group = grpW)
+wXLY  = input.float(9.6,  "XLY Consumer Discretionary (video)", minval = 0, group = grpW)
+wXLC  = input.float(8.8,  "XLC Communication (video)", minval = 0, group = grpW)
+wXLF  = input.float(13.0, "XLF Financials (ours)", minval = 0, group = grpW)
+wXLV  = input.float(9.0,  "XLV Health Care (ours)", minval = 0, group = grpW)
+wXLI  = input.float(8.0,  "XLI Industrials (ours)", minval = 0, group = grpW)
+wXLP  = input.float(5.0,  "XLP Staples (ours)", minval = 0, group = grpW)
+wXLE  = input.float(3.0,  "XLE Energy (ours)", minval = 0, group = grpW)
+wXLU  = input.float(2.0,  "XLU Utilities (video ~2)", minval = 0, group = grpW)
+wXLRE = input.float(2.0,  "XLRE Real Estate (video ~2)", minval = 0, group = grpW)
+wXLB  = input.float(2.0,  "XLB Materials (video ~2)", minval = 0, group = grpW)
+wSMH  = input.float(0.0,  "SMH Semis (0 = table only)", minval = 0, group = grpW)
+
+grpR = "Reading (ours)"
+base     = input.string("Open", "Measure change from", options = ["Open", "Prior close"], group = grpR, tooltip = "The video's table and breadth line use the open. His SPY vs RSP day numbers are from the prior close.")
+flatBand = input.float(0.10, "RSP 'flat' band (%)", minval = 0, step = 0.05, group = grpR)
+flatBars = input.int(6, "Flattened = no new high in the line for (bars)", minval = 2, group = grpR)
+
+grpD = "Display"
+showSect = input.bool(true, "Sector lines (thicker = bigger weight)", group = grpD)
+showTbl  = input.bool(true, "Sector watchlist table", group = grpD)
+showMk   = input.bool(true, "Narrow / broad / flattened / breakout markers", group = grpD)
+tblPos   = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = grpD)
+tblSize  = input.string("Small", "Table text", options = ["Tiny", "Small", "Normal"], group = grpD)
+
+// ---------------------------------------------------------------------
+// one call per symbol: chart-timeframe open/close + prior day's close
+// ---------------------------------------------------------------------
+newDay = timeframe.isintraday ? session.isfirstbar_regular : true
+
+pull(sym) =>
+    [o, c] = request.security(sym, timeframe.period, [open, close], lookahead = barmerge.lookahead_off)
+    pc = request.security(sym, "D", close[1], lookahead = barmerge.lookahead_on)
+    [o, c, pc]
+
+chg(o, c, pc) =>
+    var float dayOpen = na
+    if newDay
+        dayOpen := o
+    ref = base == "Open" ? dayOpen : pc
+    na(ref) or ref == 0 ? na : (c / ref - 1) * 100
+
+[oSPY, cSPY, pSPY]    = pull(sSPY)
+[oRSP, cRSP, pRSP]    = pull(sRSP)
+[oSMH, cSMH, pSMH]    = pull(sSMH)
+[oXLK, cXLK, pXLK]    = pull("AMEX:XLK")
+[oXLY, cXLY, pXLY]    = pull("AMEX:XLY")
+[oXLC, cXLC, pXLC]    = pull("AMEX:XLC")
+[oXLF, cXLF, pXLF]    = pull("AMEX:XLF")
+[oXLV, cXLV, pXLV]    = pull("AMEX:XLV")
+[oXLI, cXLI, pXLI]    = pull("AMEX:XLI")
+[oXLP, cXLP, pXLP]    = pull("AMEX:XLP")
+[oXLE, cXLE, pXLE]    = pull("AMEX:XLE")
+[oXLU, cXLU, pXLU]    = pull("AMEX:XLU")
+[oXLRE, cXLRE, pXLRE] = pull("AMEX:XLRE")
+[oXLB, cXLB, pXLB]    = pull("AMEX:XLB")
+
+spy  = chg(oSPY, cSPY, pSPY)
+rsp  = chg(oRSP, cRSP, pRSP)
+smh  = chg(oSMH, cSMH, pSMH)
+xlk  = chg(oXLK, cXLK, pXLK)
+xly  = chg(oXLY, cXLY, pXLY)
+xlc  = chg(oXLC, cXLC, pXLC)
+xlf  = chg(oXLF, cXLF, pXLF)
+xlv  = chg(oXLV, cXLV, pXLV)
+xli  = chg(oXLI, cXLI, pXLI)
+xlp  = chg(oXLP, cXLP, pXLP)
+xle  = chg(oXLE, cXLE, pXLE)
+xlu  = chg(oXLU, cXLU, pXLU)
+xlre = chg(oXLRE, cXLRE, pXLRE)
+xlb  = chg(oXLB, cXLB, pXLB)
+
+// ---------------------------------------------------------------------
+// the weighted breadth line
+// ---------------------------------------------------------------------
+var string[] names = array.from("XLK", "XLY", "XLC", "XLF", "XLV", "XLI", "XLP", "XLE", "XLU", "XLRE", "XLB", "SMH")
+var string[] longN = array.from("Technology", "Cons. Discretionary", "Communication", "Financials", "Health Care", "Industrials", "Staples", "Energy", "Utilities", "Real Estate", "Materials", "Semis")
+vals = array.from(xlk, xly, xlc, xlf, xlv, xli, xlp, xle, xlu, xlre, xlb, smh)
+wts  = array.from(wXLK, wXLY, wXLC, wXLF, wXLV, wXLI, wXLP, wXLE, wXLU, wXLRE, wXLB, wSMH)
+
+float num = 0.0
+float den = 0.0
+int green = 0
+int nSect = 0
+for i = 0 to 11
+    v = array.get(vals, i)
+    w = array.get(wts, i)
+    if not na(v)
+        num += v * w
+        den += w
+        if i < 11
+            nSect += 1
+            green += v > 0 ? 1 : 0
+breadth = den > 0 ? num / den : na
+
+// ---------------------------------------------------------------------
+// reading (ours, from the video's words)
+// ---------------------------------------------------------------------
+narrowUp   = spy > 0 and rsp <= flatBand
+broadUp    = spy > 0 and rsp > flatBand
+narrowDn   = spy < 0 and rsp >= -flatBand
+broadDn    = spy < 0 and rsp < -flatBand
+mood = narrowUp ? "NARROW UP" : broadUp ? "BROAD UP" : narrowDn ? "NARROW DOWN" : broadDn ? "BROAD DOWN" : "FLAT"
+moodCol = narrowUp or narrowDn ? #ff9f0a : broadUp ? #30d158 : broadDn ? #ff453a : #8e8e93
+
+// participation: expanding while the line keeps making session highs
+var float sessHi = na
+var int sinceHi = 0
+if newDay
+    sessHi := breadth
+    sinceHi := 0
+else if not na(breadth)
+    if na(sessHi) or breadth > sessHi
+        sessHi := breadth
+        sinceHi := 0
+    else
+        sinceHi += 1
+flattened = timeframe.isintraday and breadth > 0 and sinceHi == flatBars
+expanding = timeframe.isintraday and sinceHi == 0 and breadth > 0
+
+// breakout check: SPY over the prior day's high, are tech and semis with it?
+pdh = request.security(sSPY, "D", high[1], lookahead = barmerge.lookahead_on)
+var bool brokeOut = false
+if newDay
+    brokeOut := false
+crossUp = timeframe.isintraday and not brokeOut and cSPY > pdh
+if crossUp
+    brokeOut := true
+techWith = xlk > 0 and smh > 0
+unconfirmed = crossUp and not techWith
+confirmed   = crossUp and techWith
+
+// ---------------------------------------------------------------------
+// plots
+// ---------------------------------------------------------------------
+hline(0, "0%", color = color.new(#8e8e93, 40), linestyle = hline.style_dashed)
+sc = color.new(#64d2ff, 55)
+plot(showSect ? xlk : na, "XLK", sc, 4)
+plot(showSect ? xlf : na, "XLF", sc, 2)
+plot(showSect ? xly : na, "XLY", sc, 2)
+plot(showSect ? xlv : na, "XLV", sc, 2)
+plot(showSect ? xlc : na, "XLC", sc, 2)
+plot(showSect ? xli : na, "XLI", sc, 2)
+plot(showSect ? xlp : na, "XLP", sc, 1)
+plot(showSect ? xle : na, "XLE", sc, 1)
+plot(showSect ? xlu : na, "XLU", sc, 1)
+plot(showSect ? xlre : na, "XLRE", sc, 1)
+plot(showSect ? xlb : na, "XLB", sc, 1)
+plot(breadth, "Weighted breadth", color.white, 3)
+plot(spy, "SPY", color.new(#f4b942, 100), display = display.data_window)
+plot(rsp, "RSP", color.new(#f4b942, 100), display = display.data_window)
+plot(green, "Sectors green (of 11)", color.new(#30d158, 100), display = display.data_window)
+
+plotshape(showMk and flattened, "Flattened", shape.diamond, location.top, #ff9f0a, size = size.tiny, text = "flat")
+plotshape(showMk and unconfirmed, "Breakout without tech + semis", shape.xcross, location.bottom, #ff453a, size = size.small, text = "no tech")
+plotshape(showMk and confirmed, "Breakout with tech + semis", shape.triangleup, location.bottom, #30d158, size = size.tiny)
+bgcolor(showMk and timeframe.isintraday and (narrowUp or narrowDn) ? color.new(#ff9f0a, 93) : na, title = "Narrow shading")
+
+alertcondition(unconfirmed, "Breakout without tech and semis", "SPY broke the prior day's high, but XLK and SMH are not both green from the open")
+alertcondition(flattened, "Participation flattened", "Weighted sector breadth stopped making new highs")
+alertcondition(narrowUp and not narrowUp[1], "Narrow up", "SPY up, RSP flat to red: a few names are carrying it")
+
+// ---------------------------------------------------------------------
+// the sector watchlist, sorted by change (his table)
+// ---------------------------------------------------------------------
+pos = tblPos == "Top right" ? position.top_right : tblPos == "Bottom right" ? position.bottom_right : tblPos == "Top left" ? position.top_left : position.bottom_left
+tsz = tblSize == "Tiny" ? size.tiny : tblSize == "Normal" ? size.normal : size.small
+var table tb = table.new(pos, 3, 17, bgcolor = color.new(#1d1d1f, 5), border_width = 1, border_color = color.new(#3a3a3c, 0))
+fmtP(v) => na(v) ? "-" : (v >= 0 ? "+" : "") + str.tostring(v, "0.00") + "%"
+colP(v) => na(v) ? #8e8e93 : v > 0 ? #30d158 : v < 0 ? #ff6961 : #8e8e93
+if showTbl and barstate.islast
+    table.cell(tb, 0, 0, "ETF", text_color = #a1a1a6, text_size = tsz)
+    table.cell(tb, 1, 0, "Sector", text_color = #a1a1a6, text_size = tsz)
+    table.cell(tb, 2, 0, base == "Open" ? "% from open" : "% from prior close", text_color = #a1a1a6, text_size = tsz)
+    sortV = array.new_float(0)
+    for i = 0 to 11
+        v = array.get(vals, i)
+        array.push(sortV, na(v) ? -1e9 : v)
+    idx = array.sort_indices(sortV, order.descending)
+    for r = 0 to 11
+        k = array.get(idx, r)
+        v = array.get(vals, k)
+        table.cell(tb, 0, r + 1, array.get(names, k), text_color = color.white, text_size = tsz, text_halign = text.align_left)
+        table.cell(tb, 1, r + 1, array.get(longN, k), text_color = #d1d1d6, text_size = tsz, text_halign = text.align_left)
+        table.cell(tb, 2, r + 1, fmtP(v), text_color = colP(v), text_size = tsz, text_halign = text.align_right)
+    table.cell(tb, 0, 13, "SPY", text_color = color.white, text_size = tsz, text_halign = text.align_left)
+    table.cell(tb, 1, 13, "cap weight", text_color = #d1d1d6, text_size = tsz, text_halign = text.align_left)
+    table.cell(tb, 2, 13, fmtP(spy), text_color = colP(spy), text_size = tsz, text_halign = text.align_right)
+    table.cell(tb, 0, 14, "RSP", text_color = color.white, text_size = tsz, text_halign = text.align_left)
+    table.cell(tb, 1, 14, "equal weight", text_color = #d1d1d6, text_size = tsz, text_halign = text.align_left)
+    table.cell(tb, 2, 14, fmtP(rsp), text_color = colP(rsp), text_size = tsz, text_halign = text.align_right)
+    table.cell(tb, 0, 15, "Breadth", text_color = color.white, text_size = tsz, text_halign = text.align_left)
+    table.cell(tb, 1, 15, str.tostring(green) + " of " + str.tostring(nSect) + " sectors green", text_color = #d1d1d6, text_size = tsz, text_halign = text.align_left)
+    table.cell(tb, 2, 15, fmtP(breadth), text_color = colP(breadth), text_size = tsz, text_halign = text.align_right)
+    table.cell(tb, 0, 16, mood, text_color = moodCol, text_size = tsz, text_halign = text.align_left)
+    table.merge_cells(tb, 0, 16, 1, 16)
+    table.cell(tb, 2, 16, timeframe.isintraday ? (sinceHi >= flatBars and breadth > 0 ? "flattened" : sinceHi == 0 and breadth > 0 ? "expanding" : "") : "", text_color = #ff9f0a, text_size = tsz, text_halign = text.align_right)

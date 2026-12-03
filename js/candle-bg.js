@@ -1522,6 +1522,28 @@
       }
     },
 
+    /* Sector breadth: a green index on a red market, then the breakout tech didn't join */
+    "sector-breadth": {
+      story: function (st) {
+        var H;
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); return bar(st, { d: 0.4, n: 0.6, mk: { t: "SPY green \u00b7 RSP red", col: SILK, below: true } }); }),
+          rep(6, function (st) { return bar(st, { d: 0.7, n: 0.8 }); }),
+          rep(1, function (st) { return bar(st, { d: 0.5, n: 0.4, v: 0.8, flash: ORANGE, mk: { t: "Only tech green \u00b7 narrow", col: ORANGE } }); }),
+          rep(4, function (st) { return bar(st, { d: 0.3, n: 0.8 }); }),
+          rep(1, function (st) { H = level(st, recentHigh(st, 14), "Yesterday's high", PURPLE, true); session(st); return bar(st, { d: -1.2, n: 0.5, cap: H.y }); }),
+          rep(4, function (st) { return bar(st, { d: -0.5, n: 0.8, cap: H.y }); }),
+          rep(4, function (st) { return bar(st, { d: 0.9, n: 0.6, cap: H.y }); }),
+          rep(1, function (st) { return bar(st, { d: 1.8, n: 0.3, v: 0.9, pierce: true, flash: RED, mk: { t: "Breakout \u00b7 tech + semis not with it", col: RED } }); }),
+          rep(3, function (st) { return bar(st, { d: 0.4, n: 0.6 }); }),
+          rep(1, function (st) { return bar(st, { d: -1.6, n: 0.4, v: 0.8 }); }),
+          rep(4, function (st) { return bar(st, { d: -1.2, n: 0.6 }); }),
+          rep(1, function (st) { return bar(st, { d: -0.8, n: 0.4, mk: { t: "Back under \u00b7 don't trust the green", col: SILK, below: true } }); }),
+          rep(6, function (st) { return bar(st, { d: rnd(-0.5, 0.3), n: 0.9 }); })
+        ];
+      }
+    },
+
     /* Markov regimes: the 20-day return labels every day Bull, Sideways or Bear */
     "markov-regime": {
       story: function (st) {

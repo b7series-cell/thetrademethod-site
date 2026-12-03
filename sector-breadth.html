@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;P 500 Sector Breadth: Broad or Narrow Move? | The Trade Method</title>
+<meta name="description" content="S&amp;P 500 sector breadth shows which sectors carry the index: tech is 36% of it, so check SPY against RSP and the sector ETFs from the open. We tested it.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/sector-breadth.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="S&amp;P 500 Sector Breadth: Broad or Narrow Move?">
+<meta property="og:description" content="S&amp;P 500 sector breadth shows which sectors carry the index: tech is 36% of it, so check SPY against RSP and the sector ETFs from the open. We tested it.">
+<meta property="og:url" content="https://thetrademethod.com/sector-breadth.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="S&amp;P 500 Sector Breadth: Broad or Narrow Move?">
+<meta name="twitter:description" content="S&amp;P 500 sector breadth shows which sectors carry the index: tech is 36% of it, so check SPY against RSP and the sector ETFs from the open. We tested it.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "S&P 500 Sector Breadth: Broad or Narrow Move?",
+ "name": "Sector Breadth",
+ "description": "Nick Salvatore (SMB Capital) on reading the S&P 500 by the sectors that carry it: tech is about 36% of the index, so compare SPY with the equal-weight RSP, watch the sector ETFs from the open (XLK, SMH and XLC first), weight breadth by sector size, and distrust breakouts that tech and semis do not join. Every example day checked against real data, plus our test of the narrow-day rule.",
+ "url": "https://thetrademethod.com/sector-breadth.html",
+ "mainEntityOfPage": "https://thetrademethod.com/sector-breadth.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-03",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Bryant",
+  "url": "https://thetrademethod.com/about.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "The Trade Method",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://thetrademethod.com/assets/apple-touch-icon.png"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "The Trade Method",
+  "url": "https://thetrademethod.com/"
+ }
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(38px,5.6vw,66px); line-height:0.98; letter-spacing:-0.03em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--up); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--up); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--up); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--up); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters (reused as gut-check cards) ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #22855a; background:#0b1c17; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.rule { grid-template-columns:1fr; }
+    .ribbon, .ribbon.eight { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<style>
+  /* ---------- page-only rules (after apple.css so they win) ---------- */
+  .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
+  .calc .row span { color:var(--mute); }
+  .calc .row b { font-family:var(--mono-font); font-weight:600; text-align:right; }
+  .calc .row.tot b { color:var(--up); }
+  .panel ul.plain { margin:0; padding-left:18px; color:var(--silk); font-size:14.5px; }
+  .panel ul.plain li { margin-bottom:6px; }
+  .panel a.more { font-size:15px; }
+
+  /* video */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video ol { margin:0 0 16px; padding-left:20px; color:var(--mute); font-size:15px; }
+  .video ol li { margin-bottom:4px; }
+  .video ol b { font-family:var(--mono-font); font-weight:500; color:var(--ash); font-size:13px; margin-right:6px; }
+  .video a.more { font-size:15px; }
+
+  /* two- and three-way comparisons */
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .pair div { background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pair .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pair b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pair p { margin:0; color:var(--mute); font-size:14px; }
+  .pair .yes { background:rgba(48,209,88,0.12); } .pair .yes b { color:var(--up); }
+  .pair .care { background:rgba(255,159,10,0.12); } .pair .care b { color:var(--orange); }
+
+  /* card grids */
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .four.six { grid-template-columns:repeat(3,1fr); }
+  .four > div, .four > a { background:var(--charcoal); border-radius:22px; padding:18px 18px 20px; border-top:3px solid var(--tc, var(--up)); color:inherit; text-decoration:none; display:block; }
+  .four > a:hover h3 { text-decoration:underline; }
+  .four .k { font-family:var(--mono-font); font-size:12px; color:var(--tc, var(--up)); }
+  .four h3 { margin:6px 0 8px; font-size:20px; }
+  .four p { margin:0 0 6px; color:var(--silk); font-size:15px; }
+  .four small { display:block; color:var(--ash); font-size:13.5px; }
+
+  /* a pulled quote from the video */
+  .qb { margin:0; padding:18px 20px; background:var(--raised); border-radius:18px; color:var(--silk); font-size:16px; line-height:1.5; }
+  .qb b { color:var(--up); }
+
+  /* the animations redraw for a phone, so no sideways scrolling */
+  .sheet .anim svg { min-width:0; }
+  .sheet .anim { margin:0 0 56px; }
+  .section-head + .anim { margin-top:8px; }
+
+  /* the way back: five cards, or a stepper once js/sp-anim.js runs */
+  .sp-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .sheet .sp-steps .stage, .sheet .sp-steps .stage:first-child { padding:22px 20px; background:var(--charcoal); border-radius:22px; align-content:start; }
+  .sp-steps.is-stepper { display:block; background:var(--charcoal); border-radius:28px; padding:28px 28px 30px; --gs:#2997ff; }
+  .gs-bar { display:grid; grid-template-columns:repeat(5,1fr); position:relative; margin:0 0 28px; }
+  .gs-line { position:absolute; left:10%; right:10%; top:21px; height:2px; background:#3a3a3c; }
+  .gs-line i { display:block; height:100%; width:0; background:var(--up); transition:width .35s ease; }
+  .gs-step { position:relative; background:none; border:0; padding:0; color:var(--ash,#86868b); font:inherit; font-size:14px; cursor:pointer; text-align:center; }
+  .gs-step b { display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin:0 auto 8px; border-radius:50%;
+               background:#2c2c2e; border:2px solid #2c2c2e; color:#f5f5f7; font-size:17px; position:relative; z-index:1; transition:all .25s ease; }
+  .gs-step.is-done b { background:#123d22; border-color:var(--up); color:var(--up); }
+  .gs-step.is-on b { background:var(--gs); border-color:var(--gs); color:#000; box-shadow:0 0 0 6px color-mix(in srgb, var(--gs) 22%, transparent); }
+  .gs-step.is-on { color:#f5f5f7; font-weight:600; }
+  .gs-step:focus-visible b { outline:2px solid #2997ff; outline-offset:3px; }
+  .gs-body { display:grid; grid-template-columns:1fr 1.1fr; gap:30px; align-items:center; }
+  .gs-tag { margin:0 0 4px; font-family:var(--mono); font-size:12px; color:var(--gs); letter-spacing:0.04em; text-transform:uppercase; }
+  .sheet .sp-steps.is-stepper .stage, .sheet .sp-steps.is-stepper .stage:first-child { background:none; padding:0; border:0; margin:0; border-radius:0; }
+  .sheet .sp-steps.is-stepper .stage .num { display:none; }
+  .sheet .sp-steps.is-stepper .stage[hidden] { display:none; }
+  .sheet .sp-steps.is-stepper .stage .why { border-left-color:var(--gs); }
+  .gs-nav { display:flex; gap:10px; margin-top:20px; }
+  .gs-prev { background:#2c2c2e; color:#f5f5f7; }
+  .gs-prev:hover { background:#3a3a3c; }
+  .gs-nav button:disabled { opacity:0.35; cursor:default; }
+  .gs-chart { background:#141416; border-radius:18px; padding:10px; }
+  .sp-steps + .four { margin-top:28px; }
+  .sp-steps + .section-head { margin-top:56px; }
+
+  @media (max-width:1100px) {
+    .video { grid-template-columns:1fr; }
+    .four, .four.six { grid-template-columns:repeat(2,1fr); }
+    .sp-steps { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:900px) {
+    .gs-body { grid-template-columns:1fr; gap:20px; }
+    .gs-chart { order:-1; }
+  }
+  @media (max-width:680px) {
+    /* breathing room around each walkthrough on small screens */
+    .sheet .anim { margin:44px 0 60px; padding:22px 14px 20px; }
+    .section-head + .anim { margin-top:24px; }
+    .sheet .anim + .main, .sheet .anim + .four { margin-top:8px; }
+    .sheet .main + .anim, .sheet .four + .anim { margin-top:56px; }
+    .sheet .anim + .section-head { margin-top:8px; }
+    .anim-head { margin-bottom:18px; }
+    .anim-chips { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; scrollbar-width:none; }
+    .anim-chips::-webkit-scrollbar { display:none; }
+    .anim-chips button { flex:0 0 auto; }
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .four, .four.six, .pair, .sp-steps { grid-template-columns:1fr; }
+    .calc .row { flex-direction:column; gap:2px; }
+    .calc .row b { text-align:left; }
+    .sp-steps.is-stepper { padding:20px 14px 22px; border-radius:22px; }
+    .gs-step span { display:none; }
+    .gs-step b { width:36px; height:36px; font-size:15px; }
+    .gs-line { top:17px; }
+    .gs-bar { margin-bottom:20px; }
+    .sheet .section-head + .sp-steps { margin-top:24px; }
+  }
+
+  @media (min-width:1101px) { .ribbon.eight { grid-template-columns:repeat(8,1fr); } }
+
+  /* calculator */
+  .calc-in { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+  .calc-in label { font-size:12px; color:var(--ash); display:block; }
+  .calc-in input { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                   padding:9px 11px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .calc-in input:focus { outline:2px solid #2997ff; outline-offset:1px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .presets .pill { font-size:13px; padding:6px 14px; }
+
+  /* the one-line invalidation */
+  .plan { margin:0; padding:16px 18px; background:var(--raised); border-radius:18px; font-family:var(--mono-font); font-size:13.5px; color:var(--silk); white-space:pre-wrap; line-height:1.6; }
+
+  /* pick your stop */
+  .pick { text-align:left; font:inherit; color:inherit; border:2px solid transparent; cursor:pointer; background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pick:hover { border-color:#3a3a3c; }
+  .pick.is-on { border-color:#2997ff; }
+  .pick .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pick b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pick p { margin:0; color:var(--mute); font-size:14px; }
+  .pick-out { margin-top:14px; color:var(--silk); font-size:15px; }
+  .pick-out:empty { display:none; }
+  .pick-out p { margin:0 0 6px; }
+  [data-sp-pick] { margin:0 0 28px; }
+
+  /* calculators */
+  .calc-out { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .calc-out div { background:var(--raised); border-radius:14px; padding:10px 12px; }
+  .calc-out span { display:block; font-size:12px; color:var(--ash); }
+  .calc-out b { font-family:var(--mono-font); font-weight:600; font-size:18px; }
+  .meter { position:relative; height:12px; background:#2c2c2e; border-radius:6px; margin:14px 0 6px; overflow:hidden; }
+  .meter i { position:absolute; left:0; top:0; bottom:0; background:#ff9f0a; border-radius:6px; transition:width .3s ease; }
+  .calc-note { margin:8px 0 0; color:var(--mute); font-size:14px; }
+  .ev-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .ev-grid fieldset { border:0; margin:0; padding:12px; background:var(--raised); border-radius:16px; display:grid; gap:8px; }
+  .ev-grid legend { float:left; width:100%; font-weight:600; font-size:15px; margin-bottom:2px; }
+  .ev-grid label { font-size:12px; color:var(--ash); display:block; }
+  .ev-grid input { width:100%; margin-top:4px; background:#1d1d1f; color:var(--silk); border:1px solid #3a3a3c; border-radius:10px; padding:8px 10px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .ev-res { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ev-res div { background:var(--raised); border-radius:14px; padding:10px 12px; border-left:3px solid #3a3a3c; }
+  .ev-res div.best { border-left-color:#30d158; }
+  .ev-res span { display:block; font-size:12px; color:var(--ash); }
+  .ev-res b { font-family:var(--mono-font); font-size:18px; font-weight:600; }
+  .table-wrap { overflow-x:auto; }
+  @media (max-width:680px) {
+    .calc-out { grid-template-columns:1fr 1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr 1fr !important; }
+    .ev-grid, .ev-res { grid-template-columns:1fr; }
+    .pick-out { font-size:14.5px; }
+    table { font-size:13px; } th, td { padding:8px 8px; }
+    .table-wrap table { min-width:640px; }
+    .table-wrap caption { max-width:340px; }
+  }
+</style>
+<style>
+  /* ---------- shared with futures-basics ---------- */
+  .filters.six { grid-template-columns:repeat(3,1fr); }
+  .calc-in select { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                    padding:9px 11px; font:inherit; font-size:15px; }
+  .presets .pill.is-on { background:#2997ff; color:#000; }
+  .calc-out.three { grid-template-columns:repeat(3,1fr); }
+  .sp-steps + .video { margin-top:72px; }
+  @media (max-width:1100px) { .filters.six { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) {
+    .filters.six { grid-template-columns:1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr !important; }
+    .calc-out.three { grid-template-columns:1fr 1fr; }
+    .sp-steps + .video { margin-top:56px; }
+  }
+</style>
+<style>
+  /* ---------- basics pages (bx-anim.js) ---------- */
+  .filters.three { grid-template-columns:repeat(3,1fr); }
+  .filters.four { grid-template-columns:repeat(4,1fr); }
+  .four.two { grid-template-columns:repeat(2,1fr); }
+  .video ol.plain { list-style:disc; }
+  .table-wrap td.txt b { color:var(--silk); }
+  [data-bx-pick] .pair { margin-top:0; }
+  [data-bx-pick] .pick-out { margin-top:16px; }
+  @media (max-width:1100px) { .filters.four { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) {
+    .filters.three, .filters.four, .four.two { grid-template-columns:1fr; }
+    [data-bx-pick] .pair { grid-template-columns:1fr; }
+  }
+</style>
+<script src="/js/nav.js?v=55" defer></script>
+<script src="/js/site.js?v=104" defer></script>
+<style>
+  /* ---------- sector breadth page ---------- */
+  .sb-fig { margin:0 0 22px; padding:14px; }
+  .sb-fig svg { border-radius:12px; }
+  .sb-cap { margin:10px 4px 0; color:var(--ash); font-size:13.5px; }
+  .sb-two { display:grid; grid-template-columns:1fr 1.4fr; gap:22px; margin-top:28px; }
+  .sb-two .panel + .panel { margin-top:0; }
+  .sb-note { margin:14px 0 0; color:var(--mute); font-size:14px; }
+  .sb-pair { margin:0 0 18px; }
+  .sb-watch { margin-bottom:44px; }
+  .sb-july { margin:8px 0 0; }
+  .sheet .qb { margin:-30px 0 8px; }
+  .sb-grid { grid-template-columns:repeat(7,1fr); }
+  .sb-calc .calc-out .sb-w { color:#ff9f0a; }
+  .sb-calc .calc-out .sb-p { color:var(--up); }
+  .sb-calc .calc-out .sb-n { color:#ff6961; }
+  .sb-calc .presets .pill { border:0; cursor:pointer; font-family:inherit; background:var(--raised); color:var(--silk); }
+  .sb-calc .presets .pill.is-on { background:#2997ff; color:#000; }
+  @media (max-width:1100px) { .sheet .ribbon > div:last-child:nth-child(odd) { grid-column:span 2; } .sb-two { grid-template-columns:1fr; } .sb-grid { grid-template-columns:repeat(4,1fr); } }
+  @media (max-width:680px) { .sb-grid { grid-template-columns:repeat(2,1fr); } .sheet .qb { margin-top:-20px; } }
+</style>
+<script src="/js/br-anim.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/candle-bg.css?v=3">
+<script src="/js/candle-bg.js?v=57" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is sector breadth in the stock market?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sector breadth is how many of the S&P 500's 11 sectors are taking part in a move, weighted by how much each one counts. Tech is about 36% of the index, so a green S&P can be one sector holding up a red market. Comparing SPY with the equal-weight RSP and the sector ETFs shows which."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it mean when SPY is up but RSP is down?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The move is narrow: a few of the biggest companies are carrying the index while the average stock is flat or falling. On Aug 27, 2026, SPY rose 0.66% while RSP fell 0.30%, with only tech and semis green. Treat a narrow move with less trust and smaller size, not as an automatic short."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much of the S&P 500 is technology?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About 36% in late 2026, per the video. Add consumer discretionary (about 9.6%) and communication services (about 8.8%) and three sectors make up roughly 54% of the index, and the 10 biggest stocks about 37%. Utilities, real estate and materials are only about 2% each."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which sector ETFs should you watch for the S&P 500?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nick Salvatore looks at XLK (tech), SMH (semis) and XLC (communication services) first: if those three are pulling, the S&P tends to follow. Then the rate-sensitive ones like XLRE for what bonds are doing to stocks. Sort the list by change from the open, not from the overnight gap."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do narrow market days fade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not reliably, in our test. Over five years of daily closes, the 151 days SPY rose while RSP was flat to red did no worse over the next three sessions than other up days (+0.10% against +0.01%). The video says the same thing in the end: narrow markets can stay narrow for a long time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I trust a breakout that tech and semis don't join?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Be more careful with it. In our test on five years of 5-minute bars, when SPY first closed above the prior day's high without both XLK and SMH above their open, it closed back under 44% of the time, against 36% when they were with it, and finished the day 0.08% lower instead of 0.08% higher. A small edge on 81 cases, not a rule to short."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Fundamentals",
+   "item": "https://thetrademethod.com/fundamentals/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "S&P 500 Sector Breadth",
+   "item": "https://thetrademethod.com/sector-breadth.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav data-title="Sector Breadth"></div>
+<main class="sheet">
+
+  <a class="back" href="/fundamentals/">&lsaquo; Fundamentals</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-03">Dec 3, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="sector-breadth">
+    <div>
+      <p class="kicker">Fundamentals &middot; from SMB Capital's "Once You Use This Indicator, You Won't Get Fooled Again" with Nick Salvatore</p>
+      <h1>Sector <span>Breadth</span></h1>
+    </div>
+    <div>
+      <p class="thesis">The S&amp;P 500 is "a handful of sectors wearing a 500 stock name tag." Before you trust a green index, check who's carrying it: one sector, or nearly all of them.
+      <em>Price tells you direction. The sectors tell you who's driving.</em></p>
+      <div class="counts">
+        <div><b>36%</b><small>of the index is tech</small></div>
+        <div><b>11</b><small>sectors to check</small></div>
+        <div><b>2</b><small>ETFs: SPY vs RSP</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Only the breakout warning held</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is sector breadth in the stock market?</h2><p>Sector breadth is how many of the S&amp;P 500's 11 sectors are taking part in a move, weighted by how much each one counts. Tech is about 36% of the index, so a green S&amp;P can be one sector holding up a red market. Comparing SPY with the equal-weight RSP and the sector ETFs shows which.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="Sector breadth, in five ideas">
+    <div><div class="t">weights</div><div class="n">Tech is about 36% of the S&amp;P</div></div>
+    <div><div class="t">narrow</div><div class="n">SPY up, RSP flat to red</div></div>
+    <div><div class="t">watch first</div><div class="n">XLK, SMH, XLC from the open</div></div>
+    <div><div class="t">participation</div><div class="n">Expanding, or flattened out?</div></div>
+    <div><div class="t">breakouts</div><div class="n">No tech and semis: be suspicious</div></div>
+  </nav>
+
+  <div class="section-head" id="weights">
+    <h2>The S&amp;P 500 isn't 500 equal stocks</h2>
+    <p>An index is a basket of stocks with a rule for how much each one counts. The S&amp;P 500's rule is market cap: share price times the shares the public can trade. The bigger the company, the more it moves the index.</p>
+  </div>
+  <figure class="panel sb-fig" data-br-fig="weights">
+    <svg viewBox="0 0 1180 470" role="img" aria-label="Bar chart of S&amp;P 500 sector weights. From the video: Technology about 36 percent, Consumer Discretionary 9.6, Communication Services 8.8, and Utilities, Real Estate and Materials about 2 percent each. Our approximate weights for the five sectors the video does not give: Financials 13, Health Care 9, Industrials 8, Staples 5 and Energy 3."></svg>
+    <figcaption class="sb-cap">Solid bars: the video's numbers (2:14 to 3:00). Faded bars: our rough weights for the five sectors the video doesn't give. Check a current fact sheet before you rely on them.</figcaption>
+  </figure>
+  <div class="four">
+    <div style="--tc:#64d2ff"><span class="k">one stock</span><h3>Apple &asymp; 7.9%</h3><p>Apple alone is about 7.9% of the S&amp;P 500.</p><small>The video, 1:19.</small></div>
+    <div style="--tc:#f4b942"><span class="k">biggest vs smallest</span><h3>~900&times;</h3><p>The biggest company is worth about $5 trillion; the smallest under $6 billion. "One of those is a rounding error."</p><small>1:26</small></div>
+    <div style="--tc:#30d158"><span class="k">10 biggest stocks</span><h3>&asymp; 37%</h3><p>The ten largest stocks are about 37% of the whole index.</p><small>2:39</small></div>
+    <div style="--tc:#bf5af2"><span class="k">three sectors</span><h3>&asymp; 54%</h3><p>Tech, consumer discretionary and communication services, mostly a handful of mega caps. Out of every $100 in the S&amp;P, about $36 goes to tech.</p><small>2:33</small></div>
+  </div>
+
+  <div class="sb-two">
+    <div class="panel">
+      <h4>The equal-weight version: RSP</h4>
+      <p class="lead">There's a version where every stock counts the same: the equal-weight S&amp;P, ETF ticker RSP. (1:44)</p>
+      <ul class="plain">
+        <li>"Think of it like a group project where one kid does 40% of the work. The grade says the group, but it's really just one kid."</li>
+        <li>SPY divided by RSP rises when the biggest companies beat everyone else. On the video's weekly chart (Jan 2022 to Nov 2026) it climbs from about 2.7 in early 2023 to about 3.6 in 2026: since 2023 the big names have been pulling away.</li>
+      </ul>
+      <p class="sb-note">"So when someone says the market was up today, what they mean very often is tech was up today." Utilities, real estate and materials are only about 2% each: "they can have a great day or a terrible day and the index barely even notices."</p>
+    </div>
+    <div class="panel">
+      <h4>The index changes three ways</h4>
+      <p class="lead">"This is not the S&amp;P from 3 years ago and it won't be the S&amp;P 5 years from now." (3:03)</p>
+      <div class="timing">
+        <div><b>Every day, by price</b><p>Weights are market cap, so a stock that runs gets a bigger weight on its own. "Nobody votes on it."</p></div>
+        <div><b>Every quarter, by rebalance</b><p>S&amp;P Dow Jones rebalances on the third Friday of March, June, September and December: share counts and floats are updated, and many adds and deletes happen then.</p></div>
+        <div><b>When names are added or removed</b><p>A committee picks them: US-based, big enough, profitable, liquid. Mergers, buyouts or shrinking knock names out.</p></div>
+      </div>
+      <p class="sb-note">If you learned to read the market when financials and energy carried more of it, "you're reading an index that does not exist at all anymore."</p>
+    </div>
+  </div>
+
+  <div class="section-head" id="tools">
+    <h2>The gap the TICK leaves, and two free ways to fill it</h2>
+    <p>"The index is only as strong as the sectors that carry it." The TICK tells you whether more stocks are ticking up or down. It doesn't tell you which sectors are going with the move. Salvatore fills that gap with a sector table and his own weighted breadth indicator, and says you don't need his version: the question matters more than the tool.</p>
+  </div>
+  <div class="pair sb-pair">
+    <div class="care"><span class="k">free way 1 &middot; 6:14</span><b>SPY and RSP side by side</b><p>If SPY is up and RSP is flat to red, the move is narrow: "a big name is carrying it."</p></div>
+    <div class="yes"><span class="k">free way 2 &middot; 6:21</span><b>A sector watchlist, sorted by change from the open</b><p>"In five seconds, you'll see who's driving." His table uses the open, not the overnight gap, because he wants what's moving in the session he trades.</p></div>
+  </div>
+  <div class="four sb-watch">
+    <div style="--tc:#64d2ff"><span class="k">look first</span><h3>XLK, SMH, XLC</h3><p>Technology, semiconductors and communication services. "If those three are pulling, the S&amp;P is going to follow. If they're flat or red, the index is going to struggle."</p></div>
+    <div style="--tc:#f4b942"><span class="k">then</span><h3>Rate-sensitive sectors</h3><p>Real estate (XLRE) and the like tell him what the bond market is doing to stocks that day.</p></div>
+    <div style="--tc:#30d158"><span class="k">his indicator</span><h3>Weighted breadth</h3><p>Each sector ETF's change from the open, weighted by its approximate S&amp;P 500 weight. All lines rising together: broad. Lines flattening: the trend is running out of gas, which "usually means chop."</p></div>
+    <div style="--tc:#bf5af2"><span class="k">the whole list</span><h3>12 ETFs</h3><p>His table: XLK, SMH, XLC, XLY, XLF, XLV, XLI, XLE, XLP, XLU, XLB, XLRE. SMH isn't one of the 11 sectors; it's there because semis lead tech.</p></div>
+  </div>
+
+  <div class="section-head" id="narrow">
+    <h2>August 27: a green index on a red market</h2>
+    <p>"This is the part that fools people the most." Every number in this walkthrough is the real close on that day, and matches the video to the hundredth.</p>
+  </div>
+  <section class="anim" data-br-anim="narrow" aria-label="Real daily data for August 27, 2026. SPY closed up 0.66 percent, while the equal-weight RSP closed down 0.30 percent. Only tech, up 3.16 percent, and semis, up 3.10 percent, were green; the other ten sector ETFs were red, from energy at minus 0.22 to staples at minus 1.38. Over the next three sessions SPY gave back 1.21 percent.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Who did the lifting?</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 560" role="img" aria-label="SPY and RSP daily candles for August 27, the sector bars for the day, and SPY's next three sessions."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <p class="qb">"When the index is green, but the market underneath is red, don't trust the green. Ask who's carrying it." <b>Lesson 1.</b></p>
+
+  <div class="section-head" id="broad">
+    <h2>November 9: broad, then flat</h2>
+    <p>Same green candle, different story underneath. SPY rose 2.37% and the equal-weight RSP 2.27%, almost the same. All 11 sectors were green: semis +5.05%, industrials +3.82%, tech +3.73%, consumer discretionary +2.92%. "That's a broad move and it trended." Then the weighted line stalled. The video says SPY chopped the rest of the day; on the real 5-minute bars it stalled for an hour and then ground higher.</p>
+  </div>
+  <section class="anim" data-br-anim="broad" aria-label="Real 5-minute data for November 9, 2026: each sector ETF's change from the open and the weighted breadth line. Semis, tech, industrials, energy and consumer discretionary rise from the open while financials, health care, staples and utilities stay near flat; by 10:55 the weighted line is up 1.52 percent. It stalls until noon; our flatten mark fires at 11:25 with SPY up 1.03 percent from the open. In the afternoon the line makes new highs and SPY closes up 1.44 percent from the open. Our test of 824 such stalls found SPY averaged plus 0.05 percent from the mark to the close, about the same as days still expanding.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Weighted breadth through the day</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 560" role="img" aria-label="SPY change from the open on top, and below it the sector ETF lines and the white weighted breadth line, November 9, 2026."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <p class="qb">"Broad participation tells you a move is real. When that participation stops expanding, the trend is usually done for the day, even if nothing turns red." <b>Lesson 2.</b></p>
+
+  <div class="section-head" id="breakout">
+    <h2>August 28: the breakout tech didn't join</h2>
+    <p>"This one's the most useful because it keeps you out of bad trades." The morning after the narrow day, SPY pushed above the August 27 high and looked like a breakout. Underneath, tech never got green on the day and semis never got above their open.</p>
+  </div>
+  <section class="anim" data-br-anim="breakout" aria-label="Real 5-minute data for August 28, 2026: SPY pokes above the August 27 high of 772.36 at 9:40, then breaks out from 10:40 to 775.30 at 11:00. Semis, SMH, never get above their open and tech, XLK, is at most 0.29 percent above its open. The 11:45 bar closes back under the level at 772.29. SPY closes at 769.34, down 0.23 percent on the day; tech closes down 1.55 percent and semis down 3.47 percent. Our test of 316 breakouts: without tech and semis, 44 percent closed back under, against 36 percent with them.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A breakout without tech and semis</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 560" role="img" aria-label="SPY 5-minute candles with the August 27 high, and below them XLK and SMH change from the open, August 28, 2026."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <p class="qb">"If price breaks out, but tech and semis don't come with it, be very suspicious of that breakout." <b>Lesson 3.</b></p>
+
+  <div class="four two sb-july">
+    <div style="--tc:#ff9f0a"><span class="k">July 30, 2026 &middot; 10:50</span><h3>Narrow isn't an automatic short</h3><p>SPY rose 1.68% while RSP fell 0.16%, with tech up 5.5%. A textbook narrow day, and SPY kept going: up another 4.0% over the next three sessions.</p><small>"Narrow markets can stay narrow for a long time." A narrow move means you trust it less and size accordingly.</small></div>
+    <div style="--tc:#30d158"><span class="k">10:29</span><h3>Broad isn't a reason to buy</h3><p>"A green S&amp;P with strong sectors is not a reason to buy. It means the move has support." You still need your setup, your levels, your entry and your stop.</p><small>"It tells you what kind of market you're in. It doesn't tell you what to click."</small></div>
+  </div>
+
+  <div class="section-head" id="check">
+    <h2>Check a day: broad or narrow?</h2>
+    <p>Type each ETF's change, or load one of the video's days. It does the two free checks and the weighted line. The narrow rule is the video's; the 0.10% "flat" band and the five weights the video doesn't give are ours.</p>
+  </div>
+  <div class="panel calc sb-calc" data-br-calc="check">
+    <div class="presets" role="group" aria-label="Load one of the video's days">
+      <button type="button" class="pill" data-day="aug27">Aug 27</button>
+      <button type="button" class="pill" data-day="aug28">Aug 28</button>
+      <button type="button" class="pill" data-day="jul30">Jul 30</button>
+      <button type="button" class="pill" data-day="nov9">Nov 9</button>
+    </div>
+    <div class="sb-in"></div>
+    <div class="calc-out three sb-out" aria-live="polite"></div>
+    <p class="calc-note sb-read" aria-live="polite"></p>
+  </div>
+
+  <div class="section-head" id="questions">
+    <h2>Four questions before a trade</h2>
+    <p>"I'm not using sectors to replace my setups. I'm using them to decide how much I trust a setup." Even his non-directional options trades start here: if he doesn't know what's driving the index, he doesn't know what he's exposed to.</p>
+  </div>
+  <div class="four">
+    <div style="--tc:#64d2ff"><span class="k">1</span><h3>What's driving the index today?</h3><p>Sort the sector list by change from the open and look at the top and the bottom.</p></div>
+    <div style="--tc:#ff9f0a"><span class="k">2</span><h3>Broad, or carried by a few sectors?</h3><p>SPY next to RSP. Up together is broad; SPY up and RSP flat to red is narrow.</p></div>
+    <div style="--tc:#f4b942"><span class="k">3</span><h3>Are the heavy sectors confirming or fading?</h3><p>XLK, SMH and XLC. Tech alone is about a third of the index.</p></div>
+    <div style="--tc:#30d158"><span class="k">4</span><h3>Is participation still expanding, or has it flattened out?</h3><p>Rising together is a trend. Flattening, even while everything stays green, usually means chop.</p></div>
+  </div>
+
+  <!--tested:start-->
+  <section class="tested v-mixed" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Only the breakout warning held</span></div>
+    <h2 id="tested-h">Narrow days didn't fade and stalls didn't end the move, but breakouts without tech failed more often</h2>
+    <p class="tested-lead">We tested the video's three lessons on five years of SPY, RSP and sector ETF data. Narrow up days did no worse over the next three sessions than other up days, and a stall in the weighted breadth line didn't mean the day's move was done. The third lesson held up a little: breakouts over the prior day's high without tech and semis fell back under more often.</p>
+    <ul class="tested-stats">
+      <li><b class="neg">44%</b><span>breakouts without tech + semis that closed back under</span></li>
+      <li><b>36%</b><span>breakouts with them</span></li>
+      <li><b>+0.05%</b><span>SPY from a breadth stall to the close (824 days)</span></li>
+      <li><b>+0.10%</b><span>SPY 3 sessions after a narrow up day (151)</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Lesson and test</th><th scope="col">Count</th><th scope="col">Result</th><th scope="col">Compared with</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Narrow up day (SPY up, RSP flat to red): SPY next 3 sessions</td><td>151</td><td>+0.10%</td><td>all up days +0.01%</td></tr>
+        <tr><td>1 · Narrow, 8 or more of 11 sectors red</td><td>36</td><td>+0.28%</td><td>broad up days &minus;0.01%</td></tr>
+        <tr><td>2 · First stall in the weighted line: SPY from the mark to the close</td><td>824</td><td>+0.05%</td><td>still expanding at the same time +0.04%</td></tr>
+        <tr><td>2 · Days SPY closed above the stall mark</td><td>824</td><td>56%</td><td>random up-line bar to close &minus;0.21%</td></tr>
+        <tr><td>3 · Breakout without tech + semis: closed back under</td><td>81</td><td>44%</td><td>with them 36% (235)</td></tr>
+        <tr><td>3 · Breakout without tech + semis: SPY to the close</td><td>81</td><td>&minus;0.08%</td><td>with them +0.08%</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Every number in the video's four examples matches real closes to the hundredth: Aug 27 (SPY +0.66%, RSP &minus;0.30%, 3 sessions &minus;1.21%), Nov 9 (+2.37% and +2.27%), Aug 28 (SPY &minus;0.23%, tech &minus;1.55%, semis &minus;3.47%) and Jul 30 (+1.68%, then +4.0% in 3 sessions).</li>
+      <li>The test takes the video's Aug 28 breakout: SPY's first close over the Aug 27 high (772.36) came at 9:40 with semis below their open, and SPY closed back under it, at 769.34. The 11:45 bar closed back under at 772.29, the time the video gives.</li>
+      <li>On Nov 9 our stall mark fires at 11:25. The video says SPY chopped for the rest of the day; on the real bars it stalled for an hour, then rose another 0.41% to the close.</li>
+      <li>Lesson 3 is a small edge on a small sample: in a shuffle test the 8-point gap in failures came up by chance 11% of the time, and the 0.16% gap in returns 4% of the time. By year, failures ran higher without tech in 2022, 2025 and 2026 but not in 2023 or 2024; returns were lower in every year but 2025.</li>
+      <li>Narrow days against random up days of the same count sat at the 76th percentile: a little better, not worse. No year backed the fade.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Lesson 1: daily closes for SPY, RSP and the 11 SPDR sector ETFs, Nov 22, 2021 to Nov 27, 2026 (1,255 days). Narrow = SPY up and RSP flat to red (the video's rule); flat = RSP up no more than 0.10% (ours; with 0.00% the answer is the same). Lessons 2 and 3: 5-minute bars for the same ETFs plus SMH, Dec 6, 2021 to Dec 3, 2026 (1,254 days, half days skipped). Weighted breadth = each sector ETF's change from the open, weighted by the video's weights (ours for financials, health care, industrials, staples, energy). Stall (ours, the video gives no measure) = the line above zero and no new high for 30 minutes, first time each day. Breakout (ours) = SPY's first 5-minute close above the prior day's high, not at the open and before 3:30; with tech = XLK and SMH both above their open at that bar. No trades, no costs: this checks whether each read predicts anything. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <div class="section-head" id="indicator">
+    <h2 class="ind-heading">Indicator for this page</h2>
+    <p class="ind-note">Add it to a SPY chart in TradingView (5-minute works well) in its own pane. It draws the weighted breadth line and each sector line, shades narrow days, marks when participation flattens and when SPY breaks the prior day's high without tech and semis, and shows the sector watchlist sorted by change from the open. It does not place trades.</p>
+  </div>
+  <ul class="ind-list">
+    <li class="ind-card">
+      <div class="ind-card-top">
+        <h3 class="ind-name">Sector Weighted Breadth</h3>
+        <span class="ind-alerts">alerts</span>
+      </div>
+      <p class="ind-blurb">The video's tools: each sector ETF's change from the open (or from the prior close, a setting), the weighted breadth line, SPY against RSP, and the sector table with SPY, RSP and the count of green sectors. Weights from the video for tech 36, consumer discretionary 9.6, communication 8.8, and utilities, real estate and materials about 2 each; ours for financials 13, health care 9, industrials 8, staples 5 and energy 3 (all editable). Ours: the 0.10% flat band, "flattened" = no new high in the line for 6 bars, a breakout = a SPY close above the prior day's high, "with tech" = XLK and SMH both green from the open, the markers and the alerts. On a daily chart it gives the video's numbers for every example day in TradingView.</p>
+      <div class="ind-links">
+        <a class="ind-link ind-link--quiet" href="/pine/sector-weighted-breadth.pine" download>Download source (.pine)</a>
+      </div>
+    </li>
+  </ul>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/XQqo4rYzG9M" title="Once You Use This Indicator, You Won't Get Fooled Again (video)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Nick Salvatore of SMB Capital, 13 minutes (uploaded Nov 28, 2026).</p>
+      <ol>
+        <li><b>0:50</b>What the S&amp;P 500 really is</li>
+        <li><b>2:11</b>Sector weights today</li>
+        <li><b>3:11</b>How the index changes</li>
+        <li><b>4:53</b>Filling the gap the TICK leaves</li>
+        <li><b>6:14</b>Two free ways to check breadth</li>
+        <li><b>6:34</b>August 27: a narrow move</li>
+        <li><b>7:25</b>November 9: a broad move</li>
+        <li><b>8:26</b>The breakout that didn't hold</li>
+        <li><b>9:29</b>Four questions before a trade</li>
+      </ol>
+      <a class="more" href="https://www.youtube.com/watch?v=XQqo4rYzG9M" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>What does it mean when SPY is up but RSP is down?</h3><p>The move is narrow: a few of the biggest companies are carrying the index while the average stock is flat or falling. On Aug 27, 2026, SPY rose 0.66% while RSP fell 0.30%, with only tech and semis green. Treat a narrow move with less trust and smaller size, not as an automatic short.</p></div>
+    <div class="qa"><h3>How much of the S&amp;P 500 is technology?</h3><p>About 36% in late 2026, per the video. Add consumer discretionary (about 9.6%) and communication services (about 8.8%) and three sectors make up roughly 54% of the index, and the 10 biggest stocks about 37%. Utilities, real estate and materials are only about 2% each.</p></div>
+    <div class="qa"><h3>Which sector ETFs should you watch for the S&amp;P 500?</h3><p>Nick Salvatore looks at XLK (tech), SMH (semis) and XLC (communication services) first: if those three are pulling, the S&amp;P tends to follow. Then the rate-sensitive ones like XLRE for what bonds are doing to stocks. Sort the list by change from the open, not from the overnight gap.</p></div>
+    <div class="qa"><h3>Do narrow market days fade?</h3><p>Not reliably, in our test. Over five years of daily closes, the 151 days SPY rose while RSP was flat to red did no worse over the next three sessions than other up days (+0.10% against +0.01%). The video says the same thing in the end: narrow markets can stay narrow for a long time.</p></div>
+    <div class="qa"><h3>Should I trust a breakout that tech and semis don't join?</h3><p>Be more careful with it. In our test on five years of 5-minute bars, when SPY first closed above the prior day's high without both XLK and SMH above their open, it closed back under 44% of the time, against 36% when they were with it, and finished the day 0.08% lower instead of 0.08% higher. A small edge on 81 cases, not a rule to short.</p></div>
+  </div><!-- /faq -->
+  <div class="rule">
+    <div>
+      <h2>Ask who's carrying it.</h2>
+      <p>The same green candle can be one sector holding up the index or the whole market moving together. Sector breadth doesn't tell you what to click; it tells you how much to trust the setup you already have, and how big to be.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Tech is about 36% of the S&amp;P 500.</li>
+        <li>SPY up, RSP flat to red: narrow.</li>
+        <li>Check XLK, SMH and XLC first, from the open.</li>
+        <li>Lines flattening, even all green: expect chop.</li>
+        <li>A breakout without tech and semis: be suspicious.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">Built from SMB Capital's video "Once You Use This Indicator, You Won't Get Fooled Again" with Nick Salvatore (Nov 28, 2026): market-cap weighting, Apple at about 7.9%, $5 trillion vs under $6 billion, RSP and the SPY/RSP ratio, the sector weights (tech 36%, consumer discretionary 9.6%, communication 8.8%, about 54% in three, 37% in the top ten, about 2% for utilities, real estate and materials), the three ways the index changes, the TICK, his sector table and weighted breadth indicator, the two free checks, the August 27, November 9, August 28 and July 30, 2026 examples, the four questions and the lessons. Every example number was checked against real daily closes and matches. Ours: the weights for financials, health care, industrials, staples and energy, the 0.10% flat band, the flattening and breakout rules in the indicator and checker, the real-bar animations, the indicator's markers and alerts, and the test.</p>
+</main>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>
