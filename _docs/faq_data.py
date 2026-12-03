@@ -578,6 +578,16 @@ FAQ = {
   ("Does the Markov regime strategy work?", "Not on stocks in our test. With the video's own walk-forward rules over 10 years, 32 stocks and ETFs averaged a Sharpe of 0.30, against 0.27 for the same long and short days in random order and 0.73 for just holding. Bitcoin, the video's example, did beat random order and edged out holding, but XRP lost 36% a year."),
  ],
 },
+"/sector-breadth.html": {
+ "q": "What is sector breadth in the stock market?",
+ "a": "Sector breadth is how many of the S&P 500's 11 sectors are taking part in a move, weighted by how much each one counts. Tech is about 36% of the index, so a green S&P can be one sector holding up a red market. Comparing SPY with the equal-weight RSP and the sector ETFs shows which.",
+ "faq": [
+  ("What does it mean when SPY is up but RSP is down?", "The move is narrow: a few of the biggest companies are carrying the index while the average stock is flat or falling. On Aug 27, 2026, SPY rose 0.66% while RSP fell 0.30%, with only tech and semis green. Treat a narrow move with less trust and smaller size, not as an automatic short."),
+  ("How much of the S&P 500 is technology?", "About 36% in late 2026, per the video. Add consumer discretionary (about 9.6%) and communication services (about 8.8%) and three sectors make up roughly 54% of the index, and the 10 biggest stocks about 37%. Utilities, real estate and materials are only about 2% each."),
+  ("Which sector ETFs should you watch for the S&P 500?", "Nick Salvatore looks at XLK (tech), SMH (semis) and XLC (communication services) first: if those three are pulling, the S&P tends to follow. Then the rate-sensitive ones like XLRE for what bonds are doing to stocks. Sort the list by change from the open, not from the overnight gap."),
+  ("Do narrow market days fade?", "Not reliably, in our test. Over five years of daily closes, the 151 days SPY rose while RSP was flat to red did no worse over the next three sessions than other up days (+0.10% against +0.01%). The video says the same thing in the end: narrow markets can stay narrow for a long time."),
+ ],
+},
 "/recession-investing.html": {
  "q": "How should you invest during a recession?",
  "a": "Decide what you'll do before it happens, then follow it. The danger in a recession is less the drop, which has been temporary almost every time, than selling in a panic. Set your emergency fund, what happens to your regular and extra contributions, and a concrete rebalancing trigger while you're calm.",

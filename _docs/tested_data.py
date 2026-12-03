@@ -1059,6 +1059,32 @@ PAGES = [
 },
 
 {
+ "path": "sector-breadth.html", "name": "Sector Breadth", "group": "Fundamentals",
+ "verdict": "none", "chip": "Narrow days didn't fade",
+ "headline": "Narrow up days didn't fade any more than other up days",
+ "lead": "The video says a move carried by a few names is likely to fade. On five years of daily closes, the days SPY rose while the "
+         "equal-weight RSP was flat to red did no worse over the next three sessions than any other up day. The video's own caution held: "
+         "narrow markets can stay narrow.",
+ "stats": [["151", "narrow up days, Nov 2021 to Nov 2026"], ["+0.10%", "SPY over the next 3 sessions"], ["+0.01%", "all up days, same 3 sessions"],
+           ["44%", "narrow days that gave back ground in 3 sessions"]],
+ "table": {"head": ["Day type (close to close)", "Days", "Next day", "Next 3 sessions", "Lower after 3 sessions"],
+           "rows": [["All days", "1,255", "+0.04%", "+0.12%", "44%"],
+                    ["All SPY up days", "664", "+0.01%", "+0.01%", "45%"],
+                    ["Narrow up: SPY up, RSP flat to red", "151", "+0.04%", "+0.10%", "44%"],
+                    ["Narrow, 8 or more of 11 sectors red", "36", "+0.16%", "+0.28%", "47%"],
+                    ["Broad up: SPY and RSP up", "513", "+0.00%", "&minus;0.01%", "45%"],
+                    ["Broad, 10 or 11 sectors green", "218", "&minus;0.06%", "&minus;0.03%", "44%"]]},
+ "notes": ["Every number in the video's four examples matches real closes to the hundredth: Aug 27 (SPY +0.66%, RSP &minus;0.30%, 3 sessions &minus;1.21%), Nov 9 (+2.37% and +2.27%), Aug 28 (SPY &minus;0.23%, tech &minus;1.55%, semis &minus;3.47%) and Jul 30 (+1.68%, then +4.0% in 3 sessions).",
+           "Against random up days of the same count, the narrow days' 3-session result sat at the 76th percentile: a little better, not worse, and well within chance.",
+           "No year backed the fade: narrow days beat broad ones over three sessions in 2022, 2024 and 2026, and trailed them in 2023 and 2025.",
+           "This tests the daily rule only. The video's two intraday lessons (a broad move that flattens turns to chop, a breakout without tech and semis fails) need 5-minute sector bars and are not in this result yet."],
+ "how": ("Daily closes for SPY, RSP and the 11 SPDR sector ETFs, Nov 22, 2021 to Nov 27, 2026 (1,255 days with three sessions after them). "
+         "The video's rule: SPY up and RSP flat to red is a narrow move. Ours, because the video gives no number: flat = RSP up no more than 0.10% "
+         "(with 0.00% the answer is the same: +0.13% over 3 sessions on 113 days). Outcome: SPY's close-to-close change over the next 1 and 3 sessions. "
+         "Random: 5,000 draws of the same number of up days. No trades, no costs: this checks whether the label predicts anything."),
+},
+
+{
  "path": "pyramiding.html", "name": "Pyramiding Into Winners", "group": "Fundamentals",
  "verdict": "none", "chip": "Adds worse than random",
  "headline": "The adds did worse than the same adds at random times",
