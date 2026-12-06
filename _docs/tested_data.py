@@ -196,6 +196,37 @@ PAGES = [
          "set so it takes the video's ETHA trade), 2 bp a side, results capped at +10R."),
 },
 {
+ "path": "setups/noise-band-trend.html", "name": "Noise Band Trend", "group": "Setups",
+ "verdict": "edge", "chip": "Beat random entries",
+ "headline": "Beat every coin flip, on the video's years and the nine before",
+ "lead": "Run with the video's rules on NQ futures from January 2020 to November 2026, one trade a day, it made +235.5R after costs, +0.20R a trade. "
+         "The same entries with a coin-flip direction made +58.9R at the median and +178.6R at best. On 2011 to 2019, years the video never tested, "
+         "it made +180.8R against a best coin flip of +105.5R. The catch: stops were tiny before 2020, so heavier slippage wipes those years out.",
+ "stats": [["1,163", "trades, NQ futures, 5-minute, 2020 to Nov 2026"], ["38%", "win rate"], ["+0.20R", "average per trade, after costs", "pos"],
+           ["+0.05R", "coin-flip direction, median of 100 runs"]],
+ "table": {"head": ["Version", "Trades", "Avg R"],
+           "rows": [["The video's rules, Jan 2020 to Nov 2026 (+235.5R)", "1,163", "+0.20R"],
+                    ["Coin-flip direction, same entries: median / best of 100 (+58.9R / +178.6R)", "1,163", "+0.05R / +0.15R"],
+                    ["Simpler exit: the first stop and out at 15:55 (+317.8R)", "1,163", "+0.27R"],
+                    ["1 full point of slippage a fill (+196.7R)", "1,163", "+0.17R"],
+                    ["Jan 2011 to Dec 2019, not tested in the video (+180.8R)", "1,498", "+0.12R"],
+                    ["2011 to 2019, coin flips: median / best (&minus;12.8R / +105.5R)", "1,498", "&minus;0.01R / +0.07R"],
+                    ["2011 to 2019 with 1 point of slippage a fill (&minus;95.9R)", "1,498", "&minus;0.06R"],
+                    ["New trade allowed after each exit, 2020 to 2026 (+274.5R)", "1,433", "+0.19R"],
+                    ["Longs / shorts, 2020 to 2026", "595 / 568", "+0.22R / +0.19R"]]},
+ "notes": ["It lands close to the video: Algovibes got 1,020 trades and +197R, coin flips median +60R and best +131R, the simpler exit +270R. Ours: 1,163 trades, +235.5R, "
+           "+58.9R and +178.6R, +317.8R. Every year from 2020 is positive, but 2020 only by +1.0R.",
+           "The hard part shows up too: the median trade is &minus;0.51R, the worst losing streak 20 trades, 301 days without a new high, and without the best 5% of "
+           "trades it loses 74.7R.",
+           "Before 2020 NQ traded at 2,000 to 9,000, so the median stop was 8.5 points against 49 since. Fixed costs weigh six times as much in R; 2011 and 2013 lose, "
+           "and shorts barely broke even.",
+           "The simple average, one trade a day and the fill at the signal close are ours; the video doesn't say. It takes the video's Sep 21, 2026 trade at 30,407.75."],
+ "how": ("Databento NQ 1-minute bars (front month, unadjusted; rolls fall overnight) built into 5-minute bars, Jan 2011 to Nov 24, 2026, about 1.1 million bars. "
+         "Rules coded from the video: SMA 16 rising, close over the previous 8 highs, 20-bar efficiency ratio over 0.40, close outside the 14-session noise band from the "
+         "9:30 open, signal closes 9:40 to 15:00, fill at the signal close, stop 2 x Wilder ATR(14), trail 3.5 x ATR behind the high, out at 15:55, one trade a day. "
+         "One tick of slippage on every fill plus $4.50 a round turn. R is the first stop distance. Coin flips: the same entries with a random side, 100 runs."),
+},
+{
  "path": "setups/trend-trio.html", "name": "Trend Trio", "group": "Setups",
  "verdict": "edge", "chip": "Beat random entries", "dollars": True,
  "headline": "Beat random entries over 16 years, but almost all of it since 2018",
