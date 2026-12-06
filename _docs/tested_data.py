@@ -1059,6 +1059,36 @@ PAGES = [
 },
 
 {
+ "path": "break-curl-turn.html", "name": "Break, Curl or Turn", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Right stops, no profit after costs",
+ "headline": "Halving the video's stop hurt every trade type, but none of the three made money after costs",
+ "lead": "We coded the video's three trade types on 30 stocks and ETFs over five years of 1-minute bars and ran every trade three ways: "
+         "with the video's stop, a stop half as wide and a stop twice as wide, same entry and target. Before costs the video's stop "
+         "was the best or tied on all three types, and halving it cost 0.06R to 0.25R a trade. After costs no type made money, "
+         "and only the turn's entries did better than random ones.",
+ "stats": [["108,138", "trades, 30 stocks and ETFs, 1-minute"], ["&minus;0.25R", "turn trades with half the stop, before costs", "neg"],
+           ["+0.18R", "turn entries over random entries, same stop"], ["&minus;0.09R", "all three with the video's stops, after costs", "neg"]],
+ "table": {"head": ["Type (trades)", "Video's stop", "Half as wide", "Twice as wide", "Random entries"],
+           "rows": [["Break, stop halfway into the range (34,390)", "&minus;0.05R (+0.03R)", "&minus;0.19R (&minus;0.03R)", "&minus;0.01R (+0.03R)", "0.00R (+0.08R)"],
+                    ["Curl, stop past the bounce (66,611)", "&minus;0.10R (+0.02R)", "&minus;0.37R (&minus;0.13R)", "&minus;0.06R (0.00R)", "&minus;0.11R (+0.01R)"],
+                    ["Turn, stop 2&cent; past the level (7,137)", "&minus;0.17R (+0.01R)", "&minus;0.60R (&minus;0.25R)", "&minus;0.10R (&minus;0.01R)", "&minus;0.34R (&minus;0.17R)"],
+                    ["All three", "&minus;0.09R", "&minus;0.33R", "&minus;0.05R", "&minus;0.09R"],
+                    ["One 0.2% stop for every type, after costs", "&minus;0.47R", "", "", ""]]},
+ "notes": ["After costs first, before costs in brackets. Costs are 0.02% a side, so they eat more of a small stop: a turn's median stop was only 0.24% of the price. That's most of why the wider stops look better after costs.",
+           "The test takes the video's BA curl: short at 167.12 at 10:14 on Nov 17, 2026 as VWAP gave way (the video: 166.94), stop 167.57 above the 167.55 bounce, target 164.65, the low before the bounce (the video covered at 164.85).",
+           "CRWV, Nov 11, 2026: the test buys the break of the morning high, 57.40, at 9:55, with the halfway stop at 55.60 and the day's low at 53.81. The video marks the level as the pre-market high, 57.82; that price isn't a high on our bars (the pre-market high was 58.11 at 4:00, 57.26 from 7:00).",
+           "Not tested: the video's NVDA turn. Its level was where that morning's selling stopped, about 150.33, not a prior-day level, and our 1-minute NVDA data ends Nov 16. The real 5-minute bars do match the trade.",
+           "The video's stop lost money after costs in every year from 2021 to 2026, for every type. Break entries did worse than random ones (&minus;0.05R against 0.00R); curls were the same as random."],
+ "how": ("1-minute bars, regular hours, Nov 22, 2021 to Nov 27, 2026, 30 stocks and ETFs (our default list; IWM and GLD have no 1-minute file). "
+         "The video's rules: break = price leaves a range, stop halfway back into it, target two times the range; curl = a bounce fails, enter as the curl's low breaks "
+         "(and VWAP, as on BA), stop 2 cents past the bounce high, target the low of the move; turn = a bounce off a key level, stop 2 cents past the level, "
+         "out at VWAP; both directions. Ours, because the video doesn't say: the range is 9:30 to 9:44 and the first side broken by noon; the bounce high is the latest "
+         "swing high (above the 3 bars before and the next bar); the key level for a turn is the prior day's low or high, touched within 0.10% and confirmed by a trade "
+         "past the touching bar within 5 bars; one trade per type and side a day; out at 3:55 if neither stop nor target is hit; stop first when a bar touches both; "
+         "0.02% a side; R capped at +10. Random entries: same day and side, a random minute in the same window, the same stop and target distances."),
+},
+
+{
  "path": "sector-breadth.html", "name": "Sector Breadth", "group": "Fundamentals",
  "verdict": "mixed", "chip": "Only the breakout warning held",
  "headline": "Narrow days didn't fade and stalls didn't end the move, but breakouts without tech failed more often",

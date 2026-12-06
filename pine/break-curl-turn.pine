@@ -1,0 +1,172 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © The Trade Method — thetrademethod.com/break-curl-turn.html
+//
+// Break, Curl or Turn — the stop that matches the trade type
+// From SMB Capital's "Once I Understood This About Stops, I Finally Broke Through" (Dec 5, 2026).
+//   Turn  : a bounce off a key level -> stop 2 cents past the level, out at VWAP
+//   Curl  : a bounce that fails -> enter as the curl's low (and VWAP) breaks, stop 2 cents past the bounce high,
+//           target the low of the move
+//   Break : price leaves a range -> stop halfway back into it (or the far side), target 2x the range
+// Ours (the video gives no number): range = 9:30-9:44, first side broken by noon; bounce high = latest swing high
+// (above the 3 bars before and the next bar); turn level = the prior day's low (long) / high (short), touched within
+// 0.10% and confirmed by a trade past the touching bar within 5 bars; one signal per type and side a day.
+// Same rules as our backtest (scripts/stop_types.py). Made for 1-minute charts of US stocks, regular hours. Not advice.
+//@version=6
+indicator("Break, Curl or Turn stops", shorttitle = "BCT stops", overlay = true, max_labels_count = 300, max_lines_count = 500)
+
+grpT = "Trade types"
+showBreak = input.bool(true, "Break", group = grpT)
+showCurl  = input.bool(true, "Curl", group = grpT)
+showTurn  = input.bool(true, "Turn", group = grpT)
+showLong  = input.bool(true, "Longs", group = grpT)
+showShort = input.bool(true, "Shorts", group = grpT)
+grpR = "Rules"
+buf      = input.float(0.02, "Stop buffer past the level / bounce ($)", step = 0.01, group = grpR)
+orMins   = input.int(15, "Range length (minutes from 9:30)", minval = 1, group = grpR)
+brkEnd   = input.int(12 * 60, "Break: last minute to enter (minutes since midnight)", group = grpR)
+halfStop = input.bool(true, "Break: stop halfway into the range (off = far side)", group = grpR)
+lastMin  = input.int(15 * 60, "Curl and turn: last minute to enter", group = grpR)
+tolPct   = input.float(0.10, "Turn: touch within % of the level", step = 0.05, group = grpR)
+confirmN = input.int(5, "Turn: bars to confirm", minval = 1, group = grpR)
+extendN  = input.int(40, "Draw lines for (bars)", minval = 5, group = grpR)
+
+tz = "America/New_York"
+mins = hour(time, tz) * 60 + minute(time, tz)
+inRth = mins >= 570 and mins < 960
+newDay = inRth and (not inRth[1] or dayofmonth(time, tz) != dayofmonth(time[1], tz))
+orEnd = 570 + orMins
+
+// ---------- session state ----------
+var float cumPV = 0.0, var float cumV = 0.0
+var float dayHi = na, var float dayLo = na, var float prevHi = na, var float prevLo = na
+var float orh = na, var float orl = na
+var bool brkDone = false
+var bool curlDoneS = false, var bool curlDoneL = false
+var float shS = na, var float extS = na, var float pxS = na
+var float shL = na, var float extL = na, var float pxL = na
+var int tStateL = 0, var int tBarL = na, var float tTrigL = na
+var int tStateS = 0, var int tBarS = na, var float tTrigS = na
+
+if newDay
+    prevHi := dayHi, prevLo := dayLo
+    cumPV := 0.0, cumV := 0.0
+    dayHi := na, dayLo := na, orh := na, orl := na
+    brkDone := false, curlDoneS := false, curlDoneL := false
+    shS := na, extS := na, shL := na, extL := na
+    tStateL := 0, tStateS := 0
+
+vwapPrev = cumV > 0 ? cumPV / cumV : na          // VWAP through the previous bar
+if inRth
+    cumPV += hlc3 * volume
+    cumV += volume
+vwapNow = cumV > 0 ? cumPV / cumV : na
+
+// ---------- drawing ----------
+f_draw(string kind, int side, float entry, float stop, float target) =>
+    col = side > 0 ? color.new(#30d158, 0) : color.new(#ff453a, 0)
+    label.new(bar_index, side > 0 ? low : high, kind + (side > 0 ? " long " : " short ") + str.tostring(entry, format.mintick) +
+         "\nstop " + str.tostring(stop, format.mintick) + " · risk " + str.tostring(math.abs(entry - stop), format.mintick),
+         style = side > 0 ? label.style_label_up : label.style_label_down, color = col, textcolor = color.black, size = size.small)
+    line.new(bar_index, entry, bar_index + extendN, entry, color = col, width = 1)
+    line.new(bar_index, stop, bar_index + extendN, stop, color = color.new(#ff453a, 0), width = 2)
+    if not na(target)
+        line.new(bar_index, target, bar_index + extendN, target, color = color.new(#30d158, 0), style = line.style_dashed)
+
+float sigEntry = na
+float sigStop = na
+float sigSide = na
+
+if inRth
+    // ---------- break ----------
+    if mins < orEnd
+        orh := na(orh) ? high : math.max(orh, high)
+        orl := na(orl) ? low : math.min(orl, low)
+    else if not brkDone and mins < brkEnd and not na(orh) and orh > orl
+        w = orh - orl
+        up = high >= orh + 0.01
+        dn = low <= orl - 0.01
+        if up or dn
+            brkDone := true
+            if up and not dn and showBreak and showLong
+                e = math.max(open, orh + 0.01)
+                s = halfStop ? orh - w / 2 : orl - 0.01
+                f_draw("Break", 1, e, s, orh + 2 * w)
+                sigEntry := e, sigStop := s, sigSide := 1
+            else if dn and not up and showBreak and showShort
+                e = math.min(open, orl - 0.01)
+                s = halfStop ? orl + w / 2 : orh + 0.01
+                f_draw("Break", -1, e, s, orl - 2 * w)
+                sigEntry := e, sigStop := s, sigSide := -1
+
+    // ---------- curl (short: failed bounce; long: mirror) ----------
+    if mins < lastMin
+        if not curlDoneS
+            if mins[2] >= orEnd and inRth[2] and inRth[5] and high[2] > math.max(high[3], high[4], high[5]) and high[2] > high[1]
+                shS := high[2], extS := math.min(low[2], low[1]), pxS := dayLo[3]
+            if not na(shS)
+                if high > shS
+                    shS := na
+                else
+                    trig = math.min(extS, vwapPrev) - 0.01
+                    if low <= trig
+                        e = math.min(open, trig)
+                        if pxS < e and showCurl and showShort
+                            f_draw("Curl", -1, e, shS + buf, pxS)
+                            sigEntry := e, sigStop := shS + buf, sigSide := -2
+                        curlDoneS := true
+                    else
+                        extS := math.min(extS, low)
+        if not curlDoneL
+            if mins[2] >= orEnd and inRth[2] and inRth[5] and low[2] < math.min(low[3], low[4], low[5]) and low[2] < low[1]
+                shL := low[2], extL := math.max(high[2], high[1]), pxL := dayHi[3]
+            if not na(shL)
+                if low < shL
+                    shL := na
+                else
+                    trig = math.max(extL, vwapPrev) + 0.01
+                    if high >= trig
+                        e = math.max(open, trig)
+                        if pxL > e and showCurl and showLong
+                            f_draw("Curl", 1, e, shL - buf, pxL)
+                            sigEntry := e, sigStop := shL - buf, sigSide := 2
+                        curlDoneL := true
+                    else
+                        extL := math.max(extL, high)
+
+    // ---------- turn (long off the prior day's low, short off its high) ----------
+    if not na(prevLo)
+        stopL = prevLo - buf
+        if tStateL == 1
+            if bar_index - tBarL > confirmN or low <= stopL
+                tStateL := 2
+            else if high >= tTrigL
+                e = math.max(open, tTrigL)
+                if vwapPrev > e and showTurn and showLong
+                    f_draw("Turn", 1, e, stopL, vwapPrev)
+                    sigEntry := e, sigStop := stopL, sigSide := 3
+                tStateL := 2
+        if tStateL == 0 and mins >= orEnd and mins < lastMin and open > prevLo and low <= prevLo * (1 + tolPct / 100) and low > prevLo - buf
+            tStateL := 1, tBarL := bar_index, tTrigL := high + 0.01
+    if not na(prevHi)
+        stopS = prevHi + buf
+        if tStateS == 1
+            if bar_index - tBarS > confirmN or high >= stopS
+                tStateS := 2
+            else if low <= tTrigS
+                e = math.min(open, tTrigS)
+                if vwapPrev < e and showTurn and showShort
+                    f_draw("Turn", -1, e, stopS, vwapPrev)
+                    sigEntry := e, sigStop := stopS, sigSide := -3
+                tStateS := 2
+        if tStateS == 0 and mins >= orEnd and mins < lastMin and open < prevHi and high >= prevHi * (1 - tolPct / 100) and high < prevHi + buf
+            tStateS := 1, tBarS := bar_index, tTrigS := low - 0.01
+
+    dayHi := na(dayHi) ? high : math.max(dayHi, high)
+    dayLo := na(dayLo) ? low : math.min(dayLo, low)
+
+plot(inRth ? vwapNow : na, "Session VWAP", color = color.new(#ff6ec7, 0), style = plot.style_linebr)
+plot(inRth and mins >= orEnd ? orh : na, "Range high", color = color.new(#f4b942, 40), style = plot.style_linebr)
+plot(inRth and mins >= orEnd ? orl : na, "Range low", color = color.new(#f4b942, 40), style = plot.style_linebr)
+plot(not na(prevLo) and inRth ? prevLo : na, "Prior day low (turn level)", color = color.new(#8e8e93, 50), style = plot.style_linebr)
+plot(not na(prevHi) and inRth ? prevHi : na, "Prior day high (turn level)", color = color.new(#8e8e93, 50), style = plot.style_linebr)
+alertcondition(not na(sigEntry), "Break, curl or turn signal", "Break/curl/turn signal on {{ticker}} at {{close}}")

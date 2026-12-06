@@ -38,7 +38,7 @@ const PAGES = [
   "famous-strategies/magic-formula.html",
   "famous-strategies/pairs-trading.html",
   "famous-strategies/post-earnings-drift.html",
-  "covered-calls.html", "portfolio-hedging.html", "markov-regime.html", "sector-breadth.html", "expected-move.html",
+  "covered-calls.html", "portfolio-hedging.html", "markov-regime.html", "sector-breadth.html", "break-curl-turn.html", "expected-move.html",
   "blog/does-the-hitchhiker-scalp-work.html", "blog/how-23-hour-stock-trading-works.html", "blog/introducing-backtest-board.html", "contact.html", "about.html", "privacy.html"
 ];
 

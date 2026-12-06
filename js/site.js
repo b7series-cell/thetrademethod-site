@@ -62,6 +62,7 @@
     { href: "/seven-cheat-codes.html", title: "Seven Cheat Codes", kind: "Rules · 7 cheat codes", blurb: "Scarface Trades' seven rules for scalping: a setup with a proven edge (pre-market high and low retests, the one candle rule, the 5-minute opening range), trade with the structure, combine time frames for the entry, scalps should work right away, start small, trade only A+ days, and practice daily." },
     { href: "/eight-trading-rules.html", title: "Eight Trading Rules", kind: "Rules · 8 rules", blurb: "SMB Capital's eight rules to get profitable again after a slump: lower size and risk, be more selective, shorten your time frame, don't do it alone, one good trade, a daily report card on entries, keep your heart rate low, and write your plan down and send it. Plus Shark's way out of a slump." },
     { href: "/stop-placement.html", title: "Where Your Stop Belongs", kind: "Framework · 1 question", blurb: "Jeff Holden of SMB Capital on where a stop belongs: ask what price would have to do to prove the trade has changed, not how to avoid being wrong. What an opening range break claims, a real CRWV review with three stops on the same trade, moving a wide stop up, the turn trade with a stop just under the level, testing closer stops on your own sample, and writing the invalidation down before entry." },
+    { href: "/break-curl-turn.html", title: "Break, Curl or Turn", kind: "Framework · 3 trade types", blurb: "SMB Capital on matching the stop to the trade: just under the level on a turn, just past the failed bounce on a curl, back inside the range on a break. The $50 model, real CRWV, BA and NVDA trades, and the two lines to write before every entry." },
     { href: "/futures-basics.html", title: "How Futures Work", kind: "Basics · futures", blurb: "A beginner's guide to futures from Martik Finance: a contract both sides must keep (unlike an option), hedgers and speculators, long and short, contract size and tick value, margin as a deposit and the leverage it creates, daily mark to market and margin calls, contango and backwardation, the day oil went negative, and the six risks." },
     { href: "/investment-funds.html", title: "Investment Funds Explained", kind: "Basics · funds", blurb: "Every fund in three questions, from Martik Finance: how you buy it (mutual fund, ETF, closed-end, private), who decides what it buys (index or active), and what's inside (money market to leveraged ETFs), plus what a 0.05% vs 1% fee does to $10,000 over 30 years." },
     { href: "/options-basics.html", title: "How Options Work", kind: "Basics · options", blurb: "A beginner's guide to options from Martik Finance: calls and puts, premium, strike and expiration, the buyer's capped risk vs the seller's open-ended risk, break-even, in or out of the money, time decay, the volatility crush, and why traders sell the contract instead of exercising." },
@@ -151,6 +152,7 @@
     "/order-flow.html": ["thin", "Too little data"],
     "/portfolio-hedging.html": ["thin", "Too little data"],
     "/markov-regime.html": ["none", "No better than random"],
+    "/break-curl-turn.html": ["mixed", "Right stops, no profit after costs"],
     "/sector-breadth.html": ["mixed", "Only the breakout warning held"],
     "/pyramiding.html": ["none", "Adds worse than random"],
     "/famous-strategies/opening-range-breakout.html": ["mixed", "Small edge on QQQ"],
@@ -730,7 +732,7 @@
      each page's description and section headings, so a hit on a heading
      links straight to that section. Bump SEARCH_INDEX_URL's ?v= after
      rebuilding the index. */
-  var SEARCH_INDEX_URL = "/js/search-index.js?v=59";
+  var SEARCH_INDEX_URL = "/js/search-index.js?v=60";
   var searchDocs = null, searchIndexState = "";
 
   function searchBase() {

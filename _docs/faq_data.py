@@ -578,6 +578,17 @@ FAQ = {
   ("Does the Markov regime strategy work?", "Not on stocks in our test. With the video's own walk-forward rules over 10 years, 32 stocks and ETFs averaged a Sharpe of 0.30, against 0.27 for the same long and short days in random order and 0.73 for just holding. Bitcoin, the video's example, did beat random order and edged out holding, but XRP lost 36% a year."),
  ],
 },
+"/break-curl-turn.html": {
+ "q": "Where should a stop loss go for each trade type?",
+ "a": "Where that type of trade is proven wrong. SMB Capital's head of trader development splits day trades into three: on a turn the stop sits just under the level, on a curl just past the failed bounce, and on a break back inside the range. Same stock, similar reward to risk, three very different stops.",
+ "faq": [
+  ("What is a turn trade?", "A trade taken right after price turns at a clear level, like a bounce off $50. You enter just past the turn and put the stop just under the level, often only cents away, because the idea dies the moment the level breaks. In the video's model: long 50.10, stop 49.98, target 51, about 7.5 to 1."),
+  ("What is a curl trade?", "A continuation after a bounce fails. Price breaks one way, curls back toward VWAP or the 9 EMA, then rolls over. You enter as the curl breaks and put the stop just past the bounce high. In the video's model: short 49.80, stop 50.02, target 48.80; on BA, short 166.94 with the stop above the 167.55 bounce."),
+  ("Where does the stop go on a breakout trade?", "Back inside the range, where the break is proven wrong: halfway into the range, or VWAP, and the range low if you want more room. Not right under the level, because a break is a trending trade that needs room to work. In the video's model: long 51.10 out of a 50 to 51 range, stop 50.50, target 53."),
+  ("What two lines should you write before a trade?", "First, what type of trade it is: a break, a curl or a turn. Second, what price behavior proves it wrong, not the dollar amount you're willing to lose. If you can't write the type, the video says, you don't have a trade, you have a guess."),
+  ("Does matching your stop to the trade type work?", "Partly, in our test. On 108,138 coded trades over five years of 1-minute bars, the video's stop beat a stop half as wide on all three types, by 0.06R to 0.25R a trade before costs. But none of the three types made money after costs, and only the turn's entries beat random ones."),
+ ],
+},
 "/sector-breadth.html": {
  "q": "What is sector breadth in the stock market?",
  "a": "Sector breadth is how many of the S&P 500's 11 sectors are taking part in a move, weighted by how much each one counts. Tech is about 36% of the index, so a green S&P can be one sector holding up a red market. Comparing SPY with the equal-weight RSP and the sector ETFs shows which.",
