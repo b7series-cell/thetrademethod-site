@@ -89,6 +89,7 @@ const EXTRA_PAGES = [
   { loc: "/portfolio-hedging.html", priority: "0.7" },
   { loc: "/markov-regime.html", priority: "0.7" },
   { loc: "/sector-breadth.html", priority: "0.7" },
+  { loc: "/break-curl-turn.html", priority: "0.7" },
   { loc: "/expected-move.html", priority: "0.7" },
   { loc: "/blog/", priority: "0.8" },
   { loc: "/blog/does-the-hitchhiker-scalp-work.html", priority: "0.7" },

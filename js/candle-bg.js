@@ -1523,6 +1523,35 @@
     },
 
     /* Sector breadth: a green index on a red market, then the breakout tech didn't join */
+    /* Break, curl or turn: the same chart, three trade types, three stops */
+    "break-curl-turn": {
+      story: function (st) {
+        var LV, SB, RH, RL;
+        return [
+          /* turn: price comes down to a level, buyers step in, stop just under it */
+          rep(1, function (st) { closeLevels(st); session(st); return bar(st, { d: -1, n: 0.5 }); }),
+          rep(5, function (st) { return bar(st, { d: -1.1, n: 0.6 }); }),
+          rep(1, function (st) { LV = level(st, recentLow(st, 3) - 0.6, "Level", ORANGE, true); return bar(st, { d: -0.6, n: 0.3, flo: LV.y, lo: LV.y, mk: { t: "Turn \u00b7 stop just under the level", col: GREEN, below: true } }); }),
+          rep(1, function (st) { level(st, LV.y - 0.5, "Turn stop", RED); return bar(st, { d: 1.4, n: 0.3, v: 0.9, flash: GREEN, flo: LV.y }); }),
+          rep(5, function (st) { return bar(st, { d: 1.1, n: 0.6, flo: LV.y }); }),
+          /* curl: drop, bounce back up, the bounce fails */
+          rep(1, function (st) { closeLevels(st); divider(st); return bar(st, { d: -2.2, n: 0.4 }); }),
+          rep(3, function (st) { return bar(st, { d: -1.3, n: 0.5 }); }),
+          rep(3, function (st) { return bar(st, { d: 0.9, n: 0.4 }); }),
+          rep(1, function (st) { SB = level(st, recentHigh(st, 2) + 0.3, "Curl stop \u00b7 above the bounce", RED); return bar(st, { d: -0.4, n: 0.3, cap: SB.y }); }),
+          rep(1, function (st) { return bar(st, { d: -1.8, n: 0.3, v: 0.9, flash: RED, cap: SB.y, mk: { t: "Curl \u00b7 the bounce fails", col: RED } }); }),
+          rep(4, function (st) { return bar(st, { d: -1, n: 0.6, cap: SB.y }); }),
+          /* break: a range, then out of it, stop back inside */
+          rep(1, function (st) { closeLevels(st); divider(st); RH = level(st, st.price + 2, "Range high", BLUE, true); RL = level(st, st.price - 2, "Range low", BLUE); return bar(st, { n: 0.8, cap: RH.y, flo: RL.y }); }),
+          rep(8, function (st) { return bar(st, { n: 1.1, cap: RH.y, flo: RL.y }); }),
+          rep(1, function (st) { level(st, (RH.y + RL.y) / 2, "Break stop \u00b7 halfway back in", RED); return bar(st, { d: 2.8, n: 0.3, v: 1, flash: GREEN, mk: { t: "Break \u00b7 stop back inside the range", col: GREEN } }); }),
+          rep(6, function (st) { return bar(st, { d: 0.8, n: 0.8, flo: RH.y }); }),
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: 0.4, n: 0.5, mk: { t: "Name the trade \u00b7 the stop follows", col: SILK, below: true } }); }),
+          rep(4, function (st) { return bar(st, { d: rnd(-0.6, 0.6), n: 0.9 }); })
+        ];
+      }
+    },
+
     "sector-breadth": {
       story: function (st) {
         var H;
