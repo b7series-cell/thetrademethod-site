@@ -1,0 +1,153 @@
+//@version=6
+// =====================================================================
+// Noise Band Trend — thetrademethod.com
+//
+// The Nasdaq intraday trend strategy a viewer sent to Algovibes and that
+// Algovibes rebuilt in "A Viewer Built a Day Trading Strategy I Couldn't
+// Break" (YouTube vP9YNnrftiA). Put it on a 5-minute NQ1! chart (or any
+// big US index future). Times are New York.
+//
+// Long when ALL five are true on a closed 5-minute candle (shorts are
+// the mirror image):
+//   1  close above a rising 16-period average
+//   2  close above the high of the previous 8 candles
+//   3  efficiency ratio over 20 candles above 0.40
+//   4  close above the noise band: the 9:30 open plus the average move
+//      from the 9:30 open at this time of day over the last 14 sessions
+//      (Zarattini, Aziz & Barbon, "Beat the Market", 2024)
+//   5  the candle closes between 9:40 and 15:00
+// Stop 2 x ATR(14). Trail 3.5 x ATR(14) behind the highest high since
+// entry. Always flat at 15:55.
+//
+// Ours (the video doesn't say): simple moving average, "rising" = higher
+// than one candle ago, Wilder ATR on the 5-minute chart, fill at the
+// signal candle's close, one trade a day. With these it takes the video's
+// example: 21 Sep 2026, signal 9:55, buy about 30,408, out at 15:55.
+// It marks trades. It does not place them.
+// =====================================================================
+indicator("Noise Band Trend [TTM]", shorttitle = "Noise Band Trend", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+// ---------------------------------------------------------------- inputs
+gR = "Rules (video defaults)"
+maLen   = input.int(16, "Average length", minval = 2, group = gR)
+brkLen  = input.int(8, "Breakout: high/low of previous N candles", minval = 2, group = gR)
+erLen   = input.int(20, "Efficiency ratio length", minval = 2, group = gR)
+erMin   = input.float(0.40, "Efficiency ratio above", step = 0.05, group = gR)
+noiseN  = input.int(14, "Noise band: sessions to average", minval = 2, group = gR)
+atrLen  = input.int(14, "ATR length", minval = 2, group = gR)
+stopK   = input.float(2.0, "Stop (x ATR)", step = 0.25, group = gR)
+useTrail = input.bool(true, "Trail the stop", group = gR, tooltip = "Off = the simpler exit from the video: initial stop and out at 15:55.")
+trailK  = input.float(3.5, "Trail (x ATR behind the high)", step = 0.25, group = gR)
+gT = "Times (New York)"
+startM  = input.int(940, "First entry (candle close, HHMM)", group = gT)
+endM    = input.int(1500, "Last entry (candle close, HHMM)", group = gT)
+flatM   = input.int(1555, "Flat at (HHMM)", group = gT)
+gS = "Show"
+showLong  = input.bool(true, "Long trades", group = gS)
+showShort = input.bool(true, "Short trades", group = gS)
+oneADay   = input.bool(true, "One trade a day", group = gS, tooltip = "Ours: the video doesn't say whether it re-enters after an exit.")
+showBand  = input.bool(true, "Noise band", group = gS)
+showMA    = input.bool(true, "16-period average", group = gS)
+
+TZ = "America/New_York"
+hhmm(t) => hour(t, TZ) * 100 + minute(t, TZ)
+toMin(x) => int(x / 100) * 60 + x % 100
+
+// ---------------------------------------------------------------- core values
+ma      = ta.sma(close, maLen)
+rising  = ma > ma[1]
+falling = ma < ma[1]
+hiPrev  = ta.highest(high, brkLen)[1]
+loPrev  = ta.lowest(low, brkLen)[1]
+path    = math.sum(math.abs(close - close[1]), erLen)
+er      = path > 0 ? math.abs(close - close[erLen]) / path : 0.0
+atr     = ta.atr(atrLen)
+
+// ---------------------------------------------------------------- noise band
+// key = minute of day of the candle's START; value = this session's move from the 9:30 open at that candle's close
+type MoveList
+    array<float> v
+var map<int, MoveList> moves = map.new<int, MoveList>()
+var float o930 = na
+startHM = hhmm(time)
+closeMin = toMin(startHM) + timeframe.in_seconds() / 60
+newDay = dayofmonth(time, TZ) != dayofmonth(time[1], TZ)
+if newDay
+    o930 := na
+if startHM == 930
+    o930 := open
+inRTH = startHM >= 930 and startHM < 1600
+float sigma = na
+if inRTH and not na(o930)
+    key = toMin(startHM)
+    MoveList ml = moves.contains(key) ? moves.get(key) : MoveList.new(array.new<float>())
+    arr = ml.v
+    if arr.size() >= noiseN
+        float s = 0.0
+        for k = arr.size() - noiseN to arr.size() - 1
+            s += arr.get(k)
+        sigma := s / noiseN
+    arr.push(math.abs(close / o930 - 1))
+    if arr.size() > noiseN + 5
+        arr.shift()
+    moves.put(key, ml)
+upper = na(sigma) ? na : o930 * (1 + sigma)
+lower = na(sigma) ? na : o930 * (1 - sigma)
+
+// ---------------------------------------------------------------- signals
+inWindow = closeMin >= toMin(startM) and closeMin <= toMin(endM)
+longSig  = inWindow and not na(upper) and close > ma and rising and close > hiPrev and er > erMin and close > upper
+shortSig = inWindow and not na(lower) and close < ma and falling and close < loPrev and er > erMin and close < lower
+
+// ---------------------------------------------------------------- trade state
+var int   side  = 0
+var float entry = na
+var float stop  = na
+var float ext   = na
+var bool  doneToday = false
+if newDay
+    doneToday := false
+
+exitNow = false
+float exitPx = na
+string exitWhy = ""
+// manage an open trade on this candle (stop first, then the 15:55 flat, then trail)
+if side != 0
+    if side == 1 and low <= stop
+        exitNow := true, exitPx := math.min(open, stop), exitWhy := "stop"
+    else if side == -1 and high >= stop
+        exitNow := true, exitPx := math.max(open, stop), exitWhy := "stop"
+    else if closeMin >= toMin(flatM) or newDay
+        exitNow := true, exitPx := close, exitWhy := "15:55"
+    else if useTrail
+        if side == 1
+            ext := math.max(ext, high)
+            stop := math.max(stop, ext - trailK * atr)
+        else
+            ext := math.min(ext, low)
+            stop := math.min(stop, ext + trailK * atr)
+
+if exitNow
+    label.new(bar_index, side == 1 ? high : low, "Out " + str.tostring(exitPx, format.mintick) + " (" + exitWhy + ")", style = side == 1 ? label.style_label_down : label.style_label_up, color = color.new(color.gray, 20), textcolor = color.white, size = size.small)
+    side := 0
+    entry := na
+    stop := na
+
+goLong  = side == 0 and longSig and showLong and not (oneADay and doneToday) and not exitNow
+goShort = side == 0 and shortSig and showShort and not (oneADay and doneToday) and not exitNow and not goLong
+if goLong or goShort
+    side := goLong ? 1 : -1
+    entry := close
+    stop := close - side * stopK * atr
+    ext := side == 1 ? high : low
+    doneToday := true
+    label.new(bar_index, side == 1 ? low : high, (side == 1 ? "Buy " : "Short ") + str.tostring(entry, format.mintick) + "\nstop " + str.tostring(stop, format.mintick), style = side == 1 ? label.style_label_up : label.style_label_down, color = side == 1 ? color.new(#30d158, 0) : color.new(#ff453a, 0), textcolor = color.black, size = size.small)
+
+// ---------------------------------------------------------------- plots
+plot(showMA ? ma : na, "16-period average", color = color.new(#ff9f0a, 0), linewidth = 2)
+plot(showBand ? upper : na, "Noise band top", color = color.new(#0a84ff, 0), style = plot.style_linebr)
+plot(showBand ? lower : na, "Noise band bottom", color = color.new(#0a84ff, 0), style = plot.style_linebr)
+plot(side != 0 ? stop : na, "Stop", color = color.new(#ff453a, 0), style = plot.style_linebr, linewidth = 2)
+
+alertcondition(goLong, "Noise Band Trend long", "Noise Band Trend: long on {{ticker}} at {{close}}")
+alertcondition(goShort, "Noise Band Trend short", "Noise Band Trend: short on {{ticker}} at {{close}}")

@@ -466,6 +466,29 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "noise-band-trend",
+    href:    "/setups/noise-band-trend.html",
+    nav:     "Noise Band Trend",
+    title:   "Noise Band Trend — The NQ Day Trading Strategy Algovibes Couldn't Break",
+    thesis:  "Five things true on the same 5-minute close: above a rising 16-period average, over the 8-candle high, efficiency ratio over 0.40, outside the noise band for that time of day, and 9:40 to 15:00. Stop 2 ATR, trail 3.5 ATR, flat at 15:55. Six trades in ten lose; the trend days pay.",
+    session: "NQ futures · 5-minute · 9:40 to 15:55 ET",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 4,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Noise Band Trend",
+        blurb: "All five rules from the video on a 5-minute NQ1! chart: rising 16-period average, 8-candle breakout, efficiency ratio over 0.40, the 14-session noise band from the 9:30 open and the 9:40 to 15:00 window, with the 2 x ATR stop, the 3.5 x ATR trail (or the simpler stop-and-15:55 exit) and alerts.",
+        url:   "",
+        file:  "/pine/noise-band-trend.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "trend-trio",
     href:    "/setups/trend-trio.html",
     nav:     "Trend Trio",

@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/noise-band-trend.html": {
+ "q": "What is the Noise Band Trend strategy?",
+ "a": "The Noise Band Trend is an intraday trend strategy for Nasdaq futures that a viewer sent to Algovibes. On 5-minute candles it buys when five things are true at once: price above a rising 16-period average, a close over the 8-candle high, an efficiency ratio above 0.40, a close outside the noise band, and 9:40 to 15:00. Shorts are the mirror image.",
+ "faq": [
+  ("What is the noise band?", "For each time of day, the average distance the Nasdaq moved from its 9:30 open by that time over the last 14 sessions, added to and taken from today's open. A close inside the band is treated as noise. The idea comes from Zarattini, Aziz and Barbon's 2024 paper Beat the Market."),
+  ("What is the efficiency ratio?", "How far price got over the last 20 candles divided by the total distance it travelled. A straight line scores 1; back-and-forth chop scores near 0. The strategy needs more than 0.40, which kept it out of three breakout candles on Sep 21, 2026 until the 9:55 close scored 0.45."),
+  ("Where are the stop and the exit?", "The stop is 2 times ATR(14) from the entry, the trail 3.5 times ATR behind the highest point since the entry, and every trade is closed at 15:55. Algovibes, the viewer and our test all found the simpler exit, the first stop and out at 15:55 with no trail, made more."),
+  ("Does the Noise Band Trend work?", "In our test on NQ futures it beat random direction: 1,163 trades from Jan 2020 to Nov 2026, 38% winners, +235.5R after a tick of slippage each way and fees, more than all 100 coin-flip runs (best +178.6R). From 2011 to 2019 it made +180.8R, but stops were only about 8 points then, and one point of slippage a fill turns those years negative."),
+ ],
+},
 "/setups/trend-trio.html": {
  "q": "What is the Trend Trio?",
  "a": "The Trend Trio is a trend-following system for NQ futures from the Technical Trading channel. Three free TradingView indicators, SuperTrend, Ultimate MA and AlphaTrend, give four setups on the 1-minute chart, with signals from 2-minute to 1-hour bars. One contract, one trade at a time: the first setup to signal owns the trade and its exit.",

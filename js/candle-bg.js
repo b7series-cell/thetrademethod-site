@@ -8,7 +8,7 @@
    Scenes are listed in SCENES below. Each one has:
      init(st)       optional, once
      story(st)      returns the next chapter: [[count, fn(st, k)], …]; fn returns bar(st, {...})
-     ind            indicators to compute: st (SuperTrend), ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, qqe, vavg, avwap
+     ind            indicators to compute: st (SuperTrend), ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, ma16, qqe, vavg, avwap
                     (avwap: anchored from the bar a story marks with st.anchorNext = true, source low)
      lines, bands   series drawn through the chart
      floor          "vol" (default), "macd", "qqe" or "rvol"
@@ -1180,6 +1180,44 @@
       }
     },
 
+    /* Noise Band Trend: chop inside the noise band, then all five line up, long, trail 3.5 ATR, flat at 15:55; next day the mirror short */
+    "noise-band-trend": {
+      ind: ["ma16"],
+      bands: [{ u: "nbU", l: "nbL", col: BLUE, a: 0.07 }],
+      lines: [{ k: "nbU", col: BLUE, w: 1.4, brk: "nbS", label: "Noise band" }, { k: "nbL", col: BLUE, w: 1.4, brk: "nbS" },
+              { k: "m16", col: ORANGE, w: 2, label: "16-period average" }, { k: "trl", col: RED, w: 2, step: true, brk: "trS", label: "Trail 3.5 ATR" }],
+      story: function (st) {
+        var dir = st.dir = -(st.dir || -1), O, k0, inT = false, ext;
+        function nb(q, first) {
+          var k = st.candles.length - k0, w = 1.1 + 0.62 * Math.sqrt(Math.max(1, k));
+          q.nbU = O + w; q.nbL = O - w; if (first) q.nbS = true;
+          if (inT) {
+            var atr = st.ind.atr || 1;
+            ext = dir > 0 ? Math.max(ext, q.h) : Math.min(ext, q.l);
+            var cand = ext - dir * 3.5 * atr * 0.55;
+            st.trail = dir > 0 ? Math.max(st.trail, cand) : Math.min(st.trail, cand);
+            q.trl = st.trail;
+          }
+          return q;
+        }
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); O = st.price; k0 = st.candles.length; return nb(bar(st, { d: 0, n: 0.5, v: 0.8, mk: { t: "9:30 open · the noise band", col: BLUE, below: dir > 0 } }), true); }),
+          rep(7, function (st) { return nb(bar(st, { to: O, pull: 0.5, n: 1.1, v: rnd(0.35, 0.6) })); }),
+          rep(1, function (st) { return nb(bar(st, { to: O, pull: 0.5, n: 0.6, mk: { t: "Inside the band = noise · do nothing", col: SILK, below: dir < 0 } })); }),
+          rep(3, function (st) { return nb(bar(st, { d: dir * 0.5, n: 1.3, v: 0.5 })); }),
+          rep(1, function (st) {
+            var q = bar(st, { d: dir * 3.2, n: 0.3, v: 1, flash: dir > 0 ? GREEN : RED, mk: { t: dir > 0 ? "Rising average · 8-bar high · ER 0.4+ · above the band · long" : "Falling average · 8-bar low · ER 0.4+ · below the band · short", col: dir > 0 ? GREEN : RED, below: dir > 0 } });
+            q = nb(q); inT = true; ext = dir > 0 ? q.h : q.l; st.trail = q.c - dir * 2 * (st.ind.atr || 1) * 0.8; q.trl = st.trail; q.trS = true; return q;
+          }),
+          rep(4, function (st) { return nb(bar(st, { d: dir * 1.4, n: 0.6, v: 0.7 })); }),
+          rep(1, function (st) { return nb(bar(st, { d: dir * 0.8, n: 0.5, mk: { t: "Trail 3.5 × ATR behind the high", col: RED, below: dir < 0 } })); }),
+          rep(12, function (st) { return nb(bar(st, { d: dir * 0.55, n: 0.9, v: rnd(0.35, 0.6) })); }),
+          rep(1, function (st) { var q = nb(bar(st, { d: dir * 0.3, n: 0.4, v: 0.8, mk: { t: "15:55 · always flat", col: BLUE, below: dir < 0 } })); inT = false; return q; }),
+          rep(3, function (st) { return bar(st, { d: rnd(-0.4, 0.4), n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Three statistical models: balance, tap the value area high, second candle sells (negative delta), short, POC target */
     "three-statistical-models": {
       profile: true,
@@ -1857,6 +1895,7 @@
       I.m12 = ema(I.m12, q.c, 12); I.m26 = ema(I.m26, q.c, 26); var mc = I.m12 - I.m26;
       I.sig = ema(I.sig, mc, 9); q.fv = mc - I.sig;
     }
+    if (IND.indexOf("ma16") >= 0) { var c16 = cs.slice(-16), a16 = 0; c16.forEach(function (x) { a16 += x.c; }); q.m16 = a16 / c16.length; }
     if (IND.indexOf("ma") >= 0) {
       var c10 = cs.slice(-10), c20 = cs.slice(-20), a10 = 0, a20 = 0;
       c10.forEach(function (x) { a10 += x.c; }); c20.forEach(function (x) { a20 += x.c; });
