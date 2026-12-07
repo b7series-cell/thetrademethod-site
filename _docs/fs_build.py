@@ -18,7 +18,7 @@ import html
 import importlib.util, os, re, sys, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = {"KITV": "1", "CBGV": "54", "SITEV": "106", "CSSV": "29", "DATE": "2026-11-17"}
+V = {"KITV": "1", "CBGV": "54", "SITEV": "107", "CSSV": "29", "DATE": "2026-11-17"}
 
 
 def esc(s):

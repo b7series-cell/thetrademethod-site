@@ -489,6 +489,29 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "vwap-holy-grail",
+    href:    "/setups/vwap-holy-grail.html",
+    nav:     "VWAP Holy Grail",
+    title:   "VWAP Holy Grail — the paper's always-in VWAP day trade, tested with the spread",
+    thesis:  "One line and one rule. Close above the day's VWAP, be long; close below, be short; flip on every 1-minute close across it and be flat at 4:00. The paper made 671% on QQQ with no spread; about 32 fills a day is what eats it.",
+    session: "QQQ · 1-minute · 9:30 to 16:00 ET",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 4,
+    status:  "live",
+    indicators: [
+      {
+        name:  "VWAP Holy Grail flip",
+        blurb: "The video's rules on a 1-minute QQQ chart: session VWAP from 9:30, long above and short below at every close, flip on each cross, flat at 4:00, with shading, flip labels, a running day tally after the spread you choose, and alerts.",
+        url:   "",
+        file:  "/pine/vwap-holy-grail.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "trend-trio",
     href:    "/setups/trend-trio.html",
     nav:     "Trend Trio",
