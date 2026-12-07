@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/vwap-holy-grail.html": {
+ "q": "What is the VWAP Holy Grail strategy?",
+ "a": "The VWAP Holy Grail is an always-in day trading strategy for QQQ from Carlo Zarattini and Andrew Aziz's 2023 paper. On 1-minute candles you are long while price closes above the session VWAP and short while it closes below, flipping on every close across the line, and flat at 4:00 PM.",
+ "faq": [
+  ("What are the rules?", "QQQ on 1-minute candles, with VWAP starting at the 9:30 open. If a candle closes above VWAP you are long; if it closes below, you are short. Every close on the other side flips the position, about 16 times a day, and everything is closed at 4:00 PM. 100% of the account, no stop and no target."),
+  ("Why did it make 671% in the paper?", "The paper tested Jan 2018 to Sep 2023 and assumed no slippage, so every flip was free. Those years also had COVID, the crash and the 2022 bear market: a quarter of the days were big trend days, which is when the strategy makes its money. Calm days, where price keeps crossing the line, lose."),
+  ("How much does the spread cost?", "About 32 fills a day, each paying half the spread. In Algovibes' rebuild the average day earned 9.5 basis points before costs and the real spread cost 9.1, so +414% became +32% and the TQQQ version lost 87%. In our test a fixed 1-cent spread took QQQ from +107.5% to +65.8% from Nov 2021 to Sep 2023."),
+  ("Does the VWAP Holy Grail work?", "Not since it was published. In our test on QQQ 1-minute bars from Oct 2023 to Nov 2026 it made +25.4% before the spread, against +84.6% for buy and hold, and lost 1.7% with a 1-cent spread. On NQ futures it made $214,166 from 2020 to Sep 2023 and lost $79,612 after, close to the video's figures."),
+ ],
+},
 "/setups/noise-band-trend.html": {
  "q": "What is the Noise Band Trend strategy?",
  "a": "The Noise Band Trend is an intraday trend strategy for Nasdaq futures that a viewer sent to Algovibes. On 5-minute candles it buys when five things are true at once: price above a rising 16-period average, a close over the 8-candle high, an efficiency ratio above 0.40, a close outside the noise band, and 9:40 to 15:00. Shorts are the mirror image.",

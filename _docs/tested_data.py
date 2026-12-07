@@ -196,6 +196,33 @@ PAGES = [
          "set so it takes the video's ETHA trade), 2 bp a side, results capped at +10R."),
 },
 {
+ "path": "setups/vwap-holy-grail.html", "name": "VWAP Holy Grail", "group": "Setups",
+ "verdict": "none", "chip": "No edge after costs", "dollars": True,
+ "headline": "A real edge in the paper's years, gone after the spread and after publication",
+ "lead": "Run with the video's rules on QQQ 1-minute bars, it made +107.5% from Nov 2021 to Sep 2023 before any spread, more than 99 of 100 runs that flip at random minutes, while QQQ fell 11.6%. A 1-cent spread cut that to +65.8%. "
+         "After the paper came out (Oct 2023 to Nov 2026) it made +25.4% before the spread against +84.6% for buy and hold, and &minus;1.7% with a 1-cent spread. "
+         "On NQ futures with a tick of slippage it made $214,166 from 2020 to Sep 2023 and lost $79,612 since.",
+ "stats": [["12,659", "positions on QQQ since the paper, Oct 2023 to Nov 2026"], ["16", "flips a day"], ["&minus;1.7%", "since the paper, with a 1-cent spread", "neg"],
+           ["+84.6%", "buy and hold QQQ, same stretch"]],
+ "table": {"head": ["Version", "Positions", "Result"],
+           "rows": [["QQQ, Nov 2021 to Sep 2023, no spread (random flips: median &minus;3.9%, rules beat 99 of 100)", "7,178", "+107.5%"],
+                    ["Same years, 1-cent / 2-cent spread", "7,178", "+65.8% / +32.5%"],
+                    ["QQQ, Oct 2023 to Nov 2026, no spread (random flips: median &minus;4.7%, rules beat 84 of 100)", "12,659", "+25.4%"],
+                    ["Same years, 1-cent / 2-cent spread", "12,659", "&minus;1.7% / &minus;23.0%"],
+                    ["Buy and hold QQQ: Nov 2021 to Sep 2023 / Oct 2023 to Nov 2026", "", "&minus;11.6% / +84.6%"],
+                    ["Filled one minute late, Nov 2021 to Sep 2023: no spread / 1 cent", "7,178", "+28.5% / +2.7%"],
+                    ["NQ futures, 1 contract, 1 tick + $2 a side: 2020 to Sep 2023", "15,171", "+$214,166"],
+                    ["NQ futures after the paper, Oct 2023 to Nov 2026 (random flips: median &minus;$194,342)", "12,858", "&minus;$79,612"],
+                    ["NQ futures, 2018 and 2019", "8,201", "&minus;$42,684"]]},
+ "notes": ["It lands close to the video: Algovibes had +15% before costs after the paper and a t-stat of 0.7; ours is +25.4% and 0.95 (+15.9% with a (high + low + close) / 3 VWAP). On NQ he had +$206,664 and &minus;$94,990; ours +$214,166 and &minus;$79,612.",
+           "Before the paper the daily edge was real: a t-stat of 2.7, the wildest fifth of days +149 basis points a day before costs and the calmest &minus;64. After the paper: +93 and &minus;50, with far fewer wild days.",
+           "Random flips: the same number of flips each day at random minutes and a random first side, 100 runs. The rules beat 99 of 100 in the paper's years but only 84 of 100 after, not enough to call it an edge.",
+           "Our QQQ bars start Nov 22, 2021, so 2018 to 2021 is only in the NQ test. The spread is a fixed 1 or 2 cents, not the real quoted spread the video used, which cost more. TQQQ is untested."],
+ "how": ("Massive QQQ 1-minute bars (consolidated, all US trades), Nov 22, 2021 to Nov 16, 2026, 1,241 full days. Session VWAP from 9:30 built from each bar's own VWAP and volume; long when a 1-minute close is above it, "
+         "short when below, flip at that close, flat at the 15:59 close; 100% of equity, $0.0005 a share commission plus half the spread on every fill. NQ: Databento front-month 1-minute bars, 2018 to Nov 24, 2026, "
+         "VWAP from (high + low + close) / 3, one contract, 1 tick + $2 a side per fill. Random: the same flips per day at random minutes, random side, 100 runs."),
+},
+{
  "path": "setups/noise-band-trend.html", "name": "Noise Band Trend", "group": "Setups",
  "verdict": "edge", "chip": "Beat random entries",
  "headline": "Beat every coin flip, on the video's years and the nine before",

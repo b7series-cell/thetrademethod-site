@@ -1,0 +1,98 @@
+//@version=6
+// =====================================================================
+// VWAP Holy Grail flip — thetrademethod.com
+//
+// The always-in VWAP day trade from Zarattini & Aziz, "Volume Weighted
+// Average Price (VWAP): The Holy Grail for Day Trading Systems" (2023),
+// as rebuilt by Algovibes in "The Holy Grail of Day Trading Strategies.
+// I Have Bad News." (YouTube hA07k__fdfU). Put it on a 1-minute QQQ
+// chart (works on any US stock, ETF or index future). Times are New York.
+//
+// Rules (the paper's, as the video states them):
+//   - VWAP starts fresh at the 9:30 open
+//   - at every 1-minute close: above VWAP = long, below = short
+//   - flip on every close on the other side
+//   - flat at 16:00
+// Ours (the video doesn't say): VWAP from (H+L+C)/3 x volume, the fill
+// is the signal candle's close, a close exactly on the line keeps the
+// old side. The day's tally adds a spread you choose to every fill.
+// On TradingView's QQQ feed it flips at the same closes as our backtest
+// on most days; a close a cent or two from the line can differ because
+// the volume behind VWAP differs a little between data feeds.
+// It marks flips. It does not place trades.
+// =====================================================================
+indicator("VWAP Holy Grail flip [TTM]", shorttitle = "VWAP Flip", overlay = true, max_labels_count = 500)
+
+gR = "Rules"
+src      = input.source(hlc3, "VWAP price", group = gR)
+sessStr  = input.session("0930-1600", "Trading hours (New York)", group = gR)
+gS = "Display"
+showLbl  = input.bool(true, "Label every flip", group = gS)
+showBg   = input.bool(true, "Shade long / short", group = gS)
+showTbl  = input.bool(true, "Show today's tally", group = gS)
+spreadC  = input.float(1.0, "Spread for the tally (cents)", minval = 0, step = 0.5, group = gS)
+commSh   = input.float(0.0005, "Commission per share ($)", minval = 0, step = 0.0001, group = gS)
+
+inSess   = not na(time(timeframe.period, sessStr, "America/New_York"))
+newDay   = na(time[1]) or dayofmonth(time, "America/New_York") != dayofmonth(time[1], "America/New_York")
+first    = inSess and (newDay or not inSess[1])
+lastBar  = inSess and hour(time_close, "America/New_York") == 16 and minute(time_close, "America/New_York") == 0
+
+var float cumPV = 0.0
+var float cumV  = 0.0
+var int   side  = 0
+var float entry = na
+var float dayMult = 1.0
+var int   pos   = 0
+
+if first
+    cumPV := 0.0
+    cumV  := 0.0
+    side  := 0
+    entry := na
+    dayMult := 1.0
+    pos   := 0
+
+float vw = na
+if inSess
+    cumPV += src * volume
+    cumV  += volume
+    vw := cumV > 0 ? cumPV / cumV : src
+
+costFrac(px) => (commSh + spreadC / 200.0) / px
+
+newSide = inSess ? (close > vw ? 1 : close < vw ? -1 : side == 0 ? 1 : side) : 0
+flipNow = inSess and not lastBar and newSide != side
+
+if flipNow
+    if side != 0
+        dayMult *= (1 + side * (close / entry - 1)) * (1 - costFrac(close))
+    dayMult *= (1 - costFrac(close))
+    side  := newSide
+    entry := close
+    pos   += 1
+    if showLbl
+        label.new(bar_index, side > 0 ? low : high, side > 0 ? "L" : "S", style = side > 0 ? label.style_label_up : label.style_label_down,
+             color = side > 0 ? color.new(#0b8a4a, 0) : color.new(#c62828, 0), textcolor = color.white, size = size.tiny,
+             tooltip = (side > 0 ? "Long " : "Short ") + str.tostring(close, format.mintick) + " (VWAP " + str.tostring(vw, format.mintick) + ")")
+if lastBar and side != 0
+    dayMult *= (1 + side * (close / entry - 1)) * (1 - costFrac(close))
+    if showLbl
+        label.new(bar_index, close, "Flat", style = label.style_label_left, color = color.new(color.gray, 0), textcolor = color.white, size = size.tiny)
+    side := 0
+
+plot(inSess ? vw : na, "Session VWAP", color = color.new(#2563eb, 0), linewidth = 2, style = plot.style_linebr)
+bgcolor(showBg and inSess and side > 0 ? color.new(#0b8a4a, 88) : showBg and inSess and side < 0 ? color.new(#c62828, 88) : na)
+
+var table tb = table.new(position.top_right, 2, 3, bgcolor = color.new(color.black, 20), border_width = 1)
+if showTbl and barstate.islast
+    openPart = side != 0 and not na(entry) ? (1 + side * (close / entry - 1)) * (1 - costFrac(close)) : 1.0
+    table.cell(tb, 0, 0, "Positions today", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, str.tostring(pos), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 1, "Day so far, " + str.tostring(spreadC) + "c spread", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 1, str.tostring((dayMult * openPart - 1) * 100, "#.##") + "%", text_color = (dayMult * openPart) >= 1 ? #4ade80 : #f87171, text_size = size.small)
+    table.cell(tb, 0, 2, "Side now", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 2, side > 0 ? "Long" : side < 0 ? "Short" : "Flat", text_color = color.white, text_size = size.small)
+
+alertcondition(flipNow and newSide > 0, "Flip long", "VWAP flip: long {{ticker}} at {{close}}")
+alertcondition(flipNow and newSide < 0, "Flip short", "VWAP flip: short {{ticker}} at {{close}}")

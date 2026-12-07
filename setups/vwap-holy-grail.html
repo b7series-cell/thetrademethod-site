@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VWAP Holy Grail Day Trading Strategy, Tested | The Trade Method</title>
+<meta name="description" content="VWAP Holy Grail strategy: long QQQ above VWAP, short below, flip on every 1-minute close. The paper&#39;s 671%, the spread that ate it, and our test.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/setups/vwap-holy-grail.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="The VWAP Holy Grail day trading strategy: 671% on paper, tested with the spread">
+<meta property="og:description" content="VWAP Holy Grail strategy: long QQQ above VWAP, short below, flip on every 1-minute close. The paper&#39;s 671%, the spread that ate it, and our test.">
+<meta property="og:url" content="https://thetrademethod.com/setups/vwap-holy-grail.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The VWAP Holy Grail day trading strategy: 671% on paper, tested with the spread">
+<meta name="twitter:description" content="VWAP Holy Grail strategy: long QQQ above VWAP, short below, flip on every 1-minute close. The paper&#39;s 671%, the spread that ate it, and our test.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "The VWAP Holy Grail day trading strategy: 671% on paper, tested with the spread",
+ "name": "VWAP Holy Grail",
+ "description": "VWAP Holy Grail strategy: long QQQ above VWAP, short below, flip on every 1-minute close. The paper's 671%, the spread that ate it, and our test.",
+ "url": "https://thetrademethod.com/setups/vwap-holy-grail.html",
+ "mainEntityOfPage": "https://thetrademethod.com/setups/vwap-holy-grail.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-07",
+ "inLanguage": "en",
+ "author": {"@type": "Person", "name": "Bryant", "url": "https://thetrademethod.com/about.html"},
+ "publisher": {"@type": "Organization", "name": "The Trade Method", "logo": {"@type": "ImageObject", "url": "https://thetrademethod.com/assets/apple-touch-icon.png"}},
+ "isPartOf": {"@type": "WebSite", "name": "The Trade Method", "url": "https://thetrademethod.com/"}
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(42px,6.2vw,78px); line-height:0.92; letter-spacing:-0.035em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--blue); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--blue); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--blue); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--blue); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- risk ---------- */
+  .risk { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+  .calc { font-family:var(--mono); font-size:14px; line-height:2.0; }
+  .calc .row { display:flex; justify-content:space-between; border-bottom:1px dotted #24384f; }
+  .calc .row b { font-weight:700; }
+  .calc .row.tot { border-bottom:none; border-top:2px solid var(--blue); color:var(--blue); font-weight:700; }
+  .warn { background:#1a1013; border:1px solid #5e2a30; border-radius:11px; padding:16px 18px; }
+  .warn h4 { margin:0 0 8px; color:var(--down); font-size:17px; }
+  .warn p { margin:0 0 10px; font-size:14px; }
+  .warn .big { font-family:var(--mono); font-size:15px; color:var(--down); font-weight:700; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #2a5f8f; background:#0b1826; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.risk,.rule { grid-template-columns:1fr; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+</style>
+<style>
+  .ribbon { grid-template-columns:repeat(6,1fr); }
+  .anim + .anim { margin-top:0; }
+  .sheet .tsm-main { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tsm-main > *, .panelrow > * { min-width:0; }
+  .stagegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sheet .stagegrid .stage { background:var(--charcoal); }
+  .panelrow { display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px; }
+  .stagegrid .sbs { border-radius:22px; }
+  .tsm-main + .anim { margin-top:44px; }
+  .stagegrid .sbs .timing { grid-template-columns:1fr; }
+  .panelrow .panel + .panel { margin-top:0; }
+  .panelrow .timing { grid-template-columns:1fr; }
+  @media (max-width:1100px) { .stagegrid, .panelrow { grid-template-columns:minmax(0,1fr); } .stagegrid { gap:0; } .sheet .stagegrid .stage { background:none; } .sheet .stagegrid .stage:nth-child(odd) { background:var(--charcoal); } }
+  .modelcards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modelcards .filter { border-top-color:var(--blue); }
+  .modelcards .filter.m2 { border-top-color:var(--gold); }
+  .modelcards .filter.m3 { border-top-color:var(--up); }
+  .ours { font-size:11px; font-family:var(--mono); color:var(--gold); border:1px solid #4a3a12; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  .svg-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .notstated { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .notstated li { margin-bottom:6px; }
+  @media (max-width:1100px) { .modelcards { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .svg-scroll svg { min-width:760px; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:1fr; }
+    .section-head { margin-top:36px; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<script src="/js/nav.js?v=57" defer></script>
+<script src="/js/site.js?v=107" defer></script>
+<script src="/js/anim-kit.js?v=2" defer></script>
+<script src="/js/vhg-anim.js?v=1" defer></script>
+<style>
+  /* video (same as relative-volume.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+</style>
+<style>
+  .panelrow.two { grid-template-columns:1fr 1fr; }
+  .sbs.four .timing { grid-template-columns:1fr 1fr; }
+  .top10 { margin:0; padding-left:22px; font-size:14px; color:var(--dim); }
+  .top10 li { margin-bottom:5px; }
+  .top10 b { color:var(--ink); }
+  .used { font-size:11px; font-family:var(--mono); color:var(--up); border:1px solid #1f5a3a; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  a.clip { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap; }
+  a.clip:hover { text-decoration:underline; }
+  .section-head p a { color:var(--blue); }
+  .calc .row small { font-weight:400; color:var(--dim); }
+  .calc .row small.neg { color:var(--down); }
+  .tblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tblwrap + .panelrow { margin-top:22px; }
+  .tlist td { white-space:nowrap; }
+  @media (max-width:1100px) { .panelrow.two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:680px) { .sbs.four .timing { grid-template-columns:1fr; } .tblwrap table { min-width:640px; } .tblwrap table.tlist { min-width:760px; } }
+</style>
+<link rel="stylesheet" href="/css/candle-bg.css?v=3">
+<script src="/js/candle-bg.js?v=60" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the VWAP Holy Grail strategy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The VWAP Holy Grail is an always-in day trading strategy for QQQ from Carlo Zarattini and Andrew Aziz's 2023 paper. On 1-minute candles you are long while price closes above the session VWAP and short while it closes below, flipping on every close across the line, and flat at 4:00 PM."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the rules?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "QQQ on 1-minute candles, with VWAP starting at the 9:30 open. If a candle closes above VWAP you are long; if it closes below, you are short. Every close on the other side flips the position, about 16 times a day, and everything is closed at 4:00 PM. 100% of the account, no stop and no target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why did it make 671% in the paper?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The paper tested Jan 2018 to Sep 2023 and assumed no slippage, so every flip was free. Those years also had COVID, the crash and the 2022 bear market: a quarter of the days were big trend days, which is when the strategy makes its money. Calm days, where price keeps crossing the line, lose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does the spread cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About 32 fills a day, each paying half the spread. In Algovibes' rebuild the average day earned 9.5 basis points before costs and the real spread cost 9.1, so +414% became +32% and the TQQQ version lost 87%. In our test a fixed 1-cent spread took QQQ from +107.5% to +65.8% from Nov 2021 to Sep 2023."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the VWAP Holy Grail work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not since it was published. In our test on QQQ 1-minute bars from Oct 2023 to Nov 2026 it made +25.4% before the spread, against +84.6% for buy and hold, and lost 1.7% with a 1-cent spread. On NQ futures it made $214,166 from 2020 to Sep 2023 and lost $79,612 after, close to the video's figures."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Setups",
+   "item": "https://thetrademethod.com/setups/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "VWAP Holy Grail Day Trading Strategy, Tested",
+   "item": "https://thetrademethod.com/setups/vwap-holy-grail.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav></div>
+<main class="sheet">
+
+  <a class="back" href="/setups/">&lsaquo; All setups</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-07">Dec 7, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="vwap-holy-grail">
+    <div>
+      <p class="kicker">QQQ &middot; 1-minute chart &middot; New York time &middot; always long or short &middot; a 2023 paper, rebuilt by Algovibes</p>
+      <h1>VWAP <span>Holy Grail</span></h1>
+    </div>
+    <div>
+      <p class="thesis">One line and one rule. <em>Close above VWAP, be long. Close below, be short. Flip every time it crosses, and be flat at 4:00.</em>
+      The paper turned $25,000 into $192,656 on QQQ. It also assumed you never pay the spread, and this strategy pays it about 32 times a day.</p>
+      <div class="counts">
+        <div><b>671%</b><small>the paper&rsquo;s QQQ result, 2018 to 2023, no spread</small></div>
+        <div><b>16</b><small>flips a day, two fills each</small></div>
+        <div><b>&minus;1.7%</b><small>our QQQ test since the paper, with a 1-cent spread</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No edge after costs</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the VWAP Holy Grail strategy?</h2><p>The VWAP Holy Grail is an always-in day trading strategy for QQQ from Carlo Zarattini and Andrew Aziz's 2023 paper. On 1-minute candles you are long while price closes above the session VWAP and short while it closes below, flipping on every close across the line, and flat at 4:00 PM.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="The rules at a glance">
+    <div><div class="t">market</div><div class="n">QQQ, 1-minute candles</div></div>
+    <div><div class="t">the line</div><div class="n">VWAP from the 9:30 open</div></div>
+    <div><div class="t">long</div><div class="n">Close above VWAP</div></div>
+    <div><div class="t">short</div><div class="n">Close below VWAP</div></div>
+    <div><div class="t">flip</div><div class="n">Every close across it</div></div>
+    <div><div class="t">the exit</div><div class="n">Flat at 4:00 PM</div></div>
+  </nav>
+
+  <section class="anim" data-tm-anim="vhg1" aria-label="Animated walkthrough of the paper's example day on real QQQ 1-minute bars, Wednesday November 8, 2023, 9:30 to 10:05: VWAP starts at the 9:30 open; the first close, 373.06, is above VWAP at 372.99, so the strategy is long; the 9:36 close under the line flips it short and the 9:38 close flips it long again; price sits on the line from 9:41 to 9:46 and flips four times; it holds long from 9:46 to 9:57; the 9:58 close at 373.02 under VWAP at 373.30 flips it short and QQQ falls to 372.51 by 10:05. The whole day took 25 positions and lost 0.43 percent before the spread.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The paper&rsquo;s example day, Nov 8, 2023, on real bars</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="QQQ 1-minute bars, Nov 8, 2023, 9:30 to 10:05, with session VWAP and flips: long 9:30, short 9:36, long 9:38, short 9:41, long 9:42, short 9:43, long 9:46, short 9:58."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="main tsm-main">
+    <div class="stagegrid">
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>The market and the clock</h3>
+          <ul>
+            <li>QQQ, the Nasdaq 100 ETF, on 1-minute candles, New York time. The paper also runs it on TQQQ, the 3&times; leveraged version.</li>
+            <li>Regular hours only: the first decision is at the close of the 9:30 candle, and everything is closed at 4:00 PM. Nothing is held overnight.</li>
+            <li>You are always in, long or short, from the first candle to the close.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>The line: the day&rsquo;s VWAP</h3>
+          <ul>
+            <li>VWAP, the volume weighted average price: &ldquo;the average price everybody paid today with the big trades counting more.&rdquo;</li>
+            <li>It starts fresh at the 9:30 open and builds through the day.</li>
+            <li>For a discretionary way to trade the same line, see <a href="/setups/vwap-reversal.html">VWAP Reversal</a> and <a href="/setups/fashionably-late.html">Fashionably Late</a>.</li>
+          </ul>
+          <p class="why">The video doesn&rsquo;t say how the VWAP is built. Our test sums each 1-minute bar&rsquo;s own VWAP times its volume from 9:30; the indicator uses (high + low + close) / 3, which is all TradingView has. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>The rule: above long, below short</h3>
+          <ul>
+            <li>At every 1-minute close: above VWAP, be long. Below VWAP, be short.</li>
+            <li>&ldquo;The rules fit on a napkin.&rdquo; There is no stop, no target and no filter.</li>
+          </ul>
+          <p class="why">A close exactly on the line isn&rsquo;t covered; we keep the side you already have. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>Flip on every cross</h3>
+          <ul>
+            <li>When a candle closes on the other side, close the position and open the opposite one at that close.</li>
+            <li>About 16 flips a day. Each flip is two fills (sell the long, open the short), so more than 30 fills a day, every day.</li>
+          </ul>
+          <p class="why">The fill is at the signal candle&rsquo;s close. The video shows why that matters: filled one minute later, the same years lose 66%. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Flat at 4:00</h3>
+          <ul>
+            <li>Whatever you hold at the close, close it. Tomorrow starts with a new VWAP.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>Size and costs</h3>
+          <ul>
+            <li>100% of the account in every position, $0.0005 a share commission (the paper&rsquo;s assumptions).</li>
+            <li>The paper assumes no slippage: &ldquo;We assumed no slippage in our order fills&rdquo; (section 3.4). That one sentence is what the video is about.</li>
+          </ul>
+        </div>
+      </section>
+      <div class="panel sbs four">
+        <h4>The whole strategy</h4>
+        <div class="timing">
+          <div><b>1 &middot; The line</b><p>VWAP from the 9:30 open, on 1-minute QQQ candles.</p></div>
+          <div><b>2 &middot; The side</b><p>Close above it: long. Close below it: short.</p></div>
+          <div><b>3 &middot; The flip</b><p>Every close on the other side, reverse at that close.</p></div>
+          <div><b>4 &middot; The exit</b><p>Flat at 4:00 PM. No stop, no target.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>The paper&rsquo;s numbers, the video&rsquo;s, and ours</h2>
+    <p>Algovibes first matched the paper (same trades on its example day, a second program agreeing), then added the spread and the years after publication. We rebuilt it again on QQQ 1-minute bars from Nov 2021 and NQ futures from 2018. The &#9654; links open the video at that moment.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th scope="col">Test</th><th scope="col">The paper</th><th scope="col">Algovibes</th><th scope="col">Our rebuild</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">QQQ, no spread, paper&rsquo;s years <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=264s" target="_blank" rel="noopener">&#9654; 4:24</a></th><td>Jan 2018 to Sep 2023: +671%, Sharpe 2.1, worst drop 9.4%, 21,967 trades</td><td>May 2018 to Sep 2023: +414%, Sharpe 1.8, worst drop 10%, 21,584 trades</td><td>Nov 2021 to Sep 2023 (our data starts there): +107.5%, Sharpe 2.0, worst drop 8.6%, 7,178 positions; QQQ itself &minus;11.6%</td></tr>
+      <tr><th scope="row">The example day, Nov 8, 2023 <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=280s" target="_blank" rel="noopener">&#9654; 4:40</a></th><td class="txt">Figure 4</td><td class="txt">Long 9:30, short 9:36, long 9:38, short 9:43, long 9:46, short 9:58: &ldquo;exactly the same six trades&rdquo;</td><td class="txt">The same six, plus a short at 9:41 and long at 9:42, where the close is 2 cents under our VWAP</td></tr>
+      <tr><th scope="row">QQQ with the spread, paper&rsquo;s years <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=373s" target="_blank" rel="noopener">&#9654; 6:13</a></th><td>Not tested (&ldquo;no slippage&rdquo;)</td><td>Real bid/ask every second: +32%. Always 1 cent: +114%. Buy and hold +123%</td><td>1-cent spread +65.8%, 2 cents +32.5% (we have no quote data, so the spread is fixed)</td></tr>
+      <tr><th scope="row">TQQQ <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=383s" target="_blank" rel="noopener">&#9654; 6:23</a></th><td>+8,242%, $25,000 to $2,085,417</td><td>No spread about $1.04M; real spread $3,359 (&minus;87%); 1 cent &minus;41%</td><td>Not tested (no TQQQ 1-minute data)</td></tr>
+      <tr><th scope="row">Where the money goes <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=409s" target="_blank" rel="noopener">&#9654; 6:49</a></th><td>&ndash;</td><td>Average day 9.5 bps before costs; the spread costs 9.1, commission 0.5</td><td>17.1 bps a day before costs in our Nov 2021 to Sep 2023 stretch; 15.5 positions a day</td></tr>
+      <tr><th scope="row">After the paper, Oct 2023 to Nov 2026 <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=485s" target="_blank" rel="noopener">&#9654; 8:05</a></th><td>&ndash;</td><td>No costs +15%; real spread &minus;36%; buy and hold +77%; TQQQ real spread &minus;91%</td><td>No spread +25.4%; 1 cent &minus;1.7%; 2 cents &minus;23.0%; buy and hold +84.6%</td></tr>
+      <tr><th scope="row">Is the edge more than luck? <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=515s" target="_blank" rel="noopener">&#9654; 8:35</a></th><td>&ndash;</td><td>t-stat of the daily edge before costs: 4.4, then 0.7 after the paper</td><td>2.7 (Nov 2021 to Sep 2023), then 0.95 after</td></tr>
+      <tr><th scope="row">Nasdaq futures, 1 contract, 1 tick + $2 a side <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=645s" target="_blank" rel="noopener">&#9654; 10:45</a></th><td>&ndash;</td><td>2020 to Sep 2023 +$206,664; after the paper &minus;$94,990</td><td>2020 to Sep 2023 +$214,166; after the paper &minus;$79,612; 2018 and 2019 &minus;$42,684</td></tr>
+      <tr><th scope="row">Filled one minute late <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=660s" target="_blank" rel="noopener">&#9654; 11:00</a></th><td>&ndash;</td><td>Paper&rsquo;s years, real spread: +32% becomes &minus;66%</td><td>Paper&rsquo;s years, no spread: +107.5% becomes +28.5%; with 1 cent, +2.7%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin:12px 0 0;color:var(--dim)">Our QQQ bars start in Nov 2021, so we can&rsquo;t reach 2018 to 2021 on QQQ; the NQ futures test covers 2018 on. The video&rsquo;s spread is the real quoted spread each second; ours is a fixed 1 or 2 cents, closer to his best case. The shape is the same as his: a real edge before costs in the paper&rsquo;s years, eaten by the spread, and much weaker after.</p>
+
+  <section class="anim" data-tm-anim="vhg2" aria-label="Animated equity chart: 25,000 dollars on QQQ with the video's rules from November 2021 to November 2026. With no spread it grows 107.5 percent by September 2023 while QQQ falls 11.6 percent; with a 1-cent spread the same stretch makes 65.8 percent and with 2 cents 32.5 percent. After the paper, from October 2023, no spread makes 25.4 percent, 1 cent loses 1.7 percent, 2 cents loses 23 percent and buy and hold makes 84.6 percent. Five-year ends: no spread 65,050 dollars, 1 cent 40,744, buy and hold 40,796, 2 cents 25,520.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">Our test: $25,000 on QQQ, before and after the paper</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="Equity from 25,000 dollars, Nov 2021 to Nov 2026: no spread 65,050 dollars, 1-cent spread 40,744, 2-cent spread 25,520, buy and hold QQQ 40,796."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head">
+    <h2>Why the holy grail broke</h2>
+    <p>Algovibes calls these two Zarattini and Aziz &ldquo;annoyingly hard to kill.&rdquo; The rules held up. What broke was everything the paper left out.</p>
+  </div>
+  <div class="filters">
+    <div class="filter">
+      <h3>1 &nbsp;The spread</h3>
+      <p>About 32 fills a day, each paying half the spread. In his data the average day made 9.5 basis points before costs and the spread alone cost 9.1. +414% became +32%, and TQQQ lost 87%.</p>
+      <p class="kill">Broke. <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=373s" target="_blank" rel="noopener">&#9654; 6:13</a></p>
+    </div>
+    <div class="filter">
+      <h3>2 &nbsp;After the paper</h3>
+      <p>Oct 2023 to Nov 2026, years nobody could fit the rules to: +15% before costs against +77% for buy and hold, and &minus;36% with the real spread. The t-stat fell from 4.4 to 0.7.</p>
+      <p class="kill">Broke. <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=485s" target="_blank" rel="noopener">&#9654; 8:05</a></p>
+    </div>
+    <div class="filter">
+      <h3>3 &nbsp;Calm markets</h3>
+      <p>Split the days into fifths by how much QQQ moved: the wildest fifth made about +90 bps a day before the paper and +107 after; the calmest lost 34 and 41. Wild days were 25% of the paper&rsquo;s years and 12% since.</p>
+      <p class="kill">The strategy didn&rsquo;t change. The market did. <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=556s" target="_blank" rel="noopener">&#9654; 9:16</a></p>
+    </div>
+    <div class="filter">
+      <h3>4 &nbsp;Speed</h3>
+      <p>Filled one minute late, the paper&rsquo;s own years go from +32% to &minus;66% with the real spread. &ldquo;The whole edge sits in the first seconds after the price crosses the line.&rdquo;</p>
+      <p class="kill">Broke. <a class="clip" href="https://www.youtube.com/watch?v=hA07k__fdfU&amp;t=660s" target="_blank" rel="noopener">&#9654; 11:00</a></p>
+    </div>
+  </div>
+
+  <div class="panelrow two">
+    <div class="panel">
+      <h4>Can you pick the wild days in advance?</h4>
+      <p class="lead" style="margin:0 0 10px">Algovibes set three filters on the paper&rsquo;s years, froze them, and only then ran the years after (real spread):</p>
+      <ul class="top10">
+        <li><b>Only after a volatile day:</b> &minus;16% in the paper&rsquo;s years, &minus;39% after.</li>
+        <li><b>Only after a big overnight gap:</b> +57%, then &minus;15%.</li>
+        <li><b>Only if the first 30 minutes were wild:</b> +106%, then &minus;22%.</li>
+        <li><b>And after the paper:</b> 5-minute candles &minus;23%, long only &minus;20%, only the last hour &minus;23%.</li>
+      </ul>
+      <p class="lead" style="margin:10px 0 0">Our version of the fifths, on QQQ before costs: the calmest fifth &minus;64 bps a day and the wildest +149 in Nov 2021 to Sep 2023; &minus;50 and +93 after. Same shape. To trade only the days the market trends from the open, compare the <a href="/famous-strategies/intraday-momentum.html">intraday momentum</a> effect and the <a href="/setups/noise-band-trend.html">Noise Band Trend</a>, which uses a later Zarattini paper.</p>
+    </div>
+    <div class="warn">
+      <h4>The three questions</h4>
+      <p>The video ends with three questions to ask of any backtest, paper or course:</p>
+      <p><b>1.</b> What happens when every trade pays the real spread?</p>
+      <p><b>2.</b> What happened in the years after it was published?</p>
+      <p><b>3.</b> What kind of market was the test run in?</p>
+      <p class="big">This paper fails the first two.</p>
+      <p>The third explains why it looked so good: COVID, the crash and the 2022 bear market made a quarter of its days wild trend days.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>What the video doesn&rsquo;t say</h2>
+    <p>Where the rebuild needed a detail the video doesn&rsquo;t give, we picked one and marked it <span class="ours">ours</span>.</p>
+  </div>
+  <div class="panel">
+    <ul class="notstated">
+      <li><b>How VWAP is calculated.</b> Not stated. Our test adds up each 1-minute bar&rsquo;s own VWAP times its volume from 9:30 (all US trades, dark pools included). That takes the paper&rsquo;s six flips on Nov 8, 2023. With (high + low + close) / 3 instead, it adds a 9:31/9:32 pair, and after the paper it makes +15.9% before the spread, close to the video&rsquo;s +15%. <span class="ours">ours</span></li>
+      <li><b>The fill.</b> We fill at the close of the signal candle. The video&rsquo;s one-minute-late test implies the same. <span class="ours">ours</span></li>
+      <li><b>A close exactly on the line.</b> We keep the side you have. <span class="ours">ours</span></li>
+      <li><b>The spread.</b> The video uses the real best bid and ask every second (Nasdaq quotes). We don&rsquo;t have quote data, so we charge a fixed 1 cent or 2 cents a share, half on each fill. <span class="ours">ours</span></li>
+      <li><b>How &ldquo;how much QQQ moved&rdquo; is measured</b> for the fifths, and the thresholds of the three wild-day filters. We use the open-to-close move. <span class="ours">ours</span></li>
+      <li><b>Share rounding.</b> &ldquo;100% of equity.&rdquo; We allow fractional shares. <span class="ours">ours</span></li>
+      <li><b>The $192,656.</b> The paper and the video&rsquo;s description say $192,656; the slide at 1:50 says $192,224. The NQ result: the audio says $26,664, the slide $206,664.</li>
+    </ul>
+  </div>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/hA07k__fdfU" title="The Holy Grail of Day Trading Strategies. I Have Bad News. (Algovibes)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Algovibes rebuilds Zarattini and Aziz&rsquo;s VWAP paper to the minute, then adds the real bid/ask spread, the three years after publication, wild-day filters, futures and a one-minute delay (13 minutes).</p>
+      <a class="more" href="https://www.youtube.com/watch?v=hA07k__fdfU" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No edge after costs</span></div>
+    <h2 id="tested-h">A real edge in the paper's years, gone after the spread and after publication</h2>
+    <p class="tested-lead">Run with the video's rules on QQQ 1-minute bars, it made +107.5% from Nov 2021 to Sep 2023 before any spread, more than 99 of 100 runs that flip at random minutes, while QQQ fell 11.6%. A 1-cent spread cut that to +65.8%. After the paper came out (Oct 2023 to Nov 2026) it made +25.4% before the spread against +84.6% for buy and hold, and &minus;1.7% with a 1-cent spread. On NQ futures with a tick of slippage it made $214,166 from 2020 to Sep 2023 and lost $79,612 since.</p>
+    <ul class="tested-stats">
+      <li><b>12,659</b><span>positions on QQQ since the paper, Oct 2023 to Nov 2026</span></li>
+      <li><b>16</b><span>flips a day</span></li>
+      <li><b class="neg">&minus;1.7%</b><span>since the paper, with a 1-cent spread</span></li>
+      <li><b>+84.6%</b><span>buy and hold QQQ, same stretch</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Positions</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>QQQ, Nov 2021 to Sep 2023, no spread (random flips: median &minus;3.9%, rules beat 99 of 100)</td><td>7,178</td><td>+107.5%</td></tr>
+        <tr><td>Same years, 1-cent / 2-cent spread</td><td>7,178</td><td>+65.8% / +32.5%</td></tr>
+        <tr><td>QQQ, Oct 2023 to Nov 2026, no spread (random flips: median &minus;4.7%, rules beat 84 of 100)</td><td>12,659</td><td>+25.4%</td></tr>
+        <tr><td>Same years, 1-cent / 2-cent spread</td><td>12,659</td><td>&minus;1.7% / &minus;23.0%</td></tr>
+        <tr><td>Buy and hold QQQ: Nov 2021 to Sep 2023 / Oct 2023 to Nov 2026</td><td>&ndash;</td><td>&minus;11.6% / +84.6%</td></tr>
+        <tr><td>Filled one minute late, Nov 2021 to Sep 2023: no spread / 1 cent</td><td>7,178</td><td>+28.5% / +2.7%</td></tr>
+        <tr><td>NQ futures, 1 contract, 1 tick + $2 a side: 2020 to Sep 2023</td><td>15,171</td><td>+$214,166</td></tr>
+        <tr><td>NQ futures after the paper, Oct 2023 to Nov 2026 (random flips: median &minus;$194,342)</td><td>12,858</td><td>&minus;$79,612</td></tr>
+        <tr><td>NQ futures, 2018 and 2019</td><td>8,201</td><td>&minus;$42,684</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>It lands close to the video: Algovibes had +15% before costs after the paper and a t-stat of 0.7; ours is +25.4% and 0.95 (+15.9% with a (high + low + close) / 3 VWAP). On NQ he had +$206,664 and &minus;$94,990; ours +$214,166 and &minus;$79,612.</li>
+      <li>Before the paper the daily edge was real: a t-stat of 2.7, the wildest fifth of days +149 basis points a day before costs and the calmest &minus;64. After the paper: +93 and &minus;50, with far fewer wild days.</li>
+      <li>Random flips: the same number of flips each day at random minutes and a random first side, 100 runs. The rules beat 99 of 100 in the paper's years but only 84 of 100 after, not enough to call it an edge.</li>
+      <li>Our QQQ bars start Nov 22, 2021, so 2018 to 2021 is only in the NQ test. The spread is a fixed 1 or 2 cents, not the real quoted spread the video used, which cost more. TQQQ is untested.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Massive QQQ 1-minute bars (consolidated, all US trades), Nov 22, 2021 to Nov 16, 2026, 1,241 full days. Session VWAP from 9:30 built from each bar's own VWAP and volume; long when a 1-minute close is above it, short when below, flip at that close, flat at the 15:59 close; 100% of equity, $0.0005 a share commission plus half the spread on every fill. NQ: Databento front-month 1-minute bars, 2018 to Nov 24, 2026, VWAP from (high + low + close) / 3, one contract, 1 tick + $2 a side per fill. Random: the same flips per day at random minutes, random side, 100 runs. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the video&rsquo;s rules. Put it on a 1-minute QQQ chart. It draws the session VWAP from 9:30, shades the side you&rsquo;re on, labels every flip and the 4:00 exit, and keeps a running tally of the day with the spread you choose. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">VWAP Holy Grail flip</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Session VWAP from the 9:30 open, long above and short below at every 1-minute close, flip on every cross, flat at 4:00. A table shows today&rsquo;s positions and the day&rsquo;s result after the spread and commission you set (1 cent and $0.0005 a share to start). Alerts on each flip.</p>
+        <p class="ind-blurb" style="color:var(--dim)">TradingView has no per-bar VWAP, so the line uses (high + low + close) / 3 times volume. On TradingView&rsquo;s QQQ 1-minute chart, Sep 23 to Nov 16, 2026, it took the same number of positions as the same rule in our Python on 5 of 11 days checked, and within 2 to 6 on the others; the differences are closes a cent or two from the line, because TradingView&rsquo;s volume differs a little from our data feed.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/vwap-holy-grail.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>What are the rules?</h3><p>QQQ on 1-minute candles, with VWAP starting at the 9:30 open. If a candle closes above VWAP you are long; if it closes below, you are short. Every close on the other side flips the position, about 16 times a day, and everything is closed at 4:00 PM. 100% of the account, no stop and no target.</p></div>
+    <div class="qa"><h3>Why did it make 671% in the paper?</h3><p>The paper tested Jan 2018 to Sep 2023 and assumed no slippage, so every flip was free. Those years also had COVID, the crash and the 2022 bear market: a quarter of the days were big trend days, which is when the strategy makes its money. Calm days, where price keeps crossing the line, lose.</p></div>
+    <div class="qa"><h3>How much does the spread cost?</h3><p>About 32 fills a day, each paying half the spread. In Algovibes' rebuild the average day earned 9.5 basis points before costs and the real spread cost 9.1, so +414% became +32% and the TQQQ version lost 87%. In our test a fixed 1-cent spread took QQQ from +107.5% to +65.8% from Nov 2021 to Sep 2023.</p></div>
+    <div class="qa"><h3>Does the VWAP Holy Grail work?</h3><p>Not since it was published. In our test on QQQ 1-minute bars from Oct 2023 to Nov 2026 it made +25.4% before the spread, against +84.6% for buy and hold, and lost 1.7% with a 1-cent spread. On NQ futures it made $214,166 from 2020 to Sep 2023 and lost $79,612 after, close to the video's figures.</p></div>
+  </div><!-- /faq -->
+  <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
+  <div class="relgrid">
+    <a href="/setups/noise-band-trend.html"><span class="k">All session</span><h3>Noise Band Trend</h3><p>Five things true on the same 5-minute close: above a rising 16-period average, over the 8-candle high, efficiency ratio over 0.40, outside the noise band for that time of day, and 9:40 to 15:00.</p></a>
+    <a href="/setups/trend-trio.html"><span class="k">All session</span><h3>Trend Trio</h3><p>One contract, and the first signal owns it.</p></a>
+    <a href="/setups/technical-catalyst-breakout.html"><span class="k">All session</span><h3>Technical Catalyst Breakout</h3><p>No headline needed.</p></a>
+    <a href="/setups/three-statistical-models.html"><span class="k">All session</span><h3>Three Statistical Models</h3><p>First decide if the market is in balance.</p></a>
+  </div><!-- /related -->
+  <div class="rule">
+    <div>
+      <h2>A real edge, smaller than the toll for collecting it.</h2>
+      <p>In the paper&rsquo;s years the side of VWAP really did tell you something about the day&rsquo;s trend, and on wild days it pays. As a machine that flips 16 times a day it needs free trading and a panicking market. Since the paper, it has had neither.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Close above VWAP: long. Below: short. Flat at 4:00.</li>
+        <li>Price it with the real spread before you believe it. About 32 fills a day add up.</li>
+        <li>Ask every backtest the three questions: the spread, the years after, and the market it ran in.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">From &ldquo;The Holy Grail of Day Trading Strategies. I Have Bad News.&rdquo; on the Algovibes YouTube channel, published Dec 2, 2026. The strategy is from C. Zarattini and A. Aziz, &ldquo;Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems&rdquo; (2023, SSRN 4631351). Example prices are real QQQ 1-minute bars (Massive, consolidated feed). Our results are after $0.0005 a share commission and the stated spread; not financial advice.</p>
+</main>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>

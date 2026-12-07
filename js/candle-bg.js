@@ -1218,6 +1218,36 @@
       }
     },
 
+    /* VWAP Holy Grail: always in, long above VWAP, short below, flip on every close across it, flat at 4:00 */
+    "vwap-holy-grail": {
+      ind: ["vwap"],
+      lines: [{ k: "vwap", col: BLUE, w: 2.5, glow: true, label: "Session VWAP" }],
+      story: function (st) {
+        var side = 0, lastMk = -99, dir = st.dir = -(st.dir || -1);
+        function fl(q, txt) {
+          var v = st.ser.vwap, n = st.candles.length;
+          if (v == null) return q;
+          var s = q.c > v ? 1 : q.c < v ? -1 : side;
+          if (s !== side) {
+            q.flash = s > 0 ? GREEN : RED;
+            if (txt || n - lastMk > 4) { q.mk = { t: txt || (s > 0 ? "Close above · flip long" : "Close below · flip short"), col: s > 0 ? GREEN : RED, below: s > 0 }; lastMk = n; }
+          }
+          side = s; return q;
+        }
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); side = 0; lastMk = st.candles.length; return bar(st, { n: 0.6, v: 0.9, mk: { t: "9:30 · VWAP starts fresh", col: BLUE, below: true } }); }),
+          rep(12, function (st) { return fl(bar(st, { to: st.ser.vwap || st.price, pull: 0.55, n: 1.4, v: rnd(0.4, 0.7) })); }),
+          rep(1, function (st) { return fl(bar(st, { to: st.ser.vwap || st.price, pull: 0.5, n: 0.8 }), "Calm day · every flip pays the spread"); }),
+          rep(1, function (st) { return fl(bar(st, { d: dir * 2.6, n: 0.3, v: 1 }), dir > 0 ? "Breaks away · long" : "Breaks away · short"); }),
+          rep(14, function (st) { return fl(bar(st, { d: dir * 0.75, n: 0.8, v: rnd(0.4, 0.65) })); }),
+          rep(1, function (st) { return fl(bar(st, { d: dir * 0.4, n: 0.5, mk: { t: "Trend day · one side all afternoon", col: dir > 0 ? GREEN : RED, below: dir < 0 } })); }),
+          rep(5, function (st) { return fl(bar(st, { d: dir * 0.5, n: 0.7 })); }),
+          rep(1, function (st) { side = 0; return bar(st, { d: rnd(-0.3, 0.3), n: 0.5, mk: { t: "4:00 · always flat", col: BLUE, below: dir < 0 } }); }),
+          rep(3, function (st) { return bar(st, { d: rnd(-0.4, 0.4), n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Three statistical models: balance, tap the value area high, second candle sells (negative delta), short, POC target */
     "three-statistical-models": {
       profile: true,
