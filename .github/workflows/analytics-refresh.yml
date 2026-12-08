@@ -1,0 +1,76 @@
+# Refreshes the numbers behind the private analytics page (/analytics.html).
+#
+# Every hour it pulls Google Analytics 4 + Search Console with a READ-ONLY
+# service-account key and uploads one JSON file to
+# api/cache/analytics/data.json on SiteGround. api/cache is closed to the web;
+# api/analytics.php hands the file only to a browser with the preview code.
+# The Google key stays in GitHub secrets and never reaches the server.
+#
+# Repo secrets it needs (Settings > Secrets and variables > Actions):
+#   GA_SA_KEY   the Google service-account JSON key (read-only scopes)
+#   SG_HOST, SG_USER, SG_SSH_KEY, SG_SSH_PASSPHRASE   same as deploy.yml
+
+name: Refresh analytics data
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  # Also run when this job or the snapshot script changes on main (first run on merge).
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/analytics-refresh.yml"
+      - "_docs/analytics-snapshot.py"
+
+concurrency:
+  group: analytics-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SG_PORT: "18765"
+      SG_PATH: "www/thetrademethod.com/public_html/api/cache/analytics/"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull Google Analytics + Search Console
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: |
+          if [ -z "$GOOGLE_SA_KEY" ]; then
+            echo "::warning::GA_SA_KEY secret is not set; nothing to refresh."
+            exit 0
+          fi
+          pip install --quiet cryptography
+          mkdir -p out
+          python3 _docs/analytics-snapshot.py out/data.json
+
+      - name: Set up SSH key
+        if: ${{ hashFiles('out/data.json') != '' }}
+        env:
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SG_SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
+          SG_HOST: ${{ secrets.SG_HOST }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SG_SSH_KEY" | tr -d '\r' > ~/.ssh/sg_key
+          chmod 600 ~/.ssh/sg_key
+          if [ -n "$SG_SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_key >/dev/null
+          fi
+          ssh-keyscan -p "$SG_PORT" -H "$SG_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload data file
+        if: ${{ hashFiles('out/data.json') != '' }}
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/sg_key -p $SG_PORT -o IdentitiesOnly=yes"
+          $SSH "$SG_USER@$SG_HOST" "mkdir -p $SG_PATH"
+          rsync -tz --chmod=F640 -e "$SSH" out/data.json "$SG_USER@$SG_HOST:${SG_PATH}data.json.tmp"
+          $SSH "$SG_USER@$SG_HOST" "mv ${SG_PATH}data.json.tmp ${SG_PATH}data.json"
