@@ -9,10 +9,9 @@ machine that runs this; only the numbers are uploaded.
 
     python3 _docs/analytics-snapshot.py out.json
 
-Run by .github/workflows/analytics-refresh.yml every hour. The file is
-uploaded to api/cache/analytics/data.json on the server (api/cache is closed
-to the web) and served only to a browser that has the preview code, by
-api/analytics.php.
+Used by the daily "Refresh site analytics page" scheduled Claude task, which
+publishes the JSON to Bryant's private "Site analytics" Claude page
+(not on the website). Page source: /mnt/project-files/analytics-page/artifact/.
 """
 import base64, datetime as dt, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from cryptography.hazmat.primitives import hashes, serialization
