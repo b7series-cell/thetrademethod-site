@@ -363,7 +363,7 @@
     clampBars(B, 16, 18, 152.1, null);
     G[1].h = 156.7; G[3].h = 156.6;
     var ST = [
-      { at: 0, title: "After the failed spike", text: "The headline spike to 152 is gone. The stock is settling in the high 140s while the call goes on. You can like what management says and still lose money buying at the wrong price." },
+      { at: 0, title: "After the failed spike", text: "The headline spike to 152 is gone. The stock is settling back down (where, the video doesn't say; these bars are made up) while the call goes on. You can like what management says and still lose money buying at the wrong price." },
       { at: 3, title: "Buyers start responding", text: "As the call talks contracts and next-quarter revenue, the selling slows and each dip stops higher. Now the information on the call and the chart are starting to agree." },
       { at: 6, title: "Through the old spike high", text: "152 is where the headline buyers failed. This time price goes through it and holds. A real change in buying interest looks different from another temporary spike." },
       { at: 9, title: "Long around 154", text: "The exact price isn't the point. The reasons are: the headline move already failed, the call added new information, and buyers are now accepting higher prices." },

@@ -493,7 +493,7 @@ FAQ = {
 },
 "/trading-earnings.html": {
  "q": "How do you trade earnings?",
- "a": "This page follows a four-step process from a prop trading desk: watch the headline reaction without chasing it, listen to the conference call, wait for price to confirm, then build a Plan A and a Plan B for the next day. In the example the headline spike toward 152 faded, and the better long came near 154 after the call changed the story.",
+ "a": "Use SMB Capital's four-step desk process: watch the headline reaction to earnings per share without chasing it, listen to the conference call, wait for price to confirm, then build a Plan A and a Plan B for the next day. In the SpaceX example the spike toward 152 faded, and the better long came near 154 after the call.",
  "faq": [
   ("Why not buy the earnings beat?", "The stock cares whether results beat what investors already expected, not whether the headline sounds good. A beat can be priced in, or traders who positioned before earnings sell the spike."),
   ("What should you listen for on the earnings call?", "Contracts, next quarter's guidance, financing, dilution and share unlocks. The first two shape the story; the last three are about new supply of stock."),
