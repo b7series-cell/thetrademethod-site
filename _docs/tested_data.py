@@ -1377,6 +1377,37 @@ PAGES = [
          "release, out at the next day's close. 0.1% round-trip cost."),
 },
 {
+ "path": "linda-raschke.html", "name": "Linda Raschke's Trading Rules", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Spikes hit levels, fades lost",
+ "headline": "Volume spikes did land on prior swings more often than other bars, but fading them lost and the trail rarely won",
+ "lead": "We checked two of her claims on 1-minute bars of 35 stocks and ETFs over five years. 76% of 332,021 volume spikes landed "
+         "on a prior swing high or low from the same session, against 62% of ordinary bars: close to her 80%, but levels are so common "
+         "that most bars touch one. Fading the spikes that tagged a level and closed back inside lost with every exit, about as much as "
+         "random entries. As she said, the trailing stop was rarely the best exit.",
+ "stats": [["76%", "of 332,021 spikes landed on a prior swing"], ["62%", "of ordinary bars did too"],
+           ["&minus;0.54R", "fade with a half-ATR target (trimmed)", "neg"], ["7.5%", "of trades where the trail was the best exit"]],
+ "table": {"head": ["Exit (same 105,809 fades)", "Win rate", "Avg R (trimmed)", "Before costs", "Random entries"],
+           "rows": [["Half-ATR target", "44%", "&minus;0.54R", "&minus;0.08R", "&minus;0.53R"],
+                    ["Three-ATR target", "31%", "&minus;0.61R", "&minus;0.15R", "&minus;0.55R"],
+                    ["2.5-ATR trailing stop", "25%", "&minus;0.69R", "&minus;0.22R", "&minus;0.62R"],
+                    ["30-minute time stop", "26%", "&minus;0.70R", "&minus;0.24R", "&minus;0.61R"]]},
+ "notes": ["Best exit trade by trade: the half-ATR target 66% of the time, the three-ATR target 17%, the time stop 9%, the trail 7.5%. "
+           "She put the trail at about 15%; ours came out lower.",
+           "The stop just past the spike bar is tiny (median 0.14% of price), so a 0.02% cost each way eats about 0.3R a trade. Before costs "
+           "the fades still lost a little more than random entries.",
+           "The interview gives the claims, not a trade. The fade, the 3x spike, the 5-bar swings and the 1-cent stop are ours, so the test "
+           "can't replay a trade of hers.",
+           "Average R is trimmed (2.5% off each end). Not tested: the main idea of the day, the two-day rhythm, all-in-all-out sizing and her "
+           "even bet size."],
+ "how": ("1-minute regular-hours bars, 35 stocks and ETFs (SPY, QQQ, the large caps on our default list plus MSTR, SMCI, OKLO, RGTI and BBAI), Nov 2021 to Nov 2026. Her claims: about "
+         "80% of volume spikes land on a prior intraday swing high or low; exits in ATR (half-ATR target, three-ATR target, a 2.5-ATR trailing "
+         "stop, a time stop), with the trail best only about 15% of the time. Ours, because she doesn't say: a spike = volume at least 3x the "
+         "average of the prior 20 bars, from 9:45 ET on; a swing = a bar higher or lower than the 5 bars each side, from the same session and "
+         "confirmed before the spike; lands on = the spike bar's range covers the level within 0.02%. Fade = a spike that tags a swing high and "
+         "closes back under it (short) or a swing low and closes back over it (long), stop 1 cent past the spike bar, 14-bar ATR on the 1-minute "
+         "chart, out by the close, 0.02% cost each way. Random entries: three random bars the same day, same side and stop distance, same exits."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

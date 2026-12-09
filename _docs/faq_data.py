@@ -704,7 +704,7 @@ FAQ = {
   ("Why does she prefer price to order flow?", "If buyers are really stepping in, price lifts on a plain bar chart. The biggest players hide their moves across accounts and firms, and the tape is full of algorithm noise."),
   ("What is the volume spike test?", "Take an intraday volume spike, drop to the 1-minute chart and look left. About 80% of volume spikes land on a prior swing point."),
   ("Is a trailing stop the best exit?", "Only about 15% of the time, in her view."),
-  ("What indicators does she use?", "Few. Moving averages and oscillators lag price. For a model with a real statistical edge she says ATR or percentage functions do much better than oscillators."),
+  ("Does Linda Raschke's volume spike test hold up?", "Partly. On five years of 1-minute bars for 35 stocks and ETFs, 76% of 332,021 volume spikes landed on a prior swing high or low, close to her 80%, but 62% of ordinary bars did too. Fading the spikes at those levels lost about as much as random entries, and the trailing stop was the best exit only 7.5% of the time."),
  ],
 },
 "/mistakes.html": {
