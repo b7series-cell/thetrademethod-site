@@ -373,7 +373,7 @@ FAQ = {
 },
 "/setups/volume-sr-rejection.html": {
  "q": "What is a volume S/R rejection?",
- "a": "A volume S/R rejection trades support and resistance only where real volume changed hands. A 600-bar volume profile decides which swing highs and lows count as levels. You take the rejection when a bar touches the level, closes back on the right side, and the buy/sell volume balance flips your way.",
+ "a": "A volume S/R rejection trades support and resistance only where real volume changed hands. A 600-bar volume profile decides which swing highs and lows count as levels, and the point of control marks the strongest zone. You take the rejection when a bar touches the level, closes back on the right side, and the buy/sell volume balance flips your way.",
  "faq": [
   ("Which levels count?", "Swing highs and lows, five bars either side, with a heavy volume node close by. A swing with little volume nearby has nobody defending it."),
   ("Why does the point of control matter?", "When it sits on a level, two reads of volume agree on one price, making it the strongest zone on the chart: fade into it, or use it as a target."),

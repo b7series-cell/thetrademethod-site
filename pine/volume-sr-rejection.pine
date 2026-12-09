@@ -610,7 +610,6 @@ alertcondition(alertBuy and buySignal, "BUY VP-SR Rejection", "BUY VP-SR: suppor
 alertcondition(alertSell and sellSignal, "SELL VP-SR Rejection", "SELL VP-SR: resistance rejection + estimated selling pressure. {{ticker}} {{interval}} close={{close}}")
 alertcondition(alertBreaks and supportBroken, "Support Broken", "VP-SR support invalidated on close. {{ticker}} {{interval}} close={{close}}")
 alertcondition(alertBreaks and resistanceBroken, "Resistance Broken", "VP-SR resistance invalidated on close. {{ticker}} {{interval}} close={{close}}")
-alertcondition(barstate.isconfirmed, "Test — Fires Every Bar", "🟢 TEST — plumbing works on {{ticker}} @ {{close}}")
 if dynamicAlerts and barstate.isconfirmed
     if alertBuy and buySignal
         alert("BUY VP-SR | " + syminfo.tickerid + " | " + timeframe.period + " | Close " + str.tostring(close, format.mintick) + " | Support " + str.tostring(buySignalLevel, format.mintick) + " | Buy " + fmtPct(buyPct) + " | Net " + fmtVol(netDelta), alert.freq_once_per_bar_close)
