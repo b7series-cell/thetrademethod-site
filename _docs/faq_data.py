@@ -556,7 +556,7 @@ FAQ = {
 },
 "/investment-funds.html": {
  "q": "What are the main types of investment funds?",
- "a": "Almost every fund is explained by three questions. How you buy it: a mutual fund from the fund company once a day, an ETF on the stock exchange, a closed-end fund from other investors, or a private fund like a hedge fund. Who decides what it buys: a manager (active) or nobody, because it copies an index. And what's inside: from money market and bond funds to stock, real estate, commodity and leveraged funds.",
+ "a": "Almost every fund is explained by three questions. How you buy it: from the fund company, like a mutual fund, or on the stock exchange, like an ETF. Who decides what it buys: a manager, or nobody, because it copies an index. And what's inside: from calm money market and bond funds to nervous sector and leveraged funds.",
  "faq": [
   ("What is the difference between an ETF and a mutual fund?", "Mostly how you buy them. An ETF trades on the stock exchange like a single stock, any time the market is open. A mutual fund is bought from the fund company and priced once a day after the close, at its net asset value (NAV)."),
   ("Is an index fund an ETF or a mutual fund?", "It can be either. Index describes who decides what the fund buys: nobody, because it copies a list like the S&P 500. An S&P 500 index ETF and an S&P 500 index mutual fund own basically the same companies; only the way you buy them differs."),
