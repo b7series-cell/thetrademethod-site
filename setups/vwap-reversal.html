@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/vwap-reversal.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/vwap-reversal.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -181,6 +181,25 @@
   .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
   .pos { color:var(--up); } .neg { color:var(--down); }
 
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+  .ind-link--pending { color:var(--faint); font-weight:400; }
+
   /* ---------- footer ---------- */
   .rule { margin-top:44px; border:1px solid #7d343c; background:#1a1013; border-radius:12px;
           padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
@@ -276,7 +295,7 @@
    "name": "Does the VWAP reversal work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not in our test: 11,090 trades on 5-minute bars came out just under break-even, with a 39% win rate, a 0.98 profit factor and -0.01R per trade."
+    "text": "Not after costs. With the video's rules on 5,162 trades (32 stocks, 5-minute bars, 5 years) it lost 0.08R a trade with a 35% win rate. That beat random entries with the same stop and target (-0.22R), so the three signals help, but not enough to pay the costs."
    }
   }
  ]
@@ -331,7 +350,7 @@
         <div><b>4</b><small>filters</small></div>
         <div><b>2:1</b><small>simple reward-to-risk to start</small></div>
       </div>
-      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No edge</b></a><!--/tested-chip-->
+      <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Beat random, still lost</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a VWAP reversal?</h2><p>A VWAP reversal is a fade that stacks three signals at one price: a touch of the second VWAP band, an old higher-timeframe level, and a failure test, much like a <a href="/setups/look-above-and-fail.html">look above and fail</a>, that prints a reversal candle. Enter at that candle's close, stop just past the pattern's extreme, about 2:1 reward to risk.</p></section><!-- /define -->
@@ -661,26 +680,61 @@
   </section>
 
   <!--tested:start-->
-  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
-    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No edge</span></div>
-    <h2 id="tested-h">Break-even over 11,000 trades</h2>
-    <p class="tested-lead">The 2-sigma band touch at a key level with a reversal candle and a 2R target came out just under break-even.</p>
+  <section class="tested v-mixed" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Beat random, still lost</span></div>
+    <h2 id="tested-h">With the video's rules it beat random entries but still lost after costs</h2>
+    <p class="tested-lead">We coded the video's three signals on five years of 5-minute bars for 32 stocks and ETFs: a tag of the second VWAP band at an old high or low, a failure test back through that level, and a shooting star or hammer on that bar, with a 2:1 target. It took 5,162 trades and lost 0.08R a trade after costs. Random entries with the same stop and target lost 0.22R, so the three signals did help, just not enough to pay.</p>
     <ul class="tested-stats">
-      <li><b>11,090</b><span>trades, 5-minute</span></li>
-      <li><b>39%</b><span>win rate</span></li>
-      <li><b>0.98</b><span>profit factor</span></li>
-      <li><b>&minus;0.01R</b><span>average per trade</span></li>
+      <li><b>5,162</b><span>trades, 32 stocks, 5-minute, 5 years</span></li>
+      <li><b>35%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.08R</b><span>average per trade, after costs</span></li>
+      <li><b>&minus;0.22R</b><span>random entries, same day, side and stop</span></li>
     </ul>
-    <p class="tested-how"><b>How we tested.</b> 5 years of price history, Nov 2021 to Nov 2026, on SPY, QQQ and 10 large-cap stocks (AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, TSLA). Rules coded from this page at its default settings. Fills at the bar close, the stop wins when stop and target are hit in the same bar, 0.5 bp a side for the spread, results in R capped at +10R. Trades before June 2024 are the training half, after it the holdout. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>The video's rules (OHLC4 VWAP, level within 1% of the band)</td><td>5,162</td><td>&minus;0.08R</td><td>&minus;0.22R</td></tr>
+        <tr><td>Shorts (the video's side)</td><td>2,433</td><td>&minus;0.08R</td><td>&ndash;</td></tr>
+        <tr><td>Longs (our mirror)</td><td>2,729</td><td>&minus;0.07R</td><td>&ndash;</td></tr>
+        <tr><td>Level within 0.25% of the band</td><td>4,258</td><td>&minus;0.09R</td><td>&minus;0.24R</td></tr>
+        <tr><td>VWAP from (high + low + close) / 3</td><td>5,070</td><td>&minus;0.08R</td><td>&minus;0.23R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The test takes the video's AMD trade (Jun 22, 2026): at 9:55 the 5-minute bar tagged the upper band, poked above the Jun 15 high of 558.37 and closed back under it as a shooting star. Short 557.50, stop 563.00, and the 2:1 target hit for +1.98R. The video's chart shows about 557.7, 563.0 and an old high near 558.2.</li>
+      <li>Before costs it broke even (about +0.01R). The stop sits close, a median 0.31% of the price, so 1 basis point a side takes almost a tenth of the risk.</li>
+      <li>Every year from 2022 to 2026 lost between 0.06R and 0.13R a trade; before and after June 2024 both lost 0.08R.</li>
+      <li>Our indicator, run on TradingView's AMD 5-minute chart, gave the same three trades as the test from Sep 25 to Nov 16, 2026, down to the entry and stop.</li>
+      <li>This replaces our first test (11,090 trades, &minus;0.01R), which used the prior day's high and low only and no random benchmark.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. The video's rules: session VWAP with OHLC4 as the source and the second band (2 standard deviations); price tags the band at an old level; a failure test through the level that closes back; a shooting star (hammer for longs) on that bar; enter at its close, stop past the pattern, target 2:1. Ours, because the video doesn't say: the old level is the prior day's or the prior five sessions' high or low, within 1% of the band; the failure test comes within 3 bars of the tag; a shooting star has an upper wick at least half the bar and a close in the bottom third; signals from 9:45, one trade at a time, out at the close, stop first when a bar touches both. Random entries: 10 per trade, a random bar from 9:45 to 3:30 the same day, same side, the same stop as a share of price and a 2:1 target. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
   </section>
   <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the video&rsquo;s rules. Put it on a 5-minute chart, regular hours. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">VWAP Reversal (three signals)</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Draws the session VWAP from the 9:30 open (OHLC4, as in the video) with the second band, plus the prior day&rsquo;s and prior five sessions&rsquo; highs and lows. When price tags the band at one of those levels, fails back through it within 3 bars and that bar is a shooting star (or a hammer for longs), it marks the entry at the close, the stop past the pattern and the 2:1 target, and alerts. One trade at a time; an option marks the setups that failed for want of a candle.</p>
+        <p class="ind-blurb" style="color:var(--dim)">Same rules as our test. On TradingView&rsquo;s AMD 5-minute chart it gave the same trades as the test from Sep 25 to Nov 16, 2026. The level list, the 1% distance and the 3-bar window are ours.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/vwap-reversal.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
 
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What settings does the VWAP need?</h3><p>The built-in VWAP with a second bands multiplier turned on, calculated by standard deviation, so there is an outer band and not just the median line.</p></div>
     <div class="qa"><h3>What is a failure test?</h3><p>Price briefly pushes through the level and then falls straight back. It traps breakout buyers, and their stops just beyond the level add fuel to the reversal.</p></div>
     <div class="qa"><h3>Which candle confirms it?</h3><p>A shooting star at resistance or a hammer at support. Enter at its close, not while it is still printing.</p></div>
-    <div class="qa"><h3>Does the VWAP reversal work?</h3><p>Not in our test: 11,090 trades on 5-minute bars came out just under break-even, with a 39% win rate, a 0.98 profit factor and -0.01R per trade.</p></div>
+    <div class="qa"><h3>Does the VWAP reversal work?</h3><p>Not after costs. With the video's rules on 5,162 trades (32 stocks, 5-minute bars, 5 years) it lost 0.08R a trade with a 35% win rate. That beat random entries with the same stop and target (-0.22R), so the three signals help, but not enough to pay the costs.</p></div>
   </div><!-- /faq -->
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
@@ -689,6 +743,7 @@
     <a href="/setups/three-candle-crt.html"><span class="k">All session</span><h3>3-Candle CRT</h3><p>Candle Range Theory in three candles — mark the extreme, wait for the sweep-and-close-back-in, then trade only the break — sized to an exact 1.5 reward-to-risk ratio every time, never a fixed stop distance.</p></a>
     <a href="/setups/volume-profile-system.html"><span class="k">All session</span><h3>Volume Profile System</h3><p>One tool, read three different ways depending on how the prior session closed — a point-of-control bounce, a value-area reversal, or a value-area breakout continuation — all sized to a fixed 2R.</p></a>
   </div><!-- /related -->
+
   <div class="rule">
     <div>
       <h2>One signal is a guess. Three is a trade.</h2>

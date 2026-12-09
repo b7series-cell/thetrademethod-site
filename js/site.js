@@ -136,7 +136,7 @@
     "/setups/hitchhiker-scalp.html": ["none", "Break-even"],
     "/setups/volume-profile-system.html": ["none", "No edge"],
     "/setups/volume-sr-rejection.html": ["none", "Loses"],
-    "/setups/vwap-reversal.html": ["none", "No edge"],
+    "/setups/vwap-reversal.html": ["mixed", "Beat random, still lost"],
     "/setups/market-memory.html": ["none", "Loses"],
     "/setups/micro-range.html": ["none", "No better than random"],
     "/setups/atr-band-hybrid.html": ["none", "Loses"],

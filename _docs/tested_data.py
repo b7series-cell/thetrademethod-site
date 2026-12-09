@@ -745,11 +745,37 @@ PAGES = [
 },
 {
  "path": "setups/vwap-reversal.html", "name": "VWAP Reversal", "group": "Setups",
- "verdict": "none", "chip": "No edge",
- "headline": "Break-even over 11,000 trades",
- "lead": "The 2-sigma band touch at a key level with a reversal candle and a 2R target came out just under break-even.",
- "stats": [["11,090", "trades, 5-minute"], ["39%", "win rate"], ["0.98", "profit factor"], ["&minus;0.01R", "average per trade"]],
- "how": LOCAL,
+ "verdict": "mixed", "chip": "Beat random, still lost",
+ "headline": "With the video's rules it beat random entries but still lost after costs",
+ "lead": "We coded the video's three signals on five years of 5-minute bars for 32 stocks and ETFs: a tag of the second VWAP band "
+         "at an old high or low, a failure test back through that level, and a shooting star or hammer on that bar, with a 2:1 "
+         "target. It took 5,162 trades and lost 0.08R a trade after costs. Random entries with the same stop and target lost "
+         "0.22R, so the three signals did help, just not enough to pay.",
+ "stats": [["5,162", "trades, 32 stocks, 5-minute, 5 years"], ["35%", "win rate"], ["&minus;0.08R", "average per trade, after costs", "neg"],
+           ["&minus;0.22R", "random entries, same day, side and stop"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules (OHLC4 VWAP, level within 1% of the band)", "5,162", "&minus;0.08R", "&minus;0.22R"],
+                    ["Shorts (the video's side)", "2,433", "&minus;0.08R", None],
+                    ["Longs (our mirror)", "2,729", "&minus;0.07R", None],
+                    ["Level within 0.25% of the band", "4,258", "&minus;0.09R", "&minus;0.24R"],
+                    ["VWAP from (high + low + close) / 3", "5,070", "&minus;0.08R", "&minus;0.23R"]]},
+ "notes": ["The test takes the video's AMD trade (Jun 22, 2026): at 9:55 the 5-minute bar tagged the upper band, poked above the Jun 15 "
+           "high of 558.37 and closed back under it as a shooting star. Short 557.50, stop 563.00, and the 2:1 target hit for +1.98R. "
+           "The video's chart shows about 557.7, 563.0 and an old high near 558.2.",
+           "Before costs it broke even (about +0.01R). The stop sits close, a median 0.31% of the price, so 1 basis point a side takes "
+           "almost a tenth of the risk.",
+           "Every year from 2022 to 2026 lost between 0.06R and 0.13R a trade; before and after June 2024 both lost 0.08R.",
+           "Our indicator, run on TradingView's AMD 5-minute chart, gave the same three trades as the test from Sep 25 to Nov 16, 2026, "
+           "down to the entry and stop.",
+           "This replaces our first test (11,090 trades, &minus;0.01R), which used the prior day's high and low only and no random benchmark."],
+ "how": ("5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. "
+         "The video's rules: session VWAP with OHLC4 as the source and the second band (2 standard deviations); price tags the band at an "
+         "old level; a failure test through the level that closes back; a shooting star (hammer for longs) on that bar; enter at its "
+         "close, stop past the pattern, target 2:1. Ours, because the video doesn't say: the old level is the prior day's or the prior "
+         "five sessions' high or low, within 1% of the band; the failure test comes within 3 bars of the tag; a shooting star has an "
+         "upper wick at least half the bar and a close in the bottom third; signals from 9:45, one trade at a time, out at the close, "
+         "stop first when a bar touches both. Random entries: 10 per trade, a random bar from 9:45 to 3:30 the same day, same side, "
+         "the same stop as a share of price and a 2:1 target."),
 },
 {
  "path": "setups/market-memory.html", "name": "Market Memory", "group": "Setups",

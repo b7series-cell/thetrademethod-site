@@ -328,7 +328,7 @@ FAQ = {
   ("What settings does the VWAP need?", "The built-in VWAP with a second bands multiplier turned on, calculated by standard deviation, so there is an outer band and not just the median line."),
   ("What is a failure test?", "Price briefly pushes through the level and then falls straight back. It traps breakout buyers, and their stops just beyond the level add fuel to the reversal."),
   ("Which candle confirms it?", "A shooting star at resistance or a hammer at support. Enter at its close, not while it is still printing."),
-  ("Does the VWAP reversal work?", "Not in our test: 11,090 trades on 5-minute bars came out just under break-even, with a 39% win rate, a 0.98 profit factor and -0.01R per trade."),
+  ("Does the VWAP reversal work?", "Not after costs. With the video's rules on 5,162 trades (32 stocks, 5-minute bars, 5 years) it lost 0.08R a trade with a 35% win rate. That beat random entries with the same stop and target (-0.22R), so the three signals help, but not enough to pay the costs."),
  ],
 },
 "/setups/energy-in-the-tank.html": {

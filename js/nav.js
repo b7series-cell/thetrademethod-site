@@ -181,7 +181,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "VWAP Reversal (three signals)",
+        blurb: "Session VWAP (OHLC4) with the second band, the prior day's and prior five sessions' highs and lows, and the three signals: a band tag at a level, a failure test back through it within 3 bars, and a shooting star or hammer on that bar. Marks the entry at the close, the stop past the pattern and the 2:1 target, one trade at a time, with alerts.",
+        url:   "", file: "/pine/vwap-reversal.pine", alerts: true }
+    ]
   },
   {
     slug:    "atr-band-hybrid",
