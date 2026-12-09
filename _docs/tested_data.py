@@ -1130,6 +1130,39 @@ PAGES = [
          "the target's distance as a share of price."),
 },
 {
+ "path": "mistakes.html", "name": "Support and Resistance Mistakes", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Checks held, still lost",
+ "headline": "Volume and the tape pointed the right way, but no level trade made money",
+ "lead": "We tested two of the five mistakes on five years of 5-minute bars for 32 stocks and ETFs, using yesterday's high and low "
+         "as the levels. Breaks on real volume did better than light ones, and bounces into an index moving the other way did "
+         "worse than bounces with it, just as the video says. But the best version only broke even, and random entries on the "
+         "same days did better than the breaks.",
+ "stats": [["23,071", "breaks of yesterday's high or low"], ["+0.02R", "breaks on 2x volume or more"],
+           ["&minus;0.10R", "breaks on light volume", "neg"], ["&minus;0.17R", "bounces against the index tape", "neg"]],
+ "table": {"head": ["Trade", "Trades", "Avg R", "Random entries"],
+           "rows": [["Break, real volume (2x the usual or more)", "2,782", "+0.02R", "+0.28R"],
+                    ["Break, average volume (1x to 2x)", "8,856", "&minus;0.06R", "+0.08R"],
+                    ["Break, light volume (under 1x)", "10,440", "&minus;0.10R", "&minus;0.03R"],
+                    ["Fade a light-volume break back inside", "5,209", "&minus;0.06R", "&minus;0.11R"],
+                    ["Bounce with the index tape (0.5%+ the same way)", "3,381", "&minus;0.08R", "+0.05R"],
+                    ["Bounce, index flat", "15,195", "&minus;0.14R", "&minus;0.13R"],
+                    ["Bounce against the index tape (0.5%+ the other way)", "5,562", "&minus;0.17R", "&minus;0.29R"]]},
+ "notes": ["Mistake 4 held in direction: the more volume on the break, the better it did. Fading a light break lost less than "
+           "buying it, but still lost.",
+           "Mistake 1 held too: a bounce into a tape going the other way did worst, and one with the tape did best.",
+           "On high-volume break days, random entries the same day did far better (+0.28R): those days trend, and entering "
+           "right at the level, with a stop just past the break bar, was one of the worst places to get in.",
+           "Our indicator, run on TradingView's AMD 5-minute chart, flagged the same 8 breaks as the test from Oct 27 to Nov 16, "
+           "2026, on the same side. TradingView's volume runs a little higher, so most of its ratios were 5% to 27% above ours."],
+ "how": ("5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. "
+         "Ours, because the video gives no numbers: the levels are yesterday's high and low; a break is the first bar from 9:45 "
+         "to 3:00 that closes beyond the level after the bar before closed inside; its volume is compared with the same bar's "
+         "average over the prior 20 days. Breaks enter at the close with a stop past the break bar and a 2R target; a fade enters "
+         "when price closes back inside within 3 bars, stop past the extreme since the break. A bounce is the first bar that "
+         "trades through the level and closes back; the tape is QQQ's move from its open to that bar. Out at 3:55, stop first. "
+         "Random entries: 5 per trade, a random bar from 9:45 to 3:00 the same day, same side, the same stop as a share of price, 2R."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

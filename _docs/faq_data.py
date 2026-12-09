@@ -714,7 +714,7 @@ FAQ = {
   ("Why check the market before trading a level?", "On a day when the index trends hard and everything is being sold, a support level often sets up a better trade the other way: the break, not the bounce."),
   ("What does looking left mean?", "Checking the daily or weekly chart for important levels from prior sessions. An intraday low can sit right above much stronger support."),
   ("Why does volume matter at a level?", "A break on light volume with no catalyst gives little reason to expect follow-through. Without real volume, the fade is usually the better trade."),
-  ("Is the same price always the same level?", "No. A level that is tested and quickly rejected is different from one that holds and closes above on real volume. Size each one by its quality."),
+  ("Do the volume and market checks work?", "They point the right way, but none of it made money in our test. On five years of 5-minute bars for 32 stocks, breaks of yesterday's high or low on 2x volume broke even (+0.02R a trade) while light-volume breaks lost 0.10R; fading a light break lost less (-0.06R). Bounces into an index moving 0.5% the other way lost 0.17R, against 0.08R when the index agreed."),
  ],
 },
 "/price-action-rules.html": {
