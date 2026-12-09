@@ -1028,24 +1028,30 @@ PAGES = [
 },
 {
  "path": "setups/gex-levels.html", "name": "GEX Levels", "group": "Setups",
- "verdict": "mixed", "chip": "Levels matter, trades broke even",
- "headline": "Price reacts to the walls, but trading them broke even",
- "lead": "Every wall signal did better at the real gamma walls than at fake ones, so the levels carry information. Traded "
-         "mechanically, they came out at about break-even. There are only six weeks of levels so far.",
- "stats": [["2,831", "signals, 43 tickers"], ["&minus;0.02R", "average, all signals"], ["&minus;0.11R", "same rules on fake levels"],
-           ["+0.14R", "best signal: put wall breakdown", "pos"]],
- "table": {"head": ["Signal", "Trades", "Real levels", "Fake levels (avg)"],
-           "rows": [["Put wall breakdown (short)", "492", "+0.14R", "0.00R"],
-                    ["Call wall rejection (short)", "451", "+0.02R", "&minus;0.08R"],
-                    ["Put wall hold (long)", "685", "&minus;0.06R", "&minus;0.23R"],
-                    ["Flip reclaim (long)", "277", "&minus;0.08R", ""],
-                    ["Flip retest hold (long)", "203", "&minus;0.32R", ""]]},
- "notes": ["The put wall breakdown isn't proven: fake levels ranged up to +0.18R, and it lost in 2 of the 7 weeks.",
+ "verdict": "mixed", "chip": "Levels matter, trades lost",
+ "headline": "Price reacts to the walls, but trading them lost",
+ "lead": "Across nine weeks of recorded levels, the signals did better at the real gamma walls than at fake ones, so the levels "
+         "carry information. Traded mechanically, they still lost: &minus;0.04R a trade, and the playbook signals lost too. "
+         "The put wall breakdown that led after six weeks faded to +0.04R.",
+ "stats": [["4,184", "signals, 43 tickers, Oct 8 to Dec 8"], ["&minus;0.04R", "average, all signals", "neg"], ["&minus;0.09R", "same rules on fake levels"],
+           ["&minus;0.02R", "playbook signals only"]],
+ "table": {"head": ["Signal", "Trades", "Real levels", "Fake levels"],
+           "rows": [["Put wall breakdown (short)", "724", "+0.04R", "&minus;0.08R to +0.12R"],
+                    ["Flip loss (short)", "317", "+0.02R", ""],
+                    ["Call wall rejection (short)", "707", "&minus;0.03R", ""],
+                    ["Put wall hold (long)", "1,018", "&minus;0.08R", "&minus;0.16R (avg)"],
+                    ["Call wall breakout (long)", "518", "&minus;0.08R", ""],
+                    ["Flip reclaim (long)", "374", "&minus;0.10R", ""],
+                    ["Flip retest hold (long)", "281", "&minus;0.15R", ""],
+                    ["Playbook signals only", "1,223", "&minus;0.02R", "&minus;0.08R (avg)"]]},
+ "notes": ["After six weeks (to Nov 17) all signals were at &minus;0.02R and the put wall breakdown at +0.14R. The three new weeks "
+           "lost on both: all signals lost in 8 of 10 weeks, and the put wall breakdown lost the last 3 weeks in a row.",
+           "Keeping only medium, good and high confidence signals made it worse (2,128 trades, &minus;0.10R).",
            "The warning about fading below the flip didn't show here: wall fades did the same above and below it.",
-           "This is a first look. It gets re-run as more daily levels build up."],
- "how": ("Recorded GEX levels for 43 tickers, Oct 8 to Nov 17 2026, on 2-minute bars. Each bar uses that day's newest levels, "
+           "Nine weeks is still short. It gets re-run as more daily levels build up."],
+ "how": ("Recorded GEX levels for 43 tickers, Oct 8 to Dec 8 2026, on 2-minute bars. Each bar uses that day's newest levels, "
          "never yesterday's. Enter at the signal close, stop past the level, target the next level, skip anything under 1R, "
-         "flat at 4:00. Fake levels: each day's levels shifted together by a random 0.5 to 2%."),
+         "flat at 4:00, 0.5 bp a side. Fake levels: each day's levels shifted together by a random 0.5 to 2%, five runs."),
 },
 
 # ============================ FUNDAMENTALS ============================

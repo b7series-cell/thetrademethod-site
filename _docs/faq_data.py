@@ -389,7 +389,7 @@ FAQ = {
   ("How is gamma exposure calculated?", "For each strike: gamma times open interest times 100 times spot squared times 1%. Calls count positive and puts negative. The page uses expirations out to 30 days, priced at the 9:30 open."),
   ("What does the gamma flip tell you?", "Not direction, but how price moves. Above it dealers are long gamma, sell rips and buy dips, so moves get damped. Below it they hedge with the move, so moves stretch."),
   ("How long are GEX levels good for?", "One session. Pull them each morning before the open, rerun midday for 0DTE names like SPY and QQQ or after a big move, and never carry today's walls into tomorrow."),
-  ("Do GEX levels work?", "Partly. In our test of 2,831 signals on 43 tickers, every wall signal did better at the real walls than at fake ones, so the levels carry information. Traded mechanically, they broke even at -0.02R per trade, with only six weeks of levels so far."),
+  ("Do GEX levels work?", "Partly. In our test of 4,184 signals on 43 tickers over nine weeks of recorded levels, the signals did better at the real walls than at fake ones (-0.04R vs -0.09R a trade), so the levels carry information. Traded mechanically they still lost, and the playbook signals lost too."),
  ],
 },
 "/setups/zero-lag-pullback.html": {

@@ -147,7 +147,7 @@
     "/setups/knock-twice.html": ["none", "No better than random"],
     "/setups/liquidity-refill.html": ["none", "No edge on NQ"],
     "/setups/gamma-wall-footprint.html": ["none", "Worse than random entries"],
-    "/setups/gex-levels.html": ["mixed", "Levels matter, trades broke even"],
+    "/setups/gex-levels.html": ["mixed", "Levels matter, trades lost"],
     "/price-action-rules.html": ["none", "Worse than random entries"],
     "/trailing-stops.html": ["none", "No trail added an edge"],
     "/stop-placement.html": ["none", "Closer stop didn't help"],
