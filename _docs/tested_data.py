@@ -1462,6 +1462,35 @@ PAGES = [
          "card, heart rate and the written plan."),
 },
 {
+ "path": "stacked-imbalances.html", "name": "Stacked Imbalances", "group": "Fundamentals",
+ "verdict": "none", "chip": "Worse than random",
+ "headline": "Buying the first return to a stacked imbalance with a tight stop lost more than random entries",
+ "lead": "We built 1-tick footprint bars from every E-mini S&P 500 (ES) trade, 9:30 to noon, on 288 days from Oct 2025 to Nov 2026, "
+         "found stacks of three or more 4-to-1 imbalances and took the first return to each one, the way the payroll example does, with "
+         "the stop a tick past the stack. 1,654 trades won 15% of the time and lost 0.90R each, against 0.63R for random entries with the "
+         "same stop.",
+ "stats": [["1,654", "returns to a stack, ES, 288 mornings"], ["15%", "reached a 2R target"], ["&minus;0.90R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.63R", "random entries, same side and stop"]],
+ "table": {"head": ["Version", "Trades", "Win rate", "Avg R (trimmed)", "Random entries"],
+           "rows": [["1-minute footprint, 3+ rows", "1,654", "15%", "&minus;0.90R", "&minus;0.63R"],
+                    ["&nbsp;&nbsp;4+ rows", "542", "", "&minus;0.71R", "&minus;0.43R"],
+                    ["5-minute footprint, 3+ rows", "414", "16%", "&minus;0.86R", "&minus;0.61R"],
+                    ["1-minute, before costs", "1,654", "", "&minus;0.61R", "&minus;0.34R"]]},
+ "notes": ["The stop is tiny (median 0.75 point, three ticks), so a 1-tick cost is a third of R. Before costs the stacks still did worse than "
+           "random entries.",
+           "The payroll example (ES near 3,973) is from years before our data, so the test can't replay it. Our stop is one tick past the stack; "
+           "the video's sits at the stack's bottom price.",
+           "Our ES data covers 9:30 to noon only. Entries fill on a touch of the stack's edge, which flatters the result a little.",
+           "Not tested: where the stack sits in the candle, trapped traders, and waiting for a large participant (the 128-lot buyer), all of "
+           "which the videos read by eye. Average R is trimmed (2.5% off each end)."],
+ "how": ("Databento CME trade data for the front ES contract, 9:30 to 12:00 ET, Oct 6, 2025 to Nov 25, 2026 (288 days), each trade tagged as "
+         "an aggressive buy or sell. The videos' rules: an imbalance = the offer at one price against the bid one tick lower at about 4 to 1; three "
+         "or more in a row make a stack; price comes back to it; buy at the stack with a stop just under it. Ours, because the videos don't say: "
+         "1-minute footprint bars (5-minute as a check), rows of 1 tick, at least 10 contracts on the strong side; the first return to the stack's "
+         "top (bottom for a sell stack) fills a limit there; stop 1 tick past the far side; 2R target or out at noon; 1 tick cost per round trip. "
+         "Random entries: three random 1-minute closes the same morning, same side and stop distance."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

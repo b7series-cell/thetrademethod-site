@@ -122,7 +122,7 @@ FAQ = {
  "a": "A stacked imbalance is three or more prices in a row on a footprint chart where one side traded about four times harder than the other. Because markets have memory, price often reacts when it returns to that zone, a place to get long (a buying stack) or short (a selling stack) with a small stop.",
  "faq": [
   ("What ratio counts as an imbalance?", "About 4 to 1 is the closest thing to a standard. Some traders use 3, 5 or 6 to 1. Pick one and stick with it so your levels mean the same thing every day."),
-  ("Diagonal or horizontal imbalances?", "Most footprint software compares the bid at one price with the offer one tick up (diagonal). Some traders compare bid and ask at the same price (horizontal). Both look for one side hitting far harder than the other; pick one and stay with it."),
+  ("Do stacked imbalances work?", "Not as a mechanical entry in our test. On 288 mornings of E-mini S&P 500 trades, buying the first return to a stack of three or more 4-to-1 imbalances with a stop a tick past it won 15% of the time and lost 0.90R a trade, against 0.63R for random entries with the same stop."),
   ("Why does it matter where the stack sits in the candle?", "A stack mid-body is a level to mark for later support or resistance. Buy imbalances at the top of a red candle followed by a move down mean those buyers are trapped, and trapped-trader stacks in the wicks are the ones Futures Flow trades most."),
   ("What does a stacked imbalance trade look like?", "In the payroll example a buying stack formed around 3,973 to 3,974. Price came back to 3,974, held for four bars with a stop at 3,973, then rallied to 3,994. The trader himself says that is the best case, not the usual one."),
  ],

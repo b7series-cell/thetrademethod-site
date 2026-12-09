@@ -1,0 +1,122 @@
+//@version=6
+// Stacked Imbalances — TheTradeMethod.com/stacked-imbalances.html
+// Source: Orderflows (Mike): an imbalance compares the offer at one price with the bid one tick lower (150 vs 20, about
+// 4 to 1); three or more in a row make a stack; markets have memory, so price comes back to it. Payroll example: stack
+// 3,973-3,974, buy 3,974 on the bid, stop 3,973. Futures Flow: 400% imbalances on NQ.
+// OURS (the same rules as our ES test, si_backtest.py): 1-minute chart, rows of 1 tick, a buy imbalance = buyers at a
+// price at least 4x the sellers one tick lower and at least 10 contracts; 3+ in a row = a stack (sell stacks mirrored).
+// The first return to the stack's top (bottom for a sell stack) marks a long (short) there, stop 1 tick past the far side
+// of the stack, 2R target. Our test on 288 days of ES trades lost: see the page.
+// Needs TradingView footprint data (request.footprint, Premium plans and up); TradingView keeps real buy/sell rows only
+// for recent sessions, so older bars may show nothing. Labels mark and alert; they don't place trades.
+indicator("Stacked Imbalances", shorttitle = "Stacks", overlay = true, max_boxes_count = 300, max_labels_count = 300, max_lines_count = 300)
+
+grpF = "Footprint"
+ticksPerRow = input.int(1, "Ticks per row", minval = 1, group = grpF)
+imbPct = input.int(400, "Imbalance (%)", minval = 100, step = 50, group = grpF)
+minVol = input.int(10, "Minimum contracts on the strong side", minval = 1, group = grpF)
+stackRows = input.int(3, "Rows in a row for a stack", minval = 2, group = grpF)
+grpT = "Trades"
+showTrades = input.bool(true, "Mark the first return to each stack", group = grpT)
+rMult = input.float(2.0, "Target (R)", minval = 0.5, step = 0.5, group = grpT)
+keepBars = input.int(120, "Watch a stack for this many bars", minval = 5, group = grpT)
+grpA = "Alerts"
+alOn = input.bool(true, "Alert on each return", group = grpA)
+
+float TICK = syminfo.mintick
+float rowSize = ticksPerRow * TICK
+footprint fp = request.footprint(ticksPerRow, 70, imbPct)
+
+// returns [lo, hi] of the longest stack on this bar for one side (na when none)
+f_stack(footprint f, int side) =>
+    float lo = na
+    float hi = na
+    if not na(f)
+        map<int, float> buys = map.new<int, float>()
+        map<int, float> sells = map.new<int, float>()
+        for r in f.rows()
+            int k = int(math.round(r.down_price() / rowSize))
+            buys.put(k, r.buy_volume())
+            sells.put(k, r.sell_volume())
+        array<int> hits = array.new<int>()
+        for k in buys.keys()
+            float b = buys.get(k)
+            float s = sells.get(k)
+            if side > 0
+                float below = sells.contains(k - 1) ? sells.get(k - 1) : 0.0
+                if b >= minVol and b * 100 >= imbPct * below
+                    hits.push(k)
+            else
+                float above = buys.contains(k + 1) ? buys.get(k + 1) : 0.0
+                if s >= minVol and s * 100 >= imbPct * above
+                    hits.push(k)
+        if hits.size() > 0
+            hits.sort()
+            int run = 1
+            int bestRun = 0
+            int bestEnd = 0
+            for i = 0 to hits.size() - 1
+                run := i > 0 and hits.get(i) == hits.get(i - 1) + 1 ? run + 1 : 1
+                if run > bestRun
+                    bestRun := run
+                    bestEnd := hits.get(i)
+            if bestRun >= stackRows
+                lo := (bestEnd - bestRun + 1) * rowSize
+                hi := bestEnd * rowSize
+    [lo, hi]
+
+[bLo, bHi] = f_stack(fp, 1)
+[sLo, sHi] = f_stack(fp, -1)
+
+var zLo = array.new<float>()
+var zHi = array.new<float>()
+var zSide = array.new<int>()
+var zBar = array.new<int>()
+var zBox = array.new<box>()
+newDay = ta.change(time("D")) != 0
+if newDay
+    for bx in zBox
+        bx.set_right(bar_index)
+    zLo.clear(), zHi.clear(), zSide.clear(), zBar.clear(), zBox.clear()
+
+// check returns to older stacks first (a stack can't be traded on the bar that made it)
+int sig = 0
+float ent = na
+float stp = na
+if barstate.isconfirmed and zLo.size() > 0
+    for i = zLo.size() - 1 to 0
+        int sd = zSide.get(i)
+        float lo = zLo.get(i)
+        float hi = zHi.get(i)
+        float e = sd > 0 ? hi : lo
+        bool touched = sd > 0 ? low <= e : high >= e
+        if bar_index - zBar.get(i) > keepBars or touched
+            if touched and showTrades
+                float st = sd > 0 ? lo - TICK : hi + TICK
+                bool sameBarStop = sd > 0 ? low <= st : high >= st
+                float tg = e + sd * rMult * math.abs(e - st)
+                label.new(bar_index, sd > 0 ? low : high, (sd > 0 ? "Long at buy stack " : "Short at sell stack ") + str.tostring(e, format.mintick) + "\nstop " + str.tostring(st, format.mintick) + (sameBarStop ? " (hit this bar)" : ""),
+                     style = sd > 0 ? label.style_label_up : label.style_label_down, color = sd > 0 ? #26a69a : #ef5350, textcolor = color.white, size = size.small)
+                line.new(bar_index, st, bar_index + 15, st, color = #ef5350, style = line.style_dashed)
+                line.new(bar_index, tg, bar_index + 15, tg, color = #26a69a, style = line.style_dashed)
+                sig := sd
+                ent := e
+                stp := st
+            zBox.get(i).set_right(bar_index)
+            zLo.remove(i), zHi.remove(i), zSide.remove(i), zBar.remove(i), zBox.remove(i)
+
+if barstate.isconfirmed
+    if not na(bLo)
+        zLo.push(bLo), zHi.push(bHi), zSide.push(1), zBar.push(bar_index)
+        zBox.push(box.new(bar_index, bHi + TICK / 2, bar_index + 5, bLo - TICK / 2, border_color = color.new(#26a69a, 30), bgcolor = color.new(#26a69a, 80)))
+    if not na(sLo)
+        zLo.push(sLo), zHi.push(sHi), zSide.push(-1), zBar.push(bar_index)
+        zBox.push(box.new(bar_index, sHi + TICK / 2, bar_index + 5, sLo - TICK / 2, border_color = color.new(#ef5350, 30), bgcolor = color.new(#ef5350, 80)))
+for bx in zBox
+    bx.set_right(bar_index + 1)
+
+if alOn and sig != 0
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (sig > 0 ? "long" : "short") + ' stack return","price":' + str.tostring(ent) + ',"stop":' + str.tostring(stp) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(sig > 0, "Return to a buy stack", "{{ticker}}: back at a buy stack ({{close}})")
+alertcondition(sig < 0, "Return to a sell stack", "{{ticker}}: back at a sell stack ({{close}})")
+alertcondition(not na(bLo) or not na(sLo), "New stack", "{{ticker}}: new stacked imbalance ({{close}})")

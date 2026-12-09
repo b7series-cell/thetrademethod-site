@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/stacked-imbalances.html",
  "mainEntityOfPage": "https://thetrademethod.com/stacked-imbalances.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -191,12 +191,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -336,10 +354,10 @@
   },
   {
    "@type": "Question",
-   "name": "Diagonal or horizontal imbalances?",
+   "name": "Do stacked imbalances work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Most footprint software compares the bid at one price with the offer one tick up (diagonal). Some traders compare bid and ask at the same price (horizontal). Both look for one side hitting far harder than the other; pick one and stay with it."
+    "text": "Not as a mechanical entry in our test. On 288 mornings of E-mini S&P 500 trades, buying the first return to a stack of three or more 4-to-1 imbalances with a stop a tick past it won 15% of the time and lost 0.90R a trade, against 0.63R for random entries with the same stop."
    }
   },
   {
@@ -410,6 +428,7 @@
         <div><b>3+</b><small>imbalances in a row make a stack</small></div>
         <div><b>1 pt</b><small>of risk on the payroll trade, for 20</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Worse than random</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a stacked imbalance?</h2><p>A stacked imbalance is three or more prices in a row on a <a href="/order-flow.html">footprint chart</a> where one side traded about four times harder than the other. Because markets have memory, price often reacts when it returns to that zone, a place to get long (a buying stack) or short (a selling stack) with a small stop.</p></section><!-- /define -->
@@ -889,13 +908,63 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Worse than random</span></div>
+    <h2 id="tested-h">Buying the first return to a stacked imbalance with a tight stop lost more than random entries</h2>
+    <p class="tested-lead">We built 1-tick footprint bars from every E-mini S&P 500 (ES) trade, 9:30 to noon, on 288 days from Oct 2025 to Nov 2026, found stacks of three or more 4-to-1 imbalances and took the first return to each one, the way the payroll example does, with the stop a tick past the stack. 1,654 trades won 15% of the time and lost 0.90R each, against 0.63R for random entries with the same stop.</p>
+    <ul class="tested-stats">
+      <li><b>1,654</b><span>returns to a stack, ES, 288 mornings</span></li>
+      <li><b>15%</b><span>reached a 2R target</span></li>
+      <li><b class="neg">&minus;0.90R</b><span>average per trade (trimmed)</span></li>
+      <li><b>&minus;0.63R</b><span>random entries, same side and stop</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Avg R (trimmed)</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>1-minute footprint, 3+ rows</td><td>1,654</td><td>15%</td><td>&minus;0.90R</td><td>&minus;0.63R</td></tr>
+        <tr><td>&nbsp;&nbsp;4+ rows</td><td>542</td><td>&ndash;</td><td>&minus;0.71R</td><td>&minus;0.43R</td></tr>
+        <tr><td>5-minute footprint, 3+ rows</td><td>414</td><td>16%</td><td>&minus;0.86R</td><td>&minus;0.61R</td></tr>
+        <tr><td>1-minute, before costs</td><td>1,654</td><td>&ndash;</td><td>&minus;0.61R</td><td>&minus;0.34R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The stop is tiny (median 0.75 point, three ticks), so a 1-tick cost is a third of R. Before costs the stacks still did worse than random entries.</li>
+      <li>The payroll example (ES near 3,973) is from years before our data, so the test can't replay it. Our stop is one tick past the stack; the video's sits at the stack's bottom price.</li>
+      <li>Our ES data covers 9:30 to noon only. Entries fill on a touch of the stack's edge, which flatters the result a little.</li>
+      <li>Not tested: where the stack sits in the candle, trapped traders, and waiting for a large participant (the 128-lot buyer), all of which the videos read by eye. Average R is trimmed (2.5% off each end).</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Databento CME trade data for the front ES contract, 9:30 to 12:00 ET, Oct 6, 2025 to Nov 25, 2026 (288 days), each trade tagged as an aggressive buy or sell. The videos' rules: an imbalance = the offer at one price against the bid one tick lower at about 4 to 1; three or more in a row make a stack; price comes back to it; buy at the stack with a stop just under it. Ours, because the videos don't say: 1-minute footprint bars (5-minute as a check), rows of 1 tick, at least 10 contracts on the strong side; the first return to the stack's top (bottom for a sell stack) fills a limit there; stop 1 tick past the far side; 2R target or out at noon; 1 tick cost per round trip. Random entries: three random 1-minute closes the same morning, same side and stop distance. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with our test&rsquo;s rules. Put it on a 1-minute futures chart. It needs TradingView&rsquo;s footprint data (Premium plans and up), and TradingView keeps real buy and sell rows only for recent sessions. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Stacked Imbalances</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Reads each bar&rsquo;s footprint, finds three or more rows in a row where buyers traded at least four times the sellers one tick lower (or the mirror for sellers), and boxes the stack. The first time price comes back to a stack it marks the trade from the video, at the stack&rsquo;s top for a buy stack, with the stop a tick past the far side and a 2R target.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The 400%, 10-contract and 1-tick-row settings are ours and can be changed. We couldn&rsquo;t check it trade for trade against our test, because TradingView&rsquo;s real footprint history starts after our data ends.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/stacked-imbalances.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What ratio counts as an imbalance?</h3><p>About 4 to 1 is the closest thing to a standard. Some traders use 3, 5 or 6 to 1. Pick one and stick with it so your levels mean the same thing every day.</p></div>
-    <div class="qa"><h3>Diagonal or horizontal imbalances?</h3><p>Most footprint software compares the bid at one price with the offer one tick up (diagonal). Some traders compare bid and ask at the same price (horizontal). Both look for one side hitting far harder than the other; pick one and stay with it.</p></div>
+    <div class="qa"><h3>Do stacked imbalances work?</h3><p>Not as a mechanical entry in our test. On 288 mornings of E-mini S&P 500 trades, buying the first return to a stack of three or more 4-to-1 imbalances with a stop a tick past it won 15% of the time and lost 0.90R a trade, against 0.63R for random entries with the same stop.</p></div>
     <div class="qa"><h3>Why does it matter where the stack sits in the candle?</h3><p>A stack mid-body is a level to mark for later support or resistance. Buy imbalances at the top of a red candle followed by a move down mean those buyers are trapped, and trapped-trader stacks in the wicks are the ones Futures Flow trades most.</p></div>
     <div class="qa"><h3>What does a stacked imbalance trade look like?</h3><p>In the payroll example a buying stack formed around 3,973 to 3,974. Price came back to 3,974, held for four bars with a stop at 3,973, then rallied to 3,994. The trader himself says that is the best case, not the usual one.</p></div>
   </div><!-- /faq -->
+
+
   <div class="rule">
     <div>
       <h2>Open yesterday's footprint.</h2>
