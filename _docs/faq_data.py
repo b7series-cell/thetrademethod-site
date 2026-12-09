@@ -655,7 +655,7 @@ FAQ = {
 },
 "/eps-pe-ratio.html": {
  "q": "What are EPS and the P/E ratio?",
- "a": "Earnings per share (EPS) is a company's net income, minus preferred dividends, divided by its shares outstanding: the profit each share earns. The price-to-earnings (P/E) ratio is the share price divided by EPS: how many dollars investors pay for each dollar of yearly earnings.",
+ "a": "Earnings per share (EPS) is a company's net income, minus preferred dividends, divided by its shares outstanding. The price-to-earnings (P/E) ratio is the share price divided by EPS: how many dollars investors pay for each dollar of yearly earnings. Both are core numbers in fundamental analysis, and in trading earnings reports.",
  "faq": [
   ("How do you calculate earnings per share?", "Subtract preferred dividends from net income, then divide by the common shares outstanding. A company with $5,000,000 of net income, $200,000 of preferred dividends and 1,000,000 shares has an EPS of $4.80."),
   ("What makes EPS go up or down?", "Profit and the share count. Higher net income raises EPS. Issuing new shares (dilution) lowers it, and buying shares back raises it, even with no change in profit."),

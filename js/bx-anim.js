@@ -772,7 +772,7 @@
       frame: function (T, L) {
         var n = L.narrow, s = "";
         var cx = n ? 220 : 330, cy = n ? 420 : 300, R = n ? 130 : 170;
-        var sh = T < 7 ? 1000000 : T < 10.5 ? lerp(1000000, 1250000, ease(fade(T, 7.4, 1))) : T < 14 ? lerp(1250000, 800000, ease(fade(T, 10.8, 1))) : 800000;
+        var sh = T < 7 ? 1000000 : T < 10.5 ? lerp(1000000, 1250000, ease(fade(T, 7.4, 1))) : T < 14 ? lerp(1250000, 800000, ease(fade(T, 10.8, 1))) : lerp(800000, 1000000, ease(fade(T, 14.3, 1)));
         var slices = sh / 125000, showB = win(T, 3.5, 7);
         /* company A cake */
         var ca = 1 - showB * 0.65;
