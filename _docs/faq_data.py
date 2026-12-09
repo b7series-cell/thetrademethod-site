@@ -689,7 +689,7 @@ FAQ = {
 },
 "/let-winners-run.html": {
  "q": "How do you let winners run?",
- "a": "Let the move, not a fixed target, decide when you exit a winning trade. Most traders already cut losers fine and lose money by selling winners at a static target. This page covers three exit rules that keep a winner open while it keeps working, with the same entries and stops as before.",
+ "a": "Let the move, not a fixed target, decide when you exit a winning trade. Most traders already cut losers fine and lose money by selling winners at a static target. Three exits keep a winner open while it works: a close below the previous candle's low, an ATR trailing stop, or a close below your latest key level.",
  "faq": [
   ("Doesn't letting winners run lower your win rate?", "Yes, and that's expected. A 60% win rate at 1R per winner earns +0.2R a trade. A 40% win rate with 3R winners earns +0.6R, three times as much."),
   ("What is the One Below rule?", "Exit on the first close below the previous candle's low. It works as both your stop and your profit exit from the moment you're in."),

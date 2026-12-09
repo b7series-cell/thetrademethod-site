@@ -11,8 +11,8 @@
                               out on a close below the latest one
 
    All bars are scripted and labelled "Illustrative". The worked numbers
-   (One Below 325 / 324 and +22%; ATR 341 − 14 = 327) are the ones stated
-   in the reference video. No market data.
+   (One Below 3.25 / 3.24 and +22%; ATR 3.41 − 0.14 = 3.27) are the ones stated
+   in the video (LPCN 1-minute, Oct 7 2026 premarket). Bars are drawn x100 internally. No market data.
    ===================================================================== */
 
 (function () {
@@ -66,9 +66,9 @@
     lines.forEach(function (ln, k) { s += txt((x0 + 10).toFixed(0), (y + 20 + k * 17).toFixed(0), ln, k === 0 ? col : C.dim, 13, "start", k === 0 ? 600 : null); });
     return s + "</g>";
   }
-  function grid(G, from, to, step, x1, x2, xAx) {
+  function grid(G, from, to, step, x1, x2, xAx, div) {
     var s = "";
-    for (var p = from; p <= to + 1e-9; p += step) s += hline(G, x1, x2, p, "rgba(255,255,255,0.05)", null, 1) + txt(xAx, G.y(p) + 4, p.toFixed(step < 1 ? 2 : 0), C.faint, 11, "end");
+    for (var p = from; p <= to + 1e-9; p += step) s += hline(G, x1, x2, p, "rgba(255,255,255,0.05)", null, 1) + txt(xAx, G.y(p) + 4, div ? (p / div).toFixed(2) : p.toFixed(step < 1 ? 2 : 0), C.faint, 11, "end");
     return s;
   }
   /* bar reveal times: one segment per range [i0, i1, tStart, perBar, dur] */
@@ -233,17 +233,17 @@
     var TB = timeline(B.length, [[0, 2, 0.4, 0.4], [3, 3, 2.0, 1.0], [4, 6, 3.4, 0.55], [7, 7, 7.0, 1.2], [8, 10, 8.6, 0.5], [11, 11, 10.4, 1.2], [12, 18, 12.0, 0.5], [19, 19, 16.4, 1.6], [20, 23, 22.5, 0.4]]);
     var END = TB[23][1] + 1.2;
     var ST = [
-      { at: 0, title: "In on the breakout", text: "Price breaks out and you buy at 265.50. From this moment, one rule handles both the stop and the profit." },
+      { at: 0, title: "In on the breakout", text: "Price breaks out and you buy at about $2.66. From this moment, one rule handles both the stop and the profit." },
       { at: 3.2, title: "The rule", text: "Exit on the first candle that CLOSES below the previous candle's low. The dashed step under each candle is that candle's line: the low of the one before it." },
       { at: 6.8, title: "Wicks don't count", text: "This candle trades below the previous low but closes back above it. No exit. Only a close below the line gets you out, so the wicks don't shake you out." },
       { at: 12.0, title: "Never sell a green candle", text: "Up 5% on the first candle is where most traders sell. The rule keeps you in while every close holds above the previous low." },
-      { at: 16.2, title: "The close below", text: "This candle closes at 324.00, one dollar under the previous candle's low of 325.00. That's the exit." },
-      { at: 18.8, title: "+22% instead of +5%", text: "In at 265.50, out at 324.00: about +22%. The same rule would have cut a loser just as fast, which keeps your losers small too." }
+      { at: 16.2, title: "The close below", text: "This candle closes at $3.24, one cent under the previous candle's low of $3.25. That's the exit." },
+      { at: 18.8, title: "+22% instead of +5%", text: "In at about $2.66, out at $3.24: about +22%. The same rule would have cut a loser just as fast, which keeps your losers small too." }
     ];
     function frame(T) {
       var s = "", last = lastBar(T, TB);
-      s += txt(70, 30, "Illustrative · levels as stated in the reference video", C.faint, 12) + txt(W - 40, 506, "Illustrative", C.faint, 11, "end");
-      s += grid(G, 260, 340, 10, 50, 1000, 1150);
+      s += txt(70, 30, "Illustrative bars · exit levels as stated in the video (LPCN, 1-minute)", C.faint, 12) + txt(W - 40, 506, "Illustrative", C.faint, 11, "end");
+      s += grid(G, 260, 340, 10, 50, 1000, 1150, 100);
       /* the one-below steps: under bar i, the low of bar i−1 */
       var aR = fade(T, 3.2, 0.4);
       for (var i = IN + 1; i <= Math.min(last, OUT); i++) {
@@ -255,15 +255,15 @@
         if (pr > 0) s += candle(G, i, B[i], pr, 20, i > OUT ? 0.35 : 1);
       }
       var aE = fade(T, TB[IN][1], 0.3);
-      s += hline(G, G.x(IN), 1000, ENTRY, C.blue, null, 1.4, aE) + tag(G, 1012, ENTRY, "Entry 265.50", C.blue, aE, "#fff");
-      s += callout(G.x(IN) + 22, G.y(268), ["Breakout · buy 265.50"], C.blue, aE * (1 - fade(T, 6.8, 0.4)));
+      s += hline(G, G.x(IN), 1000, ENTRY, C.blue, null, 1.4, aE) + tag(G, 1012, ENTRY, "Entry 2.66", C.blue, aE, "#fff");
+      s += callout(G.x(IN) + 22, G.y(268), ["Breakout · buy about 2.66"], C.blue, aE * (1 - fade(T, 6.8, 0.4)));
       s += callout(G.x(5) + 14, G.y(300), ["Out on the first CLOSE", "below the previous low"], C.cyan, aR * (1 - fade(T, 6.8, 0.4)));
       WICKS.forEach(function (w, k) {
         var a = fade(T, TB[w][1], 0.3);
         if (a <= 0) return;
         s += '<circle cx="' + G.x(w) + '" cy="' + G.y(B[w][2]).toFixed(1) + '" r="7" fill="none" stroke="' + C.cyan + '" stroke-width="2" opacity="' + a.toFixed(3) + '"/>';
         s += txt(G.x(w), G.y(B[w][2]) + 24, "wick · stay in", C.cyan, 12, "middle", 600, a * (1 - 0.5 * fade(T, 16.2, 0.4)));
-        if (k === 0) s += callout(G.x(w) + 20, G.y(268) + 20, ["Low 277 < previous low 278.50", "Close 280.50 is above it: no exit"], C.cyan, a * (1 - fade(T, 12.0, 0.4)));
+        if (k === 0) s += callout(G.x(w) + 20, G.y(268) + 20, ["Low 2.77 < previous low 2.785", "Close 2.805 is above it: no exit"], C.cyan, a * (1 - fade(T, 12.0, 0.4)));
       });
       var a5 = fade(T, TB[FIVE][1], 0.3) * (1 - fade(T, 16.2, 0.4));
       if (a5 > 0) {
@@ -272,8 +272,8 @@
       var aX = fade(T, TB[OUT][1], 0.3);
       if (aX > 0) {
         s += '<circle cx="' + G.x(OUT) + '" cy="' + G.y(B[OUT][3]).toFixed(1) + '" r="8" fill="none" stroke="' + C.dn + '" stroke-width="2.2" opacity="' + aX.toFixed(3) + '"/>';
-        s += callout(G.x(OUT) - 24, G.y(312), ["Close 324.00 < previous low 325.00", "EXIT on this close"], C.dn, aX, true);
-        s += hline(G, G.x(OUT), 1000, 324, C.dn, "5 4", 1.4, aX) + tag(G, 1012, 324, "Exit 324.00", C.dn, aX, "#fff");
+        s += callout(G.x(OUT) - 24, G.y(312), ["Close 3.24 < previous low 3.25", "EXIT on this close"], C.dn, aX, true);
+        s += hline(G, G.x(OUT), 1000, 324, C.dn, "5 4", 1.4, aX) + tag(G, 1012, 324, "Exit 3.24", C.dn, aX, "#fff");
       }
       var aF = fade(T, 18.8, 0.4);
       if (aF > 0) {
@@ -309,23 +309,23 @@
     var TB = timeline(N, [[0, 5, 0.4, 0.32], [6, 6, 2.6, 0.8], [7, 23, 6.0, 0.36], [24, 24, 12.2, 0.8], [25, 27, 13.2, 0.45], [28, 29, 15.0, 1.0], [30, 30, 17.6, 1.4], [31, 32, 22.0, 0.4]]);
     var END = TB[32][1] + 1.2;
     var ST = [
-      { at: 0, title: "ATR measures volatility", text: "ATR(14) is the average true range of the last 14 candles, in dollars. A wild ticker has a big ATR; a calm one has a small ATR. The panel below tracks it live." },
+      { at: 0, title: "ATR measures volatility", text: "ATR(14) is the average true range of the last 14 candles, in dollars (on this $3 stock, about 14 cents). A wild ticker has a big ATR; a calm one has a small ATR. The panel below tracks it live." },
       { at: 3.6, title: "The trail: highest high minus ATR", text: "The cyan line is the highest high of the previous 10 candles minus the current ATR. A volatile ticker gets more room; a quiet one gets a tighter exit." },
       { at: 6.0, title: "New highs lift the line", text: "Every candle that makes a new high pulls the line up behind it. You let the stock keep making highs, always one ATR of breathing room below the latest one." },
       { at: 14.8, title: "Below the line, but closed above", text: "These two candles trade below the line and close back above it. No exit. You wait for a close, not a touch." },
-      { at: 17.4, title: "The close below: out", text: "Highest high 341 minus ATR 14 puts the line at 327. This candle closes at 326.40, below it. That's the exit." },
-      { at: 19.6, title: "Kept +15% of a +20% run", text: "In at 284.00, peak 341 (+20%), out at 326.40 (+15%). You give some back at the end, but you'd never have held for +15% with a fixed target." }
+      { at: 17.4, title: "The close below: out", text: "Highest high $3.41 minus ATR $0.14 puts the line at $3.27. This candle closes at $3.264, below it. That's the exit." },
+      { at: 19.6, title: "Kept +15% of a +20% run", text: "In at $2.84 (ours), peak $3.41 (+20%), out at $3.264 (+15%). You give some back at the end, but you'd never have held for +15% with a fixed target." }
     ];
     function frame(T) {
       var s = "", last = lastBar(T, TB);
-      s += txt(70, 30, "Illustrative · 341 − 14 = 327 as stated in the reference video", C.faint, 12) + txt(W - 40, 506, "Illustrative", C.faint, 11, "end");
-      s += grid(G, 270, 340, 10, 50, 1010, 1150);
+      s += txt(70, 30, "Illustrative bars · 3.41 − 0.14 = 3.27 as stated in the video (LPCN, 1-minute)", C.faint, 12) + txt(W - 40, 506, "Illustrative", C.faint, 11, "end");
+      s += grid(G, 270, 340, 10, 50, 1010, 1150, 100);
       /* ATR panel */
       s += '<line x1="50" x2="1010" y1="' + GA.yb + '" y2="' + GA.yb + '" stroke="rgba(255,255,255,0.1)"/>' + txt(54, GA.yt - 6, "ATR(14), dollars", C.faint, 11);
       if (last >= 0) {
         var pts = []; for (var i = 0; i <= last; i++) pts.push(GA.x(i).toFixed(1) + "," + GA.y(ATR[i]).toFixed(1));
         s += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + C.gold + '" stroke-width="2"/>';
-        s += txt(GA.x(last) + 10, GA.y(ATR[last]) + 4, ATR[last].toFixed(1), C.gold, 12, "start", 700);
+        s += txt(GA.x(last) + 10, GA.y(ATR[last]) + 4, (ATR[last] / 100).toFixed(2), C.gold, 12, "start", 700);
       }
       /* the trail */
       var aL = fade(T, 3.6, 0.5);
@@ -337,14 +337,14 @@
         }
         s += '<polyline points="' + lp.join(" ") + '" fill="none" stroke="' + C.cyan + '" stroke-width="2.4" opacity="' + aL.toFixed(3) + '"/>';
         var li = Math.min(last, OUT);
-        if (li > IN) s += txt(G.x(li) + 16, G.y(LINE[li]) + 4, "trail " + f2(LINE[li]), C.cyan, 12, "start", 700, aL * (1 - fade(T, 19.6, 0.4)));
+        if (li > IN) s += txt(G.x(li) + 16, G.y(LINE[li]) + 4, "trail " + f2(LINE[li] / 100), C.cyan, 12, "start", 700, aL * (1 - fade(T, 19.6, 0.4)));
       }
       for (i = 0; i < N; i++) {
         var pr = progress(T, TB, i);
         if (pr > 0) s += candle(G, i, B[i], pr, 14, i > OUT ? 0.35 : 1);
       }
       var aE = fade(T, TB[IN][1], 0.3);
-      s += hline(G, G.x(IN), 1010, ENTRY, C.blue, null, 1.3, aE) + txt(G.x(IN) + 12, G.y(ENTRY) + 18, "entry 284.00", C.blue, 12, "start", 600, aE);
+      s += hline(G, G.x(IN), 1010, ENTRY, C.blue, null, 1.3, aE) + txt(G.x(IN) + 12, G.y(ENTRY) + 18, "entry 2.84", C.blue, 12, "start", 600, aE);
       s += callout(G.x(12), G.y(282), ["Trail = highest high (10) − ATR(14)", "Exit on a close below it"], C.cyan, fade(T, 3.6, 0.4) * (1 - fade(T, 14.8, 0.4)));
       var aH = fade(T, 6.6, 0.4) * (1 - fade(T, 14.8, 0.4));
       [11, 15, 19, 24].forEach(function (k) {
@@ -361,12 +361,12 @@
       var aX = fade(T, TB[OUT][1], 0.3);
       if (aX > 0) {
         s += '<circle cx="' + G.x(OUT) + '" cy="' + G.y(B[OUT][3]).toFixed(1) + '" r="8" fill="none" stroke="' + C.dn + '" stroke-width="2.2" opacity="' + aX.toFixed(3) + '"/>';
-        s += callout(G.x(OUT) - 22, G.y(300), ["341 − 14 = 327", "Close 326.40 < 327: EXIT"], C.dn, aX, true);
+        s += callout(G.x(OUT) - 22, G.y(300), ["3.41 − 0.14 = 3.27", "Close 3.264 < 3.27: EXIT"], C.dn, aX, true);
       }
       var aF = fade(T, 19.6, 0.4);
       if (aF > 0) {
-        s += hline(G, G.x(PEAK), 1010, 341, C.grey, "2 4", 1, aF) + txt(1006, G.y(341) - 6, "peak 341 · +20%", C.grey, 12, "end", 600, aF);
-        s += hline(G, G.x(OUT), 1010, 326.4, C.up, "5 4", 1.4, aF) + txt(1006, G.y(326.4) + 18, "out 326.40 · +15%", C.up, 13, "end", 800, aF);
+        s += hline(G, G.x(PEAK), 1010, 341, C.grey, "2 4", 1, aF) + txt(1006, G.y(341) - 6, "peak 3.41 · +20%", C.grey, 12, "end", 600, aF);
+        s += hline(G, G.x(OUT), 1010, 326.4, C.up, "5 4", 1.4, aF) + txt(1006, G.y(326.4) + 18, "out 3.264 · +15%", C.up, 13, "end", 800, aF);
       }
       return s;
     }
