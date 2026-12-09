@@ -483,7 +483,7 @@ FAQ = {
 },
 "/dynamic-risk-sizing.html": {
  "q": "What is dynamic risk sizing?",
- "a": "Dynamic risk sizing means risking more on your best setups and less on your weakest, instead of the same amount on every trade. From an SMB Capital video, two traders took the same three trades. The one who sized each trade to its grade finished the day up $7,065, the one who used the same risk every time $4,797.",
+ "a": "Dynamic risk sizing means risking more on your best setups and less on your weakest, instead of the same amount on every trade. In an SMB Capital video, two traders took the same trades; the one who sized each trade to its grade made $7,065 to the other's $4,797. It pairs with the Four Pillars and pyramiding into winners.",
  "faq": [
   ("What are the risk tiers?", "A+ setups get the most risk (for example $400), A setups really good risk ($300), B setups your baseline ($200), and C setups really small ($100)."),
   ("How much more should you risk on an A setup?", "Small steps. In the example the A trade got 50% more than the $200 baseline, not ten times more."),
