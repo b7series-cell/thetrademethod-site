@@ -414,7 +414,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "Qullamaggie Breakout",
+        blurb: "The page's tested rules on a 5-minute chart: arms when yesterday shows a 30% prior move, a tight 10-day base and the 10-day above the 20-day average, marks the break of the opening-range or base high with the stop under the low of the day (skipped if wider than 1 ADR), sells a third on the day-3 close and trails the rest on a close under the 10-day, with a checklist table and alerts.",
+        url:   "", file: "/pine/qullamaggie-breakout.pine", alerts: true }
+    ]
   }
 
   ,{
