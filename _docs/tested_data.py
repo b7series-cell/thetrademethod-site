@@ -1491,6 +1491,33 @@ PAGES = [
          "Random entries: three random 1-minute closes the same morning, same side and stop distance."),
 },
 {
+ "path": "covered-calls.html", "name": "Covered Calls", "group": "Fundamentals",
+ "verdict": "none", "chip": "Trailed buy and hold",
+ "headline": "Rolling the video's covered call trailed simply holding the stock on most of 32 tickers",
+ "lead": "We sold the video's kind of call on real option prices for two years (Dec 2024 to Dec 2026): about two months out, a strike "
+         "6.25% above the stock (the video's $34 on $32), rolled at each expiration, on 32 stocks and ETFs. The median ticker made "
+         "+20.9% with covered calls against +24.4% for just holding, and covered calls came out ahead on only 38% of tickers.",
+ "stats": [["32", "stocks and ETFs, real option prices"], ["+20.9%", "median, covered calls (2 years)"],
+           ["+24.4%", "median, buy and hold"], ["38%", "of tickers where covered calls did better"]],
+ "table": {"head": ["Strike above the stock", "Median return", "Mean return", "Beat holding", "Called away", "Avg premium a cycle"],
+           "rows": [["2%", "+13.9%", "+49.7%", "34%", "43%", "7.3%"],
+                    ["6.25% (the video's)", "+20.9%", "+55.3%", "38%", "34%", "5.9%"],
+                    ["10%", "+25.9%", "+59.9%", "38%", "25%", "5.0%"],
+                    ["Buy and hold", "+24.4%", "+58.8%", "", "", ""]]},
+ "notes": ["Intel (INTC), the video's stock, shows the cap at work: it rose 135% over the two years, and covered calls kept +14% to +37% "
+           "because the shares kept getting called away in the run.",
+           "Farther strikes gave up less of the upside: at 10% the result was about the same as holding, with a little income on the side.",
+           "Premiums are the option's daily close minus 5% for the spread. Dividends are left out of both sides. SanDisk (SNDK) had no option "
+           "chain early in the window and was dropped.",
+           "Two years is short and mostly a rising market, which is the worst case for a strategy that caps the upside."],
+ "how": ("Daily stock bars and daily call option bars from Massive, Dec 2, 2024 to Dec 8, 2026, for INTC and our default list of stocks and ETFs "
+         "(32 with option chains). The video's rules: own 100 shares, sell a call about two months out above the price, keep the premium; if the "
+         "stock is over the strike at expiration the shares are sold at the strike. Ours, because the video shows one trade: sell the call whose "
+         "expiration is closest to 60 days out at the first strike at least 2%, 6.25% or 10% above the close, at that day's option close minus 5%; "
+         "at expiration settle it, buy back any called-away shares at the same close and sell the next call. The last open call is bought back at "
+         "its last close. Compared with holding the same stock over the same days."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

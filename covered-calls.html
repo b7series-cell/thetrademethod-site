@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/covered-calls.html",
  "mainEntityOfPage": "https://thetrademethod.com/covered-calls.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -190,12 +190,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -340,10 +358,10 @@
   },
   {
    "@type": "Question",
-   "name": "What does assigned mean?",
+   "name": "Do covered calls beat holding the stock?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The buyer used the call and your shares were sold at the strike, so you keep the premium plus the gain up to the strike but miss anything above it."
+    "text": "Not in our test. Selling the video's kind of call (about two months out, 6.25% above the price) on 32 stocks and ETFs for two years made a median +20.9%, against +24.4% for just holding, and beat holding on only 38% of tickers. Intel rose 135% while its covered calls kept about 24%."
    }
   }
  ]
@@ -398,6 +416,7 @@
         <div><b>$34</b><small>strike, on a $32 stock</small></div>
         <div><b>2</b><small>months to expiration</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Trailed buy and hold</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a covered call?</h2><p>A covered call is selling a call option on stock you already own, 100 shares per contract. You keep the premium, but upside stops at the strike and the stock can still fall. In the video's INTC example, the $34 call two months out paid $1.50 a share. New to options? Read <a href="/options-basics.html">options basics</a>, then why <a href="/let-winners-run.html">letting winners run</a> matters.</p></section><!-- /define -->
@@ -887,13 +906,62 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Trailed buy and hold</span></div>
+    <h2 id="tested-h">Rolling the video's covered call trailed simply holding the stock on most of 32 tickers</h2>
+    <p class="tested-lead">We sold the video's kind of call on real option prices for two years (Dec 2024 to Dec 2026): about two months out, a strike 6.25% above the stock (the video's $34 on $32), rolled at each expiration, on 32 stocks and ETFs. The median ticker made +20.9% with covered calls against +24.4% for just holding, and covered calls came out ahead on only 38% of tickers.</p>
+    <ul class="tested-stats">
+      <li><b>32</b><span>stocks and ETFs, real option prices</span></li>
+      <li><b>+20.9%</b><span>median, covered calls (2 years)</span></li>
+      <li><b>+24.4%</b><span>median, buy and hold</span></li>
+      <li><b>38%</b><span>of tickers where covered calls did better</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Strike above the stock</th><th scope="col">Median return</th><th scope="col">Mean return</th><th scope="col">Beat holding</th><th scope="col">Called away</th><th scope="col">Avg premium a cycle</th></tr></thead>
+      <tbody>
+        <tr><td>2%</td><td>+13.9%</td><td>+49.7%</td><td>34%</td><td>43%</td><td>7.3%</td></tr>
+        <tr><td>6.25% (the video's)</td><td>+20.9%</td><td>+55.3%</td><td>38%</td><td>34%</td><td>5.9%</td></tr>
+        <tr><td>10%</td><td>+25.9%</td><td>+59.9%</td><td>38%</td><td>25%</td><td>5.0%</td></tr>
+        <tr><td>Buy and hold</td><td>+24.4%</td><td>+58.8%</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Intel (INTC), the video's stock, shows the cap at work: it rose 135% over the two years, and covered calls kept +14% to +37% because the shares kept getting called away in the run.</li>
+      <li>Farther strikes gave up less of the upside: at 10% the result was about the same as holding, with a little income on the side.</li>
+      <li>Premiums are the option's daily close minus 5% for the spread. Dividends are left out of both sides. SanDisk (SNDK) had no option chain early in the window and was dropped.</li>
+      <li>Two years is short and mostly a rising market, which is the worst case for a strategy that caps the upside.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Daily stock bars and daily call option bars from Massive, Dec 2, 2024 to Dec 8, 2026, for INTC and our default list of stocks and ETFs (32 with option chains). The video's rules: own 100 shares, sell a call about two months out above the price, keep the premium; if the stock is over the strike at expiration the shares are sold at the strike. Ours, because the video shows one trade: sell the call whose expiration is closest to 60 days out at the first strike at least 2%, 6.25% or 10% above the close, at that day's option close minus 5%; at expiration settle it, buy back any called-away shares at the same close and sell the next call. The last open call is bought back at its last close. Compared with holding the same stock over the same days. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) that plans the video&rsquo;s covered call on any stock. Put it on a daily chart. TradingView doesn&rsquo;t give scripts option prices, so the premium is an estimate. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Covered Call Planner</h3>
+        </div>
+        <p class="ind-blurb">Picks the strike a set percent above the price (6.25% to start, the video&rsquo;s $34 on $32), estimates the premium for a call about 60 days out from the stock&rsquo;s own 20-day volatility, and shows the break-even and the most you can make, per share and per contract. On a daily chart it also draws past cycles, one every 60 days, so you can see how often the stock ran through the strike.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The premium is a Black-Scholes estimate from historical volatility, not a quote. Real premiums often run higher, so check the option chain before you sell.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/covered-call-planner.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What is the most you can make on a covered call?</h3><p>The rise to the strike plus the premium. In the INTC example that's $2 plus $1.50, or $350 per contract, about 10.9% over two months.</p></div>
     <div class="qa"><h3>What is the break-even?</h3><p>The stock price you paid minus the premium: $32 minus $1.50 is $30.50 in the example.</p></div>
     <div class="qa"><h3>Does a covered call protect your shares?</h3><p>No. If the stock falls more than the premium you still lose money. At $25 the example loses $5.50 a share instead of $7.</p></div>
-    <div class="qa"><h3>What does assigned mean?</h3><p>The buyer used the call and your shares were sold at the strike, so you keep the premium plus the gain up to the strike but miss anything above it.</p></div>
+    <div class="qa"><h3>Do covered calls beat holding the stock?</h3><p>Not in our test. Selling the video's kind of call (about two months out, 6.25% above the price) on 32 stocks and ETFs for two years made a median +20.9%, against +24.4% for just holding, and beat holding on only 38% of tickers. Intel rose 135% while its covered calls kept about 24%.</p></div>
   </div><!-- /faq -->
+
+
   <div class="rule">
     <div>
       <h2>You keep the premium. You give up the big run. You still own the risk.</h2>

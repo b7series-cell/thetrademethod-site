@@ -162,6 +162,7 @@
     "/dynamic-risk-sizing.html": ["mixed", "Grades ranked right, all lost"],
     "/eight-trading-rules.html": ["none", "Slumps didn't predict worse days"],
     "/stacked-imbalances.html": ["none", "Worse than random"],
+    "/covered-calls.html": ["none", "Trailed buy and hold"],
     "/level-radar.html": ["info", "Accurate on SPY/QQQ"],
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],

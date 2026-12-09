@@ -478,7 +478,7 @@ FAQ = {
   ("What is the most you can make on a covered call?", "The rise to the strike plus the premium. In the INTC example that's $2 plus $1.50, or $350 per contract, about 10.9% over two months."),
   ("What is the break-even?", "The stock price you paid minus the premium: $32 minus $1.50 is $30.50 in the example."),
   ("Does a covered call protect your shares?", "No. If the stock falls more than the premium you still lose money. At $25 the example loses $5.50 a share instead of $7."),
-  ("What does assigned mean?", "The buyer used the call and your shares were sold at the strike, so you keep the premium plus the gain up to the strike but miss anything above it."),
+  ("Do covered calls beat holding the stock?", "Not in our test. Selling the video's kind of call (about two months out, 6.25% above the price) on 32 stocks and ETFs for two years made a median +20.9%, against +24.4% for just holding, and beat holding on only 38% of tickers. Intel rose 135% while its covered calls kept about 24%."),
  ],
 },
 "/dynamic-risk-sizing.html": {
