@@ -464,7 +464,6 @@ alertcondition(sigVRU, "Volume reversal UP",   "🟢 {{ticker}} volume-confirmed
 alertcondition(sigVRD, "Volume reversal DOWN", "🔴 {{ticker}} volume-confirmed REVERSAL DOWN at a GEX level @ {{close}}")
 alertcondition(sigVBU, "Volume break UP",      "🔵 {{ticker}} volume-confirmed BREAK UP through a GEX level @ {{close}}")
 alertcondition(sigVBD, "Volume break DOWN",    "🟠 {{ticker}} volume-confirmed BREAK DOWN through a GEX level @ {{close}}")
-alertcondition(barstate.isconfirmed, "Test — Fires Every Bar", "🟢 TEST — plumbing works on {{ticker}} @ {{close}}")
 
 f_json(string sig, string side, float lvl) =>
     string reg = na(gf) ? "unknown" : close > gf ? "positive" : "negative"
