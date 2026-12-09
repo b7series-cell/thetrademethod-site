@@ -433,10 +433,10 @@ FAQ = {
 },
 "/trailing-stops.html": {
  "q": "What is a trailing stop?",
- "a": "A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from selling too early and from overstaying. This page covers four styles, from tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail.",
+ "a": "A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from selling too early and from overstaying. SMB Capital's four styles, tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail.",
  "faq": [
   ("What is a bar trail?", "The stop rises to just below the prior bar's low on a long (above the prior bar's high on a short). A 2-minute bar trail is the tightest, a 5-minute holds through an opening drive, and a 15-minute can keep you in a full intraday trend. Keep it for explosive volume breakouts."),
-  ("What is an ATR trail?", "A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. A common starting point is a period of 3 and a factor of 3, and you exit on a full bar close below it."),
+  ("What is an ATR trail?", "A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. SMB's automated models use a period of 3 and a factor of 3, and you exit on a full bar close below it."),
   ("Where do the EMA and parabolic SAR fit?", "In the middle. A 9 EMA trail, exiting on a close below it, gives more room than a bar trail and reacts faster than an ATR trail. A parabolic SAR starts wide and tightens as time passes."),
   ("Can you use more than one trail on a trade?", "Yes. Split the size: trail the momentum part tight, such as a 5-minute bar trail, and hold the rest with a looser trail, such as a 15-minute ATR trail, to stay with a bigger move."),
  ],

@@ -27,21 +27,21 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trailing Stop Exits — four styles, one system | The Trade Method</title>
-<meta name="description" content="Four trailing stop styles for exiting a trade you already have edge on, protecting it from selling too early and from overstaying too long.">
+<title>Trailing Stop Strategies: Bar, ATR, EMA and SAR | The Trade Method</title>
+<meta name="description" content="Trailing stop strategies from SMB Capital: a bar trail for momentum, an ATR trail to stay in trends, and a 9 EMA or parabolic SAR trail in between.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://thetrademethod.com/trailing-stops.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Trade Method">
-<meta property="og:title" content="Trailing Stop Exits — four styles, one system">
-<meta property="og:description" content="Four trailing stop styles for exiting a trade you already have edge on, protecting it from selling too early and from overstaying too long.">
+<meta property="og:title" content="Trailing Stop Strategies: Bar, ATR, EMA and SAR">
+<meta property="og:description" content="Trailing stop strategies from SMB Capital: a bar trail for momentum, an ATR trail to stay in trends, and a 9 EMA or parabolic SAR trail in between.">
 <meta property="og:url" content="https://thetrademethod.com/trailing-stops.html">
 <meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Trailing Stop Exits — four styles, one system">
-<meta name="twitter:description" content="Four trailing stop styles for exiting a trade you already have edge on, protecting it from selling too early and from overstaying too long.">
+<meta name="twitter:title" content="Trailing Stop Strategies: Bar, ATR, EMA and SAR">
+<meta name="twitter:description" content="Trailing stop strategies from SMB Capital: a bar trail for momentum, an ATR trail to stay in trends, and a 9 EMA or parabolic SAR trail in between.">
 <meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -56,7 +56,7 @@
 {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Trailing Stop Exits — four styles, one system",
+ "headline": "Trailing Stop Strategies: Bar, ATR, EMA and SAR",
  "name": "Trailing Stop Exits",
  "description": "Four trailing stop styles for exiting a trade you already have edge on, protecting it from selling too early and from overstaying too long.",
  "url": "https://thetrademethod.com/trailing-stops.html",
@@ -200,7 +200,7 @@
 <script src="/js/site.js?v=107" defer></script>
 <script src="/js/anim-kit.js?v=2" defer></script>
 <script src="/js/ts-anim.js?v=1" defer></script>
-<script src="/js/tstrap-anim.js?v=1" defer></script>
+<script src="/js/tstrap-anim.js?v=2" defer></script>
 <script src="/js/tscombo-anim.js?v=1" defer></script>
 <style>
   /* video (same as relative-volume.html) */
@@ -231,7 +231,7 @@
    "name": "What is a trailing stop?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from selling too early and from overstaying. This page covers four styles, from tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail."
+    "text": "A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from selling too early and from overstaying. SMB Capital's four styles, tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail."
    }
   },
   {
@@ -247,7 +247,7 @@
    "name": "What is an ATR trail?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. A common starting point is a period of 3 and a factor of 3, and you exit on a full bar close below it."
+    "text": "A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. SMB's automated models use a period of 3 and a factor of 3, and you exit on a full bar close below it."
    }
   },
   {
@@ -320,7 +320,7 @@
       </div>
     </div>
   </header>
-  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a trailing stop?</h2><p>A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from selling too early and from overstaying. This page covers four styles, from tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail.</p></section><!-- /define -->
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a trailing stop?</h2><p>A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from <a href="/let-winners-run.html">selling too early</a> and from overstaying. SMB Capital's four styles, tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail.</p></section><!-- /define -->
 
   <nav class="ribbon">
     <div><div class="t">the two problems</div><div class="n">Why use a trail at all</div></div>
@@ -369,7 +369,7 @@
             <li>Reserved for a significant price pattern with real volume behind it, when you're expecting a powerful initial move and want to capture that momentum specifically. Mechanically: the stop rises to just below the prior bar's low on a long, or above the prior bar's high on a short.</li>
             <li>Timeframe is the main lever: a 2-minute bar trail is the tightest and fastest, best for pure intraday momentum. A 5-minute trail is more robust and holds through a longer opening-drive move. A 15-minute trail can keep you in a full intraday trend &mdash; at the cost of giving back more if it reverses.</li>
           </ul>
-          <p class="why">Because it's so tight, a bar trail is also the noisiest. If the trade doesn't actually deliver sheer momentum, this style will whipsaw you out of it &mdash; reserve it for genuinely explosive volume breakouts.</p>
+          <p class="why">Because it's so tight, a bar trail is also the noisiest. If the trade doesn't actually deliver sheer momentum, this style will whipsaw you out of it. He exits on any print past the prior bar rather than waiting for the bar to close: it's only for pure momentum, so just get out and move on. Reserve it for genuinely explosive volume breakouts.</p>
         </div>
       </section>
 
@@ -379,9 +379,9 @@
           <h3>ATR trail &mdash; the most passive, for staying in a trend</h3>
           <ul>
             <li>Sits at the opposite end of the spectrum from the bar trail. It dynamically adjusts using a multiple of Average True Range, and it flatlines as price consolidates &mdash; which is exactly why it's good at holding through a real trend instead of getting shaken out by it.</li>
-            <li>Two parameters: the ATR period (how many bars back it measures) and the ATR factor (the multiple that sets how far the stop sits from price). There's no magic number &mdash; a common starting point is 3 and 3, but it's worth testing against your own setups.</li>
+            <li>Two parameters: the ATR period (how many bars back it measures) and the ATR factor (the multiple that sets how far the stop sits from price). There's no magic number &mdash; SMB's automated models use 3 and 3, but test it against your own setups.</li>
           </ul>
-          <p class="why">The tradeoff for staying in longer is that an ATR trail will never get you out anywhere near the highs. You wait for a full bar close below it, not an intrabar touch &mdash; patience is the entire point of this style.</p>
+          <p class="why">The tradeoff for staying in longer is that an ATR trail will never get you out anywhere near the highs. You wait for a full bar close below it, not an intrabar touch &mdash; patience is the entire point of this style. For the same patience applied to a whole trading career, see <a href="/linda-raschke.html">Linda Raschke's trading rules</a>.</p>
         </div>
       </section>
 
@@ -419,7 +419,7 @@
 <rect x="32" y="20" width="1062" height="300" rx="10" fill="#0c1626" stroke="#1b2a3e"/>
 <rect x="32" y="332" width="1062" height="120" rx="10" fill="#0c1626" stroke="#1b2a3e"/>
 <line x1="60" y1="160" x2="1046" y2="160" stroke="#f4b942" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.85"/>
-<text x="68" y="151" fill="#f4b942" font-size="13" font-weight="700">10-day trail &mdash; where the plan said get out</text>
+<text x="68" y="151" fill="#f4b942" font-size="13" font-weight="700">10-day trail &mdash; where it would have said get out</text>
 <line x1="90" y1="230" x2="90" y2="270" stroke="#1d6f47" stroke-width="1.8"/><rect x="76" y="238" width="28" height="26" fill="#1d6f47" rx="1"/>
 <line x1="150" y1="190" x2="150" y2="235" stroke="#1d6f47" stroke-width="2"/><rect x="136" y="196" width="28" height="34" fill="#1d6f47" rx="1"/>
 <line x1="210" y1="140" x2="210" y2="195" stroke="#1d6f47" stroke-width="2.2"/><rect x="196" y="148" width="28" height="42" fill="#1d6f47" rx="1"/>
@@ -443,7 +443,7 @@
 <line x1="225" y1="106" x2="270" y2="130" stroke="#8fa6bd" stroke-width="1.5" marker-end="url(#t1)"/>
 <rect x="330" y="330" width="300" height="46" rx="7" fill="#0d1a2b" stroke="#f2e0a0" stroke-width="1.7"/>
 <text x="344" y="353" fill="#f4b942" font-size="13" font-weight="600">Closes below the trail &mdash; this is</text>
-<text x="344" y="371" fill="#f4b942" font-size="13" font-weight="600">exactly where the plan says exit.</text>
+<text x="344" y="371" fill="#f4b942" font-size="13" font-weight="600">where a 10-day trail says exit.</text>
 <line x1="420" y1="330" x2="450" y2="200" stroke="#f4b942" stroke-width="1.5" marker-end="url(#t2)"/>
 <rect x="700" y="60" width="320" height="46" rx="7" fill="#0d1a2b" stroke="#f2a9ae" stroke-width="1.7"/>
 <text x="714" y="83" fill="#f2a9ae" font-size="13" font-weight="600">Instead: three more weeks of reasons</text>
@@ -505,7 +505,7 @@
         <p class="lead">Each style has one or two real levers. None of these are magic numbers &mdash; they're starting points to test against your own setups.</p>
         <div class="timing">
           <div><b>Bar trail &mdash; the timeframe</b><p>2-minute is tightest and fastest. 5-minute is more robust for an opening drive. 15-minute can hold a full intraday trend, at the cost of more giveback.</p></div>
-          <div><b>ATR trail &mdash; period &amp; factor</b><p>How many bars back it measures, and the multiple that sets the stop's distance from price. A common starting point is 3 and 3.</p></div>
+          <div><b>ATR trail &mdash; period &amp; factor</b><p>How many bars back it measures, and the multiple that sets the stop's distance from price. SMB's models use 3 and 3.</p></div>
           <div><b>Parabolic SAR &mdash; acceleration factor &amp; limit</b><p>The factor sets how fast the stop tightens over time; the limit caps how tight it can ultimately get.</p></div>
         </div>
       </div>
@@ -604,7 +604,7 @@
         <td><span class="tick">SMCI<small>opening range break, short</small></span></td>
         <td class="txt">Shorted a backside break of the opening range on real volume, sized for A+ momentum. Trailed with the prior 2-minute bar to keep the fast-moving portion of the trade tight in both directions.</td></tr>
       <tr><th class="txt">ATR trail</th>
-        <td><span class="tick">QBT<small>2-minute ATR trail</small></span></td>
+        <td><span class="tick">QBTS<small>2-minute ATR trail</small></span></td>
         <td class="txt">Let the trade run for as long as price kept holding, flatlining through minor consolidation along the way, before finally closing below the trail and exiting &mdash; exactly the behavior the style is meant to produce.</td></tr>
       <tr><th class="txt">EMA, parabolic SAR &amp; split trails</th>
         <td><span class="tick">TSLA<small>295 breakout</small></span></td>
@@ -627,7 +627,7 @@
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What is a bar trail?</h3><p>The stop rises to just below the prior bar's low on a long (above the prior bar's high on a short). A 2-minute bar trail is the tightest, a 5-minute holds through an opening drive, and a 15-minute can keep you in a full intraday trend. Keep it for explosive volume breakouts.</p></div>
-    <div class="qa"><h3>What is an ATR trail?</h3><p>A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. A common starting point is a period of 3 and a factor of 3, and you exit on a full bar close below it.</p></div>
+    <div class="qa"><h3>What is an ATR trail?</h3><p>A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. SMB's automated models use a period of 3 and a factor of 3, and you exit on a full bar close below it.</p></div>
     <div class="qa"><h3>Where do the EMA and parabolic SAR fit?</h3><p>In the middle. A 9 EMA trail, exiting on a close below it, gives more room than a bar trail and reacts faster than an ATR trail. A parabolic SAR starts wide and tightens as time passes.</p></div>
     <div class="qa"><h3>Can you use more than one trail on a trade?</h3><p>Yes. Split the size: trail the momentum part tight, such as a 5-minute bar trail, and hold the rest with a looser trail, such as a 15-minute ATR trail, to stay with a bigger move.</p></div>
   </div><!-- /faq -->
@@ -645,7 +645,7 @@
     </div>
   </div>
 
-  <p class="src">Framework built around four trailing-stop exit styles &mdash; bar trail, ATR trail, exponential moving average trail, and parabolic SAR &mdash; as taught in a trading-education video featuring two traders discussing trade management. Trade examples (IWM, SMCI, QBT, and TSLA) and reported details are drawn from that video's own account and are not independently verified. Not a specific setup &mdash; a trade-management framework that applies across many of the setups on this site. <a href="https://youtu.be/P-8-JDnwyno" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
+  <p class="src">Framework built around four trailing-stop exit styles &mdash; bar trail, ATR trail, exponential moving average trail, and parabolic SAR &mdash; as taught in SMB Capital's video "You NEED These Trailing Stop-loss Strategies (to Maximize Profits)": Garrett, who trades discretionary and automated systems on SMB's New York desk, after an intro by co-founder Mike Bellafiore. The 3-and-3 ATR settings, the 10-day exit and the split trail are SMB's; the walkthrough bars are made up. Trade examples (IWM, SMCI, QBTS, and TSLA) and reported details are drawn from that video's own account and are not independently verified. Not a specific setup &mdash; a trade-management framework that applies across many of the setups on this site. <a href="https://youtu.be/P-8-JDnwyno" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
 </main>
 <footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
 

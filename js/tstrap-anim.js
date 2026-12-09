@@ -43,13 +43,13 @@ AnimKit.mount("tstrap", function (K) {
   var TB = K.timeline(N, [[0, 9, 0.4, 0.2], [BRK, BRK, 2.6, 1.0], [BRK + 1, TOP, S2 + 0.2, 0.55], [TOP + 1, OUT - 1, S3 + 1.4, 0.6], [OUT, OUT, S4 + 0.2, 1.0],
     [OUT + 1, 28, S5 + 0.2, 0.5], [29, GAP - 1, S6 + 0.2, 0.5], [GAP, GAP, S7 + 0.3, 1.2]]);
   var ST = [
-    { at: 0, title: "The breakout at 230", text: "Daily bars. Price clears 230 after two weeks under it, on the heaviest volume of the base. Buy " + f2(ENTRY) + "." },
+    { at: 0, title: "The breakout at 230", text: "Daily bars. Price clears 230 after a tight range that lasted months (only the end is drawn), on a two-standard-deviation volume day. Buy " + f2(ENTRY) + "." },
     { at: S2, title: "A big open profit", text: "Five days later it closes at " + f2(PEAKC) + ", +" + f2(PEAKC - ENTRY) + " a share. Bigger targets start to feel real: 260, even 300." },
-    { at: S3, title: "The plan: a 10-day trail", text: "The exit rule is a close below the 10-day average. The first pullback is healthy: " + f2(B[OUT - 1][3]) + " still closes above it at " + f2(SMA[OUT - 1]) + "." },
-    { at: S4, title: "The close below the trail", text: "It closes at " + f2(XPX) + ", under the 10-day trail at " + f2(SMA[OUT]) + ". This is exactly where the plan says exit: " + pnl(XPX) + " a share, kept." },
-    { at: S5, title: "“Just retesting”", text: "Without the plan, every level comes with a reason. The bounce to " + f2(B[RETEST][1]) + " is “just a retest”. The dip to 233 “should hold here”." },
+    { at: S3, title: "The fix: a 10-day trail", text: "SMB added this rule after the trade: get out on a close below the 10-day simple average. The first pullback is healthy: " + f2(B[OUT - 1][3]) + " still closes above it at " + f2(SMA[OUT - 1]) + "." },
+    { at: S4, title: "The close below the trail", text: "It closes at " + f2(XPX) + ", under the 10-day trail at " + f2(SMA[OUT]) + ". This is where the 10-day trail would have sold: " + pnl(XPX) + " a share, kept." },
+    { at: S5, title: "“Just retesting”", text: "With no trail in place, every level comes with a reason. The bounce to " + f2(B[RETEST][1]) + " is “just a retest”. The dip to 233 “should hold here”." },
     { at: S6, title: "“I'd buy more here anyway”", text: "Fifteen sessions after the exit, price is back at the 230 breakout. If it pulls back here, the thinking goes, you'd want to buy more anyway." },
-    { at: S7, title: "The gap down", text: "It opens 2.5% lower at " + f2(GO) + " and closes at " + f2(HELD) + ": " + pnl(HELD) + ". The plan kept " + pnl(XPX) + ". Same trade, a " + f2(XPX - HELD) + " difference per share." }
+    { at: S7, title: "The gap down", text: "It opens 2.5% lower at " + f2(GO) + " and closes at " + f2(HELD) + ": " + pnl(HELD) + ". The 10-day trail kept " + pnl(XPX) + ". Same trade, a " + f2(XPX - HELD) + " difference per share." }
   ];
 
   function thought(x, y, lines, op, right) { return K.callout(x, y, lines, C.dn, op, right); }
@@ -96,8 +96,8 @@ AnimKit.mount("tstrap", function (K) {
     var aX = fade(T, TB[OUT][1], 0.3);
     if (aX > 0) {
       s += K.dot(G.x(OUT), G.y(XPX), 8, C.gold, aX);
-      s += K.tag(G, 1000, XPX, "Plan exit " + f2(XPX), C.gold, aX, "#000");
-      s += K.callout(G.x(OUT) + 22, G.y(XPX) + 26, ["Close " + f2(XPX) + " < 10-day " + f2(SMA[OUT]), "The plan sells: " + pnl(XPX) + " kept"], C.gold, aX * (1 - fade(T, S5, 0.4)));
+      s += K.tag(G, 1000, XPX, "Trail exit " + f2(XPX), C.gold, aX, "#000");
+      s += K.callout(G.x(OUT) + 22, G.y(XPX) + 26, ["Close " + f2(XPX) + " < 10-day " + f2(SMA[OUT]), "The trail sells: " + pnl(XPX) + " kept"], C.gold, aX * (1 - fade(T, S5, 0.4)));
     }
     /* the rationalizations */
     var a1 = fade(T, TB[RETEST][1], 0.3), a2 = fade(T, TB[HOLD + 1][1], 0.3), a3 = fade(T, TB[MORE][1], 0.3), aG = fade(T, S7, 0.4);
