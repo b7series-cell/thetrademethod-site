@@ -684,7 +684,7 @@ FAQ = {
   ("Is a trading slump normal?", "Yes. Every trader goes through one. What isn't okay is struggling and not changing anything."),
   ("Why lower size in a slump?", "Smaller size and risk take pressure off, so you can get back to executing what used to work without each loss doing more damage."),
   ("What is the one good trade rule?", "Stop trying to make it all back today. Aim for one good trade, executed well."),
-  ("Why write the plan down?", "Talking about fixes isn't the same as making them. Writing the solution down and sending it to two people makes it a commitment someone can hold you to."),
+  ("Does cutting size in a trading slump work?", "Not in our test. On 1,224 days of our momentum trades, the days after three red days in a row were no worse than other days (-0.046R vs -0.062R), so halving size until a green day did worse than halving it on random days in 83% of 500 tries. It still lowers the damage while you fix things."),
  ],
 },
 "/let-winners-run.html": {

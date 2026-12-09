@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/eight-trading-rules.html",
  "mainEntityOfPage": "https://thetrademethod.com/eight-trading-rules.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -196,6 +196,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -408,10 +409,10 @@
   },
   {
    "@type": "Question",
-   "name": "Why write the plan down?",
+   "name": "Does cutting size in a trading slump work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Talking about fixes isn't the same as making them. Writing the solution down and sending it to two people makes it a commitment someone can hold you to."
+    "text": "Not in our test. On 1,224 days of our momentum trades, the days after three red days in a row were no worse than other days (-0.046R vs -0.062R), so halving size until a green day did worse than halving it on random days in 83% of 500 tries. It still lowers the damage while you fix things."
    }
   }
  ]
@@ -466,6 +467,7 @@
         <div><b>1</b><small>issue worked on at a time</small></div>
         <div><b>2</b><small>people who see your written plan</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Slumps didn't predict worse days</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">How do you get out of a trading slump?</h2><p>Make the game easier. In an SMB Capital video, Mike Bellafiore gives a slumping trader eight rules: lower size and risk, be more selective, shorten your time frame, don't do it alone, one good trade, grade entries daily, keep your heart rate low, and write the plan down. See also <a href="/dynamic-risk-sizing.html">dynamic risk sizing</a> and the <a href="/seven-trading-traps.html">seven trading traps</a>.</p></section><!-- /define -->
@@ -1040,13 +1042,44 @@ Review this plan in two weeks.</pre>
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Slumps didn't predict worse days</span></div>
+    <h2 id="tested-h">On our momentum trades, losing streaks didn't lead to worse days, so cutting size in a slump did no better than cutting it at random</h2>
+    <p class="tested-lead">The rules are for a trader, so we tested the two that can be coded on the daily results of our Six Momentum Trades test (1,224 days, 2021 to 2026). After three red days in a row, the next days were no worse than usual (&minus;0.046R against &minus;0.062R). Halving size until a green day cut the loss, but halving on the same number of random days usually cut it more.</p>
+    <ul class="tested-stats">
+      <li><b>1,224</b><span>trading days, 156,228 trades</span></li>
+      <li><b>&minus;0.046R</b><span>average day in a slump</span></li>
+      <li><b class="neg">&minus;0.062R</b><span>average day otherwise</span></li>
+      <li><b>17%</b><span>of random size cuts it beat</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Slump = red days in a row</th><th scope="col">Days in a slump</th><th scope="col">Halve size until a green day</th><th scope="col">Beat random cuts</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>509</td><td>&minus;59.0R total (flat &minus;70.5R)</td><td>6% of 500</td></tr>
+        <tr><td>3</td><td>327</td><td>&minus;63.0R total</td><td>17% of 500</td></tr>
+        <tr><td>4</td><td>211</td><td>&minus;63.0R total</td><td>76% of 500</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Every version of the system lost, so trading smaller at any time lost less. The fair comparison is the same number of size cuts on random days, and the slump rule mostly lost to it.</li>
+      <li>Be more selective: taking only in-play trades on slump days lost 0.016R a day, but in-play trades did better on every kind of day (&minus;0.028R against &minus;0.058R for all trades), so that's the in-play filter working, not the slump.</li>
+      <li>This is a mechanical trade list, not a person. The video's point is also about pressure and decisions, which a backtest can't measure.</li>
+      <li>No indicator: the rules depend on your own results, which a chart indicator can't see.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> The trades from our Six Momentum Trades test (5-minute bars, our 32 tickers, Dec 2021 to Nov 2026, 2R target), one result per day = the average R of that day's trades, capped at the 2.5% tails. The video's rules tested: lower your size and risk in a slump, and be more selective. Ours, because the video doesn't give numbers: a slump starts after 2, 3 or 4 red days in a row and ends at the first green day; lower size = half size; more selective = only in-play trades (first 30 minutes' volume 2x average or a 2% gap). Random: the same number of half-size days placed at random, 500 times. Not tested: shorter time frame, not trading alone, one good trade, the report card, heart rate and the written plan. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>Is a trading slump normal?</h3><p>Yes. Every trader goes through one. What isn't okay is struggling and not changing anything.</p></div>
     <div class="qa"><h3>Why lower size in a slump?</h3><p>Smaller size and risk take pressure off, so you can get back to executing what used to work without each loss doing more damage.</p></div>
     <div class="qa"><h3>What is the one good trade rule?</h3><p>Stop trying to make it all back today. Aim for one good trade, executed well.</p></div>
-    <div class="qa"><h3>Why write the plan down?</h3><p>Talking about fixes isn't the same as making them. Writing the solution down and sending it to two people makes it a commitment someone can hold you to.</p></div>
+    <div class="qa"><h3>Does cutting size in a trading slump work?</h3><p>Not in our test. On 1,224 days of our momentum trades, the days after three red days in a row were no worse than other days (-0.046R vs -0.062R), so halving size until a green day did worse than halving it on random days in 83% of 500 tries. It still lowers the damage while you fix things.</p></div>
   </div><!-- /faq -->
+
+
   <div class="rule">
     <div>
       <h2>Make the game easier.</h2>

@@ -1436,6 +1436,32 @@ PAGES = [
          "trend = A+; in play = A; else B. Random entries: three random bars the same day, same side and stop, 2R."),
 },
 {
+ "path": "eight-trading-rules.html", "name": "Eight Trading Rules", "group": "Fundamentals",
+ "verdict": "none", "chip": "Slumps didn't predict worse days",
+ "headline": "On our momentum trades, losing streaks didn't lead to worse days, so cutting size in a slump did no better than cutting it at random",
+ "lead": "The rules are for a trader, so we tested the two that can be coded on the daily results of our Six Momentum Trades test "
+         "(1,224 days, 2021 to 2026). After three red days in a row, the next days were no worse than usual (&minus;0.046R against "
+         "&minus;0.062R). Halving size until a green day cut the loss, but halving on the same number of random days usually cut it more.",
+ "stats": [["1,224", "trading days, 156,228 trades"], ["&minus;0.046R", "average day in a slump"],
+           ["&minus;0.062R", "average day otherwise", "neg"], ["17%", "of random size cuts it beat"]],
+ "table": {"head": ["Slump = red days in a row", "Days in a slump", "Halve size until a green day", "Beat random cuts"],
+           "rows": [["2", "509", "&minus;59.0R total (flat &minus;70.5R)", "6% of 500"],
+                    ["3", "327", "&minus;63.0R total", "17% of 500"],
+                    ["4", "211", "&minus;63.0R total", "76% of 500"]]},
+ "notes": ["Every version of the system lost, so trading smaller at any time lost less. The fair comparison is the same number of size cuts "
+           "on random days, and the slump rule mostly lost to it.",
+           "Be more selective: taking only in-play trades on slump days lost 0.016R a day, but in-play trades did better on every kind of day "
+           "(&minus;0.028R against &minus;0.058R for all trades), so that's the in-play filter working, not the slump.",
+           "This is a mechanical trade list, not a person. The video's point is also about pressure and decisions, which a backtest can't measure.",
+           "No indicator: the rules depend on your own results, which a chart indicator can't see."],
+ "how": ("The trades from our Six Momentum Trades test (5-minute bars, our 32 tickers, Dec 2021 to Nov 2026, 2R target), one result per day = "
+         "the average R of that day's trades, capped at the 2.5% tails. The video's rules tested: lower your size and risk in a slump, and be more "
+         "selective. Ours, because the video doesn't give numbers: a slump starts after 2, 3 or 4 red days in a row and ends at the first green "
+         "day; lower size = half size; more selective = only in-play trades (first 30 minutes' volume 2x average or a 2% gap). Random: the same "
+         "number of half-size days placed at random, 500 times. Not tested: shorter time frame, not trading alone, one good trade, the report "
+         "card, heart rate and the written plan."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

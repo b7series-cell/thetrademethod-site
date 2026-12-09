@@ -160,6 +160,7 @@
     "/trading-earnings.html": ["none", "Chasing beat waiting"],
     "/linda-raschke.html": ["mixed", "Spikes hit levels, fades lost"],
     "/dynamic-risk-sizing.html": ["mixed", "Grades ranked right, all lost"],
+    "/eight-trading-rules.html": ["none", "Slumps didn't predict worse days"],
     "/level-radar.html": ["info", "Accurate on SPY/QQQ"],
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],
