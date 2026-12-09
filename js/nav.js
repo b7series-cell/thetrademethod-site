@@ -181,7 +181,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "VWAP Reversal (three signals)",
+        blurb: "Session VWAP (OHLC4) with the second band, the prior day's and prior five sessions' highs and lows, and the three signals: a band tag at a level, a failure test back through it within 3 bars, and a shooting star or hammer on that bar. Marks the entry at the close, the stop past the pattern and the 2:1 target, one trade at a time, with alerts.",
+        url:   "", file: "/pine/vwap-reversal.pine", alerts: true }
+    ]
   },
   {
     slug:    "atr-band-hybrid",
@@ -409,7 +414,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "Qullamaggie Breakout",
+        blurb: "The page's tested rules on a 5-minute chart: arms when yesterday shows a 30% prior move, a tight 10-day base and the 10-day above the 20-day average, marks the break of the opening-range or base high with the stop under the low of the day (skipped if wider than 1 ADR), sells a third on the day-3 close and trails the rest on a close under the 10-day, with a checklist table and alerts.",
+        url:   "", file: "/pine/qullamaggie-breakout.pine", alerts: true }
+    ]
   }
 
   ,{
@@ -588,7 +598,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "The Strat",
+        blurb: "Marks last week's high and low, checks time frame continuity (quarter, month, week and day opens) and counts how many of eight related stocks break last week's level with the chart (default: the video's eight energies), then signals the weekly break once per side, with the stop past the other side of the week, the broadening formation target, a status table and alerts.",
+        url:   "", file: "/pine/the-strat.pine", alerts: true }
+    ]
   }
 
   ,{
@@ -786,7 +801,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "10 AM ORB",
+        blurb: "The 9:30-9:45 range high, low and 50% line, a reaction candle off one of them in the bias direction from 9:50, the entry 1 tick past it filled only 10:00-10:30, the stop past the candle, break-even at +1R, the 2R target and the 12:00 exit, one trade a day, with alerts and a skip-today switch for news days.",
+        url:   "", file: "/pine/ten-am-orb.pine", alerts: true }
+    ]
   }
 
   /* -------------------------------------------------------------------

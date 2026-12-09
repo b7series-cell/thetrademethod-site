@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/dynamic-risk-sizing.html",
  "mainEntityOfPage": "https://thetrademethod.com/dynamic-risk-sizing.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -190,12 +190,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -354,8 +372,8 @@
   @media (max-width:1100px) { .tiers { grid-template-columns:repeat(2,1fr); } }
   @media (max-width:680px) { .tiers { grid-template-columns:1fr; } }
 </style>
-<script src="/js/nav.js?v=57" defer></script>
-<script src="/js/site.js?v=107" defer></script>
+<script src="/js/nav.js?v=58" defer></script>
+<script src="/js/site.js?v=108" defer></script>
 <script src="/js/drs-anim.js?v=1" defer></script>
 <link rel="stylesheet" href="/css/candle-bg.css?v=3">
 <script src="/js/candle-bg.js?v=54" defer></script>
@@ -382,10 +400,10 @@
   },
   {
    "@type": "Question",
-   "name": "How much more should you risk on an A setup?",
+   "name": "Does dynamic risk sizing work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Small steps. In the example the A trade got 50% more than the $200 baseline, not ten times more."
+    "text": "It helps only if your grades work and your trades make money. In our test of 156,228 graded momentum trades, A+ trades did best (-0.03R) and C trades worst (-0.11R), but every grade lost, so sizing by grade lost 6% less per dollar risked than flat sizing instead of adding profit."
    }
   },
   {
@@ -456,6 +474,7 @@
         <div><b>+50%</b><small>on an A, not ten times more</small></div>
         <div><b>20</b><small>examples of each trade to grade</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Grades ranked right, all lost</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is dynamic risk sizing?</h2><p>Dynamic risk sizing means risking more on your best setups and less on your weakest, instead of the same amount on every trade. In an SMB Capital video, two traders took the same trades; the one who sized each trade to its grade made $7,065 to the other's $4,797. It pairs with the <a href="/four-pillars.html">Four Pillars</a> and <a href="/pyramiding.html">pyramiding into winners</a>.</p></section><!-- /define -->
@@ -961,13 +980,63 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-mixed" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Grades ranked right, all lost</span></div>
+    <h2 id="tested-h">Our grades ranked the trades in the right order, but every grade lost, so bigger bets only lost less per dollar</h2>
+    <p class="tested-lead">We graded the 156,228 trades from our Six Momentum Trades test with the video's kind of variables (a catalyst and volume, the higher time frame trend, an overextended setup) and sized them $400, $300, $200 or $100. A+ trades did best and C trades worst, as the video says. But all four grades lost money, so tiered sizing lost 6% less per dollar risked than flat sizing, not more profit.</p>
+    <ul class="tested-stats">
+      <li><b>156,228</b><span>graded trades, 32 tickers, 5 years</span></li>
+      <li><b class="neg">&minus;0.03R</b><span>A+ trades (trimmed)</span></li>
+      <li><b class="neg">&minus;0.11R</b><span>C trades (trimmed)</span></li>
+      <li><b>6%</b><span>less lost per dollar risked with tiers</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Grade (risk)</th><th scope="col">Trades</th><th scope="col">Avg R (trimmed)</th><th scope="col">Random entries, same grade</th></tr></thead>
+      <tbody>
+        <tr><td>A+ ($400): in play, trend setup</td><td>8,694</td><td>&minus;0.03R</td><td>+0.07R</td></tr>
+        <tr><td>A ($300): in play</td><td>14,983</td><td>&minus;0.08R</td><td>+0.10R</td></tr>
+        <tr><td>B ($200): not in play</td><td>125,212</td><td>&minus;0.10R</td><td>+0.03R</td></tr>
+        <tr><td>C ($100): overextended setup</td><td>7,339</td><td>&minus;0.11R</td><td>0.00R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Per $100 risked: tiers lost $6.55 and flat $200 sizing lost $6.94. Tiered sizing beat all 200 runs where we shuffled the grades at random, so the grades did carry information.</li>
+      <li>In total dollars tiers lost a little more ($2.21 million vs $2.17 million on this huge sample), because they risked more overall.</li>
+      <li>Random entries on A+ and A days made money while the rules lost: the grade picked good days, not good entries.</li>
+      <li>The video's own day (four trades, $7,065 vs $4,797) is made-up, so there's no trade to replay. Average R is trimmed (2.5% off each end); dollars use R capped at the same 2.5% tails.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> The trade list from our Six Momentum Trades test: 5-minute bars, our 32 tickers, Dec 2021 to Nov 2026, six entries, 2R target, 1 basis point a side. The video's rules: grade each trade, risk more on the best (A+ $400, A $300, B $200, C $100), in small steps; a strong catalyst, a key higher time frame level and volume raise a grade, a wide choppy range lowers it. Ours, because the video grades by eye: in play = first 30 minutes' volume at least 2x its 20-day average or a 2% opening gap; trend setup = the prior close above a rising 20-day average (mirrored for shorts); overextended = more than 3 daily ATRs past it. Overextended = C; in play and trend = A+; in play = A; else B. Random entries: three random bars the same day, same side and stop, 2R. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) that grades the stock with our test&rsquo;s rules and sizes the trade. Put it on an intraday chart (we tested 5 minutes) and pick long or short. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Dynamic Risk Sizing</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">A small table shows whether the stock is in play (first 30 minutes&rsquo; volume at least twice its 20-day average, or a 2% gap), the daily setup (trend, other or overextended), the grade, the dollar risk for that grade ($400, $300, $200 or $100 to start) and the shares to buy for your stop, either a price you type in or the low (or high) of the last few bars. It can alert when a stock grades A+ at 10:00.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The grade rules are ours, because the video grades by eye. On TradingView&rsquo;s AMD 5-minute chart the in-play and setup readings matched our test on all eight days we checked (Nov 5 to 16, 2026).</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/dynamic-risk-sizing.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What are the risk tiers?</h3><p>A+ setups get the most risk (for example $400), A setups really good risk ($300), B setups your baseline ($200), and C setups really small ($100).</p></div>
-    <div class="qa"><h3>How much more should you risk on an A setup?</h3><p>Small steps. In the example the A trade got 50% more than the $200 baseline, not ten times more.</p></div>
+    <div class="qa"><h3>Does dynamic risk sizing work?</h3><p>It helps only if your grades work and your trades make money. In our test of 156,228 graded momentum trades, A+ trades did best (-0.03R) and C trades worst (-0.11R), but every grade lost, so sizing by grade lost 6% less per dollar risked than flat sizing instead of adding profit.</p></div>
     <div class="qa"><h3>What makes a trade an A?</h3><p>A strong catalyst, a key higher time frame level, volume on the break, a clear trigger, a tight consolidation and a good time of day. A wide, choppy range or a midday breakout pushes it toward a C.</p></div>
     <div class="qa"><h3>Can a trade's grade change?</h3><p>Yes. In the example the same stock at the same level was a B- on a wide, choppy first look, then an A once it tightened into a wedge and broke on big volume.</p></div>
   </div><!-- /faq -->
+
+
   <div class="rule">
     <div>
       <h2>Press the gas when the edge is real. Coast when it isn't.</h2>

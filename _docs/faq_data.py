@@ -122,7 +122,7 @@ FAQ = {
  "a": "A stacked imbalance is three or more prices in a row on a footprint chart where one side traded about four times harder than the other. Because markets have memory, price often reacts when it returns to that zone, a place to get long (a buying stack) or short (a selling stack) with a small stop.",
  "faq": [
   ("What ratio counts as an imbalance?", "About 4 to 1 is the closest thing to a standard. Some traders use 3, 5 or 6 to 1. Pick one and stick with it so your levels mean the same thing every day."),
-  ("Diagonal or horizontal imbalances?", "Most footprint software compares the bid at one price with the offer one tick up (diagonal). Some traders compare bid and ask at the same price (horizontal). Both look for one side hitting far harder than the other; pick one and stay with it."),
+  ("Do stacked imbalances work?", "Not as a mechanical entry in our test. On 288 mornings of E-mini S&P 500 trades, buying the first return to a stack of three or more 4-to-1 imbalances with a stop a tick past it won 15% of the time and lost 0.90R a trade, against 0.63R for random entries with the same stop."),
   ("Why does it matter where the stack sits in the candle?", "A stack mid-body is a level to mark for later support or resistance. Buy imbalances at the top of a red candle followed by a move down mean those buyers are trapped, and trapped-trader stacks in the wicks are the ones Futures Flow trades most."),
   ("What does a stacked imbalance trade look like?", "In the payroll example a buying stack formed around 3,973 to 3,974. Price came back to 3,974, held for four bars with a stop at 3,973, then rallied to 3,994. The trader himself says that is the best case, not the usual one."),
  ],
@@ -132,7 +132,7 @@ FAQ = {
  "a": "It's Vincent Desiano's daily process from a live stream. Build levels only on the weekly, daily, 4-hour and hourly charts and group nearby lows into zones, write an if-then game plan for each zone, read whether price holds, fails or traps there, enter on the break and retest after confirmation, and manage the trade with intraday structure.",
  "faq": [
   ("How wide should a zone be?", "About 20 to 30 points on the S&P and about 100 on the Nasdaq. A 200-point demand zone isn't a zone."),
-  ("Why only higher time frames for levels?", "An intraday trade should come off a major inflection point, not a little pivot from yesterday, so levels come from the weekly, daily, 4-hour and hourly charts and nothing lower."),
+  ("Does the break and retest system work?", "Not on its own in our test. On the Nasdaq future from 2011 to 2026, with zones built from daily swing lows and highs, 1,791 trades lost 0.09R each, the same as random entries. The break and retest lost 0.12R (random 0.06R); the sweep and reclaim lost 0.06R, better than random's 0.13R."),
   ("What is a break and retest entry?", "Price reaches a zone, holds it with higher lows and buyers stepping up, and only then do you enter, with the stop under the level. In the stream's S&P example the 7,469 to 7,490 zone held and the long ran almost 100 points."),
   ("When do you exit?", "When the intraday structure breaks, using the EMA cloud in trending markets. On a short, price holding back above a previous low means the structure is gone and so is the trade."),
  ],
@@ -216,7 +216,7 @@ FAQ = {
   ("What do 1, 2 and 3 mean in The Strat?", "A 1 is an inside bar that stays inside the last bar's range. A 2 takes out the high (2 up) or the low (2 down). A 3 is an outside bar that takes out both. The break decides the number, not the candle's color."),
   ("What is time frame continuity?", "Checking last price against the opens of four time frames. Above all four, the buyers in every group are more aggressive; below all four, the sellers are. The bigger the time frame, the bigger the money."),
   ("What is a simultaneous break?", "Two or more correlated assets, like the major indexes, sector ETFs, or a sector and its holdings, breaking a 2 in the same direction at the same time. Only an institution is big enough to do that, so it is the evidence the page waits for."),
-  ("Does The Strat work?", "We haven't tested it yet, so we can't say. The video shows three Sunday-night calls (the energies, the bitcoin miners and the semis) that worked, but three picked examples are not a win rate. A fair test needs every stock in a group, the four opens and last week's levels on every bar. Until then, treat it as a way to read bars, not a proven edge."),
+  ("Does The Strat work?", "Not in our test. We coded the weekly simultaneous break on 12 sector ETFs over five years: 576 trades won 37% and lost 0.08R a trade, about the same as random weeks with the same stop and target (-0.04R). It did take the video's energy trade exactly, so treat it as a way to read bars, not a proven edge."),
  ],
 },
 "/setups/fib-ote.html": {
@@ -328,7 +328,7 @@ FAQ = {
   ("What settings does the VWAP need?", "The built-in VWAP with a second bands multiplier turned on, calculated by standard deviation, so there is an outer band and not just the median line."),
   ("What is a failure test?", "Price briefly pushes through the level and then falls straight back. It traps breakout buyers, and their stops just beyond the level add fuel to the reversal."),
   ("Which candle confirms it?", "A shooting star at resistance or a hammer at support. Enter at its close, not while it is still printing."),
-  ("Does the VWAP reversal work?", "Not in our test: 11,090 trades on 5-minute bars came out just under break-even, with a 39% win rate, a 0.98 profit factor and -0.01R per trade."),
+  ("Does the VWAP reversal work?", "Not after costs. With the video's rules on 5,162 trades (32 stocks, 5-minute bars, 5 years) it lost 0.08R a trade with a 35% win rate. That beat random entries with the same stop and target (-0.22R), so the three signals help, but not enough to pay the costs."),
  ],
 },
 "/setups/energy-in-the-tank.html": {
@@ -437,7 +437,7 @@ FAQ = {
  "faq": [
   ("What is a bar trail?", "The stop rises to just below the prior bar's low on a long (above the prior bar's high on a short). A 2-minute bar trail is the tightest, a 5-minute holds through an opening drive, and a 15-minute can keep you in a full intraday trend. Keep it for explosive volume breakouts."),
   ("What is an ATR trail?", "A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. SMB's automated models use a period of 3 and a factor of 3, and you exit on a full bar close below it."),
-  ("Where do the EMA and parabolic SAR fit?", "In the middle. A 9 EMA trail, exiting on a close below it, gives more room than a bar trail and reacts faster than an ATR trail. A parabolic SAR starts wide and tightens as time passes."),
+  ("Which trailing stop works best?", "None of them on its own. We put all four on the same 2,386 volume breakouts over five years: the 2, 5 and 15-minute bar trails, ATR 3 and 3, the 9 EMA and the parabolic SAR all landed between -0.02R and -0.01R a trade, and simply holding to the close did a little better (+0.03R). A trail protects an edge; it doesn't create one."),
   ("Can you use more than one trail on a trade?", "Yes. Split the size: trail the momentum part tight, such as a 5-minute bar trail, and hold the rest with a looser trail, such as a 15-minute ATR trail, to stay with a bigger move."),
  ],
 },
@@ -458,7 +458,7 @@ FAQ = {
   ("Can a trending market be in balance?", "Yes. Through one summer the Nasdaq rotated inside a three-month range on the composite profile, running to one extreme, getting rejected and running to the other."),
   ("What ends a balance?", "A transition candle, also called an initiative auction, where big orders accept value outside the area. Long term, a fundamental catalyst is usually the reason a market leaves balance."),
   ("How do you trade inside balance?", "Wall to wall. Trade the rejection at one wall toward the other, then expect the opposite at the other boundary. The realistic target is about 1:1.5 to 1:2, not 1:5."),
-  ("How much should you risk on an add?", "About a third of the profit you've already locked in."),
+  ("Does trading wall to wall work?", "Not on its own in our test. On NQ futures 5-minute bars from 2011 to 2026, 979 wall rejections in a balanced market lost 0.07R to 0.08R a trade with 1.5R or 2R targets, a bit better than a 5R target (-0.09R) or the far wall (-0.13R), as the video says. Trading the transition out of balance lost more (-0.15R) and did worse than random entries."),
  ],
 },
 "/pyramiding.html": {
@@ -478,7 +478,7 @@ FAQ = {
   ("What is the most you can make on a covered call?", "The rise to the strike plus the premium. In the INTC example that's $2 plus $1.50, or $350 per contract, about 10.9% over two months."),
   ("What is the break-even?", "The stock price you paid minus the premium: $32 minus $1.50 is $30.50 in the example."),
   ("Does a covered call protect your shares?", "No. If the stock falls more than the premium you still lose money. At $25 the example loses $5.50 a share instead of $7."),
-  ("What does assigned mean?", "The buyer used the call and your shares were sold at the strike, so you keep the premium plus the gain up to the strike but miss anything above it."),
+  ("Do covered calls beat holding the stock?", "Not in our test. Selling the video's kind of call (about two months out, 6.25% above the price) on 32 stocks and ETFs for two years made a median +20.9%, against +24.4% for just holding, and beat holding on only 38% of tickers. Intel rose 135% while its covered calls kept about 24%."),
  ],
 },
 "/dynamic-risk-sizing.html": {
@@ -486,7 +486,7 @@ FAQ = {
  "a": "Dynamic risk sizing means risking more on your best setups and less on your weakest, instead of the same amount on every trade. In an SMB Capital video, two traders took the same trades; the one who sized each trade to its grade made $7,065 to the other's $4,797. It pairs with the Four Pillars and pyramiding into winners.",
  "faq": [
   ("What are the risk tiers?", "A+ setups get the most risk (for example $400), A setups really good risk ($300), B setups your baseline ($200), and C setups really small ($100)."),
-  ("How much more should you risk on an A setup?", "Small steps. In the example the A trade got 50% more than the $200 baseline, not ten times more."),
+  ("Does dynamic risk sizing work?", "It helps only if your grades work and your trades make money. In our test of 156,228 graded momentum trades, A+ trades did best (-0.03R) and C trades worst (-0.11R), but every grade lost, so sizing by grade lost 6% less per dollar risked than flat sizing instead of adding profit."),
   ("What makes a trade an A?", "A strong catalyst, a key higher time frame level, volume on the break, a clear trigger, a tight consolidation and a good time of day. A wide, choppy range or a midday breakout pushes it toward a C."),
   ("Can a trade's grade change?", "Yes. In the example the same stock at the same level was a B- on a wide, choppy first look, then an A once it tightened into a wedge and broke on big volume."),
  ],
@@ -497,7 +497,7 @@ FAQ = {
  "faq": [
   ("Why not buy the earnings beat?", "The stock cares whether results beat what investors already expected, not whether the headline sounds good. A beat can be priced in, or traders who positioned before earnings sell the spike."),
   ("What should you listen for on the earnings call?", "Contracts, next quarter's guidance, financing, dilution and share unlocks. The first two shape the story; the last three are about new supply of stock."),
-  ("Does a faded spike mean you should short?", "No. Good news giving back the move doesn't make the report bad. It only means the first reaction hasn't confirmed anything yet."),
+  ("Does waiting for the earnings call work?", "Not in our test. On 6,575 after-close earnings moves of 3% or more (2021 to 2026), entering on a close beyond the headline range after the call lost 0.07R a trade, against 0.03R for random entries. Chasing the first move and holding to the next day's close made 0.87% a trade."),
   ("What are Plan A and Plan B?", "Plan A is what you do if buyers defend a key area, in the example holding 155 to 156. Plan B is what you do if it loses that area and can't reclaim it, so you stop forcing the long."),
  ],
 },
@@ -539,7 +539,7 @@ FAQ = {
   ("Does a closer stop lower the win rate?", "A little, sometimes. In a choppy opening range a failed break usually runs back to the other side fast, so a stop under VWAP barely changes the odds while cutting the risk roughly in half."),
   ("Can you start with a wide stop?", "Yes, but move it as the trade works. Ask at each level, like VWAP, the pre-market high or the opening price, whether losing it would make the trade wrong. If yes, the stop goes there."),
   ("What is a turn trade stop?", "A stop just under the level you bought. The thesis is that buyers defend that level right away, so if it breaks or price just sits there, you're out. The best turn trades risk 10 to 20 cents to make a dollar."),
-  ("How do you know if a tighter stop is better?", "Test it on your own trades first: how often the closer stop got hit, the average loss, and what the wider stop cost when it was hit. Let the sample decide before it becomes a rule."),
+  ("Does a stop under VWAP beat a low-of-day stop?", "Not in our test. On 34,899 opening range breaks (30 stocks, 1-minute, 5 years), same entry and target, the stop under VWAP lost 0.03R a trade and the low-of-day stop 0.01R. Before costs they tied. The closer stop cut the win rate from 51% to 36%, and tighter stops did worse still. Test it on your own trades before you tighten up."),
  ],
 },
 "/futures-basics.html": {
@@ -684,7 +684,7 @@ FAQ = {
   ("Is a trading slump normal?", "Yes. Every trader goes through one. What isn't okay is struggling and not changing anything."),
   ("Why lower size in a slump?", "Smaller size and risk take pressure off, so you can get back to executing what used to work without each loss doing more damage."),
   ("What is the one good trade rule?", "Stop trying to make it all back today. Aim for one good trade, executed well."),
-  ("Why write the plan down?", "Talking about fixes isn't the same as making them. Writing the solution down and sending it to two people makes it a commitment someone can hold you to."),
+  ("Does cutting size in a trading slump work?", "Not in our test. On 1,224 days of our momentum trades, the days after three red days in a row were no worse than other days (-0.046R vs -0.062R), so halving size until a green day did worse than halving it on random days in 83% of 500 tries. It still lowers the damage while you fix things."),
  ],
 },
 "/let-winners-run.html": {
@@ -704,7 +704,7 @@ FAQ = {
   ("Why does she prefer price to order flow?", "If buyers are really stepping in, price lifts on a plain bar chart. The biggest players hide their moves across accounts and firms, and the tape is full of algorithm noise."),
   ("What is the volume spike test?", "Take an intraday volume spike, drop to the 1-minute chart and look left. About 80% of volume spikes land on a prior swing point."),
   ("Is a trailing stop the best exit?", "Only about 15% of the time, in her view."),
-  ("What indicators does she use?", "Few. Moving averages and oscillators lag price. For a model with a real statistical edge she says ATR or percentage functions do much better than oscillators."),
+  ("Does Linda Raschke's volume spike test hold up?", "Partly. On five years of 1-minute bars for 35 stocks and ETFs, 76% of 332,021 volume spikes landed on a prior swing high or low, close to her 80%, but 62% of ordinary bars did too. Fading the spikes at those levels lost about as much as random entries, and the trailing stop was the best exit only 7.5% of the time."),
  ],
 },
 "/mistakes.html": {
@@ -714,7 +714,7 @@ FAQ = {
   ("Why check the market before trading a level?", "On a day when the index trends hard and everything is being sold, a support level often sets up a better trade the other way: the break, not the bounce."),
   ("What does looking left mean?", "Checking the daily or weekly chart for important levels from prior sessions. An intraday low can sit right above much stronger support."),
   ("Why does volume matter at a level?", "A break on light volume with no catalyst gives little reason to expect follow-through. Without real volume, the fade is usually the better trade."),
-  ("Is the same price always the same level?", "No. A level that is tested and quickly rejected is different from one that holds and closes above on real volume. Size each one by its quality."),
+  ("Do the volume and market checks work?", "They point the right way, but none of it made money in our test. On five years of 5-minute bars for 32 stocks, breaks of yesterday's high or low on 2x volume broke even (+0.02R a trade) while light-volume breaks lost 0.10R; fading a light break lost less (-0.06R). Bounces into an index moving 0.5% the other way lost 0.17R, against 0.08R when the index agreed."),
  ],
 },
 "/price-action-rules.html": {
@@ -723,8 +723,8 @@ FAQ = {
  "faq": [
   ("What is a break, touch and go?", "Price breaks a consolidation's low, pops back up to retest the broken support as resistance, then continues in the original direction. Read it on a higher time frame, like the 15-minute, and execute on the 1 or 2-minute."),
   ("Where do the stop and target go?", "In the continuation example, above the high of the candle that made the touch, with the target at the low of the original move. Know both before you're in."),
-  ("How often should you add to a winner?", "Roughly one in five trades offers a real chance to add. Treat that as the baseline rather than forcing it."),
-  ("What makes a valid add?", "A completely new setup: a fresh, tighter consolidation after the move works, with its own stop above its high and its own entry on the break of its low."),
+  ("Does the touch and go work?", "Not in our test. We coded the break, touch and go on five years of 1-minute bars for 30 stocks: 1,458 trades won 59% of the time but lost 0.08R a trade after costs, while random entries with the same stop and target broke even (+0.01R). The move's low usually sits too close to the entry to pay for the stops."),
+  ("What makes a valid add?", "Only about one trade in five offers one, and it needs a completely new setup: a fresh, tighter consolidation after the move works, with its own stop above its high and its own entry on the break of its low."),
  ],
 },
 "/seven-cheat-codes.html": {
@@ -734,7 +734,7 @@ FAQ = {
   ("What scalping setups does he trade?", "Three, all retests: the premarket high and low from 4:00 to 9:30 a.m. Eastern, the one candle rule (the last down-close candle in an uptrend), and the 5-minute opening range."),
   ("Why enter on the retest instead of the break?", "The breakout candle is where many traders get faked out, buying the top with a wide stop. The pullback into the level gives a small stop and a bigger target."),
   ("How fast should a scalp work?", "Within about 5 minutes. If it doesn't, get out."),
-  ("Why do most traders fail?", "Emotions, and losing too often or too big. One big red day can take a week of profit."),
+  ("Do the scalping cheat codes work?", "Not in our test. On 25,941 gap days from 2021 to 2026, 43,468 retests of the premarket high or low and the 5-minute opening range lost 0.17R a trade, against 0.05R for random entries the same morning. Trading with the daily structure (-0.17R) and the five-minute rule (-0.18R) didn't help."),
  ],
 },
 "/seven-trading-traps.html": {
@@ -754,7 +754,7 @@ FAQ = {
   ("Is a VWAP pullback a different trade from a 9 EMA pullback?", "No. VWAP and the 9 EMA are opportunity zones, places to look. The trade underneath both is a pullback continuation."),
   ("What are the five checks before an entry?", "Stock in play, setup, momentum trade, opportunity zone and trigger, in that order. Then the plan: allocation, stop, entry and target."),
   ("What is a trigger?", "The price action event that tells you the move is actually happening, not that it might."),
-  ("Why do fewer trades get through?", "Running all five layers every time filters out trades taken on \"I see a pattern, I'm in\". That's the point."),
+  ("Does trading the six momentum trades work?", "Not on their own in our test. Across 156,228 triggers on five years of 5-minute bars for 32 stocks, five of the six lost money (-0.07R to -0.17R a trade) and the trend trade only broke even. The checklist helped: in-play stocks lost 0.06R against 0.10R, and in-play stocks in a trending setup lost only 0.03R."),
  ],
 },
 "/expected-move.html": {
@@ -764,7 +764,7 @@ FAQ = {
   ("Does 68% mean price stays inside the range all week?", "No. 68% is where it finishes, not where it travels. In the same model the odds of never trading outside the range all week are only about 37%, so a mid-week touch of an edge is normal."),
   ("Which expiration should you use?", "Any. A weekly read uses the coming Friday's expiration; a monthly read often uses the standard monthly about a month out."),
   ("Where does the expected move work best?", "Where options are deep and liquid, such as SPY and QQQ."),
-  ("What is implied vs actual?", "A comparison of the move the options market is pricing with how much the stock usually moves over the same number of days."),
+  ("Does the expected move work?", "As a range, better than advertised; as a fade signal, no. Over 821 weeks of Nasdaq futures, using the VXN volatility index, price finished inside the weekly range 77% of the time, not 68%, and never left it 58% of the time. Fading the first close outside it lost 0.06R a trade, worse than random entries."),
  ],
 },
 "/famous-strategies/can-slim.html": {

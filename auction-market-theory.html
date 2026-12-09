@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/auction-market-theory.html",
  "mainEntityOfPage": "https://thetrademethod.com/auction-market-theory.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -191,12 +191,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -307,8 +325,8 @@
     .sheet .section-head + .amt-steps { margin-top:24px; }
   }
 </style>
-<script src="/js/nav.js?v=57" defer></script>
-<script src="/js/site.js?v=107" defer></script>
+<script src="/js/nav.js?v=58" defer></script>
+<script src="/js/site.js?v=108" defer></script>
 <script src="/js/amt-anim.js?v=2" defer></script>
 <link rel="stylesheet" href="/css/candle-bg.css?v=3">
 <script src="/js/candle-bg.js?v=54" defer></script>
@@ -351,10 +369,10 @@
   },
   {
    "@type": "Question",
-   "name": "How much should you risk on an add?",
+   "name": "Does trading wall to wall work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "About a third of the profit you've already locked in."
+    "text": "Not on its own in our test. On NQ futures 5-minute bars from 2011 to 2026, 979 wall rejections in a balanced market lost 0.07R to 0.08R a trade with 1.5R or 2R targets, a bit better than a 5R target (-0.09R) or the far wall (-0.13R), as the video says. Trading the transition out of balance lost more (-0.15R) and did worse than random entries."
    }
   }
  ]
@@ -409,6 +427,7 @@
         <div><b>1:1.5&ndash;1:2</b><small>the realistic target inside balance</small></div>
         <div><b>&frac13;</b><small>of the locked profit, risked on an add</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Loses</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is auction market theory?</h2><p>Auction market theory treats the market as an auction with three phases: balance, where price rotates between two walls; transition, where big orders accept value outside the range; and imbalance, a trend toward the next area of value. Fabio Valentini's first step is naming the phase, then reading it with <a href="/order-flow.html">order flow</a> and the <a href="/setups/volume-profile-system.html">volume profile</a>.</p></section><!-- /define -->
@@ -888,13 +907,64 @@
     </div>
   </section>
 
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Loses</span></div>
+    <h2 id="tested-h">Small targets did beat big ones inside balance, but wall to wall still lost</h2>
+    <p class="tested-lead">We coded a balanced market and its walls on 16 years of Nasdaq futures 5-minute bars: the last 10 sessions' value area, with most closes inside it. Fading a poke past a wall lost money with every target. The video's 1.5R and 2R targets lost least and the far wall lost most. Trading the transition out of balance lost more, and random entries did better.</p>
+    <ul class="tested-stats">
+      <li><b>979</b><span>wall trades in balance, NQ 5-minute, 2011-2026</span></li>
+      <li><b class="neg">&minus;0.07R</b><span>with a 2R target</span></li>
+      <li><b class="neg">&minus;0.13R</b><span>target at the far wall</span></li>
+      <li><b class="neg">&minus;0.15R</b><span>transition trades, 2R target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Trade and target</th><th scope="col">Trades</th><th scope="col">Win %</th><th scope="col">Avg R</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Wall trade, 1.5R</td><td>979</td><td>41%</td><td>&minus;0.08R</td><td>&minus;0.08R</td></tr>
+        <tr><td>Wall trade, 2R</td><td>979</td><td>35%</td><td>&minus;0.07R</td><td>&minus;0.09R</td></tr>
+        <tr><td>Wall trade, 5R</td><td>979</td><td>23%</td><td>&minus;0.09R</td><td>&minus;0.02R</td></tr>
+        <tr><td>Wall trade, to the far wall</td><td>979</td><td>21%</td><td>&minus;0.13R</td><td>&minus;0.08R</td></tr>
+        <tr><td>Transition, 2R</td><td>1,254</td><td>34%</td><td>&minus;0.15R</td><td>+0.02R</td></tr>
+        <tr><td>Transition, 5R</td><td>1,254</td><td>28%</td><td>&minus;0.12R</td><td>+0.15R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The video's point about targets held: inside balance, 1.5R to 2R did better than 5R or the far wall. None of them paid.</li>
+      <li>Wall trades lost far more from 2011 to 2018 (&minus;0.10R to &minus;0.22R) than from 2019 on (&minus;0.05R to +0.01R), so recent years were close to break-even.</li>
+      <li>The video reads order flow (trapped buyers, absorption, delta) at the wall before trading it. This test only had price and volume bars, so it trades every poke and close back inside, which is a looser version.</li>
+      <li>The data is the continuous front-month contract, not adjusted for rolls, so four times a year the 10-day value area spans a roll gap.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> NQ futures 5-minute regular-hours bars, 2011 to Nov 2026, 0.5 points of costs a round trip, R capped at +10. Ours, because the video gives no numbers: the composite is the last 10 sessions' value area (70% of the volume around the point of control, 5-point bins, each bar's volume at its typical price); the market is in balance when at least 7 of those 10 closes are inside it. Wall trade: in balance, a bar pokes past a wall and closes back inside; enter at the close, stop a tick past the bar. Transition: six 5-minute closes in a row outside the area; enter with it, stop a tick back inside the wall. Signals 9:45 to 3:30, first per side a day, out at 3:55, stop first. Random entries: 5 per trade, a random bar the same day, same side, the same stop and target in points. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) for the first question in the video: is the market in balance? Use a 5-minute chart. It marks and alerts. It does not place trades or read order flow.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Balance Walls</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Builds the last 10 sessions&rsquo; value area and draws its two walls and point of control. When most of those sessions closed inside it, the chart is shaded as balance, and a poke past a wall that closes back inside is marked as a wall trade with 1.5R and 2R targets. When 30 minutes of bars close outside the area, it marks the transition: value accepted outside, so stop fading it.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The 10 sessions, 7 of 10 closes, 5-point bins and the 30-minute acceptance are ours; the video reads balance by eye and confirms with order flow. Same rules as our test above. TradingView&rsquo;s 5-minute NQ history is too short to overlap our data, so we checked that it compiles and runs, not trade by trade.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/balance-walls.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>Can a trending market be in balance?</h3><p>Yes. Through one summer the Nasdaq rotated inside a three-month range on the composite profile, running to one extreme, getting rejected and running to the other.</p></div>
     <div class="qa"><h3>What ends a balance?</h3><p>A transition candle, also called an initiative auction, where big orders accept value outside the area. Long term, a fundamental catalyst is usually the reason a market leaves balance.</p></div>
     <div class="qa"><h3>How do you trade inside balance?</h3><p>Wall to wall. Trade the rejection at one wall toward the other, then expect the opposite at the other boundary. The realistic target is about 1:1.5 to 1:2, not 1:5.</p></div>
-    <div class="qa"><h3>How much should you risk on an add?</h3><p>About a third of the profit you've already locked in.</p></div>
+    <div class="qa"><h3>Does trading wall to wall work?</h3><p>Not on its own in our test. On NQ futures 5-minute bars from 2011 to 2026, 979 wall rejections in a balanced market lost 0.07R to 0.08R a trade with 1.5R or 2R targets, a bit better than a 5R target (-0.09R) or the far wall (-0.13R), as the video says. Trading the transition out of balance lost more (-0.15R) and did worse than random entries.</p></div>
   </div><!-- /faq -->
+  <!--tested:start-->
+
   <div class="rule">
     <div>
       <h2>Learn the auction first. Strategies come and go.</h2>

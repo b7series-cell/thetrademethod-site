@@ -1,0 +1,108 @@
+//@version=6
+// =====================================================================
+// Level Check (Support and Resistance Mistakes) — thetrademethod.com
+// https://thetrademethod.com/mistakes.html
+//
+// Three of SMB Capital's (Mike Bellafiore) five level mistakes, as checks on the chart:
+//   1. Bigger picture: is the index (QQQ) selling or buying hard today? A bounce into a
+//      tape going the other way is flagged "against the tape".
+//   3. Look left: draws the prior WEEK's high and low next to yesterday's, so the level
+//      below the level is on the chart.
+//   4. Volume at the level: every break of yesterday's high or low is graded by the bar's
+//      volume against the same time of day over the last 20 days: real (2x+) or light (<1x).
+// The same rules as our test (scripts/srm_backtest.py): prior-day RTH high/low, first
+// close through the level, 0.5% QQQ move from its open for "against the tape" (ours),
+// 2x / 1x volume cut-offs (ours). Use a 5-minute chart.
+// =====================================================================
+indicator("Level Check", shorttitle = "Levels", overlay = true, max_labels_count = 200)
+
+gL = "Levels"
+showWk  = input.bool(true, "Look left: prior week's high and low", group = gL)
+gV = "Volume (ours)"
+realX   = input.float(2.0, "Real volume: at least x the usual", minval = 1, step = 0.5, group = gV)
+lightX  = input.float(1.0, "Light volume: under x the usual", minval = 0.1, step = 0.1, group = gV)
+lookD   = input.int(20, "Usual volume: days back", minval = 5, maxval = 60, group = gV)
+gT = "Tape (ours)"
+idx     = input.symbol("NASDAQ:QQQ", "Index", group = gT)
+tapePct = input.float(0.5, "Index move from its open, %", minval = 0.1, step = 0.1, group = gT)
+gA = "Alerts"
+alBrk = input.bool(true, "Alert on a break", group = gA)
+alBnc = input.bool(true, "Alert on a bounce", group = gA)
+
+tz = "America/New_York"
+int mins = hour(time, tz) * 60 + minute(time, tz)
+bool rth = mins >= 570 and mins < 960
+bool newDay = dayofmonth(time, tz) != dayofmonth(time[1], tz)
+
+[pdh, pdl] = request.security(syminfo.tickerid, "D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+[pwh, pwl] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+[qo, qc] = request.security(idx, timeframe.period, [open, close], lookahead = barmerge.lookahead_off)
+
+// usual volume for this time slot: a ring of the last N days' volumes per slot
+var ring = array.new_float(400 * 60, na)
+var cnt = array.new_int(400, 0)
+int slot = rth ? int(math.floor((mins - 570) / timeframe.multiplier)) : -1
+float usual = na
+if rth and barstate.isconfirmed and slot < 400 and lookD <= 60
+    int c = array.get(cnt, slot)
+    if c >= lookD
+        float sum = 0.0
+        for j = 0 to lookD - 1
+            sum += array.get(ring, slot * 60 + j)
+        usual := sum / lookD
+    array.set(ring, slot * 60 + c % lookD, volume)
+    array.set(cnt, slot, c + 1)
+
+var float qOpen = na
+if newDay
+    qOpen := qo
+float qPct = na(qOpen) ? na : (qc / qOpen - 1) * 100
+
+var bool brUp = false
+var bool brDn = false
+var bool bncL = false
+var bool bncS = false
+if newDay
+    brUp := false
+    brDn := false
+    bncL := false
+    bncS := false
+
+bool okTime = mins >= 585 and mins <= 900 and barstate.isconfirmed
+float vr = na(usual) or usual == 0 ? na : volume / usual
+string grade = na(vr) ? "?" : vr >= realX ? "REAL" : vr < lightX ? "LIGHT" : "avg"
+color gc = na(vr) ? color.gray : vr >= realX ? color.teal : vr < lightX ? color.red : color.gray
+
+bool sigBrk = false
+if okTime and not brUp and close > pdh and close[1] <= pdh
+    brUp := true
+    sigBrk := true
+    label.new(bar_index, high, "Break up, " + grade + " vol " + (na(vr) ? "" : str.tostring(vr, "#.#") + "x"), style = label.style_label_down, color = color.new(gc, 15), textcolor = color.white, size = size.small)
+if okTime and not brDn and close < pdl and close[1] >= pdl
+    brDn := true
+    sigBrk := true
+    label.new(bar_index, low, "Break down, " + grade + " vol " + (na(vr) ? "" : str.tostring(vr, "#.#") + "x"), style = label.style_label_up, color = color.new(gc, 15), textcolor = color.white, size = size.small)
+
+bool sigBnc = false
+if okTime and not bncL and low < pdl and close > pdl
+    bncL := true
+    sigBnc := true
+    bool against = not na(qPct) and qPct <= -tapePct
+    label.new(bar_index, low, "Bounce at support" + (against ? "\nAGAINST the tape (index " + str.tostring(qPct, "#.##") + "%)" : ""), style = label.style_label_up, color = against ? color.new(color.red, 15) : color.new(color.teal, 15), textcolor = color.white, size = size.small)
+if okTime and not bncS and high > pdh and close < pdh
+    bncS := true
+    sigBnc := true
+    bool against2 = not na(qPct) and qPct >= tapePct
+    label.new(bar_index, high, "Rejected at resistance" + (against2 ? "\nAGAINST the tape (index +" + str.tostring(qPct, "#.##") + "%)" : ""), style = label.style_label_down, color = against2 ? color.new(color.red, 15) : color.new(color.teal, 15), textcolor = color.white, size = size.small)
+
+plot(rth ? pdh : na, "Yesterday's high", color.new(color.green, 20), 1, plot.style_linebr)
+plot(rth ? pdl : na, "Yesterday's low", color.new(color.red, 20), 1, plot.style_linebr)
+plot(rth and showWk ? pwh : na, "Last week's high", color.new(color.green, 60), 2, plot.style_linebr)
+plot(rth and showWk ? pwl : na, "Last week's low", color.new(color.red, 60), 2, plot.style_linebr)
+
+if sigBrk and alBrk
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"level_break","volume_x":' + str.tostring(vr, "#.##") + ',"grade":"' + grade + '","price":' + str.tostring(close) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+if sigBnc and alBnc
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"level_bounce","index_pct":' + str.tostring(qPct, "#.##") + ',"price":' + str.tostring(close) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(sigBrk, "Level break", "Break of yesterday's high/low on {{ticker}} @ {{close}}")
+alertcondition(sigBnc, "Level bounce", "Bounce off yesterday's high/low on {{ticker}} @ {{close}}")

@@ -1,0 +1,222 @@
+//@version=6
+// =====================================================================
+// VWAP Reversal (three signals, one trade) — thetrademethod.com
+// https://thetrademethod.com/setups/vwap-reversal.html
+//
+// The rules from Mind Math Money's VWAP reversal video. (ours) marks our
+// stand-ins where the video gives no number.
+//
+//   VWAP      Session VWAP from the 9:30 open, source OHLC4 (the video's
+//             setting), with the 2nd band = 2 standard deviations.
+//   Signal 1  Price tags the 2nd band (upper for a short, lower for a long).
+//   Signal 2  At an old level: an old high (short) / old low (long). Ours:
+//             the prior day's high/low or the high/low of the prior 5
+//             sessions, within 1% of the band.
+//   Signal 3  A failure test: within 3 bars, a bar trades through that
+//             level and CLOSES back on the near side.
+//   Trigger   That bar is a shooting star (short) / hammer (long): wick
+//             at least half the bar, close in the far third (ours).
+//   Trade     Enter at its close, stop 1 tick past the pattern's extreme,
+//             target 2:1 (the video's recommendation). From 9:45 (ours),
+//             out at the session close, one trade at a time.
+//
+// Our Python test with these exact rules takes the video's example: AMD
+// 5-minute, Jun 22 2026 9:55 short 557.50 at the Jun 15 high 558.37, stop
+// 563.00, target 546.50. On TradingView's AMD 5-minute chart this script
+// gives the same trades as that test, Sep 25 to Nov 16 2026.
+// Use a 5-minute chart, regular hours.
+// =====================================================================
+indicator("VWAP Reversal (three signals)", shorttitle = "VWAP Reversal", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+gV = "VWAP and bands"
+src    = input.string("OHLC4", "VWAP source", options = ["OHLC4", "HLC3", "Close"], group = gV, tooltip = "The video uses OHLC4.")
+mult   = input.float(2.0, "Band (standard deviations)", minval = 0.5, step = 0.25, group = gV)
+showVW = input.bool(true, "Draw VWAP and bands", group = gV)
+
+gL = "Old levels"
+useP1  = input.bool(true, "Prior day's high / low", group = gL)
+useP5  = input.bool(true, "Prior 5 sessions' high / low (ours)", group = gL)
+tolPct = input.float(1.0, "Level within % of the band (ours)", minval = 0.05, step = 0.05, group = gL)
+look   = input.int(3, "Failure test within N bars (ours)", minval = 1, maxval = 10, group = gL)
+showLv = input.bool(true, "Draw the levels", group = gL)
+
+gT = "Trade"
+showS  = input.bool(true, "Shorts (shooting star at the upper band)", group = gT)
+showL  = input.bool(true, "Longs (hammer at the lower band)", group = gT)
+rr     = input.float(2.0, "Target (R)", minval = 0.5, step = 0.25, group = gT)
+wickK  = input.float(0.5, "Wick at least this share of the bar (ours)", minval = 0.2, maxval = 0.9, step = 0.05, group = gT)
+sess   = input.session("0945-1600", "Signals between (exchange time, ours)", group = gT)
+showSk = input.bool(false, "Mark skipped setups (no candle)", group = gT)
+
+gA = "Alerts"
+alS = input.bool(true, "Alert on shorts", group = gA)
+alL = input.bool(true, "Alert on longs", group = gA)
+
+// ---------- session VWAP + bands ----------
+rth = not na(time(timeframe.period, "0930-1600", "America/New_York"))
+inSig = not na(time(timeframe.period, sess, "America/New_York"))
+newDay = rth and (not rth[1] or dayofmonth(time, "America/New_York") != dayofmonth(time[1], "America/New_York"))
+float tp = switch src
+    "HLC3"  => hlc3
+    "Close" => close
+    => ohlc4
+var float sPV = 0.0
+var float sV  = 0.0
+var float sP2 = 0.0
+if newDay
+    sPV := 0.0
+    sV := 0.0
+    sP2 := 0.0
+if rth
+    sPV += tp * volume
+    sV  += volume
+    sP2 += tp * tp * volume
+float vw = rth and sV > 0 ? sPV / sV : na
+float sd = rth and sV > 0 ? math.sqrt(math.max(0.0, sP2 / sV - vw * vw)) : na
+float upB = vw + mult * sd
+float dnB = vw - mult * sd
+
+// ---------- old levels: regular-session daily highs/lows ----------
+var float dH = na
+var float dL = na
+var array<float> hs = array.new<float>()
+var array<float> ls = array.new<float>()
+if newDay
+    if not na(dH)
+        hs.unshift(dH)
+        ls.unshift(dL)
+        if hs.size() > 5
+            hs.pop()
+            ls.pop()
+    dH := high
+    dL := low
+else if rth
+    dH := math.max(nz(dH, high), high)
+    dL := math.min(nz(dL, low), low)
+float p1H = hs.size() > 0 ? hs.get(0) : na
+float p1L = ls.size() > 0 ? ls.get(0) : na
+float p5H = hs.size() == 5 ? hs.max() : na
+float p5L = ls.size() == 5 ? ls.min() : na
+
+nearest(float band) =>
+    float best = na
+    float bd = 1e18
+    for L in array.from(useP1 ? p1H : na, useP1 ? p1L : na, useP5 ? p5H : na, useP5 ? p5L : na)
+        if not na(L) and not na(band)
+            float d = math.abs(band - L)
+            if d <= L * tolPct / 100 and d < bd
+                bd := d
+                best := L
+    best
+
+// ---------- the three signals ----------
+var float tLvlS = na
+var int   tT0S  = na
+var int   tLastS = na
+var float tLvlL = na
+var int   tT0L  = na
+var int   tLastL = na
+var int   inTrade = 0      // 1 long, -1 short
+var float tStop = na
+var float tTgt  = na
+if newDay
+    tLvlS := na
+    tLvlL := na
+    inTrade := 0
+
+// exits first, from the bar after entry
+if inTrade != 0 and barstate.isconfirmed
+    bool hitS = inTrade == 1 ? low <= tStop : high >= tStop
+    bool hitT = inTrade == 1 ? high >= tTgt : low <= tTgt
+    if hitS or hitT
+        label.new(bar_index, inTrade == 1 ? (hitS ? low : high) : (hitS ? high : low), hitS ? "stop" : "target", style = label.style_label_center, color = color.new(color.black, 100), textcolor = hitS ? color.red : color.teal, size = size.tiny)
+        inTrade := 0
+
+float rg = high - low
+bool star   = rg > 0 and high - math.max(open, close) >= wickK * rg and close <= low + rg / 3
+bool hammer = rg > 0 and math.min(open, close) - low >= wickK * rg and close >= high - rg / 3
+bool shortSig = false
+bool longSig  = false
+float sStop = na
+float lStop = na
+
+if rth and inSig and barstate.isconfirmed and not na(upB)
+    // short side
+    if high >= upB
+        float lv = nearest(upB)
+        if not na(lv)
+            if not na(tLvlS) and tLvlS == lv
+                tLastS := bar_index
+            else
+                tLvlS := lv
+                tT0S := bar_index
+                tLastS := bar_index
+    if not na(tLvlS)
+        if high > tLvlS and close < tLvlS
+            if star and showS and inTrade == 0
+                float ext = high
+                for k = 0 to bar_index - tT0S
+                    ext := math.max(ext, high[k])
+                sStop := ext + syminfo.mintick
+                shortSig := true
+            else if showSk
+                label.new(bar_index, high, "no candle", style = label.style_label_down, color = color.new(color.gray, 60), textcolor = color.white, size = size.tiny)
+            tLvlS := na
+        else if bar_index - tLastS >= look
+            tLvlS := na
+    // long side
+    if low <= dnB
+        float lv2 = nearest(dnB)
+        if not na(lv2)
+            if not na(tLvlL) and tLvlL == lv2
+                tLastL := bar_index
+            else
+                tLvlL := lv2
+                tT0L := bar_index
+                tLastL := bar_index
+    if not na(tLvlL)
+        if low < tLvlL and close > tLvlL
+            if hammer and showL and inTrade == 0 and not shortSig
+                float ext2 = low
+                for k = 0 to bar_index - tT0L
+                    ext2 := math.min(ext2, low[k])
+                lStop := ext2 - syminfo.mintick
+                longSig := true
+            else if showSk
+                label.new(bar_index, low, "no candle", style = label.style_label_up, color = color.new(color.gray, 60), textcolor = color.white, size = size.tiny)
+            tLvlL := na
+        else if bar_index - tLastL >= look
+            tLvlL := na
+
+if shortSig
+    float risk = sStop - close
+    inTrade := -1
+    tStop := sStop
+    tTgt := close - rr * risk
+    label.new(bar_index, high, "SHORT " + str.tostring(close, format.mintick) + "\nstop " + str.tostring(tStop, format.mintick) + "\ntarget " + str.tostring(tTgt, format.mintick), style = label.style_label_down, color = color.red, textcolor = color.white, size = size.small)
+    line.new(bar_index, tStop, bar_index + 12, tStop, color = color.red, style = line.style_dashed)
+    line.new(bar_index, tTgt, bar_index + 12, tTgt, color = color.teal, style = line.style_dashed)
+    if alS
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"vwap_reversal_short","price":' + str.tostring(close) + ',"stop":' + str.tostring(tStop) + ',"target":' + str.tostring(tTgt) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+if longSig
+    float risk2 = close - lStop
+    inTrade := 1
+    tStop := lStop
+    tTgt := close + rr * risk2
+    label.new(bar_index, low, "LONG " + str.tostring(close, format.mintick) + "\nstop " + str.tostring(tStop, format.mintick) + "\ntarget " + str.tostring(tTgt, format.mintick), style = label.style_label_up, color = color.teal, textcolor = color.white, size = size.small)
+    line.new(bar_index, tStop, bar_index + 12, tStop, color = color.red, style = line.style_dashed)
+    line.new(bar_index, tTgt, bar_index + 12, tTgt, color = color.teal, style = line.style_dashed)
+    if alL
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"vwap_reversal_long","price":' + str.tostring(close) + ',"stop":' + str.tostring(tStop) + ',"target":' + str.tostring(tTgt) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+alertcondition(alS and shortSig, "VWAP Reversal short", "VWAP Reversal short on {{ticker}} @ {{close}}")
+alertcondition(alL and longSig, "VWAP Reversal long", "VWAP Reversal long on {{ticker}} @ {{close}}")
+
+// ---------- drawing ----------
+plot(showVW ? vw : na, "VWAP", color = #2997ff, linewidth = 2, style = plot.style_linebr)
+plot(showVW ? upB : na, "Upper band", color = #64d2ff, linewidth = 1, style = plot.style_linebr)
+plot(showVW ? dnB : na, "Lower band", color = #64d2ff, linewidth = 1, style = plot.style_linebr)
+plot(showLv and useP1 and rth ? p1H : na, "Prior-day high", color = #f4b942, style = plot.style_linebr)
+plot(showLv and useP1 and rth ? p1L : na, "Prior-day low", color = #f4b942, style = plot.style_linebr)
+plot(showLv and useP5 and rth ? p5H : na, "5-session high", color = color.orange, style = plot.style_linebr)
+plot(showLv and useP5 and rth ? p5L : na, "5-session low", color = color.orange, style = plot.style_linebr)

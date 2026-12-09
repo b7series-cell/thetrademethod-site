@@ -1,0 +1,70 @@
+//@version=6
+// Covered Call Planner — TheTradeMethod.com/covered-calls.html
+// Source: the covered calls video (INTC at $32, sell the $34 call about two months out for $1.50 a share, $150 a
+// contract): own 100 shares, sell a call above the price, keep the premium; the gain stops at the strike plus the premium.
+// OURS (the same cycle as our test, scripts/cc_backtest.py): every ~60 days, a strike the chosen % above the close
+// (6.25% = the video's 34 on 32). TradingView has no option prices here, so the premium is an ESTIMATE from Black-Scholes
+// with the stock's own 20-day historical volatility (real premiums often run higher, since implied volatility is
+// often above historical). Lines: strike, break-even (price minus premium), most you can make (strike plus premium).
+indicator("Covered Call Planner", shorttitle = "CC Plan", overlay = true, max_lines_count = 300, max_labels_count = 300)
+
+grpC = "Call"
+otmPct = input.float(6.25, "Strike above the price (%)", minval = 0.0, step = 0.25, group = grpC)
+days   = input.int(60, "Days to expiration", minval = 7, maxval = 365, group = grpC)
+strikeStep = input.float(1.0, "Round the strike up to a multiple of", minval = 0.01, group = grpC)
+rate   = input.float(4.0, "Interest rate (%)", minval = 0.0, step = 0.25, group = grpC)
+hvLen  = input.int(20, "Historical volatility length (days)", minval = 5, group = grpC)
+grpS = "Show"
+showHist = input.bool(true, "Past cycles (every N days)", group = grpS)
+showTable = input.bool(true, "Today's plan table", group = grpS)
+
+// daily historical volatility, annualized
+[hv, dc] = request.security(syminfo.tickerid, "D", [ta.stdev(math.log(close / close[1]), hvLen) * math.sqrt(252), close], lookahead = barmerge.lookahead_off)
+
+f_ncdf(float x) =>
+    // Abramowitz-Stegun normal CDF
+    float t = 1.0 / (1.0 + 0.2316419 * math.abs(x))
+    float d = 0.3989423 * math.exp(-x * x / 2)
+    float p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))))
+    x > 0 ? 1 - p : p
+
+f_call(float S, float K, float T, float r, float v) =>
+    float out = na
+    if S > 0 and K > 0 and T > 0 and v > 0
+        float d1 = (math.log(S / K) + (r + v * v / 2) * T) / (v * math.sqrt(T))
+        float d2 = d1 - v * math.sqrt(T)
+        out := S * f_ncdf(d1) - K * math.exp(-r * T) * f_ncdf(d2)
+    out
+
+S = close
+K = math.ceil(S * (1 + otmPct / 100) / strikeStep) * strikeStep
+T = days / 365.0
+prem = f_call(S, K, T, rate / 100, hv)
+be = S - prem
+maxG = K + prem
+
+// past cycles: one every `days` calendar days, drawn to its expiration
+var int nextT = na
+if showHist and timeframe.isdaily and (na(nextT) or time >= nextT) and not na(prem)
+    int endT = time + days * 86400000
+    line.new(time, K, endT, K, xloc = xloc.bar_time, color = color.new(#f0b429, 20), width = 2)
+    line.new(time, be, endT, be, xloc = xloc.bar_time, color = color.new(#ef5350, 40), style = line.style_dotted)
+    label.new(bar_index, K, "Sell " + str.tostring(K) + " call ~" + str.tostring(prem, "#.##"), style = label.style_label_lower_left, color = color.new(#f0b429, 80), textcolor = #f0b429, size = size.tiny)
+    nextT := endT
+
+var table t = table.new(position.top_right, 2, 6, bgcolor = color.new(#111111, 10), border_width = 1, border_color = color.new(#444444, 0))
+if showTable and barstate.islast
+    table.cell(t, 0, 0, "Strike (" + str.tostring(otmPct) + "% up)", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 0, str.tostring(K), text_color = #f0b429, text_size = size.small)
+    table.cell(t, 0, 1, "Est. premium / share", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 1, str.tostring(prem, "#.##") + " (" + str.tostring(prem * 100, "#") + " a contract)", text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 2, "Break-even", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 2, str.tostring(be, "#.##"), text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 3, "Most you can make", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 3, str.tostring((maxG - S) / S * 100, "#.#") + "% (" + str.tostring((maxG - S) * 100, "#") + " a contract)", text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 4, str.tostring(hvLen) + "-day historical vol", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 4, str.tostring(hv * 100, "#.#") + "%", text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 5, "Estimate only", text_color = color.gray, text_size = size.tiny)
+    table.cell(t, 1, 5, "check the real option price", text_color = color.gray, text_size = size.tiny)
+plot(K, "Strike", color = color.new(#f0b429, 50), display = display.data_window)
+plot(prem, "Estimated premium", display = display.data_window)

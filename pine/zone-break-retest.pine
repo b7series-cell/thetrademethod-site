@@ -1,0 +1,204 @@
+//@version=6
+// Zone Break and Retest — TheTradeMethod.com/thesis-to-trade.html
+// Source: Vincent Desiano's "my entire trading system" stream. Levels come only from higher time frames, grouped into
+// zones (about 20-30 S&P points, about 100 on the Nasdaq). Act only at a zone, and enter on the break and retest after
+// confirmation, never on the break: either the retest and reject (trade with the break) or the sweep and reclaim, his
+// "reclaim ripper" (trade back the other way once price gets back through the level, retests and holds).
+// OURS (his levels are hand-drawn; the same rules as our test, scripts/ttt_backtest.py):
+//  Zones = daily swing lows / highs (lower / higher than the 2 days each side) from the last 120 sessions, grouped when
+//  within 0.4% of price (about 100 NQ points at 25,000), at least 2 touches. Signals 9:30-15:30 ET on a 5-minute chart.
+//  Break and retest: a close past the zone edge, then within 24 bars a bar that trades back to the edge and closes past it
+//  again (stop 1 tick past that bar). Sweep and reclaim: a trade past the edge, a close back inside within 12 bars, then
+//  within 12 bars a bar that reaches into the zone, closes back over the edge and holds the sweep extreme (stop 1 tick past
+//  the sweep). Target 2R. First of each per zone per day.
+// Our test (NQ futures 5m, 2011-2026): see the page's "We tested it" section. Labels mark and alert; they don't place trades.
+indicator("Zone Break and Retest", shorttitle = "Zone B&R", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 200)
+
+grpZ = "Zones"
+lookback = input.int(120, "Sessions to look back for swing lows / highs", minval = 20, maxval = 250, group = grpZ)
+widthPct = input.float(0.4, "Max zone width (% of price)", minval = 0.05, step = 0.05, group = grpZ)
+minTouch = input.int(2, "Touches needed", minval = 1, group = grpZ)
+grpT = "Entries"
+showBR = input.bool(true, "Break and retest", group = grpT)
+showRC = input.bool(true, "Sweep and reclaim", group = grpT)
+tick   = input.float(0.25, "Tick size for stops", minval = 0.0001, group = grpT)
+grpS = "Show"
+showZ    = input.bool(true, "Zone boxes", group = grpS)
+showRisk = input.bool(true, "Stop and 2R target lines", group = grpS)
+grpA = "Alerts"
+alOn = input.bool(true, "Alert on each entry", group = grpA)
+
+tz = "America/New_York"
+mins = hour(time, tz) * 60 + minute(time, tz)
+rth = mins >= 570 and mins < 960
+dayChg = ta.change(dayofmonth(time, tz)) != 0
+newDay = rth and (dayChg or not rth[1])
+
+// confirmed daily swing lows / highs (lower / higher than the 2 sessions each side) and their age in sessions.
+// Built from yesterday's bars and read with lookahead on, so nothing repaints and nothing peeks ahead.
+dailyPack() =>
+    var lv = array.new<float>()
+    var li = array.new<int>()
+    var hv = array.new<float>()
+    var hi = array.new<int>()
+    pl = ta.pivotlow(low[1], 2, 2)
+    ph = ta.pivothigh(high[1], 2, 2)
+    if not na(pl)
+        array.unshift(lv, pl)
+        array.unshift(li, bar_index - 3)
+        if array.size(lv) > 60
+            array.pop(lv)
+            array.pop(li)
+    if not na(ph)
+        array.unshift(hv, ph)
+        array.unshift(hi, bar_index - 3)
+        if array.size(hv) > 60
+            array.pop(hv)
+            array.pop(hi)
+    oL = array.new<float>()
+    oH = array.new<float>()
+    for k = 0 to array.size(lv) - 1
+        if array.size(lv) > 0 and bar_index - array.get(li, k) <= lookback
+            array.push(oL, array.get(lv, k))
+    for k = 0 to array.size(hv) - 1
+        if array.size(hv) > 0 and bar_index - array.get(hi, k) <= lookback
+            array.push(oH, array.get(hv, k))
+    [oL, oH, close[1]]
+[dL, dH, dC] = request.security(syminfo.tickerid, "D", dailyPack(), lookahead = barmerge.lookahead_on)
+
+// group sorted values into zones no wider than widthPct of price, at least minTouch values each
+groupZones(float[] vals, float px, float[] zl, float[] zh) =>
+    s = array.copy(vals)
+    array.sort(s, order.ascending)
+    float g0 = na
+    float g1 = na
+    int n = 0
+    if array.size(s) > 0
+        for k = 0 to array.size(s) - 1
+            v = array.get(s, k)
+            if n > 0 and v - g0 > widthPct / 100 * px
+                if n >= minTouch
+                    array.push(zl, g0)
+                    array.push(zh, g1)
+                n := 0
+            if n == 0
+                g0 := v
+            g1 := v
+            n += 1
+        if n >= minTouch
+            array.push(zl, g0)
+            array.push(zh, g1)
+
+// per-zone state, reset each session. kind 1 = support (from swing lows), -1 = resistance (from swing highs)
+var zLo   = array.new<float>()
+var zHi   = array.new<float>()
+var zKind = array.new<int>()
+var bBrk  = array.new<int>()     // bar count of the break, -1 = none
+var bDone = array.new<bool>()
+var sSw   = array.new<int>()     // bar count of the sweep
+var sRc   = array.new<int>()     // bar count of the reclaim
+var sExt  = array.new<float>()   // sweep extreme
+var sDone = array.new<bool>()
+var int nBar = 0
+
+if newDay
+    array.clear(zLo), array.clear(zHi), array.clear(zKind), array.clear(bBrk), array.clear(bDone)
+    array.clear(sSw), array.clear(sRc), array.clear(sExt), array.clear(sDone)
+    nBar := 0
+    sl = array.new<float>()
+    sh = array.new<float>()
+    groupZones(dL, dC, sl, sh)
+    rl = array.new<float>()
+    rh = array.new<float>()
+    groupZones(dH, dC, rl, rh)
+    if array.size(sl) > 0
+        for k = 0 to array.size(sl) - 1
+            array.push(zLo, array.get(sl, k)), array.push(zHi, array.get(sh, k)), array.push(zKind, 1)
+    if array.size(rl) > 0
+        for k = 0 to array.size(rl) - 1
+            array.push(zLo, array.get(rl, k)), array.push(zHi, array.get(rh, k)), array.push(zKind, -1)
+    for k = 0 to array.size(zLo) - 1
+        if array.size(zLo) > 0
+            array.push(bBrk, -1), array.push(bDone, false), array.push(sSw, -1), array.push(sRc, -1), array.push(sExt, na), array.push(sDone, false)
+            if showZ
+                box.new(time, array.get(zHi, k), time + 6 * 3600000, array.get(zLo, k), xloc = xloc.bar_time,
+                     border_color = array.get(zKind, k) == 1 ? color.new(#26a69a, 40) : color.new(#ef5350, 40),
+                     bgcolor = array.get(zKind, k) == 1 ? color.new(#26a69a, 88) : color.new(#ef5350, 88))
+else if rth
+    nBar += 1
+
+signal(int s, float e, float stop, string typ) =>
+    risk = math.abs(e - stop)
+    tgt = e + 2 * s * risk
+    txt = (s > 0 ? "Long " : "Short ") + typ + "\nstop " + str.tostring(stop, format.mintick) + "  2R " + str.tostring(tgt, format.mintick)
+    label.new(bar_index, s > 0 ? low : high, txt, style = s > 0 ? label.style_label_up : label.style_label_down,
+         color = s > 0 ? #26a69a : #ef5350, textcolor = color.white, size = size.small)
+    if showRisk
+        line.new(bar_index, stop, bar_index + 12, stop, color = #ef5350, style = line.style_dashed)
+        line.new(bar_index, tgt, bar_index + 12, tgt, color = #26a69a, style = line.style_dashed)
+    if alOn
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (s > 0 ? "long" : "short") + ' ' + typ + '","price":' + str.tostring(e) + ',"stop":' + str.tostring(stop) + ',"target":' + str.tostring(tgt) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+var bool anyLong = false
+var bool anyShort = false
+anyLong := false
+anyShort := false
+if rth and mins <= 930 and barstate.isconfirmed and array.size(zLo) > 0
+    i = nBar
+    for k = 0 to array.size(zLo) - 1
+        kind = array.get(zKind, k)
+        zl = array.get(zLo, k)
+        zh = array.get(zHi, k)
+        edge = kind == 1 ? zl : zh
+        far  = kind == 1 ? zh : zl
+        sb = kind == 1 ? -1 : 1           // direction of the break
+        // A: break and retest, trade with the break
+        if not array.get(bDone, k)
+            brk = array.get(bBrk, k)
+            if brk < 0
+                if sb * (close - edge) > 0
+                    array.set(bBrk, k, i)
+            else if i - brk > 24
+                array.set(bDone, k, true)
+            else if i > brk
+                touched = sb < 0 ? high >= edge : low <= edge
+                if touched and sb * (close - edge) > 0
+                    array.set(bDone, k, true)
+                    if showBR
+                        signal(sb, close, sb < 0 ? high + tick : low - tick, "break and retest")
+                        anyLong := anyLong or sb > 0
+                        anyShort := anyShort or sb < 0
+        // B: sweep and reclaim, trade back against the sweep
+        if not array.get(sDone, k)
+            s = -sb
+            sw = array.get(sSw, k)
+            rc = array.get(sRc, k)
+            pierced = kind == 1 ? low < edge : high > edge
+            if sw < 0
+                if pierced
+                    array.set(sSw, k, i)
+                    array.set(sExt, k, kind == 1 ? low : high)
+            else if rc < 0
+                ext = kind == 1 ? math.min(array.get(sExt, k), low) : math.max(array.get(sExt, k), high)
+                array.set(sExt, k, ext)
+                if s * (close - edge) > 0 and i > sw
+                    array.set(sRc, k, i)
+                else if i - sw > 12
+                    array.set(sDone, k, true)
+            else if i - rc > 12
+                array.set(sDone, k, true)
+            else
+                ext = array.get(sExt, k)
+                dip = kind == 1 ? low <= far : high >= far
+                holds = kind == 1 ? low > ext : high < ext
+                if not holds
+                    array.set(sDone, k, true)
+                else if dip and s * (close - edge) > 0
+                    array.set(sDone, k, true)
+                    if showRC
+                        signal(s, close, kind == 1 ? ext - tick : ext + tick, "sweep and reclaim")
+                        anyLong := anyLong or s > 0
+                        anyShort := anyShort or s < 0
+
+alertcondition(anyLong, "Zone B&R long", "Zone B&R long on {{ticker}} at {{close}}")
+alertcondition(anyShort, "Zone B&R short", "Zone B&R short on {{ticker}} at {{close}}")

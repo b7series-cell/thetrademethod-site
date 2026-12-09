@@ -1,0 +1,92 @@
+//@version=6
+// Volume Spike at Swing Levels — TheTradeMethod.com/linda-raschke.html
+// Source: the Linda Raschke interview. Her volume spike test: drop to the 1-minute chart and about 80% of volume spikes land
+// on a prior intraday swing high or low, where algorithms trigger. Exits in ATR: a half-ATR target, a three-ATR target, a
+// 2.5-ATR trailing stop, a time stop; a trailing stop is the best exit only about 15% of the time.
+// OURS (the same rules as our test, scripts/lr_backtest.py): spike = volume at least 3x the average of the prior 20 bars,
+// from 9:45 ET on; swing high/low = a bar higher/lower than the 5 bars each side, from today's session, confirmed before
+// the spike; "lands on" = the spike bar's range covers the level (within 0.02%). A spike that tags a swing high and closes
+// back under it marks a short (a swing low and closes back over it, a long), stop 1 cent past the spike bar, with the
+// half-ATR and three-ATR targets (14-bar ATR on the chart). Labels mark and alert; they don't place trades.
+indicator("Volume Spike at Swing Levels", shorttitle = "Spike @ Swing", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+grpV = "Spikes"
+mult   = input.float(3.0, "Spike = volume at least this many times the 20-bar average", minval = 1.0, step = 0.5, group = grpV)
+avgLen = input.int(20, "Average length (bars)", minval = 2, group = grpV)
+startM = input.int(585, "First spike bar (minutes after midnight ET, 585 = 9:45)", group = grpV)
+grpS = "Swings"
+k      = input.int(5, "Bars each side for a swing high / low", minval = 1, group = grpS)
+tolPct = input.float(0.02, "Touch tolerance (% of price)", minval = 0.0, step = 0.01, group = grpS)
+grpX = "Show"
+showDots  = input.bool(true, "Dot every spike that lands on a swing level", group = grpX)
+showTrade = input.bool(true, "Mark the fade (tag and close back inside)", group = grpX)
+showSw    = input.bool(true, "Today's swing levels", group = grpX)
+showExits = input.bool(true, "Half-ATR and three-ATR target lines", group = grpX)
+grpA = "Alerts"
+alOn = input.bool(true, "Alert on each fade", group = grpA)
+
+tz = "America/New_York"
+mins = hour(time, tz) * 60 + minute(time, tz)
+dayChg = ta.change(dayofmonth(time, tz)) != 0
+atr = ta.atr(14)
+vavg = ta.sma(volume, avgLen)[1]
+ph = ta.pivothigh(high, k, k)
+pl = ta.pivotlow(low, k, k)
+
+var hiLv = array.new<float>()
+var loLv = array.new<float>()
+var int dayStart = 0
+if dayChg
+    array.clear(hiLv)
+    array.clear(loLv)
+    dayStart := bar_index
+spike = mins >= startM and volume >= mult * vavg and barstate.isconfirmed
+tol = tolPct / 100 * close
+float hitH = na
+float hitL = na
+bool anyLv = array.size(hiLv) + array.size(loLv) > 0
+if spike and anyLv
+    for p in hiLv
+        if low - tol <= p and p <= high + tol
+            hitH := na(hitH) ? p : math.min(hitH, p)
+    for p in loLv
+        if low - tol <= p and p <= high + tol
+            hitL := na(hitL) ? p : math.max(hitL, p)
+onLevel = spike and (not na(hitH) or not na(hitL))
+// a swing is known k bars after it prints (added after this bar's spike check); only today's swings count
+if not na(ph) and bar_index - 2 * k >= dayStart
+    array.push(hiLv, ph)
+    if showSw
+        line.new(bar_index - k, ph, bar_index + 30, ph, color = color.new(#ef5350, 55), width = 1)
+if not na(pl) and bar_index - 2 * k >= dayStart
+    array.push(loLv, pl)
+    if showSw
+        line.new(bar_index - k, pl, bar_index + 30, pl, color = color.new(#26a69a, 55), width = 1)
+
+plotshape(showDots and onLevel, "Spike on a swing level", shape.circle, location.abovebar, color.new(#f0b429, 0), size = size.tiny)
+
+int sig = 0
+float stp = na
+if onLevel
+    if not na(hitH) and close < hitH
+        sig := -1
+        stp := high + 0.01
+    else if not na(hitL) and close > hitL
+        sig := 1
+        stp := low - 0.01
+
+if showTrade and sig != 0
+    t1 = close + sig * 0.5 * atr
+    t3 = close + sig * 3.0 * atr
+    label.new(bar_index, sig > 0 ? low : high, (sig > 0 ? "Long fade" : "Short fade") + "\nstop " + str.tostring(stp, format.mintick) + "\n0.5 ATR " + str.tostring(t1, format.mintick),
+         style = sig > 0 ? label.style_label_up : label.style_label_down, color = sig > 0 ? #26a69a : #ef5350, textcolor = color.white, size = size.small)
+    if showExits
+        line.new(bar_index, stp, bar_index + 15, stp, color = #ef5350, style = line.style_dashed)
+        line.new(bar_index, t1, bar_index + 15, t1, color = #26a69a, style = line.style_dashed)
+        line.new(bar_index, t3, bar_index + 30, t3, color = color.new(#26a69a, 50), style = line.style_dotted)
+    if alOn
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (sig > 0 ? "long" : "short") + ' spike fade","price":' + str.tostring(close) + ',"stop":' + str.tostring(stp) + ',"atr":' + str.tostring(atr) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+alertcondition(onLevel, "Spike on a swing level", "{{ticker}}: volume spike on a prior swing level at {{close}}")
+alertcondition(sig > 0, "Spike fade long", "{{ticker}}: spike tagged a swing low and closed back over it at {{close}}")
+alertcondition(sig < 0, "Spike fade short", "{{ticker}}: spike tagged a swing high and closed back under it at {{close}}")

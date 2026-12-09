@@ -1,0 +1,189 @@
+//@version=6
+// =====================================================================
+// The 10 AM ORB — thetrademethod.com
+// https://thetrademethod.com/setups/ten-am-orb.html
+//
+// The rules from Peachy Investor's video with coach Goose. (ours) marks
+// our stand-ins where the video gives no number. Same rules as our test.
+//
+//   Range     The 15-minute opening range, 9:30-9:45 ET: its high, low
+//             and 50% line are the key levels.
+//   Bias      Trade only with the bigger point of view. Ours: long when
+//             yesterday's regular-session close is above the average of
+//             the last 20 closes (yesterday's included), short when below.
+//   Reaction  From 9:50, a 5-minute candle in the bias direction that
+//             tags a key level and closes past it (green candle with its
+//             low at the level and the close above it for a long; tag
+//             = within max(1 point, 5% of the range), ours).
+//   Entry     A stop order 1 tick past the reaction candle, filled from
+//             10:00 to 10:30; cancelled if the stop side trades first.
+//             A newer reaction candle replaces the order.
+//   Stop      1 tick past the reaction candle.
+//   Target    2R (the video: 1:2 or better); stop to break-even at +1R;
+//             out at 12:00 if neither (ours). One trade a day.
+//   Skip      News days (level 3 data, FOMC): switch the day off below.
+//
+// On a 5-minute chart the fill and exits are read from 5-minute bars;
+// our test reads them from 1-minute bars, so a few days differ where a
+// bar touches both sides.
+// Use on ES (or NQ) futures, 5-minute chart, New York time. The 20-day
+// bias needs 20 sessions of 5-minute history on the chart; with less it
+// waits (or pick another Bias setting).
+// On TradingView's ES 5-minute chart, with Bias set to None, it took the
+// same entries and stops as our test on all 8 days from Nov 16 to 25, 2026.
+// =====================================================================
+indicator("10 AM ORB", shorttitle = "10 AM ORB", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+gR = "Range and bias"
+biasMode = input.string("20-day average (ours)", "Bias", options = ["20-day average (ours)", "Yesterday up/down", "None (both sides)"], group = gR)
+showLv   = input.bool(true, "Draw the range high, low and 50%", group = gR)
+
+gT = "Trade"
+showL  = input.bool(true, "Longs", group = gT)
+showS  = input.bool(true, "Shorts", group = gT)
+rr     = input.float(2.0, "Target (R)", minval = 1.0, step = 0.5, group = gT)
+useBE  = input.bool(true, "Stop to break-even at +1R", group = gT)
+skipToday = input.bool(false, "Skip today (news or FOMC day)", group = gT)
+showTbl = input.bool(true, "Show the status table", group = gT)
+
+gA = "Alerts"
+alOn = input.bool(true, "Alert on entries", group = gA)
+
+tz = "America/New_York"
+mins = hour(time, tz) * 60 + minute(time, tz)
+rth = mins >= 570 and mins < 960
+newDay = rth and (not rth[1] or dayofmonth(time, tz) != dayofmonth(time[1], tz))
+tick = syminfo.mintick
+
+// ---------- yesterday's close vs the 20 before ----------
+var array<float> closes = array.new<float>()
+var float lastRthClose = na
+if newDay and not na(lastRthClose)
+    closes.push(lastRthClose)
+    if closes.size() > 20
+        closes.shift()
+if rth
+    lastRthClose := close
+int bias = 0
+if closes.size() >= 2
+    float y = closes.get(closes.size() - 1)
+    bias := switch biasMode
+        "20-day average (ours)" => closes.size() == 20 ? (y > closes.avg() ? 1 : -1) : 0
+        "Yesterday up/down" => y > closes.get(closes.size() - 2) ? 1 : -1
+        => 0
+bool needBias = biasMode != "None (both sides)"
+
+// ---------- the opening range ----------
+var float orH = na
+var float orL = na
+var float orM = na
+if newDay
+    orH := high
+    orL := low
+    orM := na
+else if rth and mins < 585
+    orH := math.max(orH, high)
+    orL := math.min(orL, low)
+if rth and mins == 585
+    orM := math.round((orH + orL) / 2 / 0.25) * 0.25
+float rng = orH - orL
+float tol = math.max(1.0, 0.05 * rng)
+
+// ---------- reaction, order, trade ----------
+var int   pDir = 0
+var float pTrig = na
+var float pStop = na
+var string pLvl = ""
+var int   tDir = 0
+var float tEntry = na
+var float tStop = na
+var float tTgt = na
+var float tRisk = na
+var bool  tBE = false
+var bool  doneToday = false
+if newDay
+    pDir := 0
+    tDir := 0
+    doneToday := false
+
+bool entered = false
+if barstate.isconfirmed and rth
+    // manage an open trade
+    if tDir != 0
+        string how = ""
+        float px = na
+        if mins >= 720
+            how := "time"
+            px := open
+        else if (tDir > 0 and low <= tStop) or (tDir < 0 and high >= tStop)
+            how := tBE ? "break-even" : "stop"
+            px := tStop
+        else if (tDir > 0 and high >= tTgt) or (tDir < 0 and low <= tTgt)
+            how := "target"
+            px := tTgt
+        else if useBE and not tBE and ((tDir > 0 and high >= tEntry + tRisk) or (tDir < 0 and low <= tEntry - tRisk))
+            tBE := true
+            tStop := tEntry
+        if how != ""
+            label.new(bar_index, tDir > 0 ? high : low, how + " " + str.tostring((px - tEntry) * tDir / tRisk, "#.##") + "R", style = tDir > 0 ? label.style_label_down : label.style_label_up, color = color.new(color.black, 100), textcolor = how == "target" ? color.teal : color.gray, size = size.tiny)
+            tDir := 0
+    // fill a pending order, 10:00 to 10:30
+    if pDir != 0 and tDir == 0 and not doneToday and mins >= 600 and mins < 630
+        bool stopHit = pDir > 0 ? low <= pStop : high >= pStop
+        bool trigHit = pDir > 0 ? high >= pTrig : low <= pTrig
+        if trigHit and not (stopHit and (pDir > 0 ? open <= pStop : open >= pStop))
+            float px = (pDir > 0 and open > pTrig) or (pDir < 0 and open < pTrig) ? open : pTrig
+            tDir := pDir
+            tEntry := px
+            tStop := pStop
+            tRisk := math.abs(px - pStop)
+            tTgt := px + pDir * rr * tRisk
+            tBE := false
+            doneToday := true
+            entered := true
+            pDir := 0
+        else if stopHit
+            pDir := 0
+    // a reaction candle off a key level, 9:50 to 10:25
+    if not doneToday and not skipToday and not na(orM) and mins >= 590 and mins <= 625
+        bool found = false
+        for d in array.from(1, -1)
+            bool okSide = (d > 0 and showL) or (d < 0 and showS)
+            bool okBias = not needBias or bias == d
+            if okSide and okBias and not found
+                string nm = ""
+                float lv = na
+                for k = 0 to 2
+                    float L = k == 0 ? orH : k == 1 ? orM : orL
+                    if nm == "" and d > 0 and close > open and low <= L + tol and close > L
+                        nm := k == 0 ? "high" : k == 1 ? "50%" : "low"
+                        lv := L
+                    if nm == "" and d < 0 and close < open and high >= L - tol and close < L
+                        nm := k == 0 ? "high" : k == 1 ? "50%" : "low"
+                        lv := L
+                if nm != ""
+                    pDir := d
+                    pTrig := d > 0 ? high + tick : low - tick
+                    pStop := d > 0 ? low - tick : high + tick
+                    pLvl := nm
+                    found := true
+
+if entered
+    label.new(bar_index, tDir > 0 ? low : high, (tDir > 0 ? "LONG " : "SHORT ") + str.tostring(tEntry, format.mintick) + "\nstop " + str.tostring(tStop, format.mintick) + "\ntarget " + str.tostring(tTgt, format.mintick), style = tDir > 0 ? label.style_label_up : label.style_label_down, color = tDir > 0 ? color.teal : color.red, textcolor = color.white, size = size.small)
+    line.new(bar_index, tStop, bar_index + 24, tStop, color = color.red, style = line.style_dashed)
+    line.new(bar_index, tTgt, bar_index + 24, tTgt, color = color.teal, style = line.style_dashed)
+    if alOn
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"ten_am_orb_' + (tDir > 0 ? "long" : "short") + '","price":' + str.tostring(tEntry) + ',"stop":' + str.tostring(tStop) + ',"target":' + str.tostring(tTgt) + ',"level":"' + pLvl + '","timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(alOn and entered and tDir > 0, "10 AM ORB long", "10 AM ORB long on {{ticker}} @ {{close}}")
+alertcondition(alOn and entered and tDir < 0, "10 AM ORB short", "10 AM ORB short on {{ticker}} @ {{close}}")
+
+plot(showLv and rth and mins >= 585 ? orH : na, "Range high", color = #ff9f0a, style = plot.style_linebr)
+plot(showLv and rth and mins >= 585 ? orM : na, "Range 50%", color = color.gray, style = plot.style_linebr)
+plot(showLv and rth and mins >= 585 ? orL : na, "Range low", color = #ff9f0a, style = plot.style_linebr)
+
+var table tb = table.new(position.top_right, 2, 2, bgcolor = color.new(color.black, 20))
+if showTbl and barstate.islast
+    table.cell(tb, 0, 0, "Bias", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, bias > 0 ? "long only" : bias < 0 ? "short only" : "both sides", text_color = bias > 0 ? color.teal : bias < 0 ? color.red : color.gray, text_size = size.small)
+    table.cell(tb, 0, 1, "Range", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 1, na(orM) ? "building" : str.tostring(orL, format.mintick) + " / " + str.tostring(orM, format.mintick) + " / " + str.tostring(orH, format.mintick), text_color = color.white, text_size = size.small)

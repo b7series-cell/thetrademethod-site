@@ -257,8 +257,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
 <link rel="stylesheet" href="/css/tested.css?v=4">
-<script src="/js/nav.js?v=57" defer></script>
-<script src="/js/site.js?v=107" defer></script>
+<script src="/js/nav.js?v=58" defer></script>
+<script src="/js/site.js?v=108" defer></script>
 <script src="/js/tf-anim.js?v=2" defer></script>
 <style>
   /* steps across the page, the two panels side by side under them (same as gamma-wall-footprint.html) */
@@ -853,6 +853,24 @@
     <p class="tested-how"><b>How we tested.</b> ES front-month futures, Oct 6, 2025 to Nov 25, 2026 (286 sessions), 1-minute bars from Databento built into 5-minute bars. News days: every US high-impact event on the TradingView calendar, from our economic-calendar database (146 of the days), plus FOMC decisions. The rules: the 9:30 to 9:45 range high, low and 50%; a 5-minute reaction candle that touches one of those levels (within 1 point or 5% of the range, ours) and closes back on the bias side, from the 9:55 candle to the 10:25 candle; entry a tick past that candle from 10:00 to 10:30, filled on 1-minute bars; stop a tick past its other end. Ours, where the video gives no number: the bias (yesterday's close against its 20-day average), one trade a day, break-even at 1R, a 2R target, out at noon. Costs: a tick of slippage each side and $4.50 a round trip. Random entries: 50 per trade, the open of a random 1-minute bar from 10:00 to 10:29 the same day, same side, stop distance and exits. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
   </section>
   <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the same rules as our test. Put it on a 5-minute ES or NQ chart. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">10 AM ORB</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Draws the 9:30 to 9:45 range high, low and 50% line. From 9:50 it looks for a reaction candle off one of them in the direction of the bias, places the entry 1 tick past that candle, fills it only from 10:00 to 10:30, and marks the stop, the 2R target, the move to break-even at +1R and the 12:00 exit. One trade a day; a switch turns today off for news or FOMC days.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The bias (yesterday&rsquo;s close against its 20-day average), the touch distance and the 12:00 exit are ours. On TradingView&rsquo;s ES 5-minute chart, with the bias switched off, it took the same entries and stops as our test on all 8 days from Nov 16 to 25, 2026. It reads fills from 5-minute bars; the test uses 1-minute bars.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/ten-am-orb.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
 
   <div class="rule">
     <div>

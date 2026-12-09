@@ -1,0 +1,88 @@
+//@version=6
+// Dynamic Risk Sizing — TheTradeMethod.com/dynamic-risk-sizing.html
+// Source: SMB Capital's dynamic risk sizing video: grade each trade and risk more on the best ones, in small steps:
+// A+ $400, A $300, B $200 (your baseline), C $100. Things that move a grade: a strong catalyst, a key higher time frame
+// level, volume, a clear trigger, a tight consolidation, the time of day; a wide, choppy range pushes it toward a C.
+// OURS (the same grade as our test on the Six Momentum Trades list, scripts/smt_backtest.py):
+//  In play = first 30 minutes' volume at least 2x its 20-day average, or an opening gap of 2% or more.
+//  Setup (for a long; mirrored for a short) = trend when the prior close is above the 20-day average and that average is
+//  higher than 5 days ago; extended when the prior close is more than 3 daily ATRs above it; otherwise other.
+//  Grade: extended = C; in play + trend = A+; in play = A; else B. Shares = the grade's dollar risk / distance to your stop.
+indicator("Dynamic Risk Sizing", shorttitle = "Risk Tiers", overlay = true)
+
+grpR = "Risk per grade ($)"
+rAp = input.float(400, "A+", minval = 0, group = grpR)
+rA  = input.float(300, "A", minval = 0, group = grpR)
+rB  = input.float(200, "B (baseline)", minval = 0, group = grpR)
+rC  = input.float(100, "C", minval = 0, group = grpR)
+grpT = "Trade"
+side = input.string("Long", "Side", options = ["Long", "Short"], group = grpT)
+stopMode = input.string("Low/high of last N bars", "Stop", options = ["Low/high of last N bars", "Price"], group = grpT)
+nBars = input.int(6, "N bars", minval = 1, group = grpT)
+stopPx = input.price(0.0, "Stop price (when Stop = Price)", group = grpT)
+grpG = "Grade"
+volMult = input.float(2.0, "In play: first 30 min volume vs 20-day average", minval = 1.0, step = 0.5, group = grpG)
+gapPct  = input.float(2.0, "In play: opening gap (%)", minval = 0.0, step = 0.5, group = grpG)
+extAtr  = input.float(3.0, "Extended: prior close beyond the 20-day average by (daily ATRs)", minval = 0.5, step = 0.5, group = grpG)
+grpS = "Show"
+pos = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = grpS)
+alOn = input.bool(true, "Alert when the grade is A+ at 10:00", group = grpS)
+
+tz = "America/New_York"
+s = side == "Long" ? 1 : -1
+// daily context as of yesterday's close
+[pc, sma, sma5, datr] = request.security(syminfo.tickerid, "D", [close[1], ta.sma(close, 20)[1], ta.sma(close, 20)[6], ta.sma(ta.tr(true), 14)[1]], lookahead = barmerge.lookahead_on)
+
+// first 30 minutes' volume, today and its 20-day average
+mins = hour(time, tz) * 60 + minute(time, tz)
+newDay = ta.change(dayofmonth(time, tz)) != 0
+var v30s = array.new<float>()
+var float v30 = 0.0
+var float dayOpen = na
+if newDay
+    if v30 > 0
+        array.push(v30s, v30)
+        if array.size(v30s) > 20
+            array.shift(v30s)
+    v30 := 0.0
+    dayOpen := open
+if mins >= 570 and mins < 600
+    v30 += volume
+v30a = array.size(v30s) == 20 ? array.avg(v30s) : na
+
+inplay = (mins >= 600 and not na(v30a) and v30 >= volMult * v30a) or (not na(dayOpen) and math.abs(dayOpen / pc - 1) * 100 >= gapPct)
+up = pc > sma and sma > sma5
+dn = pc < sma and sma < sma5
+extended = s > 0 ? pc > sma + extAtr * datr : pc < sma - extAtr * datr
+setup = extended ? "extended" : ((s > 0 ? up : dn) ? "trend" : "other")
+grade = setup == "extended" ? "C" : inplay and setup == "trend" ? "A+" : inplay ? "A" : "B"
+risk = switch grade
+    "A+" => rAp
+    "A"  => rA
+    "B"  => rB
+    => rC
+stop = stopMode == "Price" and stopPx > 0 ? stopPx : (s > 0 ? ta.lowest(low, nBars) : ta.highest(high, nBars))
+dist = math.abs(close - stop)
+shares = dist > 0 ? math.floor(risk / dist) : na
+
+var table t = table.new(pos == "Top right" ? position.top_right : pos == "Bottom right" ? position.bottom_right : pos == "Top left" ? position.top_left : position.bottom_left, 2, 6, bgcolor = color.new(#111111, 10), border_width = 1, border_color = color.new(#444444, 0))
+if barstate.islast
+    gc = grade == "A+" ? #26a69a : grade == "A" ? #8bc34a : grade == "B" ? #b0b0b0 : #ef5350
+    table.cell(t, 0, 0, "Grade (" + side + ")", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 0, grade, text_color = gc, text_size = size.normal)
+    table.cell(t, 0, 1, "In play", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 1, inplay ? "yes" : "no", text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 2, "Setup", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 2, setup, text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 3, "Risk", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 3, "$" + str.tostring(risk, "#"), text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 4, "Stop", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 4, str.tostring(stop, format.mintick), text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 5, "Shares", text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 5, na(shares) ? "-" : str.tostring(shares, "#"), text_color = color.white, text_size = size.small)
+plot(stop, "Stop", color = color.new(#ef5350, 40), style = plot.style_linebr)
+
+aPlus = grade == "A+" and mins == 600 and barstate.isconfirmed
+if alOn and aPlus
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"grade A+ ' + side + '","price":' + str.tostring(close) + ',"risk":' + str.tostring(rAp) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(aPlus, "Grade A+ at 10:00", "{{ticker}} grades A+ ({{close}})")

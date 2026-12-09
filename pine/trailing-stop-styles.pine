@@ -1,0 +1,120 @@
+//@version=6
+// =====================================================================
+// Trailing Stop Styles — thetrademethod.com
+// https://thetrademethod.com/trailing-stops.html
+//
+// SMB Capital's four trailing stops (Garrett), drawn from one entry so you can see
+// where each would have taken you out:
+//   - Bar trail: just past the prior bar; out on ANY print through it (tightest).
+//     Use the chart's timeframe as the lever (2, 5 or 15-minute).
+//   - ATR trail: close minus 3 x ATR(3) (SMB's own "3 and 3"); it only moves in your
+//     favour (flatlines in a pause); out on a full bar CLOSE through it (most passive).
+//   - 9 EMA: out on a close through it.
+//   - Parabolic SAR: starts wide and tightens with time (0.02 step, 0.2 cap: the usual
+//     defaults, ours).
+// Pick the entry bar by clicking it (or type the time), the side, and an optional first stop
+// (default: past the entry bar). Every trail starts at that first stop and never loosens.
+// The same four trails as our test (scripts/trail_backtest.py), which reset the EMA and ATR each day.
+// =====================================================================
+indicator("Trailing Stop Styles", shorttitle = "Trails", overlay = true, max_labels_count = 50)
+
+gE = "Entry"
+entT   = input.time(timestamp("2026-11-02 09:40 -0500"), "Entry bar (click it on the chart)", confirm = true, group = gE)
+sideIn = input.string("Long", "Side", options = ["Long", "Short"], group = gE)
+stop0In = input.float(0.0, "First stop (0 = past the entry bar)", minval = 0, group = gE)
+gT = "Trails"
+showBar = input.bool(true, "Bar trail", group = gT)
+showAtr = input.bool(true, "ATR trail", group = gT)
+atrLen  = input.int(3, "ATR period", minval = 1, group = gT)
+atrK    = input.float(3.0, "ATR factor", minval = 0.1, step = 0.5, group = gT)
+showEma = input.bool(true, "EMA trail", group = gT)
+emaLen  = input.int(9, "EMA length", minval = 2, group = gT)
+showSar = input.bool(true, "Parabolic SAR trail", group = gT)
+sarStep = input.float(0.02, "SAR step (ours)", minval = 0.001, step = 0.01, group = gT)
+sarMax  = input.float(0.2, "SAR cap (ours)", minval = 0.01, step = 0.05, group = gT)
+gA = "Alerts"
+alOn = input.bool(true, "Alert when a trail is hit", group = gA)
+
+int s = sideIn == "Long" ? 1 : -1
+float atr = ta.sma(ta.tr(true), atrLen)
+float ema = ta.ema(close, emaLen)
+
+var bool started = false
+var float e = na
+var float st0 = na
+var float barStop = na
+var float atrLine = na
+var float sarV = na
+var float ep = na
+var float af = na
+var bool barOut = false
+var bool atrOut = false
+var bool emaOut = false
+var bool sarOut = false
+
+bool isEntry = not started and time >= entT
+bool hitBar = false
+bool hitAtr = false
+bool hitEma = false
+bool hitSar = false
+
+if isEntry
+    started := true
+    e := close
+    st0 := stop0In > 0 ? stop0In : (s > 0 ? low - syminfo.mintick : high + syminfo.mintick)
+    barStop := st0
+    atrLine := st0
+    sarV := st0
+    ep := s > 0 ? high : low
+    af := sarStep
+    label.new(bar_index, s > 0 ? low : high, (s > 0 ? "Long " : "Short ") + str.tostring(e, format.mintick) + "\nfirst stop " + str.tostring(st0, format.mintick), style = s > 0 ? label.style_label_up : label.style_label_down, color = color.new(color.blue, 15), textcolor = color.white, size = size.small)
+else if started
+    // stops are checked on this bar against the level set by the bars before it
+    if showBar and not barOut and (s > 0 ? low <= barStop : high >= barStop)
+        barOut := true
+        hitBar := true
+    if showSar and not sarOut and (s > 0 ? low <= sarV : high >= sarV)
+        sarOut := true
+        hitSar := true
+    if showAtr and not atrOut and barstate.isconfirmed and ((s > 0 and (low <= st0 or close < atrLine)) or (s < 0 and (high >= st0 or close > atrLine)))
+        atrOut := true
+        hitAtr := true
+    if showEma and not emaOut and barstate.isconfirmed and ((s > 0 and (low <= st0 or close < ema)) or (s < 0 and (high >= st0 or close > ema)))
+        emaOut := true
+        hitEma := true
+
+// move the levels at the bar's close (never loosen)
+if started and barstate.isconfirmed
+    barStop := s > 0 ? math.max(barStop, low - syminfo.mintick) : math.min(barStop, high + syminfo.mintick)
+    if not na(atr)
+        float nl = close - s * atrK * atr
+        atrLine := s > 0 ? math.max(atrLine, nl) : math.min(atrLine, nl)
+    if not isEntry
+        sarV := sarV + af * (ep - sarV)
+        if s > 0 and high > ep
+            ep := high
+            af := math.min(sarMax, af + sarStep)
+        if s < 0 and low < ep
+            ep := low
+            af := math.min(sarMax, af + sarStep)
+    sarV := s > 0 ? math.max(sarV, st0) : math.min(sarV, st0)
+
+f_r(float px) => s * (px - e) / math.abs(e - st0)
+f_lab(bool hit, string nm, float px, color c) =>
+    if hit
+        label.new(bar_index, s > 0 ? high : low, nm + " out " + str.tostring(px, format.mintick) + " (" + str.tostring(f_r(px), "+#.##;-#.##") + "R)", style = s > 0 ? label.style_label_down : label.style_label_up, color = c, textcolor = color.white, size = size.small)
+
+f_lab(hitBar, "Bar trail", s > 0 ? math.min(open, barStop[1]) : math.max(open, barStop[1]), color.new(color.orange, 10))
+f_lab(hitSar, "SAR", s > 0 ? math.min(open, sarV[1]) : math.max(open, sarV[1]), color.new(color.purple, 10))
+f_lab(hitAtr, "ATR", close, color.new(color.teal, 10))
+f_lab(hitEma, "EMA", close, color.new(color.blue, 10))
+
+plot(started and showBar and not barOut[1] ? barStop : na, "Bar trail", color.orange, 1, plot.style_linebr)
+plot(started and showAtr and not atrOut[1] ? atrLine : na, "ATR trail", color.teal, 2, plot.style_linebr)
+plot(started and showEma and not emaOut[1] ? ema : na, "EMA trail", color.blue, 1, plot.style_linebr)
+plot(started and showSar and not sarOut[1] ? sarV : na, "SAR trail", color.purple, 1, plot.style_circles)
+
+if alOn and (hitBar or hitAtr or hitEma or hitSar)
+    string which = hitBar ? "bar" : hitAtr ? "atr" : hitEma ? "ema" : "sar"
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"trail_hit_' + which + '","price":' + str.tostring(close) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(hitBar or hitAtr or hitEma or hitSar, "A trail was hit", "A trailing stop was hit on {{ticker}} @ {{close}}")

@@ -505,6 +505,38 @@ PAGES = [
          "stop distance and exits."),
 },
 {
+ "path": "setups/the-strat.html", "name": "The Strat", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "Sector breaks backed by their group did no better than random weeks",
+ "lead": "We coded the video's weekly simultaneous break on the 11 SPDR sector ETFs and SMH: when at least half of a sector's top stocks "
+         "take last week's high (or low) on the first day of the week and the ETF closes through its own level, buy (or short) the ETF, "
+         "stop at the other side of the week, target the old range extreme. Over five years that took 576 trades and lost a little, "
+         "about the same as random weeks with the same stop and target.",
+ "stats": [["576", "trades, 12 sector ETFs, 5 years"], ["37%", "win rate"], ["&minus;0.08R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.04R", "random weeks, same ETFs, stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R (trimmed)", "Avg %", "Random weeks"],
+           "rows": [["Half the group breaks, out by Friday", "576", "&minus;0.08R", "+0.06%", "&minus;0.04R, +0.10%"],
+                    ["70% of the group breaks", "319", "&minus;0.01R", "+0.15%", "&minus;0.03R, +0.13%"],
+                    ["Hold up to 4 weeks", "576", "&minus;0.28R", "&minus;0.10%", "&minus;0.18R, +0.16%"]]},
+ "notes": ["The test takes the video's trade: energy (XLE) on Monday, Oct 5, 2026, long at 63.45 over last week's 62.95 high with six of the "
+           "video's eight energy stocks through their highs that day (all eight by Tuesday), stop 62.04, target 66.17 (the video's magnitude). It closed the week at "
+           "65.08, +1.16R. Our indicator marks the same bar in TradingView.",
+           "Rules beat random weeks in 12 of 30 random draws: a coin flip. Asking for 70% of the group did slightly better than random "
+           "(18 of 30), still within luck.",
+           "Average R is trimmed (2.5% off each end) because a few random days with a close right at the day's low make a tiny stop and "
+           "a huge R. Untrimmed, random weeks look far better (+0.83R) for that reason alone.",
+           "Not tested: time frame continuity on its own (the other kind of evidence in the video), the 11:00 entry, and the stock picking "
+           "inside a sector. The groups are today's top holdings, so older years carry some survivorship bias."],
+ "how": ("Daily bars, Nov 22, 2021 to Nov 16, 2026: the 11 SPDR sector ETFs and SMH, and 18 to 20 of each one's largest holdings "
+         "(for energy, the video's eight: XOM, CVX, COP, EOG, OXY, PR, SM, APA). The video's rules: last week's high or low is the trigger; "
+         "a correlated group breaking it at the same time is the evidence; stop past the other side of the current week; target the "
+         "broadening formation's extreme. Ours, because the video doesn't say: \"at the same time\" = at least half the group breaks on "
+         "the week's first trading day; entry = the ETF's close that day, only if it also closed through its own level (the video enters "
+         "around 11:00, which daily bars can't show); the broadening formation = the 26-week high and low; out at the stop, the target or "
+         "the week's last close; stop first when a day touches both. Random weeks: same ETF, side and count, a random week, the same "
+         "stop and target rules, 30 draws."),
+},
+{
  "path": "setups/silver-bullet.html", "name": "Silver Bullet", "group": "Setups",
  "verdict": "none", "chip": "No better than random",
  "headline": "On a year of NQ and ES, the video's result held: it lost, like random entries",
@@ -713,11 +745,37 @@ PAGES = [
 },
 {
  "path": "setups/vwap-reversal.html", "name": "VWAP Reversal", "group": "Setups",
- "verdict": "none", "chip": "No edge",
- "headline": "Break-even over 11,000 trades",
- "lead": "The 2-sigma band touch at a key level with a reversal candle and a 2R target came out just under break-even.",
- "stats": [["11,090", "trades, 5-minute"], ["39%", "win rate"], ["0.98", "profit factor"], ["&minus;0.01R", "average per trade"]],
- "how": LOCAL,
+ "verdict": "mixed", "chip": "Beat random, still lost",
+ "headline": "With the video's rules it beat random entries but still lost after costs",
+ "lead": "We coded the video's three signals on five years of 5-minute bars for 32 stocks and ETFs: a tag of the second VWAP band "
+         "at an old high or low, a failure test back through that level, and a shooting star or hammer on that bar, with a 2:1 "
+         "target. It took 5,162 trades and lost 0.08R a trade after costs. Random entries with the same stop and target lost "
+         "0.22R, so the three signals did help, just not enough to pay.",
+ "stats": [["5,162", "trades, 32 stocks, 5-minute, 5 years"], ["35%", "win rate"], ["&minus;0.08R", "average per trade, after costs", "neg"],
+           ["&minus;0.22R", "random entries, same day, side and stop"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules (OHLC4 VWAP, level within 1% of the band)", "5,162", "&minus;0.08R", "&minus;0.22R"],
+                    ["Shorts (the video's side)", "2,433", "&minus;0.08R", None],
+                    ["Longs (our mirror)", "2,729", "&minus;0.07R", None],
+                    ["Level within 0.25% of the band", "4,258", "&minus;0.09R", "&minus;0.24R"],
+                    ["VWAP from (high + low + close) / 3", "5,070", "&minus;0.08R", "&minus;0.23R"]]},
+ "notes": ["The test takes the video's AMD trade (Jun 22, 2026): at 9:55 the 5-minute bar tagged the upper band, poked above the Jun 15 "
+           "high of 558.37 and closed back under it as a shooting star. Short 557.50, stop 563.00, and the 2:1 target hit for +1.98R. "
+           "The video's chart shows about 557.7, 563.0 and an old high near 558.2.",
+           "Before costs it broke even (about +0.01R). The stop sits close, a median 0.31% of the price, so 1 basis point a side takes "
+           "almost a tenth of the risk.",
+           "Every year from 2022 to 2026 lost between 0.06R and 0.13R a trade; before and after June 2024 both lost 0.08R.",
+           "Our indicator, run on TradingView's AMD 5-minute chart, gave the same three trades as the test from Sep 25 to Nov 16, 2026, "
+           "down to the entry and stop.",
+           "This replaces our first test (11,090 trades, &minus;0.01R), which used the prior day's high and low only and no random benchmark."],
+ "how": ("5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. "
+         "The video's rules: session VWAP with OHLC4 as the source and the second band (2 standard deviations); price tags the band at an "
+         "old level; a failure test through the level that closes back; a shooting star (hammer for longs) on that bar; enter at its "
+         "close, stop past the pattern, target 2:1. Ours, because the video doesn't say: the old level is the prior day's or the prior "
+         "five sessions' high or low, within 1% of the band; the failure test comes within 3 bars of the tag; a shooting star has an "
+         "upper wick at least half the bar and a close in the bottom third; signals from 9:45, one trade at a time, out at the close, "
+         "stop first when a bar touches both. Random entries: 10 per trade, a random bar from 9:45 to 3:30 the same day, same side, "
+         "the same stop as a share of price and a 2:1 target."),
 },
 {
  "path": "setups/market-memory.html", "name": "Market Memory", "group": "Setups",
@@ -977,6 +1035,488 @@ PAGES = [
 },
 
 # ============================ FUNDAMENTALS ============================
+{
+ "path": "price-action-rules.html", "name": "Three Price Action Rules", "group": "Fundamentals",
+ "verdict": "none", "chip": "Worse than random entries",
+ "headline": "The touch and go lost, and random entries did better",
+ "lead": "We coded rule 1's continuation trade on five years of 1-minute bars for 30 stocks and ETFs: a 15-minute break of a "
+         "consolidation, a touch back to the broken level, then the go through the touch candle, with the stop past the touch "
+         "candle and the target at the move's low. It won 59% of the time but lost 0.08R a trade. Random entries with the same "
+         "stop and target broke even.",
+ "stats": [["1,458", "trades, 30 stocks, 1-minute, 5 years"], ["59%", "win rate"], ["&minus;0.08R", "average per trade, after costs", "neg"],
+           ["+0.01R", "random entries, same day, side, stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules (our 4-bar, 1 ATR consolidation)", "1,458", "&minus;0.08R", "+0.01R"],
+                    ["Shorts", "701", "&minus;0.08R", None],
+                    ["Longs", "757", "&minus;0.07R", None],
+                    ["Wider base (6 bars, 1.5 ATR)", "2,051", "&minus;0.09R", "+0.02R"],
+                    ["Looser touch (0.25 ATR)", "1,273", "&minus;0.09R", "+0.01R"],
+                    ["Tighter base and touch", "236", "&minus;0.09R", "+0.01R"]]},
+ "notes": ["The move's low usually sits close to the entry, so most trades win a little and the stops cost more. Keeping only "
+           "trades with a target at least 1R away made it worse (185 trades, &minus;0.12R).",
+           "Every year from 2022 to 2026 lost, and only 6 of the 30 stocks made money.",
+           "Rule 3's adds weren't tested: we tested the base trade only.",
+           "Our indicator, run on TradingView's AMD 1-minute chart, gave the same two trades as the test from Sep 30 to Nov 16, 2026, "
+           "down to the entry, stop and target."],
+ "how": ("1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute "
+         "history), 1 bp a side, R capped at +10. The video's rules: read on the 15-minute; a break of a consolidation, a pop back "
+         "to the broken level, then the go on the 1-minute through the touch candle; stop past the touch candle; target the low "
+         "(high) of the original move; both ways. Ours, because the video doesn't say: the consolidation is 4 fifteen-minute bars "
+         "inside 1 ATR; the break is a 15-minute close beyond it; the touch comes within 8 bars and within 0.1 ATR of the level and "
+         "closes back on the break side; a trade through the touch candle's other side first cancels it; same day only, out at the "
+         "close. Random entries: 10 per trade, a random 1-minute bar from 9:45 to 3:30 the same day, same side, the same stop and "
+         "target as a share of price."),
+},
+{
+ "path": "trailing-stops.html", "name": "Trailing Stops", "group": "Fundamentals",
+ "verdict": "none", "chip": "No trail added an edge",
+ "headline": "On the same trades, no trail beat simply holding to the close",
+ "lead": "We put the video's four trails on the same 2,386 volume breakouts from five years of 1-minute bars: the 2, 5 and "
+         "15-minute bar trails, the ATR trail at SMB's 3 and 3, the 9 EMA and the parabolic SAR. Every one lost a hair, and "
+         "holding to the close did a little better. Random entries with the same trails came out about the same.",
+ "stats": [["2,386", "breakouts, 30 stocks, 1-minute, 5 years"], ["&minus;0.01R", "best trails (2 and 5-minute bar)", "neg"],
+           ["+0.03R", "holding to the close", "pos"], ["&minus;0.01 to +0.03R", "random entries, same trails"]],
+ "table": {"head": ["Exit", "Avg R", "Win %", "Random entries"],
+           "rows": [["Bar trail, 2-minute", "&minus;0.01R", "40%", "&minus;0.01R"],
+                    ["Bar trail, 5-minute", "&minus;0.01R", "40%", "&minus;0.01R"],
+                    ["Bar trail, 15-minute", "&minus;0.02R", "42%", "0.00R"],
+                    ["ATR trail, 3 and 3 (5-minute close)", "&minus;0.01R", "42%", "+0.01R"],
+                    ["9 EMA (5-minute close)", "&minus;0.02R", "34%", "&minus;0.01R"],
+                    ["Parabolic SAR (5-minute)", "&minus;0.02R", "43%", "0.00R"],
+                    ["Hold to the close (no trail)", "+0.03R", "43%", "+0.03R"],
+                    ["Fixed 2R target", "+0.02R", "44%", "+0.02R"]]},
+ "notes": ["The video's own point holds: the edge has to come from the trade. On breakouts with no edge, a tighter or looser "
+           "trail only changes how you break even.",
+           "These are day trades. The video's 10-day average exit for swing trades wasn't part of this test.",
+           "The entries are ours (a break of the first 5-minute bar on twice its usual volume), because the video teaches the "
+           "exits, not an entry."],
+ "how": ("1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute "
+         "history), 1 bp a side, R capped at +10. Entry (ours): a break of the first 5-minute bar's high or low when that bar traded "
+         "at least twice its 20-day average volume; first stop past the other side of that bar. The video's trails: the bar trail "
+         "on 2, 5 and 15-minute bars, out on any print through the prior bar; the ATR trail at period 3 and factor 3 on 5-minute "
+         "bars, never loosening, out on a bar close through it; the 9 EMA on 5-minute bars, out on a close through it; the "
+         "parabolic SAR on 5-minute bars (0.02 step, 0.2 cap, ours). Every trail starts at the first stop, and everything is out at "
+         "the close. Random entries: 5 per trade, a random 1-minute bar from 9:45 to 3:00 the same day, same side and first stop "
+         "as a share of price, the same trails."),
+},
+{
+ "path": "stop-placement.html", "name": "Where Your Stop Belongs", "group": "Fundamentals",
+ "verdict": "none", "chip": "Closer stop didn't help",
+ "headline": "On the same breakouts, the stop under VWAP didn't beat the low of the day",
+ "lead": "We ran every opening range break on 30 stocks over five years of 1-minute bars four times, with the same entry and "
+         "target and only the stop moved: the low of the day, just under VWAP, a quarter back into the range, and the low of the "
+         "breakout candle. Before costs the VWAP and low-of-day stops tied. After costs the low of the day did a little better, and "
+         "every tighter stop did worse.",
+ "stats": [["34,899", "opening range breaks, 30 stocks, 1-minute"], ["&minus;0.01R", "low-of-day stop, after costs"],
+           ["&minus;0.03R", "stop under VWAP, after costs", "neg"], ["51% &rarr; 36%", "win rate, low of day to VWAP"]],
+ "table": {"head": ["Stop (median distance)", "Win %", "Avg R", "Before costs", "Random entries"],
+           "rows": [["Low of the day (1.32%)", "51%", "&minus;0.01R", "+0.01R", "+0.02R"],
+                    ["Just under VWAP (0.60%)", "36%", "&minus;0.03R", "+0.01R", "+0.04R"],
+                    ["A quarter back into the range (0.34%)", "22%", "&minus;0.13R", "&minus;0.06R", "+0.04R"],
+                    ["Low of the breakout candle (0.18%)", "15%", "&minus;0.14R", "+0.05R", "&minus;0.12R"],
+                    ["Same four, target 2x the range", "", "0.00 / &minus;0.01 / &minus;0.11 / &minus;0.27R", "", ""]]},
+ "notes": ["The video's point that a failed break runs back fast held only partly: moving the stop from the low of the day to VWAP "
+           "cut the win rate from 51% to 36%, which gave back what the smaller risk gained, so the expected value didn't improve.",
+           "Costs matter more for close stops: 1 basis point a side is a bigger share of a 0.18% stop than of a 1.32% one.",
+           "Random minutes with the same stops and targets did a little better than the breaks themselves, so no stop could rescue the entry.",
+           "CRWV, Nov 11, 2026 (not in our 30 stocks): our indicator on TradingView's 1-minute chart buys the break at 57.41 at 9:55, "
+           "with the low-of-day stop at 53.80 and the VWAP stop at 55.86. The video: 57.82, about 54 and just under 56."],
+ "how": ("1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute "
+         "history), 1 bp a side, R capped at +10. Ours, because the video reviews one trade: the range is 9:30 to 9:44; the entry is "
+         "the first trade through its high (low for the mirrored short) by noon; the target is the entry plus the range height "
+         "(also run at twice the range). The four stops, all a cent past: the day's low so far, VWAP at the entry (typical price), a "
+         "quarter of the range back inside it, and the low of the breakout minute. Out at 3:55 if neither is hit; stop first when a "
+         "bar touches both. Random entries: 5 per trade, a random minute from 9:45 to noon the same day, same side, each stop's and "
+         "the target's distance as a share of price."),
+},
+{
+ "path": "mistakes.html", "name": "Support and Resistance Mistakes", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Checks held, still lost",
+ "headline": "Volume and the tape pointed the right way, but no level trade made money",
+ "lead": "We tested two of the five mistakes on five years of 5-minute bars for 32 stocks and ETFs, using yesterday's high and low "
+         "as the levels. Breaks on real volume did better than light ones, and bounces into an index moving the other way did "
+         "worse than bounces with it, just as the video says. But the best version only broke even, and random entries on the "
+         "same days did better than the breaks.",
+ "stats": [["23,071", "breaks of yesterday's high or low"], ["+0.02R", "breaks on 2x volume or more"],
+           ["&minus;0.10R", "breaks on light volume", "neg"], ["&minus;0.17R", "bounces against the index tape", "neg"]],
+ "table": {"head": ["Trade", "Trades", "Avg R", "Random entries"],
+           "rows": [["Break, real volume (2x the usual or more)", "2,782", "+0.02R", "+0.28R"],
+                    ["Break, average volume (1x to 2x)", "8,856", "&minus;0.06R", "+0.08R"],
+                    ["Break, light volume (under 1x)", "10,440", "&minus;0.10R", "&minus;0.03R"],
+                    ["Fade a light-volume break back inside", "5,209", "&minus;0.06R", "&minus;0.11R"],
+                    ["Bounce with the index tape (0.5%+ the same way)", "3,381", "&minus;0.08R", "+0.05R"],
+                    ["Bounce, index flat", "15,195", "&minus;0.14R", "&minus;0.13R"],
+                    ["Bounce against the index tape (0.5%+ the other way)", "5,562", "&minus;0.17R", "&minus;0.29R"]]},
+ "notes": ["Mistake 4 held in direction: the more volume on the break, the better it did. Fading a light break lost less than "
+           "buying it, but still lost.",
+           "Mistake 1 held too: a bounce into a tape going the other way did worst, and one with the tape did best.",
+           "On high-volume break days, random entries the same day did far better (+0.28R): those days trend, and entering "
+           "right at the level, with a stop just past the break bar, was one of the worst places to get in.",
+           "Our indicator, run on TradingView's AMD 5-minute chart, flagged the same 8 breaks as the test from Oct 27 to Nov 16, "
+           "2026, on the same side. TradingView's volume runs a little higher, so most of its ratios were 5% to 27% above ours."],
+ "how": ("5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. "
+         "Ours, because the video gives no numbers: the levels are yesterday's high and low; a break is the first bar from 9:45 "
+         "to 3:00 that closes beyond the level after the bar before closed inside; its volume is compared with the same bar's "
+         "average over the prior 20 days. Breaks enter at the close with a stop past the break bar and a 2R target; a fade enters "
+         "when price closes back inside within 3 bars, stop past the extreme since the break. A bounce is the first bar that "
+         "trades through the level and closes back; the tape is QQQ's move from its open to that bar. Out at 3:55, stop first. "
+         "Random entries: 5 per trade, a random bar from 9:45 to 3:00 the same day, same side, the same stop as a share of price, 2R."),
+},
+{
+ "path": "auction-market-theory.html", "name": "Auction Market Theory", "group": "Fundamentals",
+ "verdict": "none", "chip": "Loses",
+ "headline": "Small targets did beat big ones inside balance, but wall to wall still lost",
+ "lead": "We coded a balanced market and its walls on 16 years of Nasdaq futures 5-minute bars: the last 10 sessions' value area, "
+         "with most closes inside it. Fading a poke past a wall lost money with every target. The video's 1.5R and 2R targets "
+         "lost least and the far wall lost most. Trading the transition out of balance lost more, and random entries did better.",
+ "stats": [["979", "wall trades in balance, NQ 5-minute, 2011-2026"], ["&minus;0.07R", "with a 2R target", "neg"],
+           ["&minus;0.13R", "target at the far wall", "neg"], ["&minus;0.15R", "transition trades, 2R target", "neg"]],
+ "table": {"head": ["Trade and target", "Trades", "Win %", "Avg R", "Random entries"],
+           "rows": [["Wall trade, 1.5R", "979", "41%", "&minus;0.08R", "&minus;0.08R"],
+                    ["Wall trade, 2R", "979", "35%", "&minus;0.07R", "&minus;0.09R"],
+                    ["Wall trade, 5R", "979", "23%", "&minus;0.09R", "&minus;0.02R"],
+                    ["Wall trade, to the far wall", "979", "21%", "&minus;0.13R", "&minus;0.08R"],
+                    ["Transition, 2R", "1,254", "34%", "&minus;0.15R", "+0.02R"],
+                    ["Transition, 5R", "1,254", "28%", "&minus;0.12R", "+0.15R"]]},
+ "notes": ["The video's point about targets held: inside balance, 1.5R to 2R did better than 5R or the far wall. None of them paid.",
+           "Wall trades lost far more from 2011 to 2018 (&minus;0.10R to &minus;0.22R) than from 2019 on (&minus;0.05R to +0.01R), so recent years were close to break-even.",
+           "The video reads order flow (trapped buyers, absorption, delta) at the wall before trading it. This test only had price "
+           "and volume bars, so it trades every poke and close back inside, which is a looser version.",
+           "The data is the continuous front-month contract, not adjusted for rolls, so four times a year the 10-day value area "
+           "spans a roll gap."],
+ "how": ("NQ futures 5-minute regular-hours bars, 2011 to Nov 2026, 0.5 points of costs a round trip, R capped at +10. Ours, "
+         "because the video gives no numbers: the composite is the last 10 sessions' value area (70% of the volume around the "
+         "point of control, 5-point bins, each bar's volume at its typical price); the market is in balance when at least 7 of "
+         "those 10 closes are inside it. Wall trade: in balance, a bar pokes past a wall and closes back inside; enter at the "
+         "close, stop a tick past the bar. Transition: six 5-minute closes in a row outside the area; enter with it, stop a tick "
+         "back inside the wall. Signals 9:45 to 3:30, first per side a day, out at 3:55, stop first. Random entries: 5 per trade, "
+         "a random bar the same day, same side, the same stop and target in points."),
+},
+{
+ "path": "expected-move.html", "name": "Expected Move", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Range held, fades lost",
+ "headline": "The weekly range held more often than 68%, but fading a break of it lost",
+ "lead": "We drew the weekly one-standard-deviation range from Friday's close for 16 years of Nasdaq futures and 5 years of QQQ, "
+         "using the Nasdaq volatility index (VXN) as the implied volatility. Price finished inside it 77% of the weeks, more than "
+         "the 68% the bell curve says, and stayed inside all week 58% of the time, not 37%. Fading the first close outside the "
+         "range, the retracement the video points to, lost money and did worse than random entries.",
+ "stats": [["821", "weeks of Nasdaq futures, 2011-2026"], ["77%", "finished inside the range"],
+           ["58%", "never traded outside it all week"], ["&minus;0.06R", "fading the first close outside", "neg"]],
+ "table": {"head": ["Measure", "NQ futures 2011-26", "QQQ 2021-26", "Bell-curve model"],
+           "rows": [["Weeks", "821", "259", ""],
+                    ["Finished inside at the last close", "77%", "75%", "68%"],
+                    ["Never traded outside all week", "58%", "56%", "37%"],
+                    ["Touched the top", "21%", "22%", "32%"],
+                    ["Touched the bottom", "21%", "22%", "32%"],
+                    ["Average range each way", "2.9%", "3.3%", ""],
+                    ["Average actual move, Friday to Friday", "2.0%", "2.4%", ""],
+                    ["Breaks: first close outside", "321", "110", ""],
+                    ["Ended the week back inside after a break", "41%", "40%", ""],
+                    ["Fade the break, hold to the last close", "&minus;0.06R", "&minus;0.17R", ""],
+                    ["Random entries, same stop and exit", "&minus;0.03R", "&minus;0.02R", ""],
+                    ["Fade the break, target back to Friday's close", "&minus;0.04R", "&minus;0.12R", ""],
+                    ["Random entries, same stop and target", "0.00R", "+0.01R", ""]]},
+ "notes": ["The range ran wide. Each way it averaged about 1.4 times the actual Friday-to-Friday move; a bell curve would give "
+           "about 1.25 times. Implied volatility usually prices a little more movement than comes, which is why price "
+           "finished inside more than 68% of the time.",
+           "After a break, price was back inside by the last close only about 4 times in 10.",
+           "Fading a break above the range lost the most (&minus;0.21R on NQ, &minus;0.38R on QQQ). Buying a break below it "
+           "made a little (+0.10R on NQ, +0.04R on QQQ), but both sides together did worse than random entries.",
+           "Our indicator, run on TradingView's SPY hourly chart with VIX, matched the formula to the cent (for example "
+           "$689.81 &plusmn; $34.29 at a VIX of 35.9). Across 622 weeks of SPY there, 81% finished inside and 66% never left."],
+ "how": ("5-minute regular-hours bars: NQ futures (continuous) Jan 2011 to Nov 2026 and QQQ Nov 2021 to Nov 2026. Ours, because "
+         "the video reads live option chains and gives no history: the implied volatility is Cboe's VXN close on the last "
+         "session of the week, and the range is that close &times; VXN &divide; 100 &times; &radic;(calendar days to the next "
+         "week's last session &divide; 365), the page's IV formula. A break is the first 5-minute close outside the range, up to "
+         "3:00 on the last day. The fade enters at that close against the move, stop half a range away, out at the week's last "
+         "close or (second version) back at Friday's close, stop first. NQ costs 0.5 point, QQQ 2 cents. Random entries: 5 per "
+         "break, a random bar in another week, same side, the same stop and target as a share of price. Trimmed averages (2.5% "
+         "each tail)."),
+},
+{
+ "path": "six-momentum-trades.html", "name": "Six Momentum Trades", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Checklist helped, still lost",
+ "headline": "The checklist pointed the right way, but none of the six trades made money",
+ "lead": "We coded all six momentum trades on five years of 5-minute bars for 32 stocks and ETFs, then sorted every trigger by "
+         "the video's first two checks: is the stock in play, and is the daily setup trending? Both checks helped, as the video "
+         "says, and an overextended setup did worst. But five of the six lost on their own, the sixth only broke even, and trades that passed both "
+         "checks still lost a little while random entries the same day made money.",
+ "stats": [["156,228", "triggers across the six trades"], ["&minus;0.06R", "on in-play days", "neg"],
+           ["&minus;0.10R", "when the stock wasn't in play", "neg"], ["&minus;0.03R", "in play and a trending setup", "neg"]],
+ "table": {"head": ["Momentum trade", "Trades", "Win %", "Avg R", "Random entries"],
+           "rows": [["1 Breakout", "39,147", "35%", "&minus;0.10R", "+0.06R"],
+                    ["2 Breakout and retest", "21,493", "33%", "&minus;0.17R", "&minus;0.05R"],
+                    ["3 Pullback continuation", "47,977", "37%", "&minus;0.08R", "+0.12R"],
+                    ["4 Consolidation continuation", "5,993", "36%", "&minus;0.10R", "+0.09R"],
+                    ["5 Trend continuation (trending setups only)", "2,701", "44%", "+0.01R", "+0.26R"],
+                    ["6 Reclaim", "38,917", "38%", "&minus;0.07R", "&minus;0.07R"],
+                    ["All six, stock in play", "25,337", "36%", "&minus;0.06R", "+0.08R"],
+                    ["All six, not in play", "130,891", "36%", "&minus;0.10R", "+0.03R"],
+                    ["All six, trending daily setup", "55,059", "36%", "&minus;0.09R", "+0.04R"],
+                    ["All six, overextended setup", "7,339", "35%", "&minus;0.11R", "0.00R"],
+                    ["In play and trending (both checks)", "8,694", "37%", "&minus;0.03R", "+0.07R"]]},
+ "notes": ["Stock in play first held up: every one of the six lost less on in-play days except the consolidation and the trend "
+           "trade.",
+           "The setup mattered as the video says, but only a little: trending setups lost least, overextended ones most.",
+           "Trend continuation, which the video saves for trending setups, was the only trade to break even (+0.01R). Random "
+           "entries on those same strong days did far better (+0.26R): the day trended, and waiting for a new high of day was "
+           "a late, tight entry.",
+           "The reclaim was the only trade that matched random entries (&minus;0.07R each).",
+           "Our indicator, run on TradingView's AMD 5-minute chart from Oct 26 to Nov 16, 2026, fired 52 of the test's 53 "
+           "signals on the same days, trades and sides."],
+ "how": ("5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. "
+         "Ours, because the video gives no numbers: in play = first-30-minute volume at least 2x its 20-day average, or a gap of "
+         "2% or more; a trending setup = prior close above a rising 20-day average (mirrored for shorts); overextended = more "
+         "than 3 daily ATRs past it. Triggers from 10:00 to 3:00, the first of each trade per side per day: breakout = first "
+         "close past the 9:30-10:00 range; retest = within 2 hours, back within 0.1 ATR of that level and closing on the new "
+         "side; pullback = above VWAP with the 9 EMA over the 20, a tag of the 9 EMA, then a close over that bar's high within "
+         "3 bars; consolidation = a 2-ATR run, 4 bars inside 1 ATR holding its top half, then a close out of them; trend = new "
+         "high-of-day close after 11:00 with every close since 10:00 above VWAP; reclaim = 2 or more closes below VWAP, then a "
+         "close back above within an hour. Stops past the trigger structure, 2R target, out at 3:55, stop first. Random "
+         "entries: 3 per trade, a random bar from 10:00 to 3:00 the same day, same side, the same stop as a share of price, 2R."),
+},
+{
+ "path": "seven-cheat-codes.html", "name": "Seven Cheat Codes", "group": "Fundamentals",
+ "verdict": "none", "chip": "Worse than random",
+ "headline": "Retests of the premarket and 5-minute levels lost more than random entries",
+ "lead": "We tested cheat codes 1 to 4 on 25,941 gap days, 2021 to 2026, with 1-minute bars: retests of the premarket high and "
+         "low and of the 5-minute opening range in the first 90 minutes, a stop past the entry candle and a 2R target. The "
+         "retests lost 0.17R a trade; random entries the same morning lost 0.05R. Trading with the daily structure didn't "
+         "change that, and neither did getting out of trades that weren't working after five minutes.",
+ "stats": [["43,468", "retest trades on gap days"], ["&minus;0.17R", "average trade", "neg"],
+           ["&minus;0.05R", "random entries, same stops"], ["&minus;0.17R", "with the daily structure (his A+)", "neg"]],
+ "table": {"head": ["Trade", "Trades", "Win %", "Avg R", "Random entries"],
+           "rows": [["Premarket high retest (long)", "11,117", "32%", "&minus;0.20R", "&minus;0.10R"],
+                    ["Premarket low retest (short)", "6,190", "35%", "&minus;0.13R", "+0.01R"],
+                    ["5-minute high retest (long)", "12,440", "33%", "&minus;0.19R", "&minus;0.06R"],
+                    ["5-minute low retest (short)", "13,721", "34%", "&minus;0.16R", "&minus;0.04R"],
+                    ["With the daily structure", "13,504", "33%", "&minus;0.17R", "&minus;0.06R"],
+                    ["Against the daily structure", "13,938", "33%", "&minus;0.19R", "&minus;0.06R"],
+                    ["Daily range", "15,929", "33%", "&minus;0.16R", "&minus;0.05R"],
+                    ["All, with the five-minute rule", "43,468", "31%", "&minus;0.18R", "&minus;0.07R"]]},
+ "notes": ["Costs hit hard: the stop past a 1-minute candle was a median 0.43% of the price, so 0.02% a side cost about "
+           "0.09R a trade. Before costs the retests lost 0.04R; random entries made 0.08R.",
+           "Code 2 barely mattered here: with-structure trades lost 0.17R, against-structure 0.19R, and the range days he "
+           "avoids lost least (0.16R).",
+           "Code 4 changed little because most trades were already decided: only 9% were still open and not working after "
+           "five minutes, and cutting them didn't help.",
+           "Our indicator, run on TradingView's MU 1-minute chart, took 3 of the test's 4 MU trades on Nov 23 and 27, 2026 at "
+           "the same prices (692.58, 703.07, 611.93). It also marked a premarket-low retest on Nov 27 that our data didn't, "
+           "because TradingView's premarket low was different."],
+ "how": ("1-minute bars from 4:00 a.m. to the close, Dec 2021 to Nov 2026, on the gap days from our PMH Break test (up 3% or "
+         "more, $5 and up, $20M a day or more). Ours, because the video gives no numbers: a break is a 1-minute close past the "
+         "level (the 4:00-9:29 high or low from 9:30; the 9:30-9:34 range from 9:35); a retest is a bar within 30 minutes that "
+         "trades back within a quarter of the 1-minute ATR(14) of the level and closes on the new side. Entry at that close "
+         "from 9:35 to 11:00, the first per level per side; stop a cent past the entry candle (his rule); target 2R; out at "
+         "noon; stop first; 0.02% a side; R capped at +10. Daily structure: up = prior close above a rising 20-day average "
+         "with a higher 5-day low; down = the mirror; else range. Five-minute rule: out at the fifth bar's close if it isn't "
+         "past the entry. Random entries: 3 per trade, a random bar from 9:35 to 11:00 the same day, same side, the same stop "
+         "as a share of price."),
+},
+{
+ "path": "thesis-to-trade.html", "name": "Thesis to Trade", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Reclaim beat random, still lost",
+ "headline": "Break and retest lost; the sweep and reclaim beat random entries but still lost",
+ "lead": "His levels are hand-drawn, so we turned them into rules: zones built from daily swing lows and highs, then the two entries "
+         "from the stream on the Nasdaq future, 5-minute bars, 2011 to 2026. Together they took 1,791 trades and lost about the same "
+         "as random entries. The break and retest did worse than random; the sweep and reclaim lost less than random but still lost.",
+ "stats": [["1,791", "trades, NQ futures, 15 years"], ["36%", "win rate"], ["&minus;0.09R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.09R", "random entries, same days, side and stop"]],
+ "table": {"head": ["Entry", "Trades", "Win rate", "Avg R (trimmed)", "Random entries"],
+           "rows": [["Break and retest", "992", "34%", "&minus;0.12R", "&minus;0.06R"],
+                    ["Sweep and reclaim", "799", "39%", "&minus;0.06R", "&minus;0.13R"],
+                    ["All, 2011&ndash;2018", "", "", "&minus;0.14R", "&minus;0.11R"],
+                    ["All, 2019&ndash;2026", "", "", "&minus;0.04R", "&minus;0.07R"]]},
+ "notes": ["The stream's own trade can't be replayed: his zones are drawn by hand from the weekly, daily, 4-hour and hourly charts. "
+           "Our zones are a rule-based stand-in, about 100 Nasdaq points wide at today's prices, the width he gives.",
+           "The median stop was 14.25 Nasdaq points, so the half-point cost per trade is small. The result isn't a cost problem.",
+           "Short break and retests lost less (&minus;0.05R) than long ones (&minus;0.17R).",
+           "Average R is trimmed (2.5% off each end) so a few tiny stops don't swing the average.",
+           "Not tested: his market-structure read, the written if-then plan, the 200 moving average and previous-day low filters, and the "
+           "EMA-cloud exit. We used a fixed 2R target and closed at 15:55."],
+ "how": ("Nasdaq-100 futures (NQ), 5-minute bars, July 2011 to Nov 2026. The video's rules: levels only from higher time frames, grouped into "
+         "zones (about 100 points on the Nasdaq); act only at a zone; enter on the break and retest or the sweep and reclaim after "
+         "confirmation, never on the break. Ours, because the levels are hand-drawn: zones = daily swing lows and highs (lower or higher than "
+         "the two sessions each side) from the last 120 sessions, grouped when within 0.4% of price, at least two touches. Break and retest = a "
+         "close past the zone edge, then within 24 bars a bar that trades back to the edge and closes past it again; stop one tick past that bar. "
+         "Sweep and reclaim = a trade past the edge, a close back over it within 12 bars, then within 12 bars a bar that dips into the zone, "
+         "closes back over the edge and holds the sweep extreme; stop one tick past the sweep. Signals 9:30 to 15:30 ET, first of each per zone "
+         "per day, 2R target, out at 15:55, 0.5 point cost. Random entries: five random bars the same day, same side, same stop distance."),
+},
+{
+ "path": "trading-earnings.html", "name": "How to Trade Earnings", "group": "Fundamentals",
+ "verdict": "none", "chip": "Chasing beat waiting",
+ "headline": "Waiting for the call and a confirmed break did worse than random, and worse than chasing the headline",
+ "lead": "We tested the process on 6,575 after-close earnings releases (1,106 stocks, Dec 2021 to Oct 2026) where the stock moved "
+         "3% or more in the first 45 minutes. Waiting until after the call and entering on a close beyond the headline range lost "
+         "0.07R a trade, against 0.03R for random entries in the same window. Chasing the headline move, which the video warns "
+         "against, made more.",
+ "stats": [["2,066", "after-call breaks, 1,106 stocks"], ["46%", "win rate"], ["&minus;0.07R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.03R", "random entries after the call, same side and stop"]],
+ "table": {"head": ["Version", "Trades", "Win rate", "Avg per trade (trimmed)", "Compared with"],
+           "rows": [["Wait for the call, close beyond the headline range", "2,066", "46%", "+0.33%, &minus;0.07R", "random &minus;0.03R"],
+                    ["&nbsp;&nbsp;in the headline's direction", "1,691", "", "&minus;0.01R", "random +0.03R"],
+                    ["&nbsp;&nbsp;against the headline (the fade-then-reverse)", "375", "", "&minus;0.38R", "random &minus;0.29R"],
+                    ["Chase the headline, 15 minutes after the release", "6,427", "54%", "+0.87%", "same 2,066 releases: +3.28%"]]},
+ "notes": ["The video's SpaceX trade isn't in our data, so the test can't replay it. Our indicator marks this kind of trade on TradingView: "
+           "on Alphabet (GOOGL) after its Oct 28, 2026 report it shorts at 289.95 at 17:30 under the 293.23 headline low, stop 327.56, "
+           "the same as the test.",
+           "Chasing has no stop in our test and holds to the next day's close, so it isn't the same trade, but it shows the first reaction "
+           "kept going more often than it reversed (post-earnings drift).",
+           "The stop past the most extreme price since the release is wide (median 9.1% of price), so results in R are small even when "
+           "the percent move is not.",
+           "Average R is trimmed (2.5% off each end). Not tested: reading the call itself, guidance, dilution and unlocks, and the "
+           "next-day Plan A and Plan B levels."],
+ "how": ("After-close earnings releases (SEC 8-K filings at 16:00 or later), 15-minute bars with extended hours, Dec 2021 to Oct 2026, "
+         "stocks priced $10 or more that moved 3% or more from the regular close within 45 minutes of the release. The video's rules: "
+         "watch the headline reaction without chasing it, listen to the call, wait for price to confirm at a level, then plan the next day. "
+         "Ours, because the video reads each call: the headline range = the high and low in the first 45 minutes; the call = about 30 to 90 "
+         "minutes after the release; after that, up to 20:00 ET, the first bar that closes above the headline high is a long and below the "
+         "headline low a short; stop past the most extreme price since the release; out at the next day's close or the stop. Random "
+         "entries: five random bars in the same window, same side and stop distance. Chase: enter with the first move 15 minutes after the "
+         "release, out at the next day's close. 0.1% round-trip cost."),
+},
+{
+ "path": "linda-raschke.html", "name": "Linda Raschke's Trading Rules", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Spikes hit levels, fades lost",
+ "headline": "Volume spikes did land on prior swings more often than other bars, but fading them lost and the trail rarely won",
+ "lead": "We checked two of her claims on 1-minute bars of 35 stocks and ETFs over five years. 76% of 332,021 volume spikes landed "
+         "on a prior swing high or low from the same session, against 62% of ordinary bars: close to her 80%, but levels are so common "
+         "that most bars touch one. Fading the spikes that tagged a level and closed back inside lost with every exit, about as much as "
+         "random entries. As she said, the trailing stop was rarely the best exit.",
+ "stats": [["76%", "of 332,021 spikes landed on a prior swing"], ["62%", "of ordinary bars did too"],
+           ["&minus;0.54R", "fade with a half-ATR target (trimmed)", "neg"], ["7.5%", "of trades where the trail was the best exit"]],
+ "table": {"head": ["Exit (same 105,809 fades)", "Win rate", "Avg R (trimmed)", "Before costs", "Random entries"],
+           "rows": [["Half-ATR target", "44%", "&minus;0.54R", "&minus;0.08R", "&minus;0.53R"],
+                    ["Three-ATR target", "31%", "&minus;0.61R", "&minus;0.15R", "&minus;0.55R"],
+                    ["2.5-ATR trailing stop", "25%", "&minus;0.69R", "&minus;0.22R", "&minus;0.62R"],
+                    ["30-minute time stop", "26%", "&minus;0.70R", "&minus;0.24R", "&minus;0.61R"]]},
+ "notes": ["Best exit trade by trade: the half-ATR target 66% of the time, the three-ATR target 17%, the time stop 9%, the trail 7.5%. "
+           "She put the trail at about 15%; ours came out lower.",
+           "The stop just past the spike bar is tiny (median 0.14% of price), so a 0.02% cost each way eats about 0.3R a trade. Before costs "
+           "the fades still lost a little more than random entries.",
+           "The interview gives the claims, not a trade. The fade, the 3x spike, the 5-bar swings and the 1-cent stop are ours, so the test "
+           "can't replay a trade of hers.",
+           "Average R is trimmed (2.5% off each end). Not tested: the main idea of the day, the two-day rhythm, all-in-all-out sizing and her "
+           "even bet size."],
+ "how": ("1-minute regular-hours bars, 35 stocks and ETFs (SPY, QQQ, the large caps on our default list plus MSTR, SMCI, OKLO, RGTI and BBAI), Nov 2021 to Nov 2026. Her claims: about "
+         "80% of volume spikes land on a prior intraday swing high or low; exits in ATR (half-ATR target, three-ATR target, a 2.5-ATR trailing "
+         "stop, a time stop), with the trail best only about 15% of the time. Ours, because she doesn't say: a spike = volume at least 3x the "
+         "average of the prior 20 bars, from 9:45 ET on; a swing = a bar higher or lower than the 5 bars each side, from the same session and "
+         "confirmed before the spike; lands on = the spike bar's range covers the level within 0.02%. Fade = a spike that tags a swing high and "
+         "closes back under it (short) or a swing low and closes back over it (long), stop 1 cent past the spike bar, 14-bar ATR on the 1-minute "
+         "chart, out by the close, 0.02% cost each way. Random entries: three random bars the same day, same side and stop distance, same exits."),
+},
+{
+ "path": "dynamic-risk-sizing.html", "name": "Dynamic Risk Sizing", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Grades ranked right, all lost",
+ "headline": "Our grades ranked the trades in the right order, but every grade lost, so bigger bets only lost less per dollar",
+ "lead": "We graded the 156,228 trades from our Six Momentum Trades test with the video's kind of variables (a catalyst and volume, "
+         "the higher time frame trend, an overextended setup) and sized them $400, $300, $200 or $100. A+ trades did best and C trades "
+         "worst, as the video says. But all four grades lost money, so tiered sizing lost 6% less per dollar risked than flat sizing, "
+         "not more profit.",
+ "stats": [["156,228", "graded trades, 32 tickers, 5 years"], ["&minus;0.03R", "A+ trades (trimmed)", "neg"],
+           ["&minus;0.11R", "C trades (trimmed)", "neg"], ["6%", "less lost per dollar risked with tiers"]],
+ "table": {"head": ["Grade (risk)", "Trades", "Avg R (trimmed)", "Random entries, same grade"],
+           "rows": [["A+ ($400): in play, trend setup", "8,694", "&minus;0.03R", "+0.07R"],
+                    ["A ($300): in play", "14,983", "&minus;0.08R", "+0.10R"],
+                    ["B ($200): not in play", "125,212", "&minus;0.10R", "+0.03R"],
+                    ["C ($100): overextended setup", "7,339", "&minus;0.11R", "0.00R"]]},
+ "notes": ["Per $100 risked: tiers lost $6.55 and flat $200 sizing lost $6.94. Tiered sizing beat all 200 runs where we shuffled the "
+           "grades at random, so the grades did carry information.",
+           "In total dollars tiers lost a little more ($2.21 million vs $2.17 million on this huge sample), because they risked more overall.",
+           "Random entries on A+ and A days made money while the rules lost: the grade picked good days, not good entries.",
+           "The video's own day (four trades, $7,065 vs $4,797) is made-up, so there's no trade to replay. Average R is trimmed (2.5% off "
+           "each end); dollars use R capped at the same 2.5% tails."],
+ "how": ("The trade list from our Six Momentum Trades test: 5-minute bars, our 32 tickers, Dec 2021 to Nov 2026, six entries, 2R target, "
+         "1 basis point a side. The video's rules: grade each trade, risk more on the best (A+ $400, A $300, B $200, C $100), in small steps; "
+         "a strong catalyst, a key higher time frame level and volume raise a grade, a wide choppy range lowers it. Ours, because the video "
+         "grades by eye: in play = first 30 minutes' volume at least 2x its 20-day average or a 2% opening gap; trend setup = the prior close "
+         "above a rising 20-day average (mirrored for shorts); overextended = more than 3 daily ATRs past it. Overextended = C; in play and "
+         "trend = A+; in play = A; else B. Random entries: three random bars the same day, same side and stop, 2R."),
+},
+{
+ "path": "eight-trading-rules.html", "name": "Eight Trading Rules", "group": "Fundamentals",
+ "verdict": "none", "chip": "Slumps didn't predict worse days",
+ "headline": "On our momentum trades, losing streaks didn't lead to worse days, so cutting size in a slump did no better than cutting it at random",
+ "lead": "The rules are for a trader, so we tested the two that can be coded on the daily results of our Six Momentum Trades test "
+         "(1,224 days, 2021 to 2026). After three red days in a row, the next days were no worse than usual (&minus;0.046R against "
+         "&minus;0.062R). Halving size until a green day cut the loss, but halving on the same number of random days usually cut it more.",
+ "stats": [["1,224", "trading days, 156,228 trades"], ["&minus;0.046R", "average day in a slump"],
+           ["&minus;0.062R", "average day otherwise", "neg"], ["17%", "of random size cuts it beat"]],
+ "table": {"head": ["Slump = red days in a row", "Days in a slump", "Halve size until a green day", "Beat random cuts"],
+           "rows": [["2", "509", "&minus;59.0R total (flat &minus;70.5R)", "6% of 500"],
+                    ["3", "327", "&minus;63.0R total", "17% of 500"],
+                    ["4", "211", "&minus;63.0R total", "76% of 500"]]},
+ "notes": ["Every version of the system lost, so trading smaller at any time lost less. The fair comparison is the same number of size cuts "
+           "on random days, and the slump rule mostly lost to it.",
+           "Be more selective: taking only in-play trades on slump days lost 0.016R a day, but in-play trades did better on every kind of day "
+           "(&minus;0.028R against &minus;0.058R for all trades), so that's the in-play filter working, not the slump.",
+           "This is a mechanical trade list, not a person. The video's point is also about pressure and decisions, which a backtest can't measure.",
+           "No indicator: the rules depend on your own results, which a chart indicator can't see."],
+ "how": ("The trades from our Six Momentum Trades test (5-minute bars, our 32 tickers, Dec 2021 to Nov 2026, 2R target), one result per day = "
+         "the average R of that day's trades, capped at the 2.5% tails. The video's rules tested: lower your size and risk in a slump, and be more "
+         "selective. Ours, because the video doesn't give numbers: a slump starts after 2, 3 or 4 red days in a row and ends at the first green "
+         "day; lower size = half size; more selective = only in-play trades (first 30 minutes' volume 2x average or a 2% gap). Random: the same "
+         "number of half-size days placed at random, 500 times. Not tested: shorter time frame, not trading alone, one good trade, the report "
+         "card, heart rate and the written plan."),
+},
+{
+ "path": "stacked-imbalances.html", "name": "Stacked Imbalances", "group": "Fundamentals",
+ "verdict": "none", "chip": "Worse than random",
+ "headline": "Buying the first return to a stacked imbalance with a tight stop lost more than random entries",
+ "lead": "We built 1-tick footprint bars from every E-mini S&P 500 (ES) trade, 9:30 to noon, on 288 days from Oct 2025 to Nov 2026, "
+         "found stacks of three or more 4-to-1 imbalances and took the first return to each one, the way the payroll example does, with "
+         "the stop a tick past the stack. 1,654 trades won 15% of the time and lost 0.90R each, against 0.63R for random entries with the "
+         "same stop.",
+ "stats": [["1,654", "returns to a stack, ES, 288 mornings"], ["15%", "reached a 2R target"], ["&minus;0.90R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.63R", "random entries, same side and stop"]],
+ "table": {"head": ["Version", "Trades", "Win rate", "Avg R (trimmed)", "Random entries"],
+           "rows": [["1-minute footprint, 3+ rows", "1,654", "15%", "&minus;0.90R", "&minus;0.63R"],
+                    ["&nbsp;&nbsp;4+ rows", "542", "", "&minus;0.71R", "&minus;0.43R"],
+                    ["5-minute footprint, 3+ rows", "414", "16%", "&minus;0.86R", "&minus;0.61R"],
+                    ["1-minute, before costs", "1,654", "", "&minus;0.61R", "&minus;0.34R"]]},
+ "notes": ["The stop is tiny (median 0.75 point, three ticks), so a 1-tick cost is a third of R. Before costs the stacks still did worse than "
+           "random entries.",
+           "The payroll example (ES near 3,973) is from years before our data, so the test can't replay it. Our stop is one tick past the stack; "
+           "the video's sits at the stack's bottom price.",
+           "Our ES data covers 9:30 to noon only. Entries fill on a touch of the stack's edge, which flatters the result a little.",
+           "Not tested: where the stack sits in the candle, trapped traders, and waiting for a large participant (the 128-lot buyer), all of "
+           "which the videos read by eye. Average R is trimmed (2.5% off each end)."],
+ "how": ("Databento CME trade data for the front ES contract, 9:30 to 12:00 ET, Oct 6, 2025 to Nov 25, 2026 (288 days), each trade tagged as "
+         "an aggressive buy or sell. The videos' rules: an imbalance = the offer at one price against the bid one tick lower at about 4 to 1; three "
+         "or more in a row make a stack; price comes back to it; buy at the stack with a stop just under it. Ours, because the videos don't say: "
+         "1-minute footprint bars (5-minute as a check), rows of 1 tick, at least 10 contracts on the strong side; the first return to the stack's "
+         "top (bottom for a sell stack) fills a limit there; stop 1 tick past the far side; 2R target or out at noon; 1 tick cost per round trip. "
+         "Random entries: three random 1-minute closes the same morning, same side and stop distance."),
+},
+{
+ "path": "covered-calls.html", "name": "Covered Calls", "group": "Fundamentals",
+ "verdict": "none", "chip": "Trailed buy and hold",
+ "headline": "Rolling the video's covered call trailed simply holding the stock on most of 32 tickers",
+ "lead": "We sold the video's kind of call on real option prices for two years (Dec 2024 to Dec 2026): about two months out, a strike "
+         "6.25% above the stock (the video's $34 on $32), rolled at each expiration, on 32 stocks and ETFs. The median ticker made "
+         "+20.9% with covered calls against +24.4% for just holding, and covered calls came out ahead on only 38% of tickers.",
+ "stats": [["32", "stocks and ETFs, real option prices"], ["+20.9%", "median, covered calls (2 years)"],
+           ["+24.4%", "median, buy and hold"], ["38%", "of tickers where covered calls did better"]],
+ "table": {"head": ["Strike above the stock", "Median return", "Mean return", "Beat holding", "Called away", "Avg premium a cycle"],
+           "rows": [["2%", "+13.9%", "+49.7%", "34%", "43%", "7.3%"],
+                    ["6.25% (the video's)", "+20.9%", "+55.3%", "38%", "34%", "5.9%"],
+                    ["10%", "+25.9%", "+59.9%", "38%", "25%", "5.0%"],
+                    ["Buy and hold", "+24.4%", "+58.8%", "", "", ""]]},
+ "notes": ["Intel (INTC), the video's stock, shows the cap at work: it rose 135% over the two years, and covered calls kept +14% to +37% "
+           "because the shares kept getting called away in the run.",
+           "Farther strikes gave up less of the upside: at 10% the result was about the same as holding, with a little income on the side.",
+           "Premiums are the option's daily close minus 5% for the spread. Dividends are left out of both sides. SanDisk (SNDK) had no option "
+           "chain early in the window and was dropped.",
+           "Two years is short and mostly a rising market, which is the worst case for a strategy that caps the upside."],
+ "how": ("Daily stock bars and daily call option bars from Massive, Dec 2, 2024 to Dec 8, 2026, for INTC and our default list of stocks and ETFs "
+         "(32 with option chains). The video's rules: own 100 shares, sell a call about two months out above the price, keep the premium; if the "
+         "stock is over the strike at expiration the shares are sold at the strike. Ours, because the video shows one trade: sell the call whose "
+         "expiration is closest to 60 days out at the first strike at least 2%, 6.25% or 10% above the close, at that day's option close minus 5%; "
+         "at expiration settle it, buy back any called-away shares at the same close and sell the next call. The last open call is bought back at "
+         "its last close. Compared with holding the same stock over the same days."),
+},
 {
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",

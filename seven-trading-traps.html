@@ -191,6 +191,23 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -309,8 +326,8 @@
     .sheet .section-head + .tt-steps { margin-top:24px; }
   }
 </style>
-<script src="/js/nav.js?v=57" defer></script>
-<script src="/js/site.js?v=107" defer></script>
+<script src="/js/nav.js?v=58" defer></script>
+<script src="/js/site.js?v=108" defer></script>
 <script src="/js/traps-anim.js?v=2" defer></script>
 <link rel="stylesheet" href="/css/candle-bg.css?v=3">
 <script src="/js/candle-bg.js?v=54" defer></script>
@@ -953,6 +970,24 @@
     <p class="tested-how"><b>How we tested.</b> TradingView Deep Backtesting with the bar magnifier on, 2020 to 2026, 1 bp a side or a 1-cent spread, plus a multi-ticker run on 10 large-cap stocks (AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, TSLA). +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
   </section>
   <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) for trap 2. Put it on any chart: it reads QQQ&rsquo;s daily bars and tells you whether to play offense or defense. It shades and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">QQQ Regime Filter</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Checks Brandon&rsquo;s three lights on the last finished daily bar of QQQ: within a set percentage of its all-time high, above its 20-day average and above its 50-day average. All three green, a table says trending, press your A+ trades. Any one red, the chart is shaded and the table says defensive: smaller size, quicker exits. It marks and alerts on every flip.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The video gives no percentage. The 10% default is ours and is the filter our test above used; the walkthrough&rsquo;s 5% line is a made-up example. Simple averages of daily closes are ours too.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/qqq-regime-filter.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
 
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">

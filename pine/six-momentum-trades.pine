@@ -1,0 +1,255 @@
+//@version=6
+// Six Momentum Trades — TheTradeMethod.com/six-momentum-trades.html
+// Source: SMB Capital, the six fundamental momentum trades under a five-layer checklist:
+// stock in play -> setup -> momentum trade -> opportunity zone -> trigger.
+// This script labels the trigger of each of the six trades on a 5-minute chart and tags it with the first two layers
+// (is the stock in play today? is the daily setup trending, extended or neither?).
+// OURS (the video gives no numbers); the same rules as our backtest (scripts/smt_backtest.py):
+//  In play = first-30-minute volume >= 2x its 20-day average, or an open gap of 2% or more.
+//  Daily setup (long; short mirrored): trend = prior close above the 20-day SMA and the SMA higher than 5 days ago;
+//  extended = prior close more than 3 daily ATR(14) above the SMA.
+//  Signals 10:00-15:00 ET, first per trade per side per day. ATR = 14-bar mean true range.
+//  1 Breakout: first close beyond the 9:30-10:00 range (stop past the trigger bar).
+//  2 Retest: within 24 bars of (1), a bar comes back within 0.1 ATR of the level and closes on the new side (stop 0.1 ATR through).
+//  3 Pullback: above VWAP and EMA9 > EMA20; a bar's low tags EMA9 and closes >= EMA20; within 3 bars a close over that bar's high.
+//  4 Consolidation: a run of >= 2 ATR (bars 5-11 back), then 4 bars inside 1 ATR holding the top half; close above the base.
+//  5 Trend: trending daily setup only; every close since 10:00 on the right side of VWAP; first new-high-of-day close after 11:00.
+//  6 Reclaim: was above VWAP, then 2+ closes below, then a close back above within 12 bars (stop under the low below VWAP).
+// Our test (5-minute, 32 stocks, 2021-26, 2R target): every trade lost on its own; in-play days and trending setups
+// lost less. See the page's "We tested it" section. Labels mark and alert; they don't place trades.
+indicator("Six Momentum Trades", shorttitle = "6 Momentum", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+grpT = "Momentum trades"
+on1 = input.bool(true, "1 Breakout", group = grpT)
+on2 = input.bool(true, "2 Breakout and retest", group = grpT)
+on3 = input.bool(true, "3 Pullback continuation", group = grpT)
+on4 = input.bool(true, "4 Consolidation continuation", group = grpT)
+on5 = input.bool(true, "5 Trend continuation", group = grpT)
+on6 = input.bool(true, "6 Reclaim", group = grpT)
+grpF = "Checklist filters"
+onlyInPlay = input.bool(false, "Only show when the stock is in play", group = grpF)
+onlyTrend  = input.bool(false, "Only show in a trending daily setup", group = grpF)
+grpS = "Show"
+showStop = input.bool(true, "Stop line for each signal", group = grpS)
+showOR   = input.bool(true, "Opening range (9:30-10:00)", group = grpS)
+showVW   = input.bool(true, "VWAP", group = grpS)
+showEma  = input.bool(false, "EMA 9 / 20", group = grpS)
+grpA = "Alerts"
+alOn = input.bool(true, "Alert on every labeled signal", group = grpA)
+
+// ---- daily context (prior day values only)
+[dpc, dsma, dsma5, datr] = request.security(syminfo.tickerid, "D", [close[1], ta.sma(close, 20)[1], ta.sma(close, 20)[6], ta.sma(ta.tr(true), 14)[1]], lookahead = barmerge.lookahead_on)
+
+tz = "America/New_York"
+mins = hour(time, tz) * 60 + minute(time, tz)
+newDay = ta.change(dayofmonth(time, tz)) != 0
+a   = ta.sma(ta.tr(true), 14)
+e9  = ta.ema(close, 9)
+e20 = ta.ema(close, 20)
+vw  = ta.vwap(hlc3)
+bh4 = ta.highest(high, 4)[1]
+bl4 = ta.lowest(low, 4)[1]
+lo7 = ta.lowest(low, 7)[5]
+hi7 = ta.highest(high, 7)[5]
+lo6 = ta.lowest(low, 6)
+hi6 = ta.highest(high, 6)
+
+var array<float> v30hist = array.new<float>()
+var float v30 = 0.0
+var float dayOpen = na
+var float prevDayClose = na
+var float orh = na
+var float orl = na
+var float hod = na
+var float lod = na
+var int dayBar = 0
+var array<bool> taken = array.new<bool>(12, false)
+var array<int> brkBar = array.new<int>(2, -1)
+var array<float> brkLvl = array.new<float>(2, na)
+var array<int> touchBar = array.new<int>(2, -1)
+var array<bool> wasAbove = array.new<bool>(2, false)
+var array<int> belowN = array.new<int>(2, 0)
+var array<int> sinceBelow = array.new<int>(2, 0)
+var array<float> excLo = array.new<float>(2, na)
+var array<bool> vwOk = array.new<bool>(2, true)
+var bool inPlay = false
+
+if newDay
+    if v30 > 0
+        array.push(v30hist, v30)
+        if array.size(v30hist) > 20
+            array.shift(v30hist)
+    prevDayClose := close[1]
+    dayOpen := open
+    v30 := 0.0
+    orh := high
+    orl := low
+    hod := high
+    lod := low
+    dayBar := 0
+    for k = 0 to 11
+        array.set(taken, k, false)
+    for k = 0 to 1
+        array.set(brkBar, k, -1)
+        array.set(brkLvl, k, na)
+        array.set(touchBar, k, -1)
+        array.set(wasAbove, k, false)
+        array.set(belowN, k, 0)
+        array.set(sinceBelow, k, 0)
+        array.set(excLo, k, na)
+        array.set(vwOk, k, true)
+else
+    dayBar += 1
+
+if mins < 600
+    v30 += volume
+    orh := math.max(nz(orh, high), high)
+    orl := math.min(nz(orl, low), low)
+if mins == 600
+    avg = array.size(v30hist) >= 20 ? array.avg(v30hist) : na
+    inPlay := (not na(avg) and v30 >= 2 * avg) or (not na(prevDayClose) and math.abs(dayOpen / prevDayClose - 1) >= 0.02)
+
+setupOf(int s) =>
+    up = dpc > dsma and dsma > dsma5
+    dn = dpc < dsma and dsma < dsma5
+    s > 0 ? (dpc > dsma + 3 * datr ? "extended" : up ? "trend" : "other") : (dpc < dsma - 3 * datr ? "extended" : dn ? "trend" : "other")
+
+// signal outputs for this bar (bit k set = trade k+1 fired)
+int sigL = 0
+int sigS = 0
+
+fire(int mech, int s, float stop) =>
+    int idx = (mech - 1) * 2 + (s > 0 ? 0 : 1)
+    bool ok = not array.get(taken, idx) and s * (close - stop) > 0.0005 * close
+    if ok
+        array.set(taken, idx, true)
+    ok
+
+names = array.from("Breakout", "Retest", "Pullback", "Consolidation", "Trend", "Reclaim")
+onArr = array.from(on1, on2, on3, on4, on5, on6)
+
+drawSig(int mech, int s, float stop) =>
+    st = setupOf(s)
+    show = array.get(onArr, mech - 1) and (not onlyInPlay or inPlay) and (not onlyTrend or st == "trend")
+    if show
+        txt = str.tostring(mech) + " " + array.get(names, mech - 1) + (s > 0 ? " long" : " short") + "\n" + (inPlay ? "in play" : "not in play") + " · " + st
+        label.new(bar_index, s > 0 ? low : high, txt, style = s > 0 ? label.style_label_up : label.style_label_down, color = s > 0 ? color.new(#26a69a, 10) : color.new(#ef5350, 10), textcolor = color.white, size = size.small)
+        if showStop
+            line.new(bar_index, stop, bar_index + 6, stop, color = color.new(color.gray, 0), style = line.style_dashed)
+        if alOn
+            alert('{"ticker":"' + syminfo.ticker + '","signal":"' + array.get(names, mech - 1) + '","side":"' + (s > 0 ? "long" : "short") + '","price":' + str.tostring(close) + ',"stop":' + str.tostring(stop) + ',"in_play":' + (inPlay ? "true" : "false") + ',"setup":"' + st + '","timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+    show
+
+anyShown = false
+if mins >= 600 and not na(a) and barstate.isconfirmed
+    okT = mins <= 900
+    for si = 0 to 1
+        s = si == 0 ? 1 : -1
+        // 6 reclaim bookkeeping
+        if s * (close - vw) > 0
+            if array.get(belowN, si) >= 2 and array.get(sinceBelow, si) <= 12 and array.get(wasAbove, si) and okT
+                stp = array.get(excLo, si) - s * 0.01
+                if fire(6, s, stp)
+                    if s > 0
+                        sigL += 32
+                    else
+                        sigS += 32
+                    anyShown := drawSig(6, s, stp) or anyShown
+            array.set(wasAbove, si, true)
+            array.set(belowN, si, 0)
+            array.set(excLo, si, na)
+            array.set(sinceBelow, si, 0)
+        else
+            if array.get(wasAbove, si)
+                array.set(belowN, si, array.get(belowN, si) + 1)
+                array.set(sinceBelow, si, array.get(sinceBelow, si) + 1)
+                lo_ = s > 0 ? low : high
+                cur = array.get(excLo, si)
+                array.set(excLo, si, na(cur) ? lo_ : (s > 0 ? math.min(cur, lo_) : math.max(cur, lo_)))
+            array.set(vwOk, si, false)
+        if okT
+            lvl = s > 0 ? orh : orl
+            // 1 breakout
+            if s * (close - lvl) > 0 and (s * (close[1] - lvl) <= 0 or mins == 600) and array.get(brkBar, si) < 0
+                array.set(brkBar, si, bar_index)
+                array.set(brkLvl, si, lvl)
+                stp = (s > 0 ? low : high) - s * 0.01
+                if fire(1, s, stp)
+                    if s > 0
+                        sigL += 1
+                    else
+                        sigS += 1
+                    anyShown := drawSig(1, s, stp) or anyShown
+            // 2 retest
+            bb = array.get(brkBar, si)
+            if bb >= 0 and bar_index - bb > 0 and bar_index - bb <= 24
+                lv = array.get(brkLvl, si)
+                near = s > 0 ? low <= lv + 0.1 * a : high >= lv - 0.1 * a
+                stp = lv - s * 0.1 * a
+                if near and s * (close - lv) > 0 and s * ((s > 0 ? low : high) - stp) > 0
+                    if fire(2, s, stp)
+                        if s > 0
+                            sigL += 2
+                        else
+                            sigS += 2
+                        anyShown := drawSig(2, s, stp) or anyShown
+            // 3 pullback continuation
+            tb = array.get(touchBar, si)
+            trendI = s * (close - vw) > 0 and s * (e9 - e20) > 0
+            if trendI and ((s > 0 and low <= e9 and close >= e20) or (s < 0 and high >= e9 and close <= e20))
+                array.set(touchBar, si, bar_index)
+            else if tb >= 0 and bar_index - tb > 0 and bar_index - tb <= 3
+                back = bar_index - tb
+                if s * (close - (s > 0 ? high[back] : low[back])) > 0
+                    float ext0 = s > 0 ? low : high
+                    for k = 0 to back
+                        ext0 := s > 0 ? math.min(ext0, low[k]) : math.max(ext0, high[k])
+                    stp = ext0 - s * 0.01
+                    if fire(3, s, stp)
+                        if s > 0
+                            sigL += 4
+                        else
+                            sigS += 4
+                        anyShown := drawSig(3, s, stp) or anyShown
+                    array.set(touchBar, si, -1)
+            else if tb >= 0 and bar_index - tb > 3
+                array.set(touchBar, si, -1)
+            // 4 consolidation continuation
+            if dayBar >= 12
+                bh = bh4
+                bl = bl4
+                if s > 0
+                    lo0 = lo7
+                    run = close[5] - lo0
+                    if run >= 2.0 * a and bh - bl <= 1.0 * a and bl >= lo0 + run / 2 and close > bh
+                        if fire(4, s, bl - 0.01)
+                            sigL += 8
+                            anyShown := drawSig(4, s, bl - 0.01) or anyShown
+                else
+                    hi0 = hi7
+                    run = hi0 - close[5]
+                    if run >= 2.0 * a and bh - bl <= 1.0 * a and bh <= hi0 - run / 2 and close < bl
+                        if fire(4, s, bh + 0.01)
+                            sigS += 8
+                            anyShown := drawSig(4, s, bh + 0.01) or anyShown
+            // 5 trend continuation
+            if setupOf(s) == "trend" and array.get(vwOk, si) and mins >= 660
+                ext = s > 0 ? hod : lod
+                if s * (close - ext) > 0
+                    stp = (s > 0 ? lo6 : hi6) - s * 0.01
+                    if fire(5, s, stp)
+                        if s > 0
+                            sigL += 16
+                        else
+                            sigS += 16
+                        anyShown := drawSig(5, s, stp) or anyShown
+hod := math.max(nz(hod, high), high)
+lod := math.min(nz(lod, low), low)
+
+plot(showVW ? vw : na, "VWAP", color = color.orange)
+plot(showEma ? e9 : na, "EMA 9", color = color.aqua)
+plot(showEma ? e20 : na, "EMA 20", color = color.blue)
+plot(showOR and mins >= 600 ? orh : na, "Opening range high", color = color.new(color.green, 40), style = plot.style_linebr)
+plot(showOR and mins >= 600 ? orl : na, "Opening range low", color = color.new(color.red, 40), style = plot.style_linebr)
+alertcondition(sigL > 0, "Momentum trade long", "{{ticker}} momentum trade trigger (long) @ {{close}}")
+alertcondition(sigS > 0, "Momentum trade short", "{{ticker}} momentum trade trigger (short) @ {{close}}")
