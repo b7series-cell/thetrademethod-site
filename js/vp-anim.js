@@ -84,7 +84,7 @@
     { at: 5.4,  title: "Carry the levels into today", text: "Yesterday's profile is finished, so its levels hold still. Yesterday closed above the value area: the PC bounce is in play today and the value area reversal isn't." },
     { at: 8.0,  title: "Setup 1: the PC bounce", text: "Price drifts back to the PC. One bar wicks through it and closes back above with a long rejection wick: long " + E1.toFixed(2) + ", stop two ticks under the PC at " + S1.toFixed(2) + ", target 2R at " + T1.toFixed(2) + "." },
     { at: 15.0, title: "Setup 2: the value area reversal", text: "Not in play today: it needs yesterday to close inside the value area. On those days, a close outside the value area followed by a full candle closing back inside is the entry, stop past the extreme." },
-    { at: 19.0, title: "Setup 3: the value area breakout", text: "A close above VAH that reaches a quarter of the value area's width past it, a pullback that holds near VAH, then a close above the breakout's high: long " + E2.toFixed(2) + ", stop under the pullback at " + S2.toFixed(2) + "." },
+    { at: 19.0, title: "Setup 3: the value area breakout", text: "A close above VAH that reaches a quarter of the value area's width past it (our number for the video's \"significantly\"), a pullback that holds near VAH, then a close above the breakout's high: long " + E2.toFixed(2) + ", stop under the pullback at " + S2.toFixed(2) + "." },
     { at: 28.2, title: "Fixed 2R, every setup", text: "Two different setups off the same profile, the same session, each with its own stop and the same 2R target. Both reached it here; plenty of days, one or both stop out." }
   ];
   var TY = [], TD = [];

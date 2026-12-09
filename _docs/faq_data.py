@@ -363,7 +363,7 @@ FAQ = {
 },
 "/setups/volume-profile-system.html": {
  "q": "What is the volume profile system?",
- "a": "The volume profile system reads the previous session's volume profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into the value area. A breakout that holds its pullback and breaks structure works either way. Every setup uses a fixed 2R target.",
+ "a": "The volume profile system reads the previous session's profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into value. A breakout that holds its pullback and breaks structure works either way. All use a fixed 2R; levels come from auction market theory.",
  "faq": [
   ("What are the point of control and value area?", "The point of control is the single price with the most volume. The value area high and low bound the zone holding 70% of the volume traded."),
   ("Why use the previous session's profile?", "The current session's profile is still forming, so its levels keep moving. Yesterday's is finished and stable. The page uses a fixed range profile with row size 60 and a 70% value area."),

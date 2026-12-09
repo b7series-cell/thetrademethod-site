@@ -27,21 +27,21 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volume Profile System — POC, value area, breakout | The Trade Method</title>
-<meta name="description" content="One volume profile read three ways, by how the prior session closed: a POC bounce, a value area reversal or a value area breakout, all at 2R.">
+<title>Volume Profile Trading Strategy: POC, Value Area | The Trade Method</title>
+<meta name="description" content="Volume profile trading strategy: read the prior session's profile three ways, a POC bounce, a value area reversal or a value area breakout, all at a fixed 2R.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://thetrademethod.com/setups/volume-profile-system.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Trade Method">
-<meta property="og:title" content="Volume Profile System — POC, value area, breakout">
-<meta property="og:description" content="One volume profile read three ways, by how the prior session closed: a POC bounce, a value area reversal or a value area breakout, all at 2R.">
+<meta property="og:title" content="Volume Profile Trading Strategy: POC, Value Area">
+<meta property="og:description" content="Volume profile trading strategy: read the prior session's profile three ways, a POC bounce, a value area reversal or a value area breakout, all at a fixed 2R.">
 <meta property="og:url" content="https://thetrademethod.com/setups/volume-profile-system.html">
 <meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Volume Profile System — POC, value area, breakout">
-<meta name="twitter:description" content="One volume profile read three ways, by how the prior session closed: a POC bounce, a value area reversal or a value area breakout, all at 2R.">
+<meta name="twitter:title" content="Volume Profile Trading Strategy: POC, Value Area">
+<meta name="twitter:description" content="Volume profile trading strategy: read the prior session's profile three ways, a POC bounce, a value area reversal or a value area breakout, all at a fixed 2R.">
 <meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -235,7 +235,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
 <script src="/js/live-kit.js?v=2" defer></script>
 <script src="/js/examples/vp.js?v=1" defer></script><script src="/js/example-kit.js?v=2" defer></script><script src="/js/vp-live.js?v=6" defer></script>
-<script src="/js/vp-anim.js?v=1" defer></script>
+<script src="/js/vp-anim.js?v=2" defer></script>
 <style>
   /* video (same as relative-volume.html) */
   .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
@@ -265,7 +265,7 @@
    "name": "What is the volume profile system?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The volume profile system reads the previous session's volume profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into the value area. A breakout that holds its pullback and breaks structure works either way. Every setup uses a fixed 2R target."
+    "text": "The volume profile system reads the previous session's profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into value. A breakout that holds its pullback and breaks structure works either way. All use a fixed 2R; levels come from auction market theory."
    }
   },
   {
@@ -356,7 +356,7 @@
       <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No edge</b></a><!--/tested-chip-->
     </div>
   </header>
-  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the volume profile system?</h2><p>The volume profile system reads the previous session's volume profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into the value area. A breakout that holds its pullback and breaks structure works either way. Every setup uses a fixed 2R target.</p></section><!-- /define -->
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the volume profile system?</h2><p>The volume profile system reads the previous session's profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into value. A breakout that holds its pullback and breaks structure works either way. All use a fixed 2R; levels come from <a href="/auction-market-theory.html">auction market theory</a>.</p></section><!-- /define -->
 
   <nav class="ribbon">
     <div><div class="t">the tool</div><div class="n">Point of control, value area high/low</div></div>
@@ -403,7 +403,7 @@
           <h3>Place it on the previous session &mdash; never the current one</h3>
           <ul>
             <li>Draw the fixed-range volume profile across the full previous session, open to close, then use its PC and value area as reference levels for the session that's trading right now.</li>
-            <li>Tool settings: row size 60, value area volume 70%, with VH, VAL, and PC all enabled.</li>
+            <li>Tool settings: row size 60, value area volume 70%, with VAH, VAL, and PC all enabled, and the chart time set to exchange time so the session lines up.</li>
           </ul>
           <p class="why">The current session's profile is still being built candle by candle, so its levels keep shifting in real time &mdash; trading off them is trading off a moving target. Yesterday's profile is finished and stable.</p>
         </div>
@@ -725,7 +725,7 @@
     </div>
   </div>
 
-  <p class="src">Model built around a volume-profile trading system &mdash; reading the point of control, the value area, and breakout continuation off the previous session's profile, each sized to a fixed 2 reward-to-risk ratio &mdash; as taught in a trading-education video. The risk figures above are clean, illustrative numbers and are not from a specific trade named in that video. <a href="https://www.youtube.com/watch?v=Xa2fB097ajs" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
+  <p class="src">Model built around a volume-profile trading system &mdash; reading the point of control, the value area, and breakout continuation off the previous session's profile, each sized to a fixed 2 reward-to-risk ratio &mdash; as taught by Data Trader on YouTube. The video shows its examples on charts without prices or tickers, on any intraday timeframe (15-minute and 45-minute in the walkthrough), so the risk figures above are our illustrative numbers, not a trade from the video. <a href="https://www.youtube.com/watch?v=Xa2fB097ajs" target="_blank" rel="noopener" style="color:#5aa9ff;">Watch the reference video &rarr;</a></p>
 </main>
 <footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
 
