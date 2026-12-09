@@ -734,7 +734,7 @@ FAQ = {
   ("What scalping setups does he trade?", "Three, all retests: the premarket high and low from 4:00 to 9:30 a.m. Eastern, the one candle rule (the last down-close candle in an uptrend), and the 5-minute opening range."),
   ("Why enter on the retest instead of the break?", "The breakout candle is where many traders get faked out, buying the top with a wide stop. The pullback into the level gives a small stop and a bigger target."),
   ("How fast should a scalp work?", "Within about 5 minutes. If it doesn't, get out."),
-  ("Why do most traders fail?", "Emotions, and losing too often or too big. One big red day can take a week of profit."),
+  ("Do the scalping cheat codes work?", "Not in our test. On 25,941 gap days from 2021 to 2026, 43,468 retests of the premarket high or low and the 5-minute opening range lost 0.17R a trade, against 0.05R for random entries the same morning. Trading with the daily structure (-0.17R) and the five-minute rule (-0.18R) didn't help."),
  ],
 },
 "/seven-trading-traps.html": {

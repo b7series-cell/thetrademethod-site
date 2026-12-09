@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/seven-cheat-codes.html",
  "mainEntityOfPage": "https://thetrademethod.com/seven-cheat-codes.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -191,12 +191,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+/* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -386,10 +404,10 @@
   },
   {
    "@type": "Question",
-   "name": "Why do most traders fail?",
+   "name": "Do the scalping cheat codes work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Emotions, and losing too often or too big. One big red day can take a week of profit."
+    "text": "Not in our test. On 25,941 gap days from 2021 to 2026, 43,468 retests of the premarket high or low and the 5-minute opening range lost 0.17R a trade, against 0.05R for random entries the same morning. Trading with the daily structure (-0.17R) and the five-minute rule (-0.18R) didn't help."
    }
   }
  ]
@@ -444,6 +462,7 @@
         <div><b>3</b><small>scalping setups he trades daily</small></div>
         <div><b>5 min</b><small>to know if a scalp is working</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Worse than random</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What are the seven cheat codes of a profitable scalper?</h2><p>From Scarface Trades' video, seven scalping rules that build on each other: find a strategy with a proven edge (his are retests of the <a href="/setups/pmh-break.html">premarket high or low</a> and the <a href="/setups/opening-range-break.html">5-minute opening range</a>), master market structure, combine time frames to enter, expect scalps to work right away, start small, only trade A+ conditions, and practice daily.</p></section><!-- /define -->
@@ -855,12 +874,64 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Worse than random</span></div>
+    <h2 id="tested-h">Retests of the premarket and 5-minute levels lost more than random entries</h2>
+    <p class="tested-lead">We tested cheat codes 1 to 4 on 25,941 gap days, 2021 to 2026, with 1-minute bars: retests of the premarket high and low and of the 5-minute opening range in the first 90 minutes, a stop past the entry candle and a 2R target. The retests lost 0.17R a trade; random entries the same morning lost 0.05R. Trading with the daily structure didn't change that, and neither did getting out of trades that weren't working after five minutes.</p>
+    <ul class="tested-stats">
+      <li><b>43,468</b><span>retest trades on gap days</span></li>
+      <li><b class="neg">&minus;0.17R</b><span>average trade</span></li>
+      <li><b>&minus;0.05R</b><span>random entries, same stops</span></li>
+      <li><b class="neg">&minus;0.17R</b><span>with the daily structure (his A+)</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Trade</th><th scope="col">Trades</th><th scope="col">Win %</th><th scope="col">Avg R</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Premarket high retest (long)</td><td>11,117</td><td>32%</td><td>&minus;0.20R</td><td>&minus;0.10R</td></tr>
+        <tr><td>Premarket low retest (short)</td><td>6,190</td><td>35%</td><td>&minus;0.13R</td><td>+0.01R</td></tr>
+        <tr><td>5-minute high retest (long)</td><td>12,440</td><td>33%</td><td>&minus;0.19R</td><td>&minus;0.06R</td></tr>
+        <tr><td>5-minute low retest (short)</td><td>13,721</td><td>34%</td><td>&minus;0.16R</td><td>&minus;0.04R</td></tr>
+        <tr><td>With the daily structure</td><td>13,504</td><td>33%</td><td>&minus;0.17R</td><td>&minus;0.06R</td></tr>
+        <tr><td>Against the daily structure</td><td>13,938</td><td>33%</td><td>&minus;0.19R</td><td>&minus;0.06R</td></tr>
+        <tr><td>Daily range</td><td>15,929</td><td>33%</td><td>&minus;0.16R</td><td>&minus;0.05R</td></tr>
+        <tr><td>All, with the five-minute rule</td><td>43,468</td><td>31%</td><td>&minus;0.18R</td><td>&minus;0.07R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Costs hit hard: the stop past a 1-minute candle was a median 0.43% of the price, so 0.02% a side cost about 0.09R a trade. Before costs the retests lost 0.04R; random entries made 0.08R.</li>
+      <li>Code 2 barely mattered here: with-structure trades lost 0.17R, against-structure 0.19R, and the range days he avoids lost least (0.16R).</li>
+      <li>Code 4 changed little because most trades were already decided: only 9% were still open and not working after five minutes, and cutting them didn't help.</li>
+      <li>Our indicator, run on TradingView's MU 1-minute chart, took 3 of the test's 4 MU trades on Nov 23 and 27, 2026 at the same prices (692.58, 703.07, 611.93). It also marked a premarket-low retest on Nov 27 that our data didn't, because TradingView's premarket low was different.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 1-minute bars from 4:00 a.m. to the close, Dec 2021 to Nov 2026, on the gap days from our PMH Break test (up 3% or more, $5 and up, $20M a day or more). Ours, because the video gives no numbers: a break is a 1-minute close past the level (the 4:00-9:29 high or low from 9:30; the 9:30-9:34 range from 9:35); a retest is a bar within 30 minutes that trades back within a quarter of the 1-minute ATR(14) of the level and closes on the new side. Entry at that close from 9:35 to 11:00, the first per level per side; stop a cent past the entry candle (his rule); target 2R; out at noon; stop first; 0.02% a side; R capped at +10. Daily structure: up = prior close above a rising 20-day average with a higher 5-day low; down = the mirror; else range. Five-minute rule: out at the fifth bar's close if it isn't past the entry. Random entries: 3 per trade, a random bar from 9:35 to 11:00 the same day, same side, the same stop as a share of price. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) for cheat codes 1 to 4 on a 1-minute chart. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Scalp Retest Levels</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Draws the premarket high and low and the 5-minute opening range, waits for a break, and labels the retest entry with its stop past the entry candle and a 2R target. Each label says whether the daily structure is up, down or a range, and whether the trade is with it (his A+). Five minutes after the entry, a second label says if it&rsquo;s working or time to get out.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The retest tolerance (a quarter of the 1-minute ATR), the 30-bar window, the 11:00 cut-off and the structure rule are ours; the video gives no numbers. The premarket levels need extended-hours data. On TradingView&rsquo;s MU 1-minute chart it took 3 of our test&rsquo;s 4 trades on Nov 23 and 27, 2026 at the same prices.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/scalp-retest-levels.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What scalping setups does he trade?</h3><p>Three, all retests: the premarket high and low from 4:00 to 9:30 a.m. Eastern, the one candle rule (the last down-close candle in an uptrend), and the 5-minute opening range.</p></div>
     <div class="qa"><h3>Why enter on the retest instead of the break?</h3><p>The breakout candle is where many traders get faked out, buying the top with a wide stop. The pullback into the level gives a small stop and a bigger target.</p></div>
     <div class="qa"><h3>How fast should a scalp work?</h3><p>Within about 5 minutes. If it doesn't, get out.</p></div>
-    <div class="qa"><h3>Why do most traders fail?</h3><p>Emotions, and losing too often or too big. One big red day can take a week of profit.</p></div>
+    <div class="qa"><h3>Do the scalping cheat codes work?</h3><p>Not in our test. On 25,941 gap days from 2021 to 2026, 43,468 retests of the premarket high or low and the 5-minute opening range lost 0.17R a trade, against 0.05R for random entries the same morning. Trading with the daily structure (&minus;0.17R) and the five-minute rule (&minus;0.18R) didn't help.</p></div>
   </div><!-- /faq -->
   <div class="rule">
     <div>

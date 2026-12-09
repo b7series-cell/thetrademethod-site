@@ -155,6 +155,7 @@
     "/auction-market-theory.html": ["none", "Loses"],
     "/expected-move.html": ["mixed", "Range held, fades lost"],
     "/six-momentum-trades.html": ["mixed", "Checklist helped, still lost"],
+    "/seven-cheat-codes.html": ["none", "Worse than random"],
     "/level-radar.html": ["info", "Accurate on SPY/QQQ"],
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],

@@ -1,0 +1,132 @@
+//@version=6
+// Scalp Retest Levels — TheTradeMethod.com/seven-cheat-codes.html
+// Source: Scarface Trades, "Trading is a Video Game, Here are the Cheat Codes". Cheat code 1: his setups are retests,
+// not breaks: the premarket high / low and the 5-minute opening range. Codes 2-3: trade with the daily structure.
+// Code 4: a scalp should work right away; five minutes in, if it isn't working, get out. He trades the first 90 minutes.
+// OURS (the video gives no numbers), the same rules as our test (scripts/scar_backtest.py):
+//  Break = a 1-minute close past the level (premarket 4:00-9:29 high/low from 9:30; the 9:30-9:34 range from 9:35).
+//  Retest = within 30 bars, a bar trades back within 0.25 ATR(14) of the level and closes on the new side; entry
+//  9:35-11:00, first per level per side; stop 1 cent past the entry candle; target 2R.
+//  Daily structure: up = prior close above a rising 20-day SMA and a higher 5-day low; down = the mirror; else range.
+//  Five-minute check: 5 bars after the entry, a label says if the trade is working (closed past the entry) or not.
+// Use a 1-minute chart. The premarket levels need extended-hours data for the symbol.
+// Our test (25,941 gap days, 2021-26): retests lost more than random entries; the structure filter and the
+// five-minute rule didn't help. See the page's "We tested it" section. Labels mark and alert; they don't place trades.
+indicator("Scalp Retest Levels", shorttitle = "Scalp Retests", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+grpL = "Levels"
+usePM   = input.bool(true, "Premarket high / low", group = grpL)
+useOR   = input.bool(true, "5-minute opening range", group = grpL)
+tolAtr  = input.float(0.25, "Retest tolerance (x ATR 14)", minval = 0, step = 0.05, group = grpL)
+maxBars = input.int(30, "Retest must come within (bars)", minval = 1, group = grpL)
+endMin  = input.int(660, "Last entry (minutes after midnight ET, 660 = 11:00)", group = grpL)
+grpF = "Filters"
+onlyWith = input.bool(false, "Only trades with the daily structure (his A+)", group = grpF)
+grpS = "Show"
+showLv   = input.bool(true, "Level lines", group = grpS)
+showRisk = input.bool(true, "Stop and 2R target lines", group = grpS)
+show5    = input.bool(true, "Five-minute check label", group = grpS)
+grpA = "Alerts"
+alOn = input.bool(true, "Alert on each retest entry", group = grpA)
+
+tz = "America/New_York"
+mins = hour(time, tz) * 60 + minute(time, tz)
+newDay = ta.change(dayofmonth(time, tz)) != 0
+
+pmTrack() =>
+    mm = hour(time, "America/New_York") * 60 + minute(time, "America/New_York")
+    var float h = na
+    var float l = na
+    if ta.change(dayofmonth(time, "America/New_York")) != 0
+        h := na
+        l := na
+    if mm >= 240 and mm < 570
+        h := math.max(nz(h, high), high)
+        l := math.min(nz(l, low), low)
+    [h, l]
+extT = ticker.new(syminfo.prefix, syminfo.ticker, session.extended)
+[pmh, pml] = request.security(extT, timeframe.period, pmTrack())
+
+[dc, dsma, dsma5, dl5, dl5p, dh5, dh5p] = request.security(syminfo.tickerid, "D", [close[1], ta.sma(close, 20)[1], ta.sma(close, 20)[6], ta.lowest(low, 5)[1], ta.lowest(low, 5)[6], ta.highest(high, 5)[1], ta.highest(high, 5)[6]], lookahead = barmerge.lookahead_on)
+structUp = dc > dsma and dsma > dsma5 and dl5 > dl5p
+structDn = dc < dsma and dsma < dsma5 and dh5 < dh5p
+structTxt = structUp ? "daily up" : structDn ? "daily down" : "daily range"
+
+// ATR(14) of 1-minute true range, restarted each session (needs 5 bars), as in the test
+var array<float> trs = array.new<float>()
+if newDay
+    array.clear(trs)
+trv = newDay ? high - low : math.max(high - low, math.abs(high - close[1]), math.abs(low - close[1]))
+array.push(trs, trv)
+if array.size(trs) > 14
+    array.shift(trs)
+a = array.size(trs) >= 5 ? array.avg(trs) : na
+
+var float orh = na
+var float orl = na
+var float dPmh = na
+var float dPml = na
+// per level: 0 PMH, 1 PML, 2 OR high, 3 OR low
+var array<int> brk = array.new<int>(4, -1)
+var array<bool> done = array.new<bool>(4, false)
+var int chkBar = -1
+var int chkSide = 0
+var float chkEntry = na
+
+if newDay
+    orh := high
+    orl := low
+    dPmh := pmh
+    dPml := pml
+    for k = 0 to 3
+        array.set(brk, k, -1)
+        array.set(done, k, false)
+if mins < 575
+    orh := math.max(nz(orh, high), high)
+    orl := math.min(nz(orl, low), low)
+
+int sig = 0
+if barstate.isconfirmed and mins >= 570
+    for k = 0 to 3
+        isPM = k < 2
+        lv = k == 0 ? dPmh : k == 1 ? dPml : k == 2 ? orh : orl
+        s = k % 2 == 0 ? 1 : -1
+        start = isPM ? 570 : 575
+        enabled = isPM ? usePM : useOR
+        if enabled and not na(lv) and not array.get(done, k) and mins >= start and mins <= endMin
+            b = array.get(brk, k)
+            if b < 0
+                if s * (close - lv) > 0
+                    array.set(brk, k, bar_index)
+            else if bar_index - b > maxBars
+                array.set(done, k, true)
+            else
+                tol = tolAtr * nz(a)
+                near = s > 0 ? low <= lv + tol : high >= lv - tol
+                if near and s * (close - lv) > 0 and mins >= 575
+                    stop = s > 0 ? low - 0.01 : high + 0.01
+                    array.set(done, k, true)
+                    if s * (close - stop) >= 0.0005 * close
+                        sig += k == 0 ? 1 : k == 1 ? 2 : k == 2 ? 4 : 8
+                        withS = (s > 0 and structUp) or (s < 0 and structDn)
+                        if not onlyWith or withS
+                            risk = math.abs(close - stop)
+                            nm = k == 0 ? "PMH retest" : k == 1 ? "PML retest" : k == 2 ? "5m high retest" : "5m low retest"
+                            label.new(bar_index, s > 0 ? low : high, nm + (s > 0 ? " long" : " short") + "\n" + structTxt + (withS ? " (with)" : ""), style = s > 0 ? label.style_label_up : label.style_label_down, color = s > 0 ? color.new(#26a69a, 10) : color.new(#ef5350, 10), textcolor = color.white, size = size.small)
+                            if showRisk
+                                line.new(bar_index, stop, bar_index + 15, stop, color = color.red, style = line.style_dashed)
+                                line.new(bar_index, close + 2 * s * risk, bar_index + 15, close + 2 * s * risk, color = color.green, style = line.style_dashed)
+                            chkBar := bar_index
+                            chkSide := s
+                            chkEntry := close
+                            if alOn
+                                alert('{"ticker":"' + syminfo.ticker + '","signal":"' + nm + '","side":"' + (s > 0 ? "long" : "short") + '","price":' + str.tostring(close) + ',"stop":' + str.tostring(stop) + ',"target":' + str.tostring(close + 2 * s * risk) + ',"structure":"' + structTxt + '","timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+    if show5 and chkBar >= 0 and bar_index - chkBar == 5
+        working = chkSide * (close - chkEntry) > 0
+        label.new(bar_index, chkSide > 0 ? high : low, working ? "5 min: working" : "5 min: not working, out", style = chkSide > 0 ? label.style_label_down : label.style_label_up, color = working ? color.new(color.green, 30) : color.new(color.gray, 20), textcolor = color.white, size = size.tiny)
+
+plot(showLv and usePM and mins >= 570 ? dPmh : na, "Premarket high", color = color.new(color.teal, 0), style = plot.style_linebr)
+plot(showLv and usePM and mins >= 570 ? dPml : na, "Premarket low", color = color.new(color.maroon, 0), style = plot.style_linebr)
+plot(showLv and useOR and mins >= 575 ? orh : na, "5-minute high", color = color.new(color.green, 40), style = plot.style_linebr)
+plot(showLv and useOR and mins >= 575 ? orl : na, "5-minute low", color = color.new(color.red, 40), style = plot.style_linebr)
+alertcondition(sig > 0, "Scalp retest entry", "{{ticker}} retest entry @ {{close}}")

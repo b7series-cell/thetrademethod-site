@@ -1276,6 +1276,44 @@ PAGES = [
          "entries: 3 per trade, a random bar from 10:00 to 3:00 the same day, same side, the same stop as a share of price, 2R."),
 },
 {
+ "path": "seven-cheat-codes.html", "name": "Seven Cheat Codes", "group": "Fundamentals",
+ "verdict": "none", "chip": "Worse than random",
+ "headline": "Retests of the premarket and 5-minute levels lost more than random entries",
+ "lead": "We tested cheat codes 1 to 4 on 25,941 gap days, 2021 to 2026, with 1-minute bars: retests of the premarket high and "
+         "low and of the 5-minute opening range in the first 90 minutes, a stop past the entry candle and a 2R target. The "
+         "retests lost 0.17R a trade; random entries the same morning lost 0.05R. Trading with the daily structure didn't "
+         "change that, and neither did getting out of trades that weren't working after five minutes.",
+ "stats": [["43,468", "retest trades on gap days"], ["&minus;0.17R", "average trade", "neg"],
+           ["&minus;0.05R", "random entries, same stops"], ["&minus;0.17R", "with the daily structure (his A+)", "neg"]],
+ "table": {"head": ["Trade", "Trades", "Win %", "Avg R", "Random entries"],
+           "rows": [["Premarket high retest (long)", "11,117", "32%", "&minus;0.20R", "&minus;0.10R"],
+                    ["Premarket low retest (short)", "6,190", "35%", "&minus;0.13R", "+0.01R"],
+                    ["5-minute high retest (long)", "12,440", "33%", "&minus;0.19R", "&minus;0.06R"],
+                    ["5-minute low retest (short)", "13,721", "34%", "&minus;0.16R", "&minus;0.04R"],
+                    ["With the daily structure", "13,504", "33%", "&minus;0.17R", "&minus;0.06R"],
+                    ["Against the daily structure", "13,938", "33%", "&minus;0.19R", "&minus;0.06R"],
+                    ["Daily range", "15,929", "33%", "&minus;0.16R", "&minus;0.05R"],
+                    ["All, with the five-minute rule", "43,468", "31%", "&minus;0.18R", "&minus;0.07R"]]},
+ "notes": ["Costs hit hard: the stop past a 1-minute candle was a median 0.43% of the price, so 0.02% a side cost about "
+           "0.09R a trade. Before costs the retests lost 0.04R; random entries made 0.08R.",
+           "Code 2 barely mattered here: with-structure trades lost 0.17R, against-structure 0.19R, and the range days he "
+           "avoids lost least (0.16R).",
+           "Code 4 changed little because most trades were already decided: only 9% were still open and not working after "
+           "five minutes, and cutting them didn't help.",
+           "Our indicator, run on TradingView's MU 1-minute chart, took 3 of the test's 4 MU trades on Nov 23 and 27, 2026 at "
+           "the same prices (692.58, 703.07, 611.93). It also marked a premarket-low retest on Nov 27 that our data didn't, "
+           "because TradingView's premarket low was different."],
+ "how": ("1-minute bars from 4:00 a.m. to the close, Dec 2021 to Nov 2026, on the gap days from our PMH Break test (up 3% or "
+         "more, $5 and up, $20M a day or more). Ours, because the video gives no numbers: a break is a 1-minute close past the "
+         "level (the 4:00-9:29 high or low from 9:30; the 9:30-9:34 range from 9:35); a retest is a bar within 30 minutes that "
+         "trades back within a quarter of the 1-minute ATR(14) of the level and closes on the new side. Entry at that close "
+         "from 9:35 to 11:00, the first per level per side; stop a cent past the entry candle (his rule); target 2R; out at "
+         "noon; stop first; 0.02% a side; R capped at +10. Daily structure: up = prior close above a rising 20-day average "
+         "with a higher 5-day low; down = the mirror; else range. Five-minute rule: out at the fifth bar's close if it isn't "
+         "past the entry. Random entries: 3 per trade, a random bar from 9:35 to 11:00 the same day, same side, the same stop "
+         "as a share of price."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",
