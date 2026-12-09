@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/trailing-stops.html",
  "mainEntityOfPage": "https://thetrademethod.com/trailing-stops.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -190,12 +190,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <script src="/js/nav.js?v=58" defer></script>
 <script src="/js/site.js?v=108" defer></script>
 <script src="/js/anim-kit.js?v=2" defer></script>
@@ -252,10 +270,10 @@
   },
   {
    "@type": "Question",
-   "name": "Where do the EMA and parabolic SAR fit?",
+   "name": "Which trailing stop works best?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "In the middle. A 9 EMA trail, exiting on a close below it, gives more room than a bar trail and reacts faster than an ATR trail. A parabolic SAR starts wide and tightens as time passes."
+    "text": "None of them on its own. We put all four on the same 2,386 volume breakouts over five years: the 2, 5 and 15-minute bar trails, ATR 3 and 3, the 9 EMA and the parabolic SAR all landed between -0.02R and -0.01R a trade, and simply holding to the close did a little better (+0.03R). A trail protects an edge; it doesn't create one."
    }
   },
   {
@@ -318,6 +336,7 @@
         <div><b>4</b><small>real trade examples</small></div>
         <div><b>1</b><small>rule &mdash; match the trail to the trade</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No trail added an edge</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is a trailing stop?</h2><p>A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from <a href="/let-winners-run.html">selling too early</a> and from overstaying. SMB Capital's four styles, tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail.</p></section><!-- /define -->
@@ -624,13 +643,65 @@
     </div>
   </section>
 
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No trail added an edge</span></div>
+    <h2 id="tested-h">On the same trades, no trail beat simply holding to the close</h2>
+    <p class="tested-lead">We put the video's four trails on the same 2,386 volume breakouts from five years of 1-minute bars: the 2, 5 and 15-minute bar trails, the ATR trail at SMB's 3 and 3, the 9 EMA and the parabolic SAR. Every one lost a hair, and holding to the close did a little better. Random entries with the same trails came out about the same.</p>
+    <ul class="tested-stats">
+      <li><b>2,386</b><span>breakouts, 30 stocks, 1-minute, 5 years</span></li>
+      <li><b class="neg">&minus;0.01R</b><span>best trails (2 and 5-minute bar)</span></li>
+      <li><b class="pos">+0.03R</b><span>holding to the close</span></li>
+      <li><b>&minus;0.01 to +0.03R</b><span>random entries, same trails</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Exit</th><th scope="col">Avg R</th><th scope="col">Win %</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Bar trail, 2-minute</td><td>&minus;0.01R</td><td>40%</td><td>&minus;0.01R</td></tr>
+        <tr><td>Bar trail, 5-minute</td><td>&minus;0.01R</td><td>40%</td><td>&minus;0.01R</td></tr>
+        <tr><td>Bar trail, 15-minute</td><td>&minus;0.02R</td><td>42%</td><td>0.00R</td></tr>
+        <tr><td>ATR trail, 3 and 3 (5-minute close)</td><td>&minus;0.01R</td><td>42%</td><td>+0.01R</td></tr>
+        <tr><td>9 EMA (5-minute close)</td><td>&minus;0.02R</td><td>34%</td><td>&minus;0.01R</td></tr>
+        <tr><td>Parabolic SAR (5-minute)</td><td>&minus;0.02R</td><td>43%</td><td>0.00R</td></tr>
+        <tr><td>Hold to the close (no trail)</td><td>+0.03R</td><td>43%</td><td>+0.03R</td></tr>
+        <tr><td>Fixed 2R target</td><td>+0.02R</td><td>44%</td><td>+0.02R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The video's own point holds: the edge has to come from the trade. On breakouts with no edge, a tighter or looser trail only changes how you break even.</li>
+      <li>These are day trades. The video's 10-day average exit for swing trades wasn't part of this test.</li>
+      <li>The entries are ours (a break of the first 5-minute bar on twice its usual volume), because the video teaches the exits, not an entry.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute history), 1 bp a side, R capped at +10. Entry (ours): a break of the first 5-minute bar's high or low when that bar traded at least twice its 20-day average volume; first stop past the other side of that bar. The video's trails: the bar trail on 2, 5 and 15-minute bars, out on any print through the prior bar; the ATR trail at period 3 and factor 3 on 5-minute bars, never loosening, out on a bar close through it; the 9 EMA on 5-minute bars, out on a close through it; the parabolic SAR on 5-minute bars (0.02 step, 0.2 cap, ours). Every trail starts at the first stop, and everything is out at the close. Random entries: 5 per trade, a random 1-minute bar from 9:45 to 3:00 the same day, same side and first stop as a share of price, the same trails. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) that draws all four trails from one entry, so you can see where each would have taken you out. Click the entry bar, pick long or short, and set the chart&rsquo;s timeframe for the bar trail. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Trailing Stop Styles</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">From the bar you click, it starts every trail at the same first stop (past the entry bar, or a price you type) and moves each one only in your favor: the bar trail just past the prior bar, out on any print through it; the ATR trail at close minus 3 times the 3-bar ATR, out on a bar close through it; the 9 EMA, out on a close through it; and the parabolic SAR. Each exit is labeled with its price and R.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The ATR 3 and 3 is SMB&rsquo;s own setting. The SAR&rsquo;s 0.02 step and 0.2 cap are the usual defaults, ours. Our test resets the EMA and ATR each day; the indicator runs them straight through.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/trailing-stop-styles.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What is a bar trail?</h3><p>The stop rises to just below the prior bar's low on a long (above the prior bar's high on a short). A 2-minute bar trail is the tightest, a 5-minute holds through an opening drive, and a 15-minute can keep you in a full intraday trend. Keep it for explosive volume breakouts.</p></div>
     <div class="qa"><h3>What is an ATR trail?</h3><p>A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. SMB's automated models use a period of 3 and a factor of 3, and you exit on a full bar close below it.</p></div>
-    <div class="qa"><h3>Where do the EMA and parabolic SAR fit?</h3><p>In the middle. A 9 EMA trail, exiting on a close below it, gives more room than a bar trail and reacts faster than an ATR trail. A parabolic SAR starts wide and tightens as time passes.</p></div>
+    <div class="qa"><h3>Which trailing stop works best?</h3><p>None of them on its own. We put all four on the same 2,386 volume breakouts over five years: the 2, 5 and 15-minute bar trails, ATR 3 and 3, the 9 EMA and the parabolic SAR all landed between -0.02R and -0.01R a trade, and simply holding to the close did a little better (+0.03R). A trail protects an edge; it doesn't create one.</p></div>
     <div class="qa"><h3>Can you use more than one trail on a trade?</h3><p>Yes. Split the size: trail the momentum part tight, such as a 5-minute bar trail, and hold the rest with a looser trail, such as a 15-minute ATR trail, to stay with a bigger move.</p></div>
   </div><!-- /faq -->
+  <!--tested:start-->
+
   <div class="rule">
     <div>
       <h2>A trailing stop doesn't create edge. It protects it.</h2>

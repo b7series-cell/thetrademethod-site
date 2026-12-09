@@ -149,6 +149,7 @@
     "/setups/gamma-wall-footprint.html": ["none", "Worse than random entries"],
     "/setups/gex-levels.html": ["mixed", "Levels matter, trades broke even"],
     "/price-action-rules.html": ["none", "Worse than random entries"],
+    "/trailing-stops.html": ["none", "No trail added an edge"],
     "/level-radar.html": ["info", "Accurate on SPY/QQQ"],
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],

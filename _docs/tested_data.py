@@ -1068,6 +1068,38 @@ PAGES = [
          "target as a share of price."),
 },
 {
+ "path": "trailing-stops.html", "name": "Trailing Stops", "group": "Fundamentals",
+ "verdict": "none", "chip": "No trail added an edge",
+ "headline": "On the same trades, no trail beat simply holding to the close",
+ "lead": "We put the video's four trails on the same 2,386 volume breakouts from five years of 1-minute bars: the 2, 5 and "
+         "15-minute bar trails, the ATR trail at SMB's 3 and 3, the 9 EMA and the parabolic SAR. Every one lost a hair, and "
+         "holding to the close did a little better. Random entries with the same trails came out about the same.",
+ "stats": [["2,386", "breakouts, 30 stocks, 1-minute, 5 years"], ["&minus;0.01R", "best trails (2 and 5-minute bar)", "neg"],
+           ["+0.03R", "holding to the close", "pos"], ["&minus;0.01 to +0.03R", "random entries, same trails"]],
+ "table": {"head": ["Exit", "Avg R", "Win %", "Random entries"],
+           "rows": [["Bar trail, 2-minute", "&minus;0.01R", "40%", "&minus;0.01R"],
+                    ["Bar trail, 5-minute", "&minus;0.01R", "40%", "&minus;0.01R"],
+                    ["Bar trail, 15-minute", "&minus;0.02R", "42%", "0.00R"],
+                    ["ATR trail, 3 and 3 (5-minute close)", "&minus;0.01R", "42%", "+0.01R"],
+                    ["9 EMA (5-minute close)", "&minus;0.02R", "34%", "&minus;0.01R"],
+                    ["Parabolic SAR (5-minute)", "&minus;0.02R", "43%", "0.00R"],
+                    ["Hold to the close (no trail)", "+0.03R", "43%", "+0.03R"],
+                    ["Fixed 2R target", "+0.02R", "44%", "+0.02R"]]},
+ "notes": ["The video's own point holds: the edge has to come from the trade. On breakouts with no edge, a tighter or looser "
+           "trail only changes how you break even.",
+           "These are day trades. The video's 10-day average exit for swing trades wasn't part of this test.",
+           "The entries are ours (a break of the first 5-minute bar on twice its usual volume), because the video teaches the "
+           "exits, not an entry."],
+ "how": ("1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute "
+         "history), 1 bp a side, R capped at +10. Entry (ours): a break of the first 5-minute bar's high or low when that bar traded "
+         "at least twice its 20-day average volume; first stop past the other side of that bar. The video's trails: the bar trail "
+         "on 2, 5 and 15-minute bars, out on any print through the prior bar; the ATR trail at period 3 and factor 3 on 5-minute "
+         "bars, never loosening, out on a bar close through it; the 9 EMA on 5-minute bars, out on a close through it; the "
+         "parabolic SAR on 5-minute bars (0.02 step, 0.2 cap, ours). Every trail starts at the first stop, and everything is out at "
+         "the close. Random entries: 5 per trade, a random 1-minute bar from 9:45 to 3:00 the same day, same side and first stop "
+         "as a share of price, the same trails."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",
