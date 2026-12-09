@@ -796,7 +796,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "10 AM ORB",
+        blurb: "The 9:30-9:45 range high, low and 50% line, a reaction candle off one of them in the bias direction from 9:50, the entry 1 tick past it filled only 10:00-10:30, the stop past the candle, break-even at +1R, the 2R target and the 12:00 exit, one trade a day, with alerts and a skip-today switch for news days.",
+        url:   "", file: "/pine/ten-am-orb.pine", alerts: true }
+    ]
   }
 
   /* -------------------------------------------------------------------

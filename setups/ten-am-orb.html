@@ -854,6 +854,24 @@
   </section>
   <!--tested:end-->
 
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the same rules as our test. Put it on a 5-minute ES or NQ chart. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">10 AM ORB</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Draws the 9:30 to 9:45 range high, low and 50% line. From 9:50 it looks for a reaction candle off one of them in the direction of the bias, places the entry 1 tick past that candle, fills it only from 10:00 to 10:30, and marks the stop, the 2R target, the move to break-even at +1R and the 12:00 exit. One trade a day; a switch turns today off for news or FOMC days.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The bias (yesterday&rsquo;s close against its 20-day average), the touch distance and the 12:00 exit are ours. On TradingView&rsquo;s ES 5-minute chart, with the bias switched off, it took the same entries and stops as our test on all 8 days from Nov 16 to 25, 2026. It reads fills from 5-minute bars; the test uses 1-minute bars.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/ten-am-orb.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <div class="rule">
     <div>
       <h2>The break is a signal. The retest is the trade.</h2>
