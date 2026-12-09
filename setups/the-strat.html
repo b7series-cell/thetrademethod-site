@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/the-strat.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/the-strat.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -225,8 +225,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
-<script src="/js/nav.js?v=57" defer></script>
-<script src="/js/site.js?v=107" defer></script>
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<script src="/js/nav.js?v=58" defer></script>
+<script src="/js/site.js?v=108" defer></script>
 <script src="/js/ts-anim.js?v=1" defer></script>
 <style>
   /* steps across the page, the two panels side by side under them */
@@ -439,7 +440,7 @@
    "name": "Does The Strat work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "We haven't tested it yet, so we can't say. The video shows three Sunday-night calls (the energies, the bitcoin miners and the semis) that worked, but three picked examples are not a win rate. A fair test needs every stock in a group, the four opens and last week's levels on every bar. Until then, treat it as a way to read bars, not a proven edge."
+    "text": "Not in our test. We coded the weekly simultaneous break on 12 sector ETFs over five years: 576 trades won 37% and lost 0.08R a trade, about the same as random weeks with the same stop and target (-0.04R). It did take the video's energy trade exactly, so treat it as a way to read bars, not a proven edge."
    }
   }
  ]
@@ -495,6 +496,7 @@
         <div><b>4</b><small>opens: quarter, month, week, day</small></div>
         <div><b>14 of 24</b><small>energy names through last week's high by 11:00</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is The Strat?</h2><p>The Strat is Rob Smith's way of reading price that numbers every bar 1, 2 or 3. A 1 stays inside the last bar, a 2 takes out one side and a 3 takes out both. You map the broadening formation, check the quarter, month, week and day opens, and trade only when a related group breaks together.</p></section><!-- /define -->
@@ -810,12 +812,59 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">Sector breaks backed by their group did no better than random weeks</h2>
+    <p class="tested-lead">We coded the video's weekly simultaneous break on the 11 SPDR sector ETFs and SMH: when at least half of a sector's top stocks take last week's high (or low) on the first day of the week and the ETF closes through its own level, buy (or short) the ETF, stop at the other side of the week, target the old range extreme. Over five years that took 576 trades and lost a little, about the same as random weeks with the same stop and target.</p>
+    <ul class="tested-stats">
+      <li><b>576</b><span>trades, 12 sector ETFs, 5 years</span></li>
+      <li><b>37%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.08R</b><span>average per trade (trimmed)</span></li>
+      <li><b>&minus;0.04R</b><span>random weeks, same ETFs, stop and target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R (trimmed)</th><th scope="col">Avg %</th><th scope="col">Random weeks</th></tr></thead>
+      <tbody>
+        <tr><td>Half the group breaks, out by Friday</td><td>576</td><td>&minus;0.08R</td><td>+0.06%</td><td>&minus;0.04R, +0.10%</td></tr>
+        <tr><td>70% of the group breaks</td><td>319</td><td>&minus;0.01R</td><td>+0.15%</td><td>&minus;0.03R, +0.13%</td></tr>
+        <tr><td>Hold up to 4 weeks</td><td>576</td><td>&minus;0.28R</td><td>&minus;0.10%</td><td>&minus;0.18R, +0.16%</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The test takes the video's trade: energy (XLE) on Monday, Oct 5, 2026, long at 63.45 over last week's 62.95 high with six of the video's eight energy stocks through their highs that day (all eight by Tuesday), stop 62.04, target 66.17 (the video's magnitude). It closed the week at 65.08, +1.16R. Our indicator marks the same bar in TradingView.</li>
+      <li>Rules beat random weeks in 12 of 30 random draws: a coin flip. Asking for 70% of the group did slightly better than random (18 of 30), still within luck.</li>
+      <li>Average R is trimmed (2.5% off each end) because a few random days with a close right at the day's low make a tiny stop and a huge R. Untrimmed, random weeks look far better (+0.83R) for that reason alone.</li>
+      <li>Not tested: time frame continuity on its own (the other kind of evidence in the video), the 11:00 entry, and the stock picking inside a sector. The groups are today's top holdings, so older years carry some survivorship bias.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Daily bars, Nov 22, 2021 to Nov 16, 2026: the 11 SPDR sector ETFs and SMH, and 18 to 20 of each one's largest holdings (for energy, the video's eight: XOM, CVX, COP, EOG, OXY, PR, SM, APA). The video's rules: last week's high or low is the trigger; a correlated group breaking it at the same time is the evidence; stop past the other side of the current week; target the broadening formation's extreme. Ours, because the video doesn't say: "at the same time" = at least half the group breaks on the week's first trading day; entry = the ETF's close that day, only if it also closed through its own level (the video enters around 11:00, which daily bars can't show); the broadening formation = the 26-week high and low; out at the stop, the target or the week's last close; stop first when a day touches both. Random weeks: same ETF, side and count, a random week, the same stop and target rules, 30 draws. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the video&rsquo;s rules. Put it on a daily chart of a sector ETF or a stock and list eight related symbols in its settings. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">The Strat (weekly simultaneous break)</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Draws last week&rsquo;s high and low, checks time frame continuity against the quarter, month, week and day opens, and counts how many of eight related stocks have taken last week&rsquo;s level this week (to start: the video&rsquo;s eight energies, XOM, CVX, COP, EOG, OXY, PR, SM and APA). When the chart closes through last week&rsquo;s level with continuity or a group break behind it, it marks the entry once per side per week, the stop past the other side of the week and the broadening formation target. A table shows the opens and the group count.</p>
+        <p class="ind-blurb" style="color:var(--dim)">On TradingView&rsquo;s XLE daily chart it marks the video&rsquo;s trade: long Monday, Oct 5, 2026 at 63.45 over last week&rsquo;s 62.95, stop 62.04, target 66.17, with six of the eight energies through their highs that day. The group size (4 of 8) and the 26-week formation lookback are ours.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/the-strat.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>What do 1, 2 and 3 mean in The Strat?</h3><p>A 1 is an inside bar that stays inside the last bar's range. A 2 takes out the high (2 up) or the low (2 down). A 3 is an outside bar that takes out both. The break decides the number, not the candle's color.</p></div>
     <div class="qa"><h3>What is time frame continuity?</h3><p>Checking last price against the opens of four time frames. Above all four, the buyers in every group are more aggressive; below all four, the sellers are. The bigger the time frame, the bigger the money.</p></div>
     <div class="qa"><h3>What is a simultaneous break?</h3><p>Two or more correlated assets, like the major indexes, sector ETFs, or a sector and its holdings, breaking a 2 in the same direction at the same time. Only an institution is big enough to do that, so it is the evidence the page waits for.</p></div>
-    <div class="qa"><h3>Does The Strat work?</h3><p>We haven't tested it yet, so we can't say. The video shows three Sunday-night calls (the energies, the bitcoin miners and the semis) that worked, but three picked examples are not a win rate. A fair test needs every stock in a group, the four opens and last week's levels on every bar. Until then, treat it as a way to read bars, not a proven edge.</p></div>
+    <div class="qa"><h3>Does The Strat work?</h3><p>Not in our test. We coded the weekly simultaneous break on 12 sector ETFs over five years: 576 trades won 37% and lost 0.08R a trade, about the same as random weeks with the same stop and target (-0.04R). It did take the video's energy trade exactly, so treat it as a way to read bars, not a proven edge.</p></div>
   </div><!-- /faq -->
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
@@ -824,6 +873,7 @@
     <a href="/setups/qullamaggie.html"><span class="k">Swing</span><h3>Qullamaggie Breakout</h3><p>Take the top 1 to 2% of movers, wait for a tight base on the 10 and 20-day averages, and buy the opening range high on breakout day with the stop at the low of the day.</p></a>
     <a href="/setups/cup-and-handle.html"><span class="k">Swing</span><h3>Cup and Handle</h3><p>Five questions qualify the pattern — uptrend, a volume-confirmed cup, a tightening handle, clean air above, and sector/market alignment — then enter only on the break, sized off a 1.5× ATR stop with two scaled profit targets.</p></a>
   </div><!-- /related -->
+
   <div class="rule">
     <div>
       <h2>Trade the evidence, not the pattern.</h2>

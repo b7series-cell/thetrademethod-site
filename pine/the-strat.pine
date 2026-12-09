@@ -1,0 +1,217 @@
+//@version=6
+// =====================================================================
+// The Strat (weekly simultaneous break) — thetrademethod.com
+// https://thetrademethod.com/setups/the-strat.html
+//
+// The rules from TheStrat University's video "How to identify Wall
+// Street's trading algorithms" (Alex, on Rob Smith's The Strat).
+// Numbers marked (ours) are our stand-ins where the video gives none.
+//
+//   1. Numbers     Every bar is a 1 (inside), a 2 up / 2 down (takes one
+//                  side) or a 3 (takes both). The break decides it, never
+//                  the color. Shown on the chart's own bars.
+//   2. Continuity  Last price against the quarter, month, week and day
+//                  opens. Above all four: the buyers in every group are
+//                  more aggressive. Below all four: the sellers are.
+//   3. Setup       Last week's high and low are the levels. The video's
+//                  entry: "the break of last week's lows" (or highs).
+//   4. In force    Price trades through last week's level and stays. We
+//                  read "stays" as a chart bar CLOSING through it (ours).
+//                  One signal per side per week.
+//   5. Evidence    "Either across four or more time frames or via
+//                  simultaneous breaks across correlated groups." Full
+//                  time frame continuity (step 2) OR a group break: fill
+//                  in up to 8 related symbols (a sector's holdings; the
+//                  defaults are energy names) and at least N of them took
+//                  last week's high / low this week (N = 4, ours).
+//   6. Stop        "At worst, our stop is just above the current week's
+//                  high" (short) / below the current week's low (long),
+//                  at the signal. One tick past it (ours).
+//   7. Target      The other side of the broadening formation: the
+//                  highest high (long) / lowest low (short) of the last
+//                  26 weeks (the lookback is ours).
+//
+//   Use it on an intraday or daily chart; the levels come from the weekly
+//   bars. Checked on the video's examples: XLE long Mon Oct 5, 2026 at the
+//   close 63.45 over last week's high 62.95, target 66.17 (the video's
+//   magnitude), 6 of the 8 energy names through their highs that Monday;
+//   WGMI short Mon Sep 28 at 46.26 under 47.74 with eight miners as the
+//   group (8 of 8 down).
+// =====================================================================
+indicator("The Strat (weekly simultaneous break)", shorttitle = "The Strat", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+// ---------- inputs ----------
+gNum  = "Bar numbers"
+showNum   = input.bool(true, "Show 1 / 2U / 2D / 3 on each bar", group = gNum)
+numOnly3  = input.bool(false, "Only label 1s and 3s", group = gNum)
+
+gSig  = "Weekly break signals"
+showLong  = input.bool(true, "Long: close above last week's high", group = gSig)
+showShort = input.bool(true, "Short: close below last week's low", group = gSig)
+evid      = input.string("Continuity or group (video)", "Evidence needed", options = ["Continuity or group (video)", "Continuity only", "Group only", "None"], group = gSig, tooltip = "The video: find the evidence either across four or more time frames (all four opens agree) or through a simultaneous break across a correlated group.")
+lookW     = input.int(26, "Broadening formation lookback (weeks, ours)", minval = 4, maxval = 200, group = gSig)
+showLvls  = input.bool(true, "Draw last week's high / low", group = gSig)
+showTrade = input.bool(true, "Draw stop and target lines at the signal", group = gSig)
+
+gGrp  = "Simultaneous break (the group)"
+minGrp  = input.int(4, "A group break = at least N of them (ours)", minval = 1, maxval = 8, group = gGrp)
+s1 = input.symbol("XOM", "Symbol 1", group = gGrp)
+s2 = input.symbol("CVX", "Symbol 2", group = gGrp)
+s3 = input.symbol("COP", "Symbol 3", group = gGrp)
+s4 = input.symbol("EOG", "Symbol 4", group = gGrp)
+s5 = input.symbol("OXY", "Symbol 5", group = gGrp)
+s6 = input.symbol("PR", "Symbol 6", group = gGrp)
+s7 = input.symbol("SM", "Symbol 7", group = gGrp)
+s8 = input.symbol("APA", "Symbol 8", group = gGrp)
+
+gTbl  = "Table"
+showTbl = input.bool(true, "Show the continuity / group table", group = gTbl)
+tblPos  = input.string("Top right", "Position", options = ["Top right", "Top left", "Bottom right", "Bottom left"], group = gTbl)
+
+gAl   = "Alerts"
+alLong  = input.bool(true, "Alert on long signals", group = gAl)
+alShort = input.bool(true, "Alert on short signals", group = gAl)
+
+// ---------- 1. bar numbers (chart time frame) ----------
+isIn   = high <= high[1] and low >= low[1]
+isOut  = high > high[1] and low < low[1]
+is2u   = high > high[1] and low >= low[1]
+is2d   = low < low[1] and high <= high[1]
+
+if showNum and barstate.isconfirmed and bar_index > 0
+    string t = switch
+        isOut => "3"
+        isIn  => "1"
+        is2u  => "2U"
+        is2d  => "2D"
+        => ""
+    bool keep = not numOnly3 or isOut or isIn
+    if keep and t != ""
+        color c = switch
+            isOut => color.orange
+            isIn  => color.gray
+            is2u  => color.teal
+            => color.red
+        label.new(bar_index, is2d ? low : high, t, style = is2d ? label.style_label_up : label.style_label_down, color = color.new(color.black, 100), textcolor = c, size = size.tiny)
+
+// ---------- 2. time frame continuity: the four opens ----------
+qOpen = request.security(syminfo.tickerid, "3M", open, lookahead = barmerge.lookahead_on)
+mOpen = request.security(syminfo.tickerid, "M", open, lookahead = barmerge.lookahead_on)
+wOpen = request.security(syminfo.tickerid, "W", open, lookahead = barmerge.lookahead_on)
+dOpen = request.security(syminfo.tickerid, "D", open, lookahead = barmerge.lookahead_on)
+tfcUp = close > qOpen and close > mOpen and close > wOpen and close > dOpen
+tfcDn = close < qOpen and close < mOpen and close < wOpen and close < dOpen
+
+// ---------- 3. last week's levels, this week's extremes ----------
+// [1] with lookahead_on = the last COMPLETED week, known all week: no repaint.
+pwHigh = request.security(syminfo.tickerid, "W", high[1], lookahead = barmerge.lookahead_on)
+pwLow  = request.security(syminfo.tickerid, "W", low[1], lookahead = barmerge.lookahead_on)
+newWeek = ta.change(time("W")) != 0
+
+var float wkHigh = na
+var float wkLow  = na
+wkHigh := newWeek ? high : math.max(nz(wkHigh, high), high)
+wkLow  := newWeek ? low : math.min(nz(wkLow, low), low)
+
+// broadening formation sides: highest high / lowest low of the last N completed weeks
+bfHigh = request.security(syminfo.tickerid, "W", ta.highest(high, lookW)[1], lookahead = barmerge.lookahead_on)
+bfLow  = request.security(syminfo.tickerid, "W", ta.lowest(low, lookW)[1], lookahead = barmerge.lookahead_on)
+
+// ---------- 5. the group: how many took last week's high / low this week ----------
+// Last week's levels are known all week ([1] + lookahead_on, no repaint). This week's
+// high / low so far is built bar by bar from the chart time frame, so history never
+// sees later days of the week.
+grpBreak(string sym) =>
+    [ph, pl] = request.security(sym, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+    [bh, bl] = request.security(sym, timeframe.period, [high, low], lookahead = barmerge.lookahead_off)
+    var float rh = na
+    var float rl = na
+    rh := newWeek ? bh : math.max(nz(rh, bh), bh)
+    rl := newWeek ? bl : math.min(nz(rl, bl), bl)
+    bool ok = sym != "" and not na(ph) and not na(rh)
+    [ok, ok and rh > ph, ok and rl < pl]
+
+[o1, u1, d1] = grpBreak(s1)
+[o2, u2, d2] = grpBreak(s2)
+[o3, u3, d3] = grpBreak(s3)
+[o4, u4, d4] = grpBreak(s4)
+[o5, u5, d5] = grpBreak(s5)
+[o6, u6, d6] = grpBreak(s6)
+[o7, u7, d7] = grpBreak(s7)
+[o8, u8, d8] = grpBreak(s8)
+nGrp = (o1 ? 1 : 0) + (o2 ? 1 : 0) + (o3 ? 1 : 0) + (o4 ? 1 : 0) + (o5 ? 1 : 0) + (o6 ? 1 : 0) + (o7 ? 1 : 0) + (o8 ? 1 : 0)
+nUp  = (u1 ? 1 : 0) + (u2 ? 1 : 0) + (u3 ? 1 : 0) + (u4 ? 1 : 0) + (u5 ? 1 : 0) + (u6 ? 1 : 0) + (u7 ? 1 : 0) + (u8 ? 1 : 0)
+nDn  = (d1 ? 1 : 0) + (d2 ? 1 : 0) + (d3 ? 1 : 0) + (d4 ? 1 : 0) + (d5 ? 1 : 0) + (d6 ? 1 : 0) + (d7 ? 1 : 0) + (d8 ? 1 : 0)
+
+// ---------- 4. the signal: in force through last week's level ----------
+var bool tookLong  = false
+var bool tookShort = false
+if newWeek
+    tookLong  := false
+    tookShort := false
+
+evUp = switch evid
+    "Continuity only" => tfcUp
+    "Group only"      => nUp >= minGrp
+    "None"            => true
+    => tfcUp or nUp >= minGrp
+evDn = switch evid
+    "Continuity only" => tfcDn
+    "Group only"      => nDn >= minGrp
+    "None"            => true
+    => tfcDn or nDn >= minGrp
+longSig  = showLong and barstate.isconfirmed and not tookLong and not na(pwHigh) and close > pwHigh and evUp
+shortSig = showShort and barstate.isconfirmed and not tookShort and not na(pwLow) and close < pwLow and evDn
+
+tick = syminfo.mintick
+if longSig
+    tookLong := true
+    float stp = wkLow - tick
+    float tgt = math.max(bfHigh, close)
+    label.new(bar_index, low, "LONG " + str.tostring(close, format.mintick) + "\nstop " + str.tostring(stp, format.mintick) + "\ntarget " + str.tostring(tgt, format.mintick), style = label.style_label_up, color = color.teal, textcolor = color.white, size = size.small)
+    if showTrade
+        line.new(bar_index, stp, bar_index + 20, stp, color = color.red, style = line.style_dashed)
+        line.new(bar_index, tgt, bar_index + 20, tgt, color = color.teal, style = line.style_dashed)
+    if alLong
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"strat_long","price":' + str.tostring(close) + ',"stop":' + str.tostring(stp) + ',"target":' + str.tostring(tgt) + ',"group_up":' + str.tostring(nUp) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+if shortSig
+    tookShort := true
+    float stp = wkHigh + tick
+    float tgt = math.min(bfLow, close)
+    label.new(bar_index, high, "SHORT " + str.tostring(close, format.mintick) + "\nstop " + str.tostring(stp, format.mintick) + "\ntarget " + str.tostring(tgt, format.mintick), style = label.style_label_down, color = color.red, textcolor = color.white, size = size.small)
+    if showTrade
+        line.new(bar_index, stp, bar_index + 20, stp, color = color.red, style = line.style_dashed)
+        line.new(bar_index, tgt, bar_index + 20, tgt, color = color.teal, style = line.style_dashed)
+    if alShort
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"strat_short","price":' + str.tostring(close) + ',"stop":' + str.tostring(stp) + ',"target":' + str.tostring(tgt) + ',"group_down":' + str.tostring(nDn) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+alertcondition(alLong and longSig, "The Strat long", "The Strat long on {{ticker}} @ {{close}}: closed above last week's high")
+alertcondition(alShort and shortSig, "The Strat short", "The Strat short on {{ticker}} @ {{close}}: closed below last week's low")
+
+// ---------- levels ----------
+plot(showLvls ? pwHigh : na, "Last week's high", color = color.teal, style = plot.style_stepline, linewidth = 1)
+plot(showLvls ? pwLow : na, "Last week's low", color = color.red, style = plot.style_stepline, linewidth = 1)
+
+// ---------- table ----------
+pos = switch tblPos
+    "Top left"     => position.top_left
+    "Bottom right" => position.bottom_right
+    "Bottom left"  => position.bottom_left
+    => position.top_right
+var table tb = table.new(pos, 2, 7, bgcolor = color.new(color.black, 20), border_width = 1)
+cellRow(int r, string k, float o) =>
+    bool up = close > o
+    table.cell(tb, 0, r, k, text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, r, na(o) ? "-" : (up ? "above " : "below ") + str.tostring(o, format.mintick), text_color = up ? color.teal : color.red, text_size = size.small)
+if showTbl and barstate.islast
+    table.cell(tb, 0, 0, "Time frame continuity", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, tfcUp ? "full, up" : tfcDn ? "full, down" : "mixed", text_color = tfcUp ? color.teal : tfcDn ? color.red : color.gray, text_size = size.small)
+    cellRow(1, "Quarter open", qOpen)
+    cellRow(2, "Month open", mOpen)
+    cellRow(3, "Week open", wOpen)
+    cellRow(4, "Day open", dOpen)
+    table.cell(tb, 0, 5, "Group: took last week's high", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 5, str.tostring(nUp) + " of " + str.tostring(nGrp), text_color = color.teal, text_size = size.small)
+    table.cell(tb, 0, 6, "Group: took last week's low", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 6, str.tostring(nDn) + " of " + str.tostring(nGrp), text_color = color.red, text_size = size.small)

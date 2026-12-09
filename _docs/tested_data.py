@@ -505,6 +505,38 @@ PAGES = [
          "stop distance and exits."),
 },
 {
+ "path": "setups/the-strat.html", "name": "The Strat", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "Sector breaks backed by their group did no better than random weeks",
+ "lead": "We coded the video's weekly simultaneous break on the 11 SPDR sector ETFs and SMH: when at least half of a sector's top stocks "
+         "take last week's high (or low) on the first day of the week and the ETF closes through its own level, buy (or short) the ETF, "
+         "stop at the other side of the week, target the old range extreme. Over five years that took 576 trades and lost a little, "
+         "about the same as random weeks with the same stop and target.",
+ "stats": [["576", "trades, 12 sector ETFs, 5 years"], ["37%", "win rate"], ["&minus;0.08R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.04R", "random weeks, same ETFs, stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R (trimmed)", "Avg %", "Random weeks"],
+           "rows": [["Half the group breaks, out by Friday", "576", "&minus;0.08R", "+0.06%", "&minus;0.04R, +0.10%"],
+                    ["70% of the group breaks", "319", "&minus;0.01R", "+0.15%", "&minus;0.03R, +0.13%"],
+                    ["Hold up to 4 weeks", "576", "&minus;0.28R", "&minus;0.10%", "&minus;0.18R, +0.16%"]]},
+ "notes": ["The test takes the video's trade: energy (XLE) on Monday, Oct 5, 2026, long at 63.45 over last week's 62.95 high with six of the "
+           "video's eight energy stocks through their highs that day (all eight by Tuesday), stop 62.04, target 66.17 (the video's magnitude). It closed the week at "
+           "65.08, +1.16R. Our indicator marks the same bar in TradingView.",
+           "Rules beat random weeks in 12 of 30 random draws: a coin flip. Asking for 70% of the group did slightly better than random "
+           "(18 of 30), still within luck.",
+           "Average R is trimmed (2.5% off each end) because a few random days with a close right at the day's low make a tiny stop and "
+           "a huge R. Untrimmed, random weeks look far better (+0.83R) for that reason alone.",
+           "Not tested: time frame continuity on its own (the other kind of evidence in the video), the 11:00 entry, and the stock picking "
+           "inside a sector. The groups are today's top holdings, so older years carry some survivorship bias."],
+ "how": ("Daily bars, Nov 22, 2021 to Nov 16, 2026: the 11 SPDR sector ETFs and SMH, and 18 to 20 of each one's largest holdings "
+         "(for energy, the video's eight: XOM, CVX, COP, EOG, OXY, PR, SM, APA). The video's rules: last week's high or low is the trigger; "
+         "a correlated group breaking it at the same time is the evidence; stop past the other side of the current week; target the "
+         "broadening formation's extreme. Ours, because the video doesn't say: \"at the same time\" = at least half the group breaks on "
+         "the week's first trading day; entry = the ETF's close that day, only if it also closed through its own level (the video enters "
+         "around 11:00, which daily bars can't show); the broadening formation = the 26-week high and low; out at the stop, the target or "
+         "the week's last close; stop first when a day touches both. Random weeks: same ETF, side and count, a random week, the same "
+         "stop and target rules, 30 draws."),
+},
+{
  "path": "setups/silver-bullet.html", "name": "Silver Bullet", "group": "Setups",
  "verdict": "none", "chip": "No better than random",
  "headline": "On a year of NQ and ES, the video's result held: it lost, like random entries",

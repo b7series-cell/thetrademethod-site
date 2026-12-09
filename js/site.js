@@ -126,6 +126,7 @@
     "/setups/ict-made-simple.html": ["none", "No edge on stocks"],
     "/setups/ready-aim-fire.html": ["none", "No better than random"],
     "/setups/ten-am-orb.html": ["none", "No better than random"],
+    "/setups/the-strat.html": ["none", "No better than random"],
     "/setups/silver-bullet.html": ["none", "No better than random"],
     "/setups/look-above-and-fail.html": ["none", "Worse than random entries"],
     "/setups/heatmap-scalp.html": ["none", "Breaks even"],

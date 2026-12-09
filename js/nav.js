@@ -588,7 +588,12 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "live",
-    indicators: []
+    indicators: [
+      {
+        name:  "The Strat",
+        blurb: "Marks last week's high and low, checks time frame continuity (quarter, month, week and day opens) and counts how many of eight related stocks break last week's level with the chart (default: the video's eight energies), then signals the weekly break once per side, with the stop past the other side of the week, the broadening formation target, a status table and alerts.",
+        url:   "", file: "/pine/the-strat.pine", alerts: true }
+    ]
   }
 
   ,{
