@@ -633,7 +633,7 @@ FAQ = {
 },
 "/arbitrage.html": {
  "q": "What is arbitrage?",
- "a": "Buying an asset where it's cheap and selling the same asset where it's more expensive, at the same time, to profit from the price gap. If something trades at $100 on one exchange and $105 on another, buying one and selling the other earns $5 a unit before fees.",
+ "a": "Buying an asset where it's cheap and selling the same asset where it's more expensive, at the same time, to profit from the gap. At $100 on one exchange and $105 on another, that's $5 a unit before fees. The same pull keeps futures in line with the market and ETF prices in line with their holdings.",
  "faq": [
   ("Is arbitrage really risk-free?", "In theory, yes. In practice it's low risk, not zero risk: the price can move before your order fills, fees can eat the gap, there may not be enough size at the good price, and transfers between exchanges take time."),
   ("Why do price gaps happen?", "Different exchanges don't all move at the same speed, regions differ in supply, taxes or capital controls, and news reaches one market a fraction of a second before another."),
