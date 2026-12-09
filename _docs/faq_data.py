@@ -759,7 +759,7 @@ FAQ = {
 },
 "/expected-move.html": {
  "q": "What is the expected move?",
- "a": "The expected move is the range the options market is pricing for a stock between now and an expiration, usually one standard deviation either side of the price. In a simplified bell-curve model, price has about a 68% chance of finishing inside it at expiration. This page's calculator draws it on a chart from the at-the-money straddle, a straddle plus strangle, implied volatility or the 16 delta strikes.",
+ "a": "The expected move is the range the options market prices for a stock up to an expiration, about one standard deviation either side. In a simple bell-curve model price finishes inside it about 68% of the time. Read it from the at-the-money straddle or the 16 delta strikes, and compare it with GEX levels or a covered call strike.",
  "faq": [
   ("Does 68% mean price stays inside the range all week?", "No. 68% is where it finishes, not where it travels. In the same model the odds of never trading outside the range all week are only about 37%, so a mid-week touch of an edge is normal."),
   ("Which expiration should you use?", "Any. A weekly read uses the coming Friday's expiration; a monthly read often uses the standard monthly about a month out."),
