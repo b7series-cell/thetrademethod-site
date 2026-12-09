@@ -568,7 +568,7 @@ FAQ = {
 },
 "/options-basics.html": {
  "q": "How do options work?",
- "a": "An option is the right, not the obligation, to buy (a call) or sell (a put) 100 shares at a fixed price, the strike, until a deadline, the expiration. The buyer pays a premium and can lose no more than that. The seller keeps the premium and takes on the obligation, with much larger risk.",
+ "a": "An option is the right, not the obligation, to buy (a call) or sell (a put) 100 shares at a fixed price, the strike, until a deadline, the expiration. Unlike a futures contract, the buyer can walk away: they pay a premium and can lose no more than that. The seller keeps the premium and takes the obligation.",
  "faq": [
   ("What is the difference between a call and a put?", "A call gives you the right to buy at the strike price, so it gains when the stock rises. A put gives you the right to sell at the strike price, so it gains when the stock falls."),
   ("How do you calculate an option's break-even?", "For a call, add the premium per share to the strike: a $100 call bought for $2 breaks even at $102. For a put, subtract it: a $100 put bought for $2 breaks even at $98."),
