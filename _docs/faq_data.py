@@ -69,7 +69,7 @@ FAQ = {
 },
 "/setups/nine-ema-continuation.html": {
  "q": "What is a 9 EMA continuation trade?",
- "a": "A 9 EMA continuation is a pullback entry after a breakout on real volume. Instead of chasing the spike, you wait for price to come back to the 9-period EMA, watch whether buyers step back in, and enter when price reclaims the line with strength, with a stop below the pullback low.",
+ "a": "A 9 EMA continuation is a pullback entry after a breakout on real volume. Instead of chasing the spike, wait for price to come back to the 9-period EMA, see whether buyers step back in, and enter when price reclaims the line, with a stop below the pullback low. The Hitchhiker Scalp and Fashionably Late also use the 9 EMA.",
  "faq": [
   ("Do you buy the first touch of the 9 EMA?", "No. The touch only tells you where to watch. The trigger is buyers stepping back in and price reclaiming the 9 EMA. A mechanical version buys the first candle that closes back above the 9 EMA after the first touch."),
   ("Where is the stop on a 9 EMA pullback?", "Below the low of the candle, or of the pullback, that tested the 9 EMA, not an arbitrary distance from the entry."),
@@ -79,7 +79,7 @@ FAQ = {
 },
 "/setups/fashionably-late.html": {
  "q": "What is the Fashionably Late trade?",
- "a": "Fashionably Late is a momentum scalp built on two studies, the 9 EMA and VWAP. You let the stock put in its low, wait for price to work back toward VWAP, and enter the moment the 9 EMA crosses VWAP, with a stop a third of the way back to the low and a target one full low-to-cross distance above.",
+ "a": "Fashionably Late is a momentum scalp built on the 9 EMA and VWAP. Let the stock put in its low, wait for price to work back toward VWAP, and enter when the 9 EMA crosses VWAP. Stop a third of the way back to the low, target one low-to-cross distance above. Related: 9 EMA Continuation, VWAP Holy Grail.",
  "faq": [
   ("What time of day does Fashionably Late work?", "Two windows: 10:00 to 10:45 in the morning and 10:46 to 1:30 midday. Outside them the same cross under-performs, so skip it."),
   ("Where are the stop and target?", "Measure from the low of day to the cross. The stop goes a third of that distance back toward the low and the target one full distance above the entry, which makes it 3 to 1."),
@@ -221,7 +221,7 @@ FAQ = {
 },
 "/setups/fib-ote.html": {
  "q": "What is the Fibonacci OTE?",
- "a": "The Fibonacci Optimal Trade Entry (OTE) is a pullback entry from ICT and the smart money crowd. You draw the Fibonacci retracement on the latest impulse of a clean trend and put a limit order at 0.702, the middle of the 0.618 to 0.786 zone, with the stop past the swing that started the impulse and half off near the old high.",
+ "a": "The Fibonacci Optimal Trade Entry (OTE) is a pullback entry from ICT, like the Silver Bullet. Draw the Fibonacci retracement on the latest impulse of a clean trend and put a limit at 0.702, the middle of the 0.618 to 0.786 zone, with the stop past the swing that started the impulse and half off near the old high.",
  "faq": [
   ("What is the OTE zone?", "The part of the retracement between 0.618 and 0.786, where price is cheapest for a buyer (discount) or dearest for a seller (premium). This page uses the classic levels; ICT's original is 0.62 to 0.79 with 0.705 in the middle."),
   ("Which way do you draw the Fibonacci on the impulse?", "For a long, 1 on the swing low and 0 on the swing high; for a short, the other way round. If price keeps going, move the 0 with it. A pullback that doesn't reach 0.382 is noise."),
@@ -261,7 +261,7 @@ FAQ = {
 },
 "/setups/gamma-wall-footprint.html": {
  "q": "What is the Gamma Wall Footprint?",
- "a": "The Gamma Wall Footprint is a set of three NQ futures day trades at the levels from a GEX (gamma exposure) map: the put wall, the call wall and zero gamma. The wall tells you where, not when. A slow drift into a wall means look for the reaction right at it; a fast push means let it overshoot and enter on the reclaim. The footprint chart confirms the entry with absorption, stacked imbalances, a delta flip or trapped traders. The third setup goes with the move when price breaks below zero gamma and holds.",
+ "a": "The Gamma Wall Footprint is three NQ futures day trades at the levels from a GEX (gamma exposure) map. Fade the put wall or the call wall when the footprint chart confirms with absorption, stacked imbalances, a delta flip or trapped traders, or go with the move when price breaks below zero gamma and holds.",
  "faq": [
   ("What are the call wall, put wall and zero gamma?", "The call wall is the strike with the most positive gamma, where dealers tend to sell rallies. The put wall is the strike with the most negative gamma, where dealers tend to buy dips. Zero gamma is the border: above it dealer hedging absorbs moves, below it the hedging adds fuel and moves stretch."),
   ("Why not just buy or sell at the wall?", "Because the wall tells you where, not when. Price can run straight through it, especially on a fast approach. You wait for the footprint to show someone defending the level, or for a fast move to overshoot and come back (the reclaim)."),
@@ -302,7 +302,7 @@ FAQ = {
 },
 "/setups/day-three-breakout.html": {
  "q": "What is a day three breakout?",
- "a": "A day three breakout is a long-biased momentum trade over three days. A real catalyst drives a big move on day one, day two is a tight, low-volume inside day, and the entry is the break of the day-two high on day three, often right off the open.",
+ "a": "A day three breakout is a long-biased momentum trade over three days. A real catalyst drives a big move on day one, as in the Gap Give and Go. Day two is a quiet, low-volume inside day, and you buy the break of the day-two high on day three. The Technical Catalyst Breakout is the no-news version.",
  "faq": [
   ("What should day two look like?", "A quiet, low-volume day that stays inside day one's range. A wide, heavy-volume day two is distribution, not accumulation."),
   ("Where do the stop and target go?", "Either a few cents below the 5-minute bar that broke the day-two high, or low of day for a wider version. Pick one before the entry and stay with it."),
@@ -313,7 +313,7 @@ FAQ = {
 },
 "/setups/cup-and-handle.html": {
  "q": "What is a cup and handle?",
- "a": "A cup and handle is a swing continuation pattern in an uptrend. Price forms a smooth, rounded base (the cup) and then a shallow, tightening pullback just below the old resistance (the handle). The trade is a stop order above the cup's resistance and the handle's high, taken only when price actually breaks it on expanding volume.",
+ "a": "A cup and handle is a swing continuation pattern in an uptrend: a smooth, rounded base (the cup), then a shallow, tightening pullback below the old resistance (the handle). You buy with a stop order above the handle’s high, only when price breaks it on expanding volume. The Qullamaggie Breakout and Energy in the Tank are other base breakouts.",
  "faq": [
   ("What trend does a cup and handle need?", "Price above its 20, 50 and 200-period simple moving averages, with the 50 sloping up. The rising 50 is often where the base of the cup forms."),
   ("What should volume do?", "Heavy early in the cup, tapering into the base, ticking back up as price recovers, fading again in the handle, then expanding on the breakout."),
@@ -333,7 +333,7 @@ FAQ = {
 },
 "/setups/energy-in-the-tank.html": {
  "q": "What is the Energy in the Tank setup?",
- "a": "Energy in the Tank is a volatility cycle breakout on the daily chart or higher. A squeeze on the higher time frame means volatility is compressed and energy is stored. You buy the close above the range top on an outlier volume bar, more than two standard deviations above average, and invalidate on a close back below the level.",
+ "a": "Energy in the Tank is a volatility cycle breakout on the daily chart or higher. A higher time frame squeeze stores energy. You buy the close above the range top on an outlier volume bar, over two standard deviations above average, and exit on a close back below. The Cup and Handle and Qullamaggie Breakout are other base breakouts.",
  "faq": [
   ("What counts as a squeeze?", "Two standard deviations of closing prices over 20 bars falling below roughly 1.5 times the ATR, one time frame up from the one you trade: weekly for a daily breakout, monthly for a multi-quarter position."),
   ("Why does the breakout need outlier volume?", "Compressed volatility is the stored energy and heavy volume on the break is the fuel. A breakout on thin volume is a poke, not a launch."),
@@ -353,7 +353,7 @@ FAQ = {
 },
 "/setups/atr-band-hybrid.html": {
  "q": "What is the ATR Hybrid Scalp?",
- "a": "The ATR Hybrid Scalp is a 5-minute Micro Nasdaq futures (MNQ) system where longs and shorts are different strategies. Longs buy a touch of a band 3.1 times the ATR below the previous close, with a 2 ATR target and a 1.5 ATR stop. Shorts sell after a candle with a long upper wick and exit at the close of the next candle.",
+ "a": "The ATR Hybrid Scalp is a 5-minute Micro Nasdaq futures (MNQ) system with two playbooks. Longs buy a touch of a band 3.1 ATR below the previous close, with a 2 ATR target and a 1.5 ATR stop. Shorts sell after a long upper wick and exit at the next close. The Noise Band Trend also uses ATR stops.",
  "faq": [
   ("Why is the band anchored to the previous close?", "A band that moves with live price can never be caught. Measuring from the last closed candle makes it a fixed level for the next 5 minutes."),
   ("What is the short signal?", "A candle with a long upper wick, a rejection off the highs. The presenter's test version needs an upper wick at least twice the body and a lower wick no more than about a tenth of the upper wick. Enter at the next candle's open and close at that candle's close, with no target or stop."),
