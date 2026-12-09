@@ -729,7 +729,7 @@ FAQ = {
 },
 "/seven-cheat-codes.html": {
  "q": "What are the seven cheat codes of a profitable scalper?",
- "a": "From Scarface Trades' video, seven rules that build on each other: find a strategy with a proven edge, master market structure, combine time frames to enter, expect scalps to work right away, start small and scale slowly, only trade A+ conditions, and practice daily.",
+ "a": "From Scarface Trades' video, seven scalping rules that build on each other: find a strategy with a proven edge (his are retests of the premarket high or low and the 5-minute opening range), master market structure, combine time frames to enter, expect scalps to work right away, start small, only trade A+ conditions, and practice daily.",
  "faq": [
   ("What scalping setups does he trade?", "Three, all retests: the premarket high and low from 4:00 to 9:30 a.m. Eastern, the one candle rule (the last down-close candle in an uptrend), and the 5-minute opening range."),
   ("Why enter on the retest instead of the break?", "The breakout candle is where many traders get faked out, buying the top with a wide stop. The pullback into the level gives a small stop and a bigger target."),
