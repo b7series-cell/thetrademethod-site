@@ -1100,6 +1100,36 @@ PAGES = [
          "as a share of price, the same trails."),
 },
 {
+ "path": "stop-placement.html", "name": "Where Your Stop Belongs", "group": "Fundamentals",
+ "verdict": "none", "chip": "Closer stop didn't help",
+ "headline": "On the same breakouts, the stop under VWAP didn't beat the low of the day",
+ "lead": "We ran every opening range break on 30 stocks over five years of 1-minute bars four times, with the same entry and "
+         "target and only the stop moved: the low of the day, just under VWAP, a quarter back into the range, and the low of the "
+         "breakout candle. Before costs the VWAP and low-of-day stops tied. After costs the low of the day did a little better, and "
+         "every tighter stop did worse.",
+ "stats": [["34,899", "opening range breaks, 30 stocks, 1-minute"], ["&minus;0.01R", "low-of-day stop, after costs"],
+           ["&minus;0.03R", "stop under VWAP, after costs", "neg"], ["51% &rarr; 36%", "win rate, low of day to VWAP"]],
+ "table": {"head": ["Stop (median distance)", "Win %", "Avg R", "Before costs", "Random entries"],
+           "rows": [["Low of the day (1.32%)", "51%", "&minus;0.01R", "+0.01R", "+0.02R"],
+                    ["Just under VWAP (0.60%)", "36%", "&minus;0.03R", "+0.01R", "+0.04R"],
+                    ["A quarter back into the range (0.34%)", "22%", "&minus;0.13R", "&minus;0.06R", "+0.04R"],
+                    ["Low of the breakout candle (0.18%)", "15%", "&minus;0.14R", "+0.05R", "&minus;0.12R"],
+                    ["Same four, target 2x the range", "", "0.00 / &minus;0.01 / &minus;0.11 / &minus;0.27R", "", ""]]},
+ "notes": ["The video's point that a failed break runs back fast held only partly: moving the stop from the low of the day to VWAP "
+           "cut the win rate from 51% to 36%, which gave back what the smaller risk gained, so the expected value didn't improve.",
+           "Costs matter more for close stops: 1 basis point a side is a bigger share of a 0.18% stop than of a 1.32% one.",
+           "Random minutes with the same stops and targets did a little better than the breaks themselves, so no stop could rescue the entry.",
+           "CRWV, Nov 11, 2026 (not in our 30 stocks): our indicator on TradingView's 1-minute chart buys the break at 57.41 at 9:55, "
+           "with the low-of-day stop at 53.80 and the VWAP stop at 55.86. The video: 57.82, about 54 and just under 56."],
+ "how": ("1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute "
+         "history), 1 bp a side, R capped at +10. Ours, because the video reviews one trade: the range is 9:30 to 9:44; the entry is "
+         "the first trade through its high (low for the mirrored short) by noon; the target is the entry plus the range height "
+         "(also run at twice the range). The four stops, all a cent past: the day's low so far, VWAP at the entry (typical price), a "
+         "quarter of the range back inside it, and the low of the breakout minute. Out at 3:55 if neither is hit; stop first when a "
+         "bar touches both. Random entries: 5 per trade, a random minute from 9:45 to noon the same day, same side, each stop's and "
+         "the target's distance as a share of price."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

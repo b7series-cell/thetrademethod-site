@@ -1,0 +1,125 @@
+//@version=6
+// =====================================================================
+// Stop Placement Ladder (Where Your Stop Belongs) — thetrademethod.com
+// https://thetrademethod.com/stop-placement.html
+//
+// Jeff Holden's (SMB Capital) review of an opening range break: same entry, same target,
+// only the stop changes. This draws the four stops from the video on the first break of
+// the opening range and shows what each one costs:
+//   - low of the day so far          (the "give it room" stop)
+//   - just under VWAP                 (where the break's claim dies)
+//   - a quarter back into the range   (ours: "just under the range")
+//   - low of the breakout candle      (too tight for this trade, per the video)
+// For each: risk, reward to risk and the break-even win rate (risk / (risk + reward)).
+// Same rules as our test (scripts/stopplace_backtest.py): range 9:30-9:44, first break by
+// noon, target = entry + 1x the range height (ours; set a fixed price to use your own level).
+// Use a 1 to 5-minute chart. The video's trade is a long; shorts are mirrored.
+// =====================================================================
+indicator("Stop Placement Ladder", shorttitle = "Stops", overlay = true, max_lines_count = 100, max_labels_count = 100)
+
+gS = "Setup (ours)"
+orEnd   = input.int(15, "Opening range minutes", minval = 1, group = gS)
+lastMin = input.int(720, "Last break minute (720 = 12:00)", minval = 600, group = gS)
+tgtK    = input.float(1.0, "Target: x the range height", minval = 0.1, step = 0.5, group = gS)
+tgtFix  = input.float(0.0, "Or a fixed target price (0 = off)", minval = 0, group = gS)
+qBack   = input.float(0.25, "Range stop: fraction back into the range", minval = 0.05, maxval = 1, step = 0.05, group = gS)
+gD = "Display"
+showTbl = input.bool(true, "Show the stop table", group = gD)
+gA = "Alerts"
+alOn = input.bool(true, "Alert on the break", group = gA)
+
+tz = "America/New_York"
+int mins = hour(time, tz) * 60 + minute(time, tz)
+bool newDay = dayofmonth(time, tz) != dayofmonth(time[1], tz)
+bool inOR = mins >= 570 and mins < 570 + orEnd
+
+var float rh = na
+var float rl = na
+var float lo = na
+var float hi = na
+var bool done = false
+var float pv = 0.0
+var float vv = 0.0
+var float e = na
+var int side = 0
+var float stLod = na
+var float stVw = na
+var float stRg = na
+var float stCd = na
+var float tgt = na
+
+if newDay
+    rh := na
+    rl := na
+    lo := low
+    hi := high
+    done := false
+    pv := 0.0
+    vv := 0.0
+    side := 0
+
+float vwPrev = vv > 0 ? pv / vv : na
+pv += hlc3 * volume
+vv += volume
+
+bool sig = false
+if inOR
+    rh := na(rh) ? high : math.max(rh, high)
+    rl := na(rl) ? low : math.min(rl, low)
+else if not done and not na(rh) and mins >= 570 + orEnd and mins < lastMin and barstate.isconfirmed
+    int s = high > rh ? 1 : low < rl ? -1 : 0
+    if s != 0
+        done := true
+        side := s
+        float lvl = s > 0 ? rh : rl
+        e := s > 0 ? math.max(open, lvl + syminfo.mintick) : math.min(open, lvl - syminfo.mintick)
+        float h = rh - rl
+        tgt := tgtFix > 0 ? tgtFix : e + s * tgtK * h
+        stLod := s > 0 ? math.min(lo, low) - syminfo.mintick : math.max(hi, high) + syminfo.mintick
+        stVw := not na(vwPrev) and (s > 0 ? vwPrev < e : vwPrev > e) ? vwPrev - s * syminfo.mintick : na
+        stRg := lvl - s * qBack * h - s * syminfo.mintick
+        stCd := s > 0 ? low - syminfo.mintick : high + syminfo.mintick
+        sig := true
+lo := math.min(nz(lo, low), low)
+hi := math.max(nz(hi, high), high)
+
+f_line(float y, color c, string nm) =>
+    if not na(y)
+        line.new(bar_index, y, bar_index + 40, y, color = c, width = 1)
+        float risk = math.abs(e - y)
+        float rew = math.abs(tgt - e)
+        label.new(bar_index + 40, y, nm + " " + str.tostring(y, format.mintick) + "  " + str.tostring(rew / risk, "#.#") + " to 1, break-even " + str.tostring(100 * risk / (risk + rew), "#") + "%", style = label.style_label_left, color = color.new(c, 20), textcolor = color.white, size = size.small)
+
+if sig
+    line.new(bar_index, tgt, bar_index + 40, tgt, color = color.teal, width = 2)
+    label.new(bar_index + 40, tgt, "Target " + str.tostring(tgt, format.mintick), style = label.style_label_left, color = color.new(color.teal, 20), textcolor = color.white, size = size.small)
+    label.new(bar_index, side > 0 ? low : high, (side > 0 ? "Break long " : "Break short ") + str.tostring(e, format.mintick), style = side > 0 ? label.style_label_up : label.style_label_down, color = color.new(color.blue, 15), textcolor = color.white, size = size.small)
+    f_line(stLod, color.red, "Low of day")
+    f_line(stVw, color.orange, "Under VWAP")
+    f_line(stRg, color.yellow, "Back in range")
+    f_line(stCd, color.gray, "Breakout candle")
+    if alOn
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"orb_' + (side > 0 ? "long" : "short") + '","price":' + str.tostring(e) + ',"stop_lod":' + str.tostring(stLod) + ',"stop_vwap":' + str.tostring(stVw) + ',"target":' + str.tostring(tgt) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(sig, "Opening range break", "Opening range break on {{ticker}} @ {{close}}: check the stop ladder")
+
+plot(inOR or (not na(rh) and mins < lastMin) ? rh : na, "Range high", color.new(color.gray, 30), 1, plot.style_linebr)
+plot(inOR or (not na(rl) and mins < lastMin) ? rl : na, "Range low", color.new(color.gray, 30), 1, plot.style_linebr)
+plot(vv > 0 ? pv / vv : na, "VWAP", color.new(color.orange, 40), 1)
+
+var table tb = table.new(position.top_right, 4, 5, bgcolor = color.new(color.black, 20), border_width = 1)
+f_row(int r, string nm, float y) =>
+    float risk = math.abs(e - y)
+    float rew = math.abs(tgt - e)
+    table.cell(tb, 0, r, nm, text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, r, na(y) ? "n/a" : str.tostring(y, format.mintick), text_color = color.white, text_size = size.small)
+    table.cell(tb, 2, r, na(y) ? "" : str.tostring(rew / risk, "#.#") + " to 1", text_color = color.white, text_size = size.small)
+    table.cell(tb, 3, r, na(y) ? "" : str.tostring(100 * risk / (risk + rew), "#") + "%", text_color = color.white, text_size = size.small)
+if showTbl and barstate.islast and side != 0
+    table.cell(tb, 0, 0, "Stop", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 1, 0, "Price", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 2, 0, "Reward:risk", text_color = color.silver, text_size = size.small)
+    table.cell(tb, 3, 0, "Break-even", text_color = color.silver, text_size = size.small)
+    f_row(1, "Low of day", stLod)
+    f_row(2, "Under VWAP", stVw)
+    f_row(3, "Back in range", stRg)
+    f_row(4, "Breakout candle", stCd)

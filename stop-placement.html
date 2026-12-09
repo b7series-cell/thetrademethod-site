@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/stop-placement.html",
  "mainEntityOfPage": "https://thetrademethod.com/stop-placement.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-24",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -190,12 +190,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -414,10 +432,10 @@
   },
   {
    "@type": "Question",
-   "name": "How do you know if a tighter stop is better?",
+   "name": "Does a stop under VWAP beat a low-of-day stop?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Test it on your own trades first: how often the closer stop got hit, the average loss, and what the wider stop cost when it was hit. Let the sample decide before it becomes a rule."
+    "text": "Not in our test. On 34,899 opening range breaks (30 stocks, 1-minute, 5 years), same entry and target, the stop under VWAP lost 0.03R a trade and the low-of-day stop 0.01R. Before costs they tied. The closer stop cut the win rate from 51% to 36%, and tighter stops did worse still. Test it on your own trades before you tighten up."
    }
   }
  ]
@@ -472,6 +490,7 @@
         <div><b>3</b><small>stops on the same trade</small></div>
         <div><b>2</b><small>trades, same stock, same morning</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Closer stop didn't help</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">Where should you put your stop loss?</h2><p>Where the trade is proven wrong, not where it feels comfortable. In an SMB Capital video, Jeff Holden says the question isn't how to avoid being wrong, it's what price would have to do to prove the trade has changed. For an <a href="/setups/opening-range-break.html">opening range break</a>, that's back inside the range and under VWAP, much closer than the low of day.</p></section><!-- /define -->
@@ -943,14 +962,64 @@ Stop: 53.92.</pre>
     </div>
   </section>
 
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Closer stop didn't help</span></div>
+    <h2 id="tested-h">On the same breakouts, the stop under VWAP didn't beat the low of the day</h2>
+    <p class="tested-lead">We ran every opening range break on 30 stocks over five years of 1-minute bars four times, with the same entry and target and only the stop moved: the low of the day, just under VWAP, a quarter back into the range, and the low of the breakout candle. Before costs the VWAP and low-of-day stops tied. After costs the low of the day did a little better, and every tighter stop did worse.</p>
+    <ul class="tested-stats">
+      <li><b>34,899</b><span>opening range breaks, 30 stocks, 1-minute</span></li>
+      <li><b>&minus;0.01R</b><span>low-of-day stop, after costs</span></li>
+      <li><b class="neg">&minus;0.03R</b><span>stop under VWAP, after costs</span></li>
+      <li><b>51% &rarr; 36%</b><span>win rate, low of day to VWAP</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Stop (median distance)</th><th scope="col">Win %</th><th scope="col">Avg R</th><th scope="col">Before costs</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Low of the day (1.32%)</td><td>51%</td><td>&minus;0.01R</td><td>+0.01R</td><td>+0.02R</td></tr>
+        <tr><td>Just under VWAP (0.60%)</td><td>36%</td><td>&minus;0.03R</td><td>+0.01R</td><td>+0.04R</td></tr>
+        <tr><td>A quarter back into the range (0.34%)</td><td>22%</td><td>&minus;0.13R</td><td>&minus;0.06R</td><td>+0.04R</td></tr>
+        <tr><td>Low of the breakout candle (0.18%)</td><td>15%</td><td>&minus;0.14R</td><td>+0.05R</td><td>&minus;0.12R</td></tr>
+        <tr><td>Same four, target 2x the range</td><td>&ndash;</td><td>0.00 / &minus;0.01 / &minus;0.11 / &minus;0.27R</td><td>&ndash;</td><td>&ndash;</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The video's point that a failed break runs back fast held only partly: moving the stop from the low of the day to VWAP cut the win rate from 51% to 36%, which gave back what the smaller risk gained, so the expected value didn't improve.</li>
+      <li>Costs matter more for close stops: 1 basis point a side is a bigger share of a 0.18% stop than of a 1.32% one.</li>
+      <li>Random minutes with the same stops and targets did a little better than the breaks themselves, so no stop could rescue the entry.</li>
+      <li>CRWV, Nov 11, 2026 (not in our 30 stocks): our indicator on TradingView's 1-minute chart buys the break at 57.41 at 9:55, with the low-of-day stop at 53.80 and the VWAP stop at 55.86. The video: 57.82, about 54 and just under 56.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute history), 1 bp a side, R capped at +10. Ours, because the video reviews one trade: the range is 9:30 to 9:44; the entry is the first trade through its high (low for the mirrored short) by noon; the target is the entry plus the range height (also run at twice the range). The four stops, all a cent past: the day's low so far, VWAP at the entry (typical price), a quarter of the range back inside it, and the low of the breakout minute. Out at 3:55 if neither is hit; stop first when a bar touches both. Random entries: 5 per trade, a random minute from 9:45 to noon the same day, same side, each stop's and the target's distance as a share of price. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) that lays out the four stops from the video on the day&rsquo;s first opening range break, with what each one costs. Use a 1 to 5-minute chart. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Stop Placement Ladder</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Draws the 9:30 to 9:45 range and VWAP. On the first break, it marks the entry, a target (the range height past the entry, or a price you type) and four stops: the low of the day, just under VWAP, a quarter back into the range, and the low of the breakout candle. Each one is labeled with its reward to risk and break-even win rate, and a table lists them side by side.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The 15-minute range, the 1x target and the quarter-back range stop are ours. On TradingView&rsquo;s CRWV 1-minute chart for Nov 11, 2026 it marks the break at 57.41 at 9:55, the low-of-day stop at 53.80 and the VWAP stop at 55.86, close to the video&rsquo;s 57.82, about 54 and just under 56.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/stop-placement-ladder.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>Why is a low-of-day stop often wrong for a breakout?</h3><p>It sits far past the point where the breakout has already failed. On the CRWV trade in the video it risked about 3.82 to make 2.18, so the trade had to win about 64% of the time just to break even.</p></div>
     <div class="qa"><h3>Does a closer stop lower the win rate?</h3><p>A little, sometimes. In a choppy opening range a failed break usually runs back to the other side fast, so a stop under VWAP barely changes the odds while cutting the risk roughly in half.</p></div>
     <div class="qa"><h3>Can you start with a wide stop?</h3><p>Yes, but move it as the trade works. Ask at each level, like VWAP, the pre-market high or the opening price, whether losing it would make the trade wrong. If yes, the stop goes there.</p></div>
     <div class="qa"><h3>What is a turn trade stop?</h3><p>A stop just under the level you bought. The thesis is that buyers defend that level right away, so if it breaks or price just sits there, you're out. The best turn trades risk 10 to 20 cents to make a dollar.</p></div>
-    <div class="qa"><h3>How do you know if a tighter stop is better?</h3><p>Test it on your own trades first: how often the closer stop got hit, the average loss, and what the wider stop cost when it was hit. Let the sample decide before it becomes a rule.</p></div>
+    <div class="qa"><h3>Does a stop under VWAP beat a low-of-day stop?</h3><p>Not in our test. On 34,899 opening range breaks (30 stocks, 1-minute, 5 years), same entry and target, the stop under VWAP lost 0.03R a trade and the low-of-day stop 0.01R. Before costs they tied. The closer stop cut the win rate from 51% to 36%, and tighter stops did worse still. Test it on your own trades before you tighten up.</p></div>
   </div><!-- /faq -->
+  <!--tested:start-->
+
   <div class="rule">
     <div>
       <h2>A stop belongs to the trade, not to your nerves.</h2>
