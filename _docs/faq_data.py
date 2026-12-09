@@ -486,7 +486,7 @@ FAQ = {
  "a": "Dynamic risk sizing means risking more on your best setups and less on your weakest, instead of the same amount on every trade. In an SMB Capital video, two traders took the same trades; the one who sized each trade to its grade made $7,065 to the other's $4,797. It pairs with the Four Pillars and pyramiding into winners.",
  "faq": [
   ("What are the risk tiers?", "A+ setups get the most risk (for example $400), A setups really good risk ($300), B setups your baseline ($200), and C setups really small ($100)."),
-  ("How much more should you risk on an A setup?", "Small steps. In the example the A trade got 50% more than the $200 baseline, not ten times more."),
+  ("Does dynamic risk sizing work?", "It helps only if your grades work and your trades make money. In our test of 156,228 graded momentum trades, A+ trades did best (-0.03R) and C trades worst (-0.11R), but every grade lost, so sizing by grade lost 6% less per dollar risked than flat sizing instead of adding profit."),
   ("What makes a trade an A?", "A strong catalyst, a key higher time frame level, volume on the break, a clear trigger, a tight consolidation and a good time of day. A wide, choppy range or a midday breakout pushes it toward a C."),
   ("Can a trade's grade change?", "Yes. In the example the same stock at the same level was a B- on a wide, choppy first look, then an A once it tightened into a wedge and broke on big volume."),
  ],

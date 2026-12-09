@@ -1408,6 +1408,34 @@ PAGES = [
          "chart, out by the close, 0.02% cost each way. Random entries: three random bars the same day, same side and stop distance, same exits."),
 },
 {
+ "path": "dynamic-risk-sizing.html", "name": "Dynamic Risk Sizing", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Grades ranked right, all lost",
+ "headline": "Our grades ranked the trades in the right order, but every grade lost, so bigger bets only lost less per dollar",
+ "lead": "We graded the 156,228 trades from our Six Momentum Trades test with the video's kind of variables (a catalyst and volume, "
+         "the higher time frame trend, an overextended setup) and sized them $400, $300, $200 or $100. A+ trades did best and C trades "
+         "worst, as the video says. But all four grades lost money, so tiered sizing lost 6% less per dollar risked than flat sizing, "
+         "not more profit.",
+ "stats": [["156,228", "graded trades, 32 tickers, 5 years"], ["&minus;0.03R", "A+ trades (trimmed)", "neg"],
+           ["&minus;0.11R", "C trades (trimmed)", "neg"], ["6%", "less lost per dollar risked with tiers"]],
+ "table": {"head": ["Grade (risk)", "Trades", "Avg R (trimmed)", "Random entries, same grade"],
+           "rows": [["A+ ($400): in play, trend setup", "8,694", "&minus;0.03R", "+0.07R"],
+                    ["A ($300): in play", "14,983", "&minus;0.08R", "+0.10R"],
+                    ["B ($200): not in play", "125,212", "&minus;0.10R", "+0.03R"],
+                    ["C ($100): overextended setup", "7,339", "&minus;0.11R", "0.00R"]]},
+ "notes": ["Per $100 risked: tiers lost $6.55 and flat $200 sizing lost $6.94. Tiered sizing beat all 200 runs where we shuffled the "
+           "grades at random, so the grades did carry information.",
+           "In total dollars tiers lost a little more ($2.21 million vs $2.17 million on this huge sample), because they risked more overall.",
+           "Random entries on A+ and A days made money while the rules lost: the grade picked good days, not good entries.",
+           "The video's own day (four trades, $7,065 vs $4,797) is made-up, so there's no trade to replay. Average R is trimmed (2.5% off "
+           "each end); dollars use R capped at the same 2.5% tails."],
+ "how": ("The trade list from our Six Momentum Trades test: 5-minute bars, our 32 tickers, Dec 2021 to Nov 2026, six entries, 2R target, "
+         "1 basis point a side. The video's rules: grade each trade, risk more on the best (A+ $400, A $300, B $200, C $100), in small steps; "
+         "a strong catalyst, a key higher time frame level and volume raise a grade, a wide choppy range lowers it. Ours, because the video "
+         "grades by eye: in play = first 30 minutes' volume at least 2x its 20-day average or a 2% opening gap; trend setup = the prior close "
+         "above a rising 20-day average (mirrored for shorts); overextended = more than 3 daily ATRs past it. Overextended = C; in play and "
+         "trend = A+; in play = A; else B. Random entries: three random bars the same day, same side and stop, 2R."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",
