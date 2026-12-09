@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/thesis-to-trade.html",
  "mainEntityOfPage": "https://thetrademethod.com/thesis-to-trade.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -191,12 +191,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -336,10 +354,10 @@
   },
   {
    "@type": "Question",
-   "name": "Why only higher time frames for levels?",
+   "name": "Does the break and retest system work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "An intraday trade should come off a major inflection point, not a little pivot from yesterday, so levels come from the weekly, daily, 4-hour and hourly charts and nothing lower."
+    "text": "Not on its own in our test. On the Nasdaq future from 2011 to 2026, with zones built from daily swing lows and highs, 1,791 trades lost 0.09R each, the same as random entries. The break and retest lost 0.12R (random 0.06R); the sweep and reclaim lost 0.06R, better than random's 0.13R."
    }
   },
   {
@@ -410,6 +428,7 @@
         <div><b>20&ndash;30 pts</b><small>a zone on the S&amp;P (about 100 on the Nasdaq)</small></div>
         <div><b>1</b><small>entry model: the break and retest</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Reclaim beat random, still lost</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the thesis to trade method?</h2><p>It's Vincent Desiano's daily process from a live stream. Build levels only on the weekly, daily, 4-hour and hourly charts and <a href="/mistakes.html">group nearby lows into zones</a>, write an if-then game plan for each zone, read whether price holds, fails or traps there, enter on the <a href="/setups/knock-twice.html">break and retest</a> after confirmation, and manage the trade with intraday structure.</p></section><!-- /define -->
@@ -794,13 +813,64 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-mixed" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Reclaim beat random, still lost</span></div>
+    <h2 id="tested-h">Break and retest lost; the sweep and reclaim beat random entries but still lost</h2>
+    <p class="tested-lead">His levels are hand-drawn, so we turned them into rules: zones built from daily swing lows and highs, then the two entries from the stream on the Nasdaq future, 5-minute bars, 2011 to 2026. Together they took 1,791 trades and lost about the same as random entries. The break and retest did worse than random; the sweep and reclaim lost less than random but still lost.</p>
+    <ul class="tested-stats">
+      <li><b>1,791</b><span>trades, NQ futures, 15 years</span></li>
+      <li><b>36%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.09R</b><span>average per trade (trimmed)</span></li>
+      <li><b>&minus;0.09R</b><span>random entries, same days, side and stop</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Entry</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Avg R (trimmed)</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Break and retest</td><td>992</td><td>34%</td><td>&minus;0.12R</td><td>&minus;0.06R</td></tr>
+        <tr><td>Sweep and reclaim</td><td>799</td><td>39%</td><td>&minus;0.06R</td><td>&minus;0.13R</td></tr>
+        <tr><td>All, 2011&ndash;2018</td><td>&ndash;</td><td>&ndash;</td><td>&minus;0.14R</td><td>&minus;0.11R</td></tr>
+        <tr><td>All, 2019&ndash;2026</td><td>&ndash;</td><td>&ndash;</td><td>&minus;0.04R</td><td>&minus;0.07R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The stream's own trade can't be replayed: his zones are drawn by hand from the weekly, daily, 4-hour and hourly charts. Our zones are a rule-based stand-in, about 100 Nasdaq points wide at today's prices, the width he gives.</li>
+      <li>The median stop was 14.25 Nasdaq points, so the half-point cost per trade is small. The result isn't a cost problem.</li>
+      <li>Short break and retests lost less (&minus;0.05R) than long ones (&minus;0.17R).</li>
+      <li>Average R is trimmed (2.5% off each end) so a few tiny stops don't swing the average.</li>
+      <li>Not tested: his market-structure read, the written if-then plan, the 200 moving average and previous-day low filters, and the EMA-cloud exit. We used a fixed 2R target and closed at 15:55.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Nasdaq-100 futures (NQ), 5-minute bars, July 2011 to Nov 2026. The video's rules: levels only from higher time frames, grouped into zones (about 100 points on the Nasdaq); act only at a zone; enter on the break and retest or the sweep and reclaim after confirmation, never on the break. Ours, because the levels are hand-drawn: zones = daily swing lows and highs (lower or higher than the two sessions each side) from the last 120 sessions, grouped when within 0.4% of price, at least two touches. Break and retest = a close past the zone edge, then within 24 bars a bar that trades back to the edge and closes past it again; stop one tick past that bar. Sweep and reclaim = a trade past the edge, a close back over it within 12 bars, then within 12 bars a bar that dips into the zone, closes back over the edge and holds the sweep extreme; stop one tick past the sweep. Signals 9:30 to 15:30 ET, first of each per zone per day, 2R target, out at 15:55, 0.5 point cost. Random entries: five random bars the same day, same side, same stop distance. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with our test&rsquo;s rules. Put it on a 5-minute futures chart (built and checked on the Nasdaq future). It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Zone Break and Retest</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Each morning it groups the last 120 sessions&rsquo; daily swing lows and highs into zones and draws them. During the session it marks the two entries from the stream: the break and retest (close through a zone, come back to the edge, close through it again) and the sweep and reclaim (trade through a zone, get back over it, dip in and hold). Each label shows the stop and a 2R target, and each entry can fire an alert.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The zone rules (daily swings, 0.4% wide, two touches) are ours, because his levels are drawn by hand. On TradingView&rsquo;s Nasdaq future 5-minute chart it took the same 23 trades as our test from Oct 15 to Nov 4, 2026, at the same prices.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/zone-break-retest.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>How wide should a zone be?</h3><p>About 20 to 30 points on the S&amp;P and about 100 on the Nasdaq. A 200-point demand zone isn't a zone.</p></div>
-    <div class="qa"><h3>Why only higher time frames for levels?</h3><p>An intraday trade should come off a major inflection point, not a little pivot from yesterday, so levels come from the weekly, daily, 4-hour and hourly charts and nothing lower.</p></div>
+    <div class="qa"><h3>Does the break and retest system work?</h3><p>Not on its own in our test. On the Nasdaq future from 2011 to 2026, with zones built from daily swing lows and highs, 1,791 trades lost 0.09R each, the same as random entries. The break and retest lost 0.12R (random 0.06R); the sweep and reclaim lost 0.06R, better than random's 0.13R.</p></div>
     <div class="qa"><h3>What is a break and retest entry?</h3><p>Price reaches a zone, holds it with higher lows and buyers stepping up, and only then do you enter, with the stop under the level. In the stream's S&amp;P example the 7,469 to 7,490 zone held and the long ran almost 100 points.</p></div>
     <div class="qa"><h3>When do you exit?</h3><p>When the intraday structure breaks, using the EMA cloud in trending markets. On a short, price holding back above a previous low means the structure is gone and so is the trade.</p></div>
   </div><!-- /faq -->
+
+
   <div class="rule">
     <div>
       <h2>Build the levels. Watch them. Wait.</h2>

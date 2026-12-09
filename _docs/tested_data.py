@@ -1314,6 +1314,36 @@ PAGES = [
          "as a share of price."),
 },
 {
+ "path": "thesis-to-trade.html", "name": "Thesis to Trade", "group": "Setups",
+ "verdict": "mixed", "chip": "Reclaim beat random, still lost",
+ "headline": "Break and retest lost; the sweep and reclaim beat random entries but still lost",
+ "lead": "His levels are hand-drawn, so we turned them into rules: zones built from daily swing lows and highs, then the two entries "
+         "from the stream on the Nasdaq future, 5-minute bars, 2011 to 2026. Together they took 1,791 trades and lost about the same "
+         "as random entries. The break and retest did worse than random; the sweep and reclaim lost less than random but still lost.",
+ "stats": [["1,791", "trades, NQ futures, 15 years"], ["36%", "win rate"], ["&minus;0.09R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.09R", "random entries, same days, side and stop"]],
+ "table": {"head": ["Entry", "Trades", "Win rate", "Avg R (trimmed)", "Random entries"],
+           "rows": [["Break and retest", "992", "34%", "&minus;0.12R", "&minus;0.06R"],
+                    ["Sweep and reclaim", "799", "39%", "&minus;0.06R", "&minus;0.13R"],
+                    ["All, 2011&ndash;2018", "", "", "&minus;0.14R", "&minus;0.11R"],
+                    ["All, 2019&ndash;2026", "", "", "&minus;0.04R", "&minus;0.07R"]]},
+ "notes": ["The stream's own trade can't be replayed: his zones are drawn by hand from the weekly, daily, 4-hour and hourly charts. "
+           "Our zones are a rule-based stand-in, about 100 Nasdaq points wide at today's prices, the width he gives.",
+           "The median stop was 14.25 Nasdaq points, so the half-point cost per trade is small. The result isn't a cost problem.",
+           "Short break and retests lost less (&minus;0.05R) than long ones (&minus;0.17R).",
+           "Average R is trimmed (2.5% off each end) so a few tiny stops don't swing the average.",
+           "Not tested: his market-structure read, the written if-then plan, the 200 moving average and previous-day low filters, and the "
+           "EMA-cloud exit. We used a fixed 2R target and closed at 15:55."],
+ "how": ("Nasdaq-100 futures (NQ), 5-minute bars, July 2011 to Nov 2026. The video's rules: levels only from higher time frames, grouped into "
+         "zones (about 100 points on the Nasdaq); act only at a zone; enter on the break and retest or the sweep and reclaim after "
+         "confirmation, never on the break. Ours, because the levels are hand-drawn: zones = daily swing lows and highs (lower or higher than "
+         "the two sessions each side) from the last 120 sessions, grouped when within 0.4% of price, at least two touches. Break and retest = a "
+         "close past the zone edge, then within 24 bars a bar that trades back to the edge and closes past it again; stop one tick past that bar. "
+         "Sweep and reclaim = a trade past the edge, a close back over it within 12 bars, then within 12 bars a bar that dips into the zone, "
+         "closes back over the edge and holds the sweep extreme; stop one tick past the sweep. Signals 9:30 to 15:30 ET, first of each per zone "
+         "per day, 2R target, out at 15:55, 0.5 point cost. Random entries: five random bars the same day, same side, same stop distance."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

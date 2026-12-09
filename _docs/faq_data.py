@@ -132,7 +132,7 @@ FAQ = {
  "a": "It's Vincent Desiano's daily process from a live stream. Build levels only on the weekly, daily, 4-hour and hourly charts and group nearby lows into zones, write an if-then game plan for each zone, read whether price holds, fails or traps there, enter on the break and retest after confirmation, and manage the trade with intraday structure.",
  "faq": [
   ("How wide should a zone be?", "About 20 to 30 points on the S&P and about 100 on the Nasdaq. A 200-point demand zone isn't a zone."),
-  ("Why only higher time frames for levels?", "An intraday trade should come off a major inflection point, not a little pivot from yesterday, so levels come from the weekly, daily, 4-hour and hourly charts and nothing lower."),
+  ("Does the break and retest system work?", "Not on its own in our test. On the Nasdaq future from 2011 to 2026, with zones built from daily swing lows and highs, 1,791 trades lost 0.09R each, the same as random entries. The break and retest lost 0.12R (random 0.06R); the sweep and reclaim lost 0.06R, better than random's 0.13R."),
   ("What is a break and retest entry?", "Price reaches a zone, holds it with higher lows and buyers stepping up, and only then do you enter, with the stop under the level. In the stream's S&P example the 7,469 to 7,490 zone held and the long ran almost 100 points."),
   ("When do you exit?", "When the intraday structure breaks, using the EMA cloud in trending markets. On a short, price holding back above a previous low means the structure is gone and so is the trade."),
  ],
