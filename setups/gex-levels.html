@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/gex-levels.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/gex-levels.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -227,7 +227,7 @@
 <link rel="stylesheet" href="/css/apple.css?v=29">
 <link rel="stylesheet" href="/css/tested.css?v=4">
 <script src="/js/nav.js?v=58" defer></script>
-<script src="/js/site.js?v=108" defer></script>
+<script src="/js/site.js?v=109" defer></script>
 <script src="/js/gex-anim.js?v=2" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
 <script src="/js/live-kit.js?v=3" defer></script>
@@ -244,7 +244,7 @@
    "name": "What are GEX levels?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "GEX levels are prices where options dealers' hedging is concentrated, measured as gamma exposure at each strike. The call wall is the strike above price with the biggest call gamma and tends to act as resistance. The put wall is the strike below price with the biggest put gamma and tends to act as support. The gamma flip is where total gamma crosses zero, and it sets the regime: fade the walls above it, follow the break below it."
+    "text": "GEX levels are the prices where options dealers' hedging is concentrated, measured as gamma exposure at each strike. The call wall above price tends to act as resistance and the put wall below as support. The gamma flip sets the regime: fade the walls above it, follow breaks below it. See the Gamma Wall Footprint and the Expected Move."
    }
   },
   {
@@ -276,7 +276,7 @@
    "name": "Do GEX levels work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Partly. In our test of 2,831 signals on 43 tickers, every wall signal did better at the real walls than at fake ones, so the levels carry information. Traded mechanically, they broke even at -0.02R per trade, with only six weeks of levels so far."
+    "text": "Partly. In our test of 4,184 signals on 43 tickers over nine weeks of recorded levels, the signals did better at the real walls than at fake ones (-0.04R vs -0.09R a trade), so the levels carry information. Traded mechanically they still lost, and the playbook signals lost too."
    }
   }
  ]
@@ -332,10 +332,10 @@
         <div><b>2</b><small>regimes, two playbooks</small></div>
         <div><b>9:30</b><small>snapshot, fresh every day</small></div>
       </div>
-      <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Levels matter, trades broke even</b></a><!--/tested-chip-->
+      <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Levels matter, trades lost</b></a><!--/tested-chip-->
     </div>
   </header>
-  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What are GEX levels?</h2><p>GEX levels are prices where options dealers' hedging is concentrated, measured as gamma exposure at each strike. The call wall is the strike above price with the biggest call gamma and tends to act as resistance. The put wall is the strike below price with the biggest put gamma and tends to act as support. The gamma flip is where total gamma crosses zero, and it sets the regime: fade the walls above it, follow the break below it.</p></section><!-- /define -->
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What are GEX levels?</h2><p>GEX levels are the prices where options dealers' hedging is concentrated, measured as gamma exposure at each strike. The call wall above price tends to act as resistance and the put wall below as support. The gamma flip sets the regime: fade the walls above it, follow breaks below it. See the <a href="/setups/gamma-wall-footprint.html">Gamma Wall Footprint</a> and the <a href="/expected-move.html">Expected Move</a>.</p></section><!-- /define -->
 
   <nav class="ribbon">
     <div><div class="t">the math</div><div class="n">Gamma exposure by strike</div></div>
@@ -651,31 +651,35 @@
 
   <!--tested:start-->
   <section class="tested v-mixed" id="tested" aria-labelledby="tested-h">
-    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Levels matter, trades broke even</span></div>
-    <h2 id="tested-h">Price reacts to the walls, but trading them broke even</h2>
-    <p class="tested-lead">Every wall signal did better at the real gamma walls than at fake ones, so the levels carry information. Traded mechanically, they came out at about break-even. There are only six weeks of levels so far.</p>
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Levels matter, trades lost</span></div>
+    <h2 id="tested-h">Price reacts to the walls, but trading them lost</h2>
+    <p class="tested-lead">Across nine weeks of recorded levels, the signals did better at the real gamma walls than at fake ones, so the levels carry information. Traded mechanically, they still lost: &minus;0.04R a trade, and the playbook signals lost too. The put wall breakdown that led after six weeks faded to +0.04R.</p>
     <ul class="tested-stats">
-      <li><b>2,831</b><span>signals, 43 tickers</span></li>
-      <li><b>&minus;0.02R</b><span>average, all signals</span></li>
-      <li><b>&minus;0.11R</b><span>same rules on fake levels</span></li>
-      <li><b class="pos">+0.14R</b><span>best signal: put wall breakdown</span></li>
+      <li><b>4,184</b><span>signals, 43 tickers, Oct 8 to Dec 8</span></li>
+      <li><b class="neg">&minus;0.04R</b><span>average, all signals</span></li>
+      <li><b>&minus;0.09R</b><span>same rules on fake levels</span></li>
+      <li><b>&minus;0.02R</b><span>playbook signals only</span></li>
     </ul>
     <div class="tested-table-wrap"><table>
-      <thead><tr><th scope="col">Signal</th><th scope="col">Trades</th><th scope="col">Real levels</th><th scope="col">Fake levels (avg)</th></tr></thead>
+      <thead><tr><th scope="col">Signal</th><th scope="col">Trades</th><th scope="col">Real levels</th><th scope="col">Fake levels</th></tr></thead>
       <tbody>
-        <tr><td>Put wall breakdown (short)</td><td>492</td><td>+0.14R</td><td>0.00R</td></tr>
-        <tr><td>Call wall rejection (short)</td><td>451</td><td>+0.02R</td><td>&minus;0.08R</td></tr>
-        <tr><td>Put wall hold (long)</td><td>685</td><td>&minus;0.06R</td><td>&minus;0.23R</td></tr>
-        <tr><td>Flip reclaim (long)</td><td>277</td><td>&minus;0.08R</td><td>&ndash;</td></tr>
-        <tr><td>Flip retest hold (long)</td><td>203</td><td>&minus;0.32R</td><td>&ndash;</td></tr>
+        <tr><td>Put wall breakdown (short)</td><td>724</td><td>+0.04R</td><td>&minus;0.08R to +0.12R</td></tr>
+        <tr><td>Flip loss (short)</td><td>317</td><td>+0.02R</td><td>&ndash;</td></tr>
+        <tr><td>Call wall rejection (short)</td><td>707</td><td>&minus;0.03R</td><td>&ndash;</td></tr>
+        <tr><td>Put wall hold (long)</td><td>1,018</td><td>&minus;0.08R</td><td>&minus;0.16R (avg)</td></tr>
+        <tr><td>Call wall breakout (long)</td><td>518</td><td>&minus;0.08R</td><td>&ndash;</td></tr>
+        <tr><td>Flip reclaim (long)</td><td>374</td><td>&minus;0.10R</td><td>&ndash;</td></tr>
+        <tr><td>Flip retest hold (long)</td><td>281</td><td>&minus;0.15R</td><td>&ndash;</td></tr>
+        <tr><td>Playbook signals only</td><td>1,223</td><td>&minus;0.02R</td><td>&minus;0.08R (avg)</td></tr>
       </tbody>
     </table></div>
     <ul class="tested-notes">
-      <li>The put wall breakdown isn't proven: fake levels ranged up to +0.18R, and it lost in 2 of the 7 weeks.</li>
+      <li>After six weeks (to Nov 17) all signals were at &minus;0.02R and the put wall breakdown at +0.14R. The three new weeks lost on both: all signals lost in 8 of 10 weeks, and the put wall breakdown lost the last 3 weeks in a row.</li>
+      <li>Keeping only medium, good and high confidence signals made it worse (2,128 trades, &minus;0.10R).</li>
       <li>The warning about fading below the flip didn't show here: wall fades did the same above and below it.</li>
-      <li>This is a first look. It gets re-run as more daily levels build up.</li>
+      <li>Nine weeks is still short. It gets re-run as more daily levels build up.</li>
     </ul>
-    <p class="tested-how"><b>How we tested.</b> Recorded GEX levels for 43 tickers, Oct 8 to Nov 17 2026, on 2-minute bars. Each bar uses that day's newest levels, never yesterday's. Enter at the signal close, stop past the level, target the next level, skip anything under 1R, flat at 4:00. Fake levels: each day's levels shifted together by a random 0.5 to 2%. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+    <p class="tested-how"><b>How we tested.</b> Recorded GEX levels for 43 tickers, Oct 8 to Dec 8 2026, on 2-minute bars. Each bar uses that day's newest levels, never yesterday's. Enter at the signal close, stop past the level, target the next level, skip anything under 1R, flat at 4:00, 0.5 bp a side. Fake levels: each day's levels shifted together by a random 0.5 to 2%, five runs. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
   </section>
   <!--tested:end-->
 
@@ -705,7 +709,7 @@
     <div class="qa"><h3>How is gamma exposure calculated?</h3><p>For each strike: gamma times open interest times 100 times spot squared times 1%. Calls count positive and puts negative. The page uses expirations out to 30 days, priced at the 9:30 open.</p></div>
     <div class="qa"><h3>What does the gamma flip tell you?</h3><p>Not direction, but how price moves. Above it dealers are long gamma, sell rips and buy dips, so moves get damped. Below it they hedge with the move, so moves stretch.</p></div>
     <div class="qa"><h3>How long are GEX levels good for?</h3><p>One session. Pull them each morning before the open, rerun midday for 0DTE names like SPY and QQQ or after a big move, and never carry today's walls into tomorrow.</p></div>
-    <div class="qa"><h3>Do GEX levels work?</h3><p>Partly. In our test of 2,831 signals on 43 tickers, every wall signal did better at the real walls than at fake ones, so the levels carry information. Traded mechanically, they broke even at -0.02R per trade, with only six weeks of levels so far.</p></div>
+    <div class="qa"><h3>Do GEX levels work?</h3><p>Partly. In our test of 4,184 signals on 43 tickers over nine weeks of recorded levels, the signals did better at the real walls than at fake ones (-0.04R vs -0.09R a trade), so the levels carry information. Traded mechanically they still lost, and the playbook signals lost too.</p></div>
   </div><!-- /faq -->
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">

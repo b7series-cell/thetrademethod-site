@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/famous-strategies/pairs-trading.html",
  "mainEntityOfPage": "https://thetrademethod.com/famous-strategies/pairs-trading.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -344,7 +344,7 @@
   @media (max-width:680px) { pre.pine { font-size:11.5px; max-height:420px; } .ind-mock { padding:8px; } }
 </style>
 <script src="/js/nav.js?v=58" defer></script>
-<script src="/js/site.js?v=108" defer></script>
+<script src="/js/site.js?v=109" defer></script>
 <script src="/js/fs-kit.js?v=1" defer></script>
 <script src="/js/fs-pairs-trading.js?v=1" defer></script>
 <link rel="stylesheet" href="/css/candle-bg.css?v=3">
@@ -359,7 +359,7 @@
    "name": "What is pairs trading?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pairs trading bets on the gap between two stocks that have moved together. In Gatev, Goetzmann and Rouwenhorst's 2006 paper, each stock is paired with the one whose price line stayed closest to its own over 12 months. When the gap reaches two standard deviations, you short the leader and buy the laggard, and close both when their prices cross."
+    "text": "Pairs trading bets on the gap between two stocks that move together. Gatev, Goetzmann and Rouwenhorst (2006) paired each stock with the one whose price line stayed closest over 12 months, shorted the leader and bought the laggard at a two-standard-deviation gap, and closed at the cross. Low-Volatility is another market-neutral idea."
    }
   },
   {
@@ -391,7 +391,7 @@
    "name": "Does pairs trading work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not in our test: 1,457 pair trades lost about 0.19% a trade after costs."
+    "text": "Not in our test. With the paper's rules (pairs formed over 12 months, opened the day after a two-standard-deviation gap, closed at the cross), 1,457 pair trades from 2021 to 2026 lost about 0.19% a trade after costs."
    }
   }
  ]
@@ -449,7 +449,7 @@
       <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No edge</b></a><!--/tested-chip-->
     </div>
   </header>
-  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is pairs trading?</h2><p>Pairs trading bets on the gap between two stocks that have moved together. In Gatev, Goetzmann and Rouwenhorst's 2006 paper, each stock is paired with the one whose price line stayed closest to its own over 12 months. When the gap reaches two standard deviations, you short the leader and buy the laggard, and close both when their prices cross.</p></section><!-- /define -->
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is pairs trading?</h2><p>Pairs trading bets on the gap between two stocks that move together. Gatev, Goetzmann and Rouwenhorst (2006) paired each stock with the one whose price line stayed closest over 12 months, shorted the leader and bought the laggard at a two-standard-deviation gap, and closed at the cross. <a href="/famous-strategies/low-volatility.html">Low-Volatility</a> is another market-neutral idea.</p></section><!-- /define -->
 
   <nav class="ribbon seven" aria-label="Pairs Trading">
     <div><div class="t">step 1</div><div class="n">Normalize prices</div></div>
@@ -688,7 +688,7 @@
   <section class="tested v-none" id="tested" aria-labelledby="tested-h">
     <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No edge</span></div>
     <h2 id="tested-h">Lost a little on each pair trade</h2>
-    <p class="tested-lead">Entering at a z-score of 2 and exiting on the return to the mean lost about a fifth of a percent per trade after costs.</p>
+    <p class="tested-lead">Opening a pair the day after a two-standard-deviation gap and closing it when the prices crossed, as in the paper, lost about a fifth of a percent per trade after costs.</p>
     <ul class="tested-stats">
       <li><b>1,457</b><span>pair trades</span></li>
       <li><b class="neg">&minus;0.19%</b><span>a trade</span></li>
@@ -841,7 +841,7 @@ if showTbl and barstate.islast
     <div class="qa"><h3>How are the pairs chosen?</h3><p>By distance, not industry: the smallest sum of squared gaps between prices normalized to start at $1 over the 12-month formation period.</p></div>
     <div class="qa"><h3>How long is a pair traded?</h3><p>For the next six months. Anything still open then is closed, and a new cycle starts every month.</p></div>
     <div class="qa"><h3>How did it do in the paper?</h3><p>Up to about 11% a year above the risk-free rate on liquid US stocks from 1962 to 2002.</p></div>
-    <div class="qa"><h3>Does pairs trading work?</h3><p>Not in our test: 1,457 pair trades lost about 0.19% a trade after costs.</p></div>
+    <div class="qa"><h3>Does pairs trading work?</h3><p>Not in our test. With the paper's rules (pairs formed over 12 months, opened the day after a two-standard-deviation gap, closed at the cross), 1,457 pair trades from 2021 to 2026 lost about 0.19% a trade after costs.</p></div>
   </div><!-- /faq -->
   <div class="rule">
     <div>
