@@ -1,0 +1,87 @@
+//@version=6
+// Earnings: Headline, Call, Then Price — TheTradeMethod.com/trading-earnings.html
+// Source: SMB Capital's earnings desk process. Watch the headline reaction without chasing it, listen to the conference
+// call, wait for price to confirm at a level, then build Plan A and Plan B for the next day.
+// OURS (the video reads each call; these are the rules of our test, scripts/tre_backtest.py):
+//  Use an intraday chart (15 minutes is what we tested) with extended hours on. Set the release time (after the close).
+//  Headline range = high and low of the bars that end within 45 minutes of the release. It only counts when the stock has
+//  moved 3% or more from the regular close by then. The call = about 30 to 90 minutes after the release. After that, up to
+//  20:00 ET, the first bar that closes above the headline high is a long, below the headline low a short. Stop = the most
+//  extreme price since the release. Our test held to the next day's close (or the stop).
+// Labels mark and alert; they don't place trades.
+indicator("Earnings: Headline, Call, Then Price", shorttitle = "Earnings HCP", overlay = true, max_labels_count = 200, max_lines_count = 400, max_boxes_count = 200)
+
+grpE = "Earnings release"
+relHour = input.int(16, "Release time ET (hour, minute)", minval = 16, maxval = 19, group = grpE, inline = "r")
+relMin  = input.int(5, "", minval = 0, maxval = 59, group = grpE, inline = "r")
+minMove = input.float(3.0, "Headline move needed (% from the regular close)", minval = 0.0, step = 0.5, group = grpE)
+headMin = input.int(45, "Headline window (minutes after the release)", minval = 15, group = grpE)
+callMin = input.int(90, "Call ends (minutes after the release)", minval = 30, group = grpE)
+lastMin = input.int(1200, "Last entry bar starts before (minutes after midnight ET, 1200 = 20:00)", group = grpE)
+grpS = "Show"
+showBox  = input.bool(true, "Headline range", group = grpS)
+showStop = input.bool(true, "Stop line", group = grpS)
+grpA = "Alerts"
+alOn = input.bool(true, "Alert on the confirmed break", group = grpA)
+
+tz = "America/New_York"
+
+// one pass of the rules on the bars it is given. Returns the signal (1 long, -1 short, 0 none), entry, stop and the range.
+engine() =>
+    var float pc = na
+    var float hh = na
+    var float hl = na
+    var float ext_hi = na
+    var float ext_lo = na
+    var float m30 = na
+    var bool armed = false
+    var bool done = false
+    int sig = 0
+    float stop = na
+    d = dayofmonth(time, tz)
+    rel = timestamp(tz, year(time, tz), month(time, tz), d, relHour, relMin)
+    if ta.change(d) != 0
+        pc := na, hh := na, hl := na, ext_hi := na, ext_lo := na, m30 := na, armed := false, done := false
+    closeMins = hour(time_close, tz) * 60 + minute(time_close, tz)
+    if closeMins == 960 and time < rel
+        pc := close
+    // bars from the one holding the release on
+    if time_close > rel and not na(pc)
+        ext_hi := na(ext_hi) ? high : math.max(ext_hi, high)
+        ext_lo := na(ext_lo) ? low : math.min(ext_lo, low)
+        if time_close <= rel + headMin * 60000
+            hh := na(hh) ? high : math.max(hh, high)
+            hl := na(hl) ? low : math.min(hl, low)
+            m30 := close / pc - 1
+            armed := math.abs(m30) * 100 >= minMove
+        else if armed and not done and time_close > rel + callMin * 60000 and hour(time, tz) * 60 + minute(time, tz) < lastMin
+            if close > hh
+                sig := 1
+                stop := ext_lo
+                done := true
+            else if close < hl
+                sig := -1
+                stop := ext_hi
+                done := true
+    [sig, close, stop, hh, hl, armed]
+
+[sig, ent, stp, hh, hl, armed] = engine()
+
+var box hb = na
+if showBox and armed and not na(hh) and time_close <= timestamp(tz, year(time, tz), month(time, tz), dayofmonth(time, tz), relHour, relMin) + headMin * 60000
+    if na(hb) or box.get_left(hb) < time - 86400000
+        hb := box.new(time, hh, time + 4 * 3600000, hl, xloc = xloc.bar_time, border_color = color.new(#f0b429, 30), bgcolor = color.new(#f0b429, 88), text = "headline range", text_color = color.new(#f0b429, 20), text_size = size.small, text_halign = text.align_left, text_valign = text.align_top)
+    else
+        box.set_top(hb, hh)
+        box.set_bottom(hb, hl)
+
+if sig != 0 and barstate.isconfirmed
+    txt = (sig > 0 ? "Long: closed over the headline high" : "Short: closed under the headline low") + "\nstop " + str.tostring(stp, format.mintick)
+    label.new(bar_index, sig > 0 ? low : high, txt, style = sig > 0 ? label.style_label_up : label.style_label_down, color = sig > 0 ? #26a69a : #ef5350, textcolor = color.white, size = size.small)
+    if showStop
+        line.new(bar_index, stp, bar_index + 20, stp, color = #ef5350, style = line.style_dashed)
+    if alOn
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (sig > 0 ? "long" : "short") + ' after the call","price":' + str.tostring(ent) + ',"stop":' + str.tostring(stp) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+alertcondition(sig > 0 and barstate.isconfirmed, "Earnings HCP long", "Earnings: {{ticker}} closed over the headline high after the call at {{close}}")
+alertcondition(sig < 0 and barstate.isconfirmed, "Earnings HCP short", "Earnings: {{ticker}} closed under the headline low after the call at {{close}}")

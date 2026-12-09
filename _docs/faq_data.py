@@ -497,7 +497,7 @@ FAQ = {
  "faq": [
   ("Why not buy the earnings beat?", "The stock cares whether results beat what investors already expected, not whether the headline sounds good. A beat can be priced in, or traders who positioned before earnings sell the spike."),
   ("What should you listen for on the earnings call?", "Contracts, next quarter's guidance, financing, dilution and share unlocks. The first two shape the story; the last three are about new supply of stock."),
-  ("Does a faded spike mean you should short?", "No. Good news giving back the move doesn't make the report bad. It only means the first reaction hasn't confirmed anything yet."),
+  ("Does waiting for the earnings call work?", "Not in our test. On 6,575 after-close earnings moves of 3% or more (2021 to 2026), entering on a close beyond the headline range after the call lost 0.07R a trade, against 0.03R for random entries. Chasing the first move and holding to the next day's close made 0.87% a trade."),
   ("What are Plan A and Plan B?", "Plan A is what you do if buyers defend a key area, in the example holding 155 to 156. Plan B is what you do if it loses that area and can't reclaim it, so you stop forcing the long."),
  ],
 },

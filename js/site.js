@@ -157,6 +157,7 @@
     "/six-momentum-trades.html": ["mixed", "Checklist helped, still lost"],
     "/seven-cheat-codes.html": ["none", "Worse than random"],
     "/thesis-to-trade.html": ["mixed", "Reclaim beat random, still lost"],
+    "/trading-earnings.html": ["none", "Chasing beat waiting"],
     "/level-radar.html": ["info", "Accurate on SPY/QQQ"],
     "/seven-trading-traps.html": ["none", "Regime filter: no help"],
     "/relative-volume.html": ["none", "RVOL filter: no help"],

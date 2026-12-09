@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/trading-earnings.html",
  "mainEntityOfPage": "https://thetrademethod.com/trading-earnings.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -190,12 +190,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+  /* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -354,10 +372,10 @@
   },
   {
    "@type": "Question",
-   "name": "Does a faded spike mean you should short?",
+   "name": "Does waiting for the earnings call work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Good news giving back the move doesn't make the report bad. It only means the first reaction hasn't confirmed anything yet."
+    "text": "Not in our test. On 6,575 after-close earnings moves of 3% or more (2021 to 2026), entering on a close beyond the headline range after the call lost 0.07R a trade, against 0.03R for random entries. Chasing the first move and holding to the next day's close made 0.87% a trade."
    }
   },
   {
@@ -420,6 +438,7 @@
         <div><b>~154</b><small>the long, after the call changed the story</small></div>
         <div><b>5</b><small>things to listen for on the call</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Chasing beat waiting</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">How do you trade earnings?</h2><p>Use SMB Capital's four-step desk process: watch the headline reaction to <a href="/eps-pe-ratio.html">earnings per share</a> without chasing it, listen to the conference call, wait for price to confirm, then build a Plan A and a Plan B for the next day. In the SpaceX example the spike toward 152 faded, and the better long came near 154 after the call.</p></section><!-- /define -->
@@ -774,13 +793,63 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Chasing beat waiting</span></div>
+    <h2 id="tested-h">Waiting for the call and a confirmed break did worse than random, and worse than chasing the headline</h2>
+    <p class="tested-lead">We tested the process on 6,575 after-close earnings releases (1,106 stocks, Dec 2021 to Oct 2026) where the stock moved 3% or more in the first 45 minutes. Waiting until after the call and entering on a close beyond the headline range lost 0.07R a trade, against 0.03R for random entries in the same window. Chasing the headline move, which the video warns against, made more.</p>
+    <ul class="tested-stats">
+      <li><b>2,066</b><span>after-call breaks, 1,106 stocks</span></li>
+      <li><b>46%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.07R</b><span>average per trade (trimmed)</span></li>
+      <li><b>&minus;0.03R</b><span>random entries after the call, same side and stop</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Avg per trade (trimmed)</th><th scope="col">Compared with</th></tr></thead>
+      <tbody>
+        <tr><td>Wait for the call, close beyond the headline range</td><td>2,066</td><td>46%</td><td>+0.33%, &minus;0.07R</td><td>random &minus;0.03R</td></tr>
+        <tr><td>&nbsp;&nbsp;in the headline's direction</td><td>1,691</td><td>&ndash;</td><td>&minus;0.01R</td><td>random +0.03R</td></tr>
+        <tr><td>&nbsp;&nbsp;against the headline (the fade-then-reverse)</td><td>375</td><td>&ndash;</td><td>&minus;0.38R</td><td>random &minus;0.29R</td></tr>
+        <tr><td>Chase the headline, 15 minutes after the release</td><td>6,427</td><td>54%</td><td>+0.87%</td><td>same 2,066 releases: +3.28%</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The video's SpaceX trade isn't in our data, so the test can't replay it. Our indicator marks this kind of trade on TradingView: on Alphabet (GOOGL) after its Oct 28, 2026 report it shorts at 289.95 at 17:30 under the 293.23 headline low, stop 327.56, the same as the test.</li>
+      <li>Chasing has no stop in our test and holds to the next day's close, so it isn't the same trade, but it shows the first reaction kept going more often than it reversed (post-earnings drift).</li>
+      <li>The stop past the most extreme price since the release is wide (median 9.1% of price), so results in R are small even when the percent move is not.</li>
+      <li>Average R is trimmed (2.5% off each end). Not tested: reading the call itself, guidance, dilution and unlocks, and the next-day Plan A and Plan B levels.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> After-close earnings releases (SEC 8-K filings at 16:00 or later), 15-minute bars with extended hours, Dec 2021 to Oct 2026, stocks priced $10 or more that moved 3% or more from the regular close within 45 minutes of the release. The video's rules: watch the headline reaction without chasing it, listen to the call, wait for price to confirm at a level, then plan the next day. Ours, because the video reads each call: the headline range = the high and low in the first 45 minutes; the call = about 30 to 90 minutes after the release; after that, up to 20:00 ET, the first bar that closes above the headline high is a long and below the headline low a short; stop past the most extreme price since the release; out at the next day's close or the stop. Random entries: five random bars in the same window, same side and stop distance. Chase: enter with the first move 15 minutes after the release, out at the next day's close. 0.1% round-trip cost. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with our test&rsquo;s rules. Put it on an intraday chart (we tested 15 minutes) with extended hours on, and set the release time. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Earnings: Headline, Call, Then Price</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Draws the headline range (the high and low in the first 45 minutes after the release) when the stock has moved 3% or more from the regular close. It waits out the call (until 90 minutes after the release), then marks the first bar that closes above the headline high as a long or below the headline low as a short, up to 8 p.m. Eastern, with the stop past the most extreme price since the release.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The 45-minute window, the 3% move and the call timing are ours. On TradingView&rsquo;s Alphabet (GOOGL) chart after the Oct 28, 2026 report it marks the test&rsquo;s trade: short at 289.95 at 17:30 under the 293.23 headline low, stop 327.56.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/earnings-call-confirm.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>Why not buy the earnings beat?</h3><p>The stock cares whether results beat what investors already expected, not whether the headline sounds good. A beat can be priced in, or traders who positioned before earnings sell the spike.</p></div>
     <div class="qa"><h3>What should you listen for on the earnings call?</h3><p>Contracts, next quarter's guidance, financing, dilution and share unlocks. The first two shape the story; the last three are about new supply of stock.</p></div>
-    <div class="qa"><h3>Does a faded spike mean you should short?</h3><p>No. Good news giving back the move doesn't make the report bad. It only means the first reaction hasn't confirmed anything yet.</p></div>
+    <div class="qa"><h3>Does waiting for the earnings call work?</h3><p>Not in our test. On 6,575 after-close earnings moves of 3% or more (2021 to 2026), entering on a close beyond the headline range after the call lost 0.07R a trade, against 0.03R for random entries. Chasing the first move and holding to the next day's close made 0.87% a trade.</p></div>
     <div class="qa"><h3>What are Plan A and Plan B?</h3><p>Plan A is what you do if buyers defend a key area, in the example holding 155 to 156. Plan B is what you do if it loses that area and can't reclaim it, so you stop forcing the long.</p></div>
   </div><!-- /faq -->
+
+
   <div class="rule">
     <div>
       <h2>Headline, then the call, then price.</h2>

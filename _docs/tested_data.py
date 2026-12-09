@@ -1314,7 +1314,7 @@ PAGES = [
          "as a share of price."),
 },
 {
- "path": "thesis-to-trade.html", "name": "Thesis to Trade", "group": "Setups",
+ "path": "thesis-to-trade.html", "name": "Thesis to Trade", "group": "Fundamentals",
  "verdict": "mixed", "chip": "Reclaim beat random, still lost",
  "headline": "Break and retest lost; the sweep and reclaim beat random entries but still lost",
  "lead": "His levels are hand-drawn, so we turned them into rules: zones built from daily swing lows and highs, then the two entries "
@@ -1342,6 +1342,39 @@ PAGES = [
          "Sweep and reclaim = a trade past the edge, a close back over it within 12 bars, then within 12 bars a bar that dips into the zone, "
          "closes back over the edge and holds the sweep extreme; stop one tick past the sweep. Signals 9:30 to 15:30 ET, first of each per zone "
          "per day, 2R target, out at 15:55, 0.5 point cost. Random entries: five random bars the same day, same side, same stop distance."),
+},
+{
+ "path": "trading-earnings.html", "name": "How to Trade Earnings", "group": "Fundamentals",
+ "verdict": "none", "chip": "Chasing beat waiting",
+ "headline": "Waiting for the call and a confirmed break did worse than random, and worse than chasing the headline",
+ "lead": "We tested the process on 6,575 after-close earnings releases (1,106 stocks, Dec 2021 to Oct 2026) where the stock moved "
+         "3% or more in the first 45 minutes. Waiting until after the call and entering on a close beyond the headline range lost "
+         "0.07R a trade, against 0.03R for random entries in the same window. Chasing the headline move, which the video warns "
+         "against, made more.",
+ "stats": [["2,066", "after-call breaks, 1,106 stocks"], ["46%", "win rate"], ["&minus;0.07R", "average per trade (trimmed)", "neg"],
+           ["&minus;0.03R", "random entries after the call, same side and stop"]],
+ "table": {"head": ["Version", "Trades", "Win rate", "Avg per trade (trimmed)", "Compared with"],
+           "rows": [["Wait for the call, close beyond the headline range", "2,066", "46%", "+0.33%, &minus;0.07R", "random &minus;0.03R"],
+                    ["&nbsp;&nbsp;in the headline's direction", "1,691", "", "&minus;0.01R", "random +0.03R"],
+                    ["&nbsp;&nbsp;against the headline (the fade-then-reverse)", "375", "", "&minus;0.38R", "random &minus;0.29R"],
+                    ["Chase the headline, 15 minutes after the release", "6,427", "54%", "+0.87%", "same 2,066 releases: +3.28%"]]},
+ "notes": ["The video's SpaceX trade isn't in our data, so the test can't replay it. Our indicator marks this kind of trade on TradingView: "
+           "on Alphabet (GOOGL) after its Oct 28, 2026 report it shorts at 289.95 at 17:30 under the 293.23 headline low, stop 327.56, "
+           "the same as the test.",
+           "Chasing has no stop in our test and holds to the next day's close, so it isn't the same trade, but it shows the first reaction "
+           "kept going more often than it reversed (post-earnings drift).",
+           "The stop past the most extreme price since the release is wide (median 9.1% of price), so results in R are small even when "
+           "the percent move is not.",
+           "Average R is trimmed (2.5% off each end). Not tested: reading the call itself, guidance, dilution and unlocks, and the "
+           "next-day Plan A and Plan B levels."],
+ "how": ("After-close earnings releases (SEC 8-K filings at 16:00 or later), 15-minute bars with extended hours, Dec 2021 to Oct 2026, "
+         "stocks priced $10 or more that moved 3% or more from the regular close within 45 minutes of the release. The video's rules: "
+         "watch the headline reaction without chasing it, listen to the call, wait for price to confirm at a level, then plan the next day. "
+         "Ours, because the video reads each call: the headline range = the high and low in the first 45 minutes; the call = about 30 to 90 "
+         "minutes after the release; after that, up to 20:00 ET, the first bar that closes above the headline high is a long and below the "
+         "headline low a short; stop past the most extreme price since the release; out at the next day's close or the stop. Random "
+         "entries: five random bars in the same window, same side and stop distance. Chase: enter with the first move 15 minutes after the "
+         "release, out at the next day's close. 0.1% round-trip cost."),
 },
 {
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
