@@ -1,0 +1,98 @@
+//@version=6
+// Weekly Expected Move — TheTradeMethod.com/expected-move.html
+// Source: Trade Brigade, "How To Calculate Expected Move for Stocks". The weekly expected move is read after Friday's
+// close and runs to next Friday's expiration; about 68% of the time price finishes inside (1 standard deviation).
+// The video's use: inside the range the move is ordinary; after a break, think about the other side (a retracement),
+// not a fresh entry with the move.
+// OURS: options chains aren't available in Pine, so the default reads implied volatility from an index
+// (default TVC:VIX, which every plan has; for Nasdaq names pick CBOE:VXN if your plan has CBOE data, as our test did) at the prior week's close:
+// expected move = prior week close x IV/100 x sqrt(7/365). You can type your own IV %, or a straddle price (x1.25, ours).
+// Markers: the first 5-minute-or-higher close outside the range each week ("break — watch for the retracement").
+// Backtest (QQQ 2021-26 and NQ 2011-26, VXN method): see the page's "We tested it" section.
+indicator("Weekly Expected Move", shorttitle = "Weekly EM", overlay = true, max_lines_count = 500, max_labels_count = 500)
+
+grpM = "Expected move"
+method  = input.string("IV index", "Method", options = ["IV index", "Manual IV %", "Straddle x 1.25"], group = grpM)
+ivSym   = input.symbol("TVC:VIX", "IV index", group = grpM, tooltip = "TVC:VIX (S&P 500 implied volatility) works on every plan. For QQQ / NQ / Nasdaq names pick CBOE:VXN if your plan has CBOE data: our test used VXN.")
+ivMan   = input.float(24.0, "Manual IV %", minval = 1, step = 0.5, group = grpM)
+strad   = input.float(9.91, "ATM straddle price ($)", minval = 0, step = 0.01, group = grpM, tooltip = "Call ask + put ask at the strike nearest Friday's close. x1.25 turns it into a 1-sigma move (ours).")
+mult    = input.float(1.0, "Sigma multiple", minval = 0.25, step = 0.25, group = grpM, tooltip = "1 = the 68% range.")
+grpS = "Show"
+showMid   = input.bool(true, "Friday close line (the middle)", group = grpS)
+showFill  = input.bool(true, "Shade the range", group = grpS)
+showBreak = input.bool(true, "Mark the first close outside each week", group = grpS)
+showTbl   = input.bool(true, "Scorecard table (weeks on this chart)", group = grpS)
+tblPos    = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = grpS)
+grpA = "Alerts"
+alBreak = input.bool(true, "Alert on the first close outside the range", group = grpA)
+
+// prior week's last close (no lookahead leak: close[1] of the weekly series)
+refC  = request.security(syminfo.tickerid, "W", close[1], lookahead = barmerge.lookahead_on)
+ivIdx = request.security(ivSym, "W", close[1], lookahead = barmerge.lookahead_on)
+iv = switch method
+    "IV index"    => ivIdx
+    "Manual IV %" => ivMan
+    => na
+em0 = method == "Straddle x 1.25" ? strad * 1.25 : refC * iv / 100 * math.sqrt(7.0 / 365.0)
+em  = em0 * mult
+up  = refC + em
+dn  = refC - em
+
+newWeek = timeframe.change("W")
+var bool broke = false
+var int wks = 0
+var int fin = 0
+var int stay = 0
+var bool outThisWeek = false
+var float wkUp = na
+var float wkDn = na
+if newWeek
+    // score the week that just ended
+    if not na(wkUp) and timeframe.isintraday
+        wks += 1
+        fin += close[1] <= wkUp and close[1] >= wkDn ? 1 : 0
+        stay += outThisWeek ? 0 : 1
+    broke := false
+    outThisWeek := false
+    wkUp := up
+    wkDn := dn
+if high > wkUp or low < wkDn
+    outThisWeek := true
+
+pUp  = plot(wkUp, "Expected move top", color = #26a69a, linewidth = 2, style = plot.style_linebr)
+pDn  = plot(wkDn, "Expected move bottom", color = #ef5350, linewidth = 2, style = plot.style_linebr)
+plot(showMid ? refC : na, "Friday close", color = color.gray, style = plot.style_linebr)
+fill(pUp, pDn, color = showFill ? color.new(color.blue, 92) : na, title = "Range")
+
+side = 0
+if barstate.isconfirmed and not broke and not na(wkUp)
+    side := close > wkUp ? -1 : close < wkDn ? 1 : 0
+    if side != 0
+        broke := true
+if showBreak and side == -1
+    label.new(bar_index, high, "Above EM\nwatch for pullback", style = label.style_label_down, color = color.new(color.orange, 10), textcolor = color.white, size = size.small)
+if showBreak and side == 1
+    label.new(bar_index, low, "Below EM\nwatch for bounce", style = label.style_label_up, color = color.new(color.orange, 10), textcolor = color.white, size = size.small)
+
+if alBreak and side != 0
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (side == -1 ? "above_expected_move" : "below_expected_move") + '","price":' + str.tostring(close) + ',"top":' + str.tostring(wkUp) + ',"bottom":' + str.tostring(wkDn) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(side == -1, "Close above the expected move", "{{ticker}} closed above the weekly expected move @ {{close}}")
+alertcondition(side == 1, "Close below the expected move", "{{ticker}} closed below the weekly expected move @ {{close}}")
+
+pos = switch tblPos
+    "Top right"    => position.top_right
+    "Bottom right" => position.bottom_right
+    "Top left"     => position.top_left
+    => position.bottom_left
+var table t = table.new(pos, 2, 5, bgcolor = color.new(color.black, 20), border_width = 1)
+if showTbl and barstate.islast
+    table.cell(t, 0, 0, "Weekly EM", text_color = color.white)
+    table.cell(t, 1, 0, "±" + str.tostring(em, format.mintick), text_color = color.white)
+    table.cell(t, 0, 4, "IV source", text_color = color.white)
+    table.cell(t, 1, 4, method == "IV index" ? ivSym + " " + str.tostring(ivIdx, "#.#") : method, text_color = color.white)
+    table.cell(t, 0, 1, "Weeks scored", text_color = color.white)
+    table.cell(t, 1, 1, str.tostring(wks), text_color = color.white)
+    table.cell(t, 0, 2, "Finished inside", text_color = color.white)
+    table.cell(t, 1, 2, wks > 0 ? str.tostring(100.0 * fin / wks, "#") + "%" : "—", text_color = color.white)
+    table.cell(t, 0, 3, "Stayed inside all week", text_color = color.white)
+    table.cell(t, 1, 3, wks > 0 ? str.tostring(100.0 * stay / wks, "#") + "%" : "—", text_color = color.white)

@@ -764,7 +764,7 @@ FAQ = {
   ("Does 68% mean price stays inside the range all week?", "No. 68% is where it finishes, not where it travels. In the same model the odds of never trading outside the range all week are only about 37%, so a mid-week touch of an edge is normal."),
   ("Which expiration should you use?", "Any. A weekly read uses the coming Friday's expiration; a monthly read often uses the standard monthly about a month out."),
   ("Where does the expected move work best?", "Where options are deep and liquid, such as SPY and QQQ."),
-  ("What is implied vs actual?", "A comparison of the move the options market is pricing with how much the stock usually moves over the same number of days."),
+  ("Does the expected move work?", "As a range, better than advertised; as a fade signal, no. Over 821 weeks of Nasdaq futures, using the VXN volatility index, price finished inside the weekly range 77% of the time, not 68%, and never left it 58% of the time. Fading the first close outside it lost 0.06R a trade, worse than random entries."),
  ],
 },
 "/famous-strategies/can-slim.html": {

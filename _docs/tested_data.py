@@ -1193,6 +1193,47 @@ PAGES = [
          "a random bar the same day, same side, the same stop and target in points."),
 },
 {
+ "path": "expected-move.html", "name": "Expected Move", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Range held, fades lost",
+ "headline": "The weekly range held more often than 68%, but fading a break of it lost",
+ "lead": "We drew the weekly one-standard-deviation range from Friday's close for 16 years of Nasdaq futures and 5 years of QQQ, "
+         "using the Nasdaq volatility index (VXN) as the implied volatility. Price finished inside it 77% of the weeks, more than "
+         "the 68% the bell curve says, and stayed inside all week 58% of the time, not 37%. Fading the first close outside the "
+         "range, the retracement the video points to, lost money and did worse than random entries.",
+ "stats": [["821", "weeks of Nasdaq futures, 2011-2026"], ["77%", "finished inside the range"],
+           ["58%", "never traded outside it all week"], ["&minus;0.06R", "fading the first close outside", "neg"]],
+ "table": {"head": ["Measure", "NQ futures 2011-26", "QQQ 2021-26", "Bell-curve model"],
+           "rows": [["Weeks", "821", "259", ""],
+                    ["Finished inside at the last close", "77%", "75%", "68%"],
+                    ["Never traded outside all week", "58%", "56%", "37%"],
+                    ["Touched the top", "21%", "22%", "32%"],
+                    ["Touched the bottom", "21%", "22%", "32%"],
+                    ["Average range each way", "2.9%", "3.3%", ""],
+                    ["Average actual move, Friday to Friday", "2.0%", "2.4%", ""],
+                    ["Breaks: first close outside", "321", "110", ""],
+                    ["Ended the week back inside after a break", "41%", "40%", ""],
+                    ["Fade the break, hold to the last close", "&minus;0.06R", "&minus;0.17R", ""],
+                    ["Random entries, same stop and exit", "&minus;0.03R", "&minus;0.02R", ""],
+                    ["Fade the break, target back to Friday's close", "&minus;0.04R", "&minus;0.12R", ""],
+                    ["Random entries, same stop and target", "0.00R", "+0.01R", ""]]},
+ "notes": ["The range ran wide. Each way it averaged about 1.4 times the actual Friday-to-Friday move; a bell curve would give "
+           "about 1.25 times. Implied volatility usually prices a little more movement than comes, which is why price "
+           "finished inside more than 68% of the time.",
+           "After a break, price was back inside by the last close only about 4 times in 10.",
+           "Fading a break above the range lost the most (&minus;0.21R on NQ, &minus;0.38R on QQQ). Buying a break below it "
+           "made a little (+0.10R on NQ, +0.04R on QQQ), but both sides together did worse than random entries.",
+           "Our indicator, run on TradingView's SPY hourly chart with VIX, matched the formula to the cent (for example "
+           "$689.81 &plusmn; $34.29 at a VIX of 35.9). Across 622 weeks of SPY there, 81% finished inside and 66% never left."],
+ "how": ("5-minute regular-hours bars: NQ futures (continuous) Jan 2011 to Nov 2026 and QQQ Nov 2021 to Nov 2026. Ours, because "
+         "the video reads live option chains and gives no history: the implied volatility is Cboe's VXN close on the last "
+         "session of the week, and the range is that close &times; VXN &divide; 100 &times; &radic;(calendar days to the next "
+         "week's last session &divide; 365), the page's IV formula. A break is the first 5-minute close outside the range, up to "
+         "3:00 on the last day. The fade enters at that close against the move, stop half a range away, out at the week's last "
+         "close or (second version) back at Friday's close, stop first. NQ costs 0.5 point, QQQ 2 cents. Random entries: 5 per "
+         "break, a random bar in another week, same side, the same stop and target as a share of price. Trimmed averages (2.5% "
+         "each tail)."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",
