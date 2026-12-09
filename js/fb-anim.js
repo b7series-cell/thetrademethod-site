@@ -436,7 +436,7 @@
         var oc = fade(T, 8.3, 0.4);
         if (oc > 0 && cnt >= CALL + 1) {
           s += rect(ca.X(CALL) - ca.bw / 2, ca.Y(IM), ca.bw, ca.Y(IM - TOP) - ca.Y(IM), C.gold, 3, 0.9 * oc);
-          s += pill(ca.X(CALL), ca.Y(IM) - 24, n ? "call +$1.4k" : "margin call +$1,400", C.gold, oc, "middle");
+          if (cnt <= CALL + 1) s += pill(ca.X(CALL), ca.Y(IM) - 24, n ? "call +$1.4k" : "margin call +$1,400", C.gold, oc, "middle");
         }
         if (calLab) s += txt(calLab[0], calLab[1], calLab[2], C.ink, 11, "middle", 700);
         s += levTags;

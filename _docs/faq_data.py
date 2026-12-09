@@ -544,7 +544,7 @@ FAQ = {
 },
 "/futures-basics.html": {
  "q": "How do futures work?",
- "a": "A futures contract is an agreement to buy or sell a set amount of something at a set price on a set date. Unlike an option, both sides are obligated. You put up a small deposit called margin, often around 5% of the contract's value, and your account is marked to market every day, so gains and losses are paid in cash daily.",
+ "a": "A futures contract is an agreement to buy or sell something at a set price on a set date. Unlike an option, both sides are obligated. You put up a small deposit called margin, often around 5% of the contract's value, and your account is marked to market every day, so gains and losses are paid in cash daily.",
  "faq": [
   ("What is the difference between futures and options?", "An option gives the buyer the right to buy or sell, and the most the buyer can lose is the premium. A futures contract is an obligation for both sides: unless you close it before it expires, you have to go through with it."),
   ("Is futures margin a loan?", "No. In stocks, margin means borrowing from your broker and paying interest. In futures, margin is a security deposit that shows you can cover losses. There's no loan and no interest, and it's only a small slice of the contract's value."),
