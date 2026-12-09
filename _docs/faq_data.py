@@ -739,7 +739,7 @@ FAQ = {
 },
 "/seven-trading-traps.html": {
  "q": "What are the seven trading traps?",
- "a": "From an SMB Capital desk reset meeting, the seven traps are the historical reasons experienced traders lose money, starting with style drift and missing a regime change. When the P&L bleeds, the page swaps the excuse \"it's not my market\" for a search: which trap am I in?",
+ "a": "From an SMB Capital desk reset meeting, the seven trading traps are the historical reasons experienced traders lose money: style drift, missing a market regime change, holding for grand slams, weak selectivity, too few easy trades, poor sizing and overusing options. When the P&L bleeds, swap the excuse \"it's not my market\" for a search: which trap am I in?",
  "faq": [
   ("What is style drift?", "Abandoning your proven setups for trades outside your playbook, like a short-term momentum team buying calls far out in time and holding longer, where they had no statistical edge."),
   ("Why is \"it's not my market\" dangerous?", "It means waiting it out and changing nothing. The page treats a losing stretch as a reason to scrutinize your trading against each trap and adapt."),

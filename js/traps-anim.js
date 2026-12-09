@@ -313,7 +313,7 @@
     var B = mkBars(CL.slice(50), CL[49], 17, 2.2), M20 = [], M50 = [], ATH = [], CHK = [], a = 0;
     for (i = 0; i < 110; i++) { a = Math.max(a, CL[i]); if (i >= 50) { var k = i - 50; M20.push(ma(20, i)); M50.push(ma(50, i)); ATH.push(a); CHK.push([CL[i] >= a * 0.95, CL[i] > M20[k], CL[i] > M50[k]]); } }
     var ST = [
-      { at: 0, title: "Six months flat", text: "Dr. Brett Steenberger reviewed a top portfolio manager who was flat to down for six straight months. The process was fine. There was no system for moving from trending momentum to mean-reverting chop." },
+      { at: 0, title: "Six months flat", text: "Dr. Brett Steenbarger reviewed a top portfolio manager who was flat to down for six straight months. The process was fine. There was no system for moving from trending momentum to mean-reverting chop." },
       { at: 3, title: "Brandon's three checks", text: "Senior trader Brandon built a strict three-part filter for QQQ: within a set percentage of all-time highs, above the 20-day moving average, above the 50-day. The 5% here and the bars are made up." },
       { at: 7.5, title: "One check fails", text: "The fund rolls over and closes under its 20-day. If all three aren't met, Brandon turns defensive: cut risk on upside momentum, switch to a scalp-minded, move-to-move posture." },
       { at: 11, title: "All three fail", text: "More than 5% off the high and under both averages. The momentum trades that worked all quarter are now the wrong trade. Defense stays on until all three are green again." },
