@@ -323,7 +323,7 @@ FAQ = {
 },
 "/setups/vwap-reversal.html": {
  "q": "What is a VWAP reversal?",
- "a": "A VWAP reversal is a fade that stacks three signals at one price: a touch of the second VWAP band, an old horizontal level from the higher time frame, and a failure test that prints a reversal candle. You enter at that candle's close, with the stop just past the pattern's extreme and about 2:1 reward to risk.",
+ "a": "A VWAP reversal is a fade that stacks three signals at one price: a touch of the second VWAP band, an old higher-timeframe level, and a failure test, much like a look above and fail, that prints a reversal candle. Enter at that candle's close, stop just past the pattern's extreme, about 2:1 reward to risk.",
  "faq": [
   ("What settings does the VWAP need?", "The built-in VWAP with a second bands multiplier turned on, calculated by standard deviation, so there is an outer band and not just the median line."),
   ("What is a failure test?", "Price briefly pushes through the level and then falls straight back. It traps breakout buyers, and their stops just beyond the level add fuel to the reversal."),
