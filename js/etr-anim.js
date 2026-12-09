@@ -563,7 +563,7 @@
     }
     var FACT = [[25, "a headline"], [70, "the market turns"], [150, "lunch chop"], [250, "a sector move"], [370, "the close"]];
     var ST = [
-      { at: 0, title: "One entry", text: "A made-up long. The green dashed line is your edge: the setup's push, which mostly happens in the first few minutes." },
+      { at: 0, title: "One entry", text: "Our illustration, a made-up long. The green dashed line is your edge: the setup's push, which we assume mostly happens in the first few minutes." },
       { at: 2, title: "A short hold", text: "Over the first 5 to 10 minutes, the paths stay close together. Your edge is most of what moves the trade." },
       { at: 5.6, title: "A longer hold", text: "Hold all day and more things can come in: a headline, the market turning, lunch chop, a sector move, the close. Each one is randomness your setup didn't plan for." },
       { at: 10.2, title: "Shorten your time frame", text: "The spread of outcomes keeps widening with time. For active traders, a shorter time frame generally means more consistent results. That's what this trader needed." }

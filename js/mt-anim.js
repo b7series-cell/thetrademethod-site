@@ -512,7 +512,7 @@
         { at: S1, title: "The setup: trending", text: "Not \"a 9 EMA setup\". The 9 EMA isn't a setup. The setup is the bigger picture: this stock is trending." },
         { at: S2, title: "The trade: pullback continuation", text: "Momentum paused, pulled back without doing structural damage, and resumed. That's the mechanism." },
         { at: S3, title: "The zone: the 9 EMA", text: "The 9 EMA is just where it's happening. It's the opportunity zone, not the trade." },
-        { at: S4, title: "The trigger", text: "The bar that takes out the pullback's high is the event that says it's actually happening, not that it might." }
+        { at: S4, title: "The trigger", text: "Our example trigger (the video doesn't name one here): the bar that takes out the pullback's high is the event that says it's actually happening, not that it might." }
       ],
       end: END,
       overlay: function (T, g) {

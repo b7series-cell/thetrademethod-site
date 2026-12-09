@@ -99,7 +99,7 @@ FAQ = {
 },
 "/four-pillars.html": {
  "q": "What are the four pillars of trading?",
- "a": "The four pillars are a simple framework you can repeat on every trade: levels, the prices the market keeps reacting to; context, the trend and the bigger picture around a level; position sizing, the same small risk on every trade; and discipline, following the plan you wrote while calm instead of chasing.",
+ "a": "The four pillars are a simple framework from Brando Trades you can repeat on every trade: levels, the prices the market keeps reacting to; context, the trend and bigger picture around a level; position sizing, the same small risk every time; and discipline, following the plan you wrote while calm. Compare SMB's dynamic risk sizing and trading edge.",
  "faq": [
   ("Why use fewer indicators?", "Past a certain point more inputs just mean more conflicting signals, and conflict means hesitation at the moment you need clarity. A level the market has proven it respects, plus the context around it, carries most of what the indicators try to say."),
   ("What makes a level worth trading?", "How many times price actually reacted there, across different conditions. A line drawn once and touched once doesn't count, and neither does how clean it looks."),
@@ -119,7 +119,7 @@ FAQ = {
 },
 "/stacked-imbalances.html": {
  "q": "What is a stacked imbalance?",
- "a": "A stacked imbalance is three or more prices in a row on a footprint chart where one side traded about four times harder than the other. Because markets have memory, price often reacts when it returns to that zone, which makes it a place to get long (a buying stack) or short (a selling stack) with a small stop.",
+ "a": "A stacked imbalance is three or more prices in a row on a footprint chart where one side traded about four times harder than the other. Because markets have memory, price often reacts when it returns to that zone, a place to get long (a buying stack) or short (a selling stack) with a small stop.",
  "faq": [
   ("What ratio counts as an imbalance?", "About 4 to 1 is the closest thing to a standard. Some traders use 3, 5 or 6 to 1. Pick one and stick with it so your levels mean the same thing every day."),
   ("Diagonal or horizontal imbalances?", "Most footprint software compares the bid at one price with the offer one tick up (diagonal). Some traders compare bid and ask at the same price (horizontal). Both look for one side hitting far harder than the other; pick one and stay with it."),
@@ -129,7 +129,7 @@ FAQ = {
 },
 "/thesis-to-trade.html": {
  "q": "What is the thesis to trade method?",
- "a": "It's Vincent Desiano's daily process from his live stream. Build levels only on the weekly, daily, 4-hour and hourly charts and group nearby lows into zones, write an if-then game plan for each zone, read whether price holds, fails or traps there, enter on the break and retest after confirmation, and manage the trade with intraday structure.",
+ "a": "It's Vincent Desiano's daily process from a live stream. Build levels only on the weekly, daily, 4-hour and hourly charts and group nearby lows into zones, write an if-then game plan for each zone, read whether price holds, fails or traps there, enter on the break and retest after confirmation, and manage the trade with intraday structure.",
  "faq": [
   ("How wide should a zone be?", "About 20 to 30 points on the S&P and about 100 on the Nasdaq. A 200-point demand zone isn't a zone."),
   ("Why only higher time frames for levels?", "An intraday trade should come off a major inflection point, not a little pivot from yesterday, so levels come from the weekly, daily, 4-hour and hourly charts and nothing lower."),
@@ -323,7 +323,7 @@ FAQ = {
 },
 "/setups/vwap-reversal.html": {
  "q": "What is a VWAP reversal?",
- "a": "A VWAP reversal is a fade that stacks three signals at one price: a touch of the second VWAP band, an old horizontal level from the higher time frame, and a failure test that prints a reversal candle. You enter at that candle's close, with the stop just past the pattern's extreme and about 2:1 reward to risk.",
+ "a": "A VWAP reversal is a fade that stacks three signals at one price: a touch of the second VWAP band, an old higher-timeframe level, and a failure test, much like a look above and fail, that prints a reversal candle. Enter at that candle's close, stop just past the pattern's extreme, about 2:1 reward to risk.",
  "faq": [
   ("What settings does the VWAP need?", "The built-in VWAP with a second bands multiplier turned on, calculated by standard deviation, so there is an outer band and not just the median line."),
   ("What is a failure test?", "Price briefly pushes through the level and then falls straight back. It traps breakout buyers, and their stops just beyond the level add fuel to the reversal."),
@@ -363,7 +363,7 @@ FAQ = {
 },
 "/setups/volume-profile-system.html": {
  "q": "What is the volume profile system?",
- "a": "The volume profile system reads the previous session's volume profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into the value area. A breakout that holds its pullback and breaks structure works either way. Every setup uses a fixed 2R target.",
+ "a": "The volume profile system reads the previous session's profile three ways. If it closed outside its value area, trade a bounce off the point of control. If it closed inside, trade a reversal back into value. A breakout that holds its pullback and breaks structure works either way. All use a fixed 2R; levels come from auction market theory.",
  "faq": [
   ("What are the point of control and value area?", "The point of control is the single price with the most volume. The value area high and low bound the zone holding 70% of the volume traded."),
   ("Why use the previous session's profile?", "The current session's profile is still forming, so its levels keep moving. Yesterday's is finished and stable. The page uses a fixed range profile with row size 60 and a 70% value area."),
@@ -373,7 +373,7 @@ FAQ = {
 },
 "/setups/volume-sr-rejection.html": {
  "q": "What is a volume S/R rejection?",
- "a": "A volume S/R rejection trades support and resistance only where real volume changed hands. A 600-bar volume profile decides which swing highs and lows count as levels. You take the rejection when a bar touches the level, closes back on the right side, and the buy/sell volume balance flips your way.",
+ "a": "A volume S/R rejection trades support and resistance only where real volume changed hands. A 600-bar volume profile decides which swing highs and lows count as levels, and the point of control marks the strongest zone. You take the rejection when a bar touches the level, closes back on the right side, and the buy/sell volume balance flips your way.",
  "faq": [
   ("Which levels count?", "Swing highs and lows, five bars either side, with a heavy volume node close by. A swing with little volume nearby has nobody defending it."),
   ("Why does the point of control matter?", "When it sits on a level, two reads of volume agree on one price, making it the strongest zone on the chart: fade into it, or use it as a target."),
@@ -403,7 +403,7 @@ FAQ = {
 },
 "/setups/three-candle-crt.html": {
  "q": "What is a three-candle CRT?",
- "a": "A three-candle CRT is a Candle Range Theory trigger. Candle 1 on the 1-hour, 30 or 15-minute chart marks a range. Candle 2 wicks beyond one side and closes back inside it, a sweep. You enter only if candle 3 breaks candle 2's high (long) or low (short), with the target at the opposing extreme and the stop set to make exactly 1.5R.",
+ "a": "A three-candle CRT is a Candle Range Theory trigger. Candle 1 on the 1-hour, 30 or 15-minute chart marks a range. Candle 2 sweeps one side and closes back inside, much like a look above and fail. Enter when candle 3 breaks candle 2's high or low, target candle 1's far side, stop set for 1.5R.",
  "faq": [
   ("What is the difference between a sweep and a breakout?", "A sweep wicks beyond candle 1's range and closes back inside it. A candle that closes beyond the range is a breakout, and the setup is void."),
   ("What if candle 3 doesn't break candle 2?", "The setup is dead. A fourth or later candle breaking the same level is too low-quality to take."),
@@ -423,7 +423,7 @@ FAQ = {
 },
 "/relative-volume.html": {
  "q": "What is relative volume (RVOL)?",
- "a": "Relative volume (RVOL) is a stock's volume so far today divided by its normal volume by the same time of day. 1.0x is a normal day. If a stock usually trades 1 million shares by now and has traded 5 million, it's at 5x. It tells you whether participation is abnormal compared to the stock itself, which total volume alone can't.",
+ "a": "Relative volume (RVOL) is a stock's volume so far today divided by its normal volume by the same time of day. 1.0x is a normal day; 5 million shares against a usual 1 million is 5x. It shows whether participation is abnormal for that stock, which total volume can't, and helps you avoid support and resistance mistakes on empty breakouts.",
  "faq": [
   ("Why not just look at total volume?", "10 million shares isn't special for a stock that normally trades 50 million (0.2x), while 2 million is a massive change for one that normally trades 200,000 (10x). Most shares traded isn't the same as most unusual."),
   ("Why does RVOL make breakouts cleaner?", "On a high-RVOL name, many traders are watching the same premarket high, prior day high, VWAP and opening range, so the reaction at those levels is more predictable. It doesn't mean every breakout works."),
@@ -433,10 +433,10 @@ FAQ = {
 },
 "/trailing-stops.html": {
  "q": "What is a trailing stop?",
- "a": "A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from selling too early and from overstaying. This page covers four styles, from tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail.",
+ "a": "A trailing stop is an exit that moves with the trade as it goes your way. It doesn't give a trade its edge. It protects the edge you already have from selling too early and from overstaying. SMB Capital's four styles, tightest to most passive: the bar trail, the EMA and parabolic SAR trails, and the ATR trail.",
  "faq": [
   ("What is a bar trail?", "The stop rises to just below the prior bar's low on a long (above the prior bar's high on a short). A 2-minute bar trail is the tightest, a 5-minute holds through an opening drive, and a 15-minute can keep you in a full intraday trend. Keep it for explosive volume breakouts."),
-  ("What is an ATR trail?", "A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. A common starting point is a period of 3 and a factor of 3, and you exit on a full bar close below it."),
+  ("What is an ATR trail?", "A stop set a multiple of the Average True Range away from price. It flattens as price consolidates, which makes it good for holding a trend. SMB's automated models use a period of 3 and a factor of 3, and you exit on a full bar close below it."),
   ("Where do the EMA and parabolic SAR fit?", "In the middle. A 9 EMA trail, exiting on a close below it, gives more room than a bar trail and reacts faster than an ATR trail. A parabolic SAR starts wide and tightens as time passes."),
   ("Can you use more than one trail on a trade?", "Yes. Split the size: trail the momentum part tight, such as a 5-minute bar trail, and hold the rest with a looser trail, such as a 15-minute ATR trail, to stay with a bigger move."),
  ],
@@ -453,7 +453,7 @@ FAQ = {
 },
 "/auction-market-theory.html": {
  "q": "What is auction market theory?",
- "a": "Auction market theory describes the market as an auction that moves through three phases: balance, where price rotates between two walls; transition, where big orders accept value outside the range; and imbalance, a trend toward the next area of value where a new balance forms. On this page, from Fabio Valentini's video, the first step is reading which regime the market is in before picking a trade.",
+ "a": "Auction market theory treats the market as an auction with three phases: balance, where price rotates between two walls; transition, where big orders accept value outside the range; and imbalance, a trend toward the next area of value. Fabio Valentini's first step is naming the phase, then reading it with order flow and the volume profile.",
  "faq": [
   ("Can a trending market be in balance?", "Yes. Through one summer the Nasdaq rotated inside a three-month range on the composite profile, running to one extreme, getting rejected and running to the other."),
   ("What ends a balance?", "A transition candle, also called an initiative auction, where big orders accept value outside the area. Long term, a fundamental catalyst is usually the reason a market leaves balance."),
@@ -473,7 +473,7 @@ FAQ = {
 },
 "/covered-calls.html": {
  "q": "What is a covered call?",
- "a": "A covered call is selling a call option on stock you already own, 100 shares per contract. You collect the premium today and keep it whatever happens. In exchange your upside stops at the strike, and the stock can still fall. In the page's example, with INTC at $32, selling the $34 call two months out paid $1.50 a share.",
+ "a": "A covered call is selling a call option on stock you already own, 100 shares per contract. You keep the premium, but upside stops at the strike and the stock can still fall. In the video's INTC example, the $34 call two months out paid $1.50 a share. New to options? Read options basics, then why letting winners run matters.",
  "faq": [
   ("What is the most you can make on a covered call?", "The rise to the strike plus the premium. In the INTC example that's $2 plus $1.50, or $350 per contract, about 10.9% over two months."),
   ("What is the break-even?", "The stock price you paid minus the premium: $32 minus $1.50 is $30.50 in the example."),
@@ -483,7 +483,7 @@ FAQ = {
 },
 "/dynamic-risk-sizing.html": {
  "q": "What is dynamic risk sizing?",
- "a": "Dynamic risk sizing means risking more on your best setups and less on your weakest, instead of the same amount on every trade. From an SMB Capital video, two traders took the same three trades. The one who sized each trade to its grade finished the day up $7,065, the one who used the same risk every time $4,797.",
+ "a": "Dynamic risk sizing means risking more on your best setups and less on your weakest, instead of the same amount on every trade. In an SMB Capital video, two traders took the same trades; the one who sized each trade to its grade made $7,065 to the other's $4,797. It pairs with the Four Pillars and pyramiding into winners.",
  "faq": [
   ("What are the risk tiers?", "A+ setups get the most risk (for example $400), A setups really good risk ($300), B setups your baseline ($200), and C setups really small ($100)."),
   ("How much more should you risk on an A setup?", "Small steps. In the example the A trade got 50% more than the $200 baseline, not ten times more."),
@@ -493,7 +493,7 @@ FAQ = {
 },
 "/trading-earnings.html": {
  "q": "How do you trade earnings?",
- "a": "This page follows a four-step process from a prop trading desk: watch the headline reaction without chasing it, listen to the conference call, wait for price to confirm, then build a Plan A and a Plan B for the next day. In the example the headline spike toward 152 faded, and the better long came near 154 after the call changed the story.",
+ "a": "Use SMB Capital's four-step desk process: watch the headline reaction to earnings per share without chasing it, listen to the conference call, wait for price to confirm, then build a Plan A and a Plan B for the next day. In the SpaceX example the spike toward 152 faded, and the better long came near 154 after the call.",
  "faq": [
   ("Why not buy the earnings beat?", "The stock cares whether results beat what investors already expected, not whether the headline sounds good. A beat can be priced in, or traders who positioned before earnings sell the spike."),
   ("What should you listen for on the earnings call?", "Contracts, next quarter's guidance, financing, dilution and share unlocks. The first two shape the story; the last three are about new supply of stock."),
@@ -503,7 +503,7 @@ FAQ = {
 },
 "/level-radar.html": {
  "q": "What is Level Radar?",
- "a": "Level Radar is a TradingView indicator that shows, for ten levels day traders watch, the chance in percent that price touches each one before the session ends. The levels are the previous day's high, low and close, the overnight high and low, today's open, the opening range high and low, and today's high and low so far. The odds update on every bar.",
+ "a": "Level Radar is a free TradingView indicator that shows, for ten levels day traders watch, the chance in percent that price touches each one before the session ends: the previous day's high, low and close, the overnight high and low, today's open, the opening range high and low, and today's high and low so far.",
  "faq": [
   ("How are the odds worked out?", "It compares each level's distance with how far price usually still travels in the time left today, using the last ten sessions' range, shrunk as the session runs out, then checks how often price went that far on past days at the same time of day."),
   ("What do the colors mean?", "Green levels are above price and red below. Brighter and thicker means higher odds. A tick mark means the level was already touched today."),
@@ -513,7 +513,7 @@ FAQ = {
 },
 "/get-better-faster.html": {
  "q": "How do you get better at trading faster?",
- "a": "Shorten the feedback loop. Pick one setup, trade it, review it, correct it and see it again, until the pattern becomes obvious. Watching videos, following alerts, changing strategies and adding indicators feel like work, but if none of it changes how you execute, you're staying busy rather than improving.",
+ "a": "Shorten the feedback loop. Pick one setup, trade it, review it, correct it and see it again, until the pattern becomes obvious. Watching videos, following alerts, changing strategies and adding indicators feel like work, but if none of it changes how you execute, you're staying busy rather than improving. That's how you find your trading edge.",
  "faq": [
   ("Why one setup instead of trading in general?", "Trading is too broad to get good at. One setup that shows up often enough to study, recognize and improve at gives you depth. The page's goal is 100 examples of one setup, not 50 strategies."),
   ("How do you know if you have a setup?", "You can answer six questions before the trade: why the stock is in play, the level, the trigger, where you're wrong, the target, and what would make you pass."),
@@ -523,7 +523,7 @@ FAQ = {
 },
 "/edge.html": {
  "q": "What is a trading edge?",
- "a": "A trading edge is a reason a trade should work that doesn't come from a belief about the stock or a good mood about your day. On this page it is built in a fixed order: read the price action across time frames, structure the idea as catalyst, setup and trade, and start with your stop. Once you have it, it's an inch wide and miles deep.",
+ "a": "A trading edge is a reason a trade should work that doesn't come from a belief about the stock. SMB Capital's Jeff Holden builds it in order: read price action across time frames, scope catalyst, setup and trade, then start with your stop and size from it. Real edge is an inch wide and miles deep.",
  "faq": [
   ("How do you know why your trade has edge?", "Structure it as catalyst, setup and trade. The catalyst is why other people have to act, the setup is the price action combination, and the trade is the scoped execution. Know who is on the wrong side and losing money."),
   ("Why start with the stop?", "Your stop sets your risk and your risk sets your size. Put it where the price action shows your edge began, and move it only when price action gives a new reason, never because of your P&L."),
@@ -533,7 +533,7 @@ FAQ = {
 },
 "/stop-placement.html": {
  "q": "Where should you put your stop loss?",
- "a": "Where the trade is proven wrong, not where it feels comfortable. On this page, from an SMB Capital video, Jeff Holden says the question isn't how to avoid being wrong, it's what price would have to do to prove the trade has changed. For an opening range break that's back inside the range and under VWAP, which is usually much closer than the low of the day.",
+ "a": "Where the trade is proven wrong, not where it feels comfortable. In an SMB Capital video, Jeff Holden says the question isn't how to avoid being wrong, it's what price would have to do to prove the trade has changed. For an opening range break, that's back inside the range and under VWAP, much closer than the low of day.",
  "faq": [
   ("Why is a low-of-day stop often wrong for a breakout?", "It sits far past the point where the breakout has already failed. On the CRWV trade in the video it risked about 3.82 to make 2.18, so the trade had to win about 64% of the time just to break even."),
   ("Does a closer stop lower the win rate?", "A little, sometimes. In a choppy opening range a failed break usually runs back to the other side fast, so a stop under VWAP barely changes the odds while cutting the risk roughly in half."),
@@ -544,7 +544,7 @@ FAQ = {
 },
 "/futures-basics.html": {
  "q": "How do futures work?",
- "a": "A futures contract is an agreement to buy or sell a set amount of something at a set price on a set date. Unlike an option, both sides are obligated. You put up a small deposit called margin, often around 5% of the contract's value, and your account is marked to market every day, so gains and losses are paid in cash daily.",
+ "a": "A futures contract is an agreement to buy or sell something at a set price on a set date. Unlike an option, both sides are obligated. You put up a small deposit called margin, often around 5% of the contract's value, and your account is marked to market every day, so gains and losses are paid in cash daily.",
  "faq": [
   ("What is the difference between futures and options?", "An option gives the buyer the right to buy or sell, and the most the buyer can lose is the premium. A futures contract is an obligation for both sides: unless you close it before it expires, you have to go through with it."),
   ("Is futures margin a loan?", "No. In stocks, margin means borrowing from your broker and paying interest. In futures, margin is a security deposit that shows you can cover losses. There's no loan and no interest, and it's only a small slice of the contract's value."),
@@ -556,7 +556,7 @@ FAQ = {
 },
 "/investment-funds.html": {
  "q": "What are the main types of investment funds?",
- "a": "Almost every fund is explained by three questions. How you buy it: a mutual fund from the fund company once a day, an ETF on the stock exchange, a closed-end fund from other investors, or a private fund like a hedge fund. Who decides what it buys: a manager (active) or nobody, because it copies an index. And what's inside: from money market and bond funds to stock, real estate, commodity and leveraged funds.",
+ "a": "Almost every fund is explained by three questions. How you buy it: from the fund company, like a mutual fund, or on the stock exchange, like an ETF. Who decides what it buys: a manager, or nobody, because it copies an index. And what's inside: from calm money market and bond funds to nervous sector and leveraged funds.",
  "faq": [
   ("What is the difference between an ETF and a mutual fund?", "Mostly how you buy them. An ETF trades on the stock exchange like a single stock, any time the market is open. A mutual fund is bought from the fund company and priced once a day after the close, at its net asset value (NAV)."),
   ("Is an index fund an ETF or a mutual fund?", "It can be either. Index describes who decides what the fund buys: nobody, because it copies a list like the S&P 500. An S&P 500 index ETF and an S&P 500 index mutual fund own basically the same companies; only the way you buy them differs."),
@@ -568,7 +568,7 @@ FAQ = {
 },
 "/options-basics.html": {
  "q": "How do options work?",
- "a": "An option is the right, not the obligation, to buy (a call) or sell (a put) 100 shares at a fixed price, the strike, until a deadline, the expiration. The buyer pays a premium and can lose no more than that. The seller keeps the premium and takes on the obligation, with much larger risk.",
+ "a": "An option is the right, not the obligation, to buy (a call) or sell (a put) 100 shares at a fixed price, the strike, until a deadline, the expiration. Unlike a futures contract, the buyer can walk away: they pay a premium and can lose no more than that. The seller keeps the premium and takes the obligation.",
  "faq": [
   ("What is the difference between a call and a put?", "A call gives you the right to buy at the strike price, so it gains when the stock rises. A put gives you the right to sell at the strike price, so it gains when the stock falls."),
   ("How do you calculate an option's break-even?", "For a call, add the premium per share to the strike: a $100 call bought for $2 breaks even at $102. For a put, subtract it: a $100 put bought for $2 breaks even at $98."),
@@ -633,7 +633,7 @@ FAQ = {
 },
 "/arbitrage.html": {
  "q": "What is arbitrage?",
- "a": "Buying an asset where it's cheap and selling the same asset where it's more expensive, at the same time, to profit from the price gap. If something trades at $100 on one exchange and $105 on another, buying one and selling the other earns $5 a unit before fees.",
+ "a": "Buying an asset where it's cheap and selling the same asset where it's more expensive, at the same time, to profit from the gap. At $100 on one exchange and $105 on another, that's $5 a unit before fees. The same pull keeps futures in line with the market and ETF prices in line with their holdings.",
  "faq": [
   ("Is arbitrage really risk-free?", "In theory, yes. In practice it's low risk, not zero risk: the price can move before your order fills, fees can eat the gap, there may not be enough size at the good price, and transfers between exchanges take time."),
   ("Why do price gaps happen?", "Different exchanges don't all move at the same speed, regions differ in supply, taxes or capital controls, and news reaches one market a fraction of a second before another."),
@@ -644,18 +644,18 @@ FAQ = {
 },
 "/analysis-types.html": {
  "q": "What is the difference between fundamental, technical and macro analysis?",
- "a": "Fundamental analysis works out what a company is worth from its financial statements and qualities like its brand and leadership. Technical analysis reads the price chart: price, volume, trends, support and resistance. Macro analysis looks at the economy: interest rates, government spending, GDP, jobs and world events.",
+ "a": "Fundamental analysis works out what a company is worth from its financial statements and qualities like its brand and leadership. Technical analysis reads the price chart: price, volume, trends, support and resistance. Macro analysis looks at the economy: interest rates, government spending, GDP, jobs and world events. New to options? Read EPS and the P/E ratio, or relative volume.",
  "faq": [
   ("What is quantitative vs qualitative analysis?", "Quantitative analysis uses numbers you can measure, from the income statement, balance sheet and cash flow report. Qualitative analysis judges what's hard to measure: brand strength, leadership, competitive advantage and industry trends."),
   ("What are support and resistance?", "Support is a price floor where buyers tend to step in and the stock stops falling. Resistance is a ceiling where sellers tend to take profits and the stock stops rising."),
-  ("What is a fakeout?", "A move through support or resistance that quickly snaps back inside. It can trap traders who jumped in too soon, which is why many wait for a close beyond the level."),
+  ("What is a fakeout?", "A move through support or resistance that quickly snaps back inside. It can trap traders who jumped in too soon. The video gives no rule for telling a fakeout from a real break. Waiting for a close beyond the level is a common check, but that's ours, not the video's."),
   ("How do interest rates affect stocks?", "Low rates make borrowing cheap, so companies expand and people spend, which often pushes stocks higher. Rising rates slow borrowing and spending, and stocks usually take a hit."),
   ("Which type of analysis is best?", "Each has a blind spot. Fundamentals don't time entries, technicals don't explain why price moves, and macro says nothing about a single company. Many investors combine them."),
  ],
 },
 "/eps-pe-ratio.html": {
  "q": "What are EPS and the P/E ratio?",
- "a": "Earnings per share (EPS) is a company's net income, minus preferred dividends, divided by its shares outstanding: the profit each share earns. The price-to-earnings (P/E) ratio is the share price divided by EPS: how many dollars investors pay for each dollar of yearly earnings.",
+ "a": "Earnings per share (EPS) is a company's net income, minus preferred dividends, divided by its shares outstanding. The price-to-earnings (P/E) ratio is the share price divided by EPS: how many dollars investors pay for each dollar of yearly earnings. Both are core numbers in fundamental analysis, and in trading earnings reports.",
  "faq": [
   ("How do you calculate earnings per share?", "Subtract preferred dividends from net income, then divide by the common shares outstanding. A company with $5,000,000 of net income, $200,000 of preferred dividends and 1,000,000 shares has an EPS of $4.80."),
   ("What makes EPS go up or down?", "Profit and the share count. Higher net income raises EPS. Issuing new shares (dilution) lowers it, and buying shares back raises it, even with no change in profit."),
@@ -679,7 +679,7 @@ FAQ = {
 },
 "/eight-trading-rules.html": {
  "q": "How do you get out of a trading slump?",
- "a": "Make the game easier. On this page, from an SMB Capital video, Mike Bellafiore gives a struggling trader eight rules: lower your size and risk, be more selective, shorten your time frame, don't do it alone, aim for one good trade, grade your entries daily, keep your heart rate low, and write your solution down and send it to someone.",
+ "a": "Make the game easier. In an SMB Capital video, Mike Bellafiore gives a slumping trader eight rules: lower size and risk, be more selective, shorten your time frame, don't do it alone, one good trade, grade entries daily, keep your heart rate low, and write the plan down. See also dynamic risk sizing and the seven trading traps.",
  "faq": [
   ("Is a trading slump normal?", "Yes. Every trader goes through one. What isn't okay is struggling and not changing anything."),
   ("Why lower size in a slump?", "Smaller size and risk take pressure off, so you can get back to executing what used to work without each loss doing more damage."),
@@ -689,7 +689,7 @@ FAQ = {
 },
 "/let-winners-run.html": {
  "q": "How do you let winners run?",
- "a": "Let the move, not a fixed target, decide when you exit a winning trade. Most traders already cut losers fine and lose money by selling winners at a static target. This page covers three exit rules that keep a winner open while it keeps working, with the same entries and stops as before.",
+ "a": "Let the move, not a fixed target, decide when you exit a winning trade. Most traders already cut losers fine and lose money by selling winners at a static target. Three exits keep a winner open while it works: a close below the previous candle's low, an ATR trailing stop, or a close below your latest key level.",
  "faq": [
   ("Doesn't letting winners run lower your win rate?", "Yes, and that's expected. A 60% win rate at 1R per winner earns +0.2R a trade. A 40% win rate with 3R winners earns +0.6R, three times as much."),
   ("What is the One Below rule?", "Exit on the first close below the previous candle's low. It works as both your stop and your profit exit from the moment you're in."),
@@ -699,7 +699,7 @@ FAQ = {
 },
 "/linda-raschke.html": {
  "q": "What are Linda Raschke's trading rules?",
- "a": "Linda Raschke is a Market Wizard who has day traded the S&P since the day it listed and ran a $300 million fund. Her rules, as this page sums them up: read price, not the tape; know what kind of day it is; bet the same size every time; and pick your exits like an actuary. Get the main idea right and that's 90% of the game.",
+ "a": "Linda Raschke is a Market Wizard who has day traded the S&P since it listed and ran a $300 million fund. Her rules: read price, not order flow; know what kind of day it is; bet the same size every time; and pick your exits like an actuary. Get the main idea right and that's 90% of the game.",
  "faq": [
   ("Why does she prefer price to order flow?", "If buyers are really stepping in, price lifts on a plain bar chart. The biggest players hide their moves across accounts and firms, and the tape is full of algorithm noise."),
   ("What is the volume spike test?", "Take an intraday volume spike, drop to the 1-minute chart and look left. About 80% of volume spikes land on a prior swing point."),
@@ -709,7 +709,7 @@ FAQ = {
 },
 "/mistakes.html": {
  "q": "What are the biggest support and resistance mistakes?",
- "a": "A support or resistance level is just an input. This page covers the five mistakes that cost traders money around it: trading the level without the bigger picture, treating every level the same, not looking left on the chart, ignoring volume at the level, and not planning what to do if the level actually works.",
+ "a": "A support or resistance level is just an input. The five mistakes that cost traders money around it: trading the level without the bigger picture, treating every level the same, not looking left on the chart, ignoring volume at the level, and not planning what to do if the level actually works.",
  "faq": [
   ("Why check the market before trading a level?", "On a day when the index trends hard and everything is being sold, a support level often sets up a better trade the other way: the break, not the bounce."),
   ("What does looking left mean?", "Checking the daily or weekly chart for important levels from prior sessions. An intraday low can sit right above much stronger support."),
@@ -719,7 +719,7 @@ FAQ = {
 },
 "/price-action-rules.html": {
  "q": "What are the three price action rules?",
- "a": "This page's three rules: trade the continuation you're already wired to recognize (a break, a touch back to the broken level, then the go), define your stop before you consider the entry, and add to winners only on a new setup, not because you feel undersized.",
+ "a": "SMB Capital's three price action rules: trade the continuation you're already wired to recognize (a break, a touch back to the broken level, then the go), define your stop before you consider the entry, and add to winners only on a new setup, not because you feel undersized.",
  "faq": [
   ("What is a break, touch and go?", "Price breaks a consolidation's low, pops back up to retest the broken support as resistance, then continues in the original direction. Read it on a higher time frame, like the 15-minute, and execute on the 1 or 2-minute."),
   ("Where do the stop and target go?", "In the continuation example, above the high of the candle that made the touch, with the target at the low of the original move. Know both before you're in."),
@@ -729,7 +729,7 @@ FAQ = {
 },
 "/seven-cheat-codes.html": {
  "q": "What are the seven cheat codes of a profitable scalper?",
- "a": "From Scarface Trades' video, seven rules that build on each other: find a strategy with a proven edge, master market structure, combine time frames to enter, expect scalps to work right away, start small and scale slowly, only trade A+ conditions, and practice daily.",
+ "a": "From Scarface Trades' video, seven scalping rules that build on each other: find a strategy with a proven edge (his are retests of the premarket high or low and the 5-minute opening range), master market structure, combine time frames to enter, expect scalps to work right away, start small, only trade A+ conditions, and practice daily.",
  "faq": [
   ("What scalping setups does he trade?", "Three, all retests: the premarket high and low from 4:00 to 9:30 a.m. Eastern, the one candle rule (the last down-close candle in an uptrend), and the 5-minute opening range."),
   ("Why enter on the retest instead of the break?", "The breakout candle is where many traders get faked out, buying the top with a wide stop. The pullback into the level gives a small stop and a bigger target."),
@@ -739,7 +739,7 @@ FAQ = {
 },
 "/seven-trading-traps.html": {
  "q": "What are the seven trading traps?",
- "a": "From an SMB Capital desk reset meeting, the seven traps are the historical reasons experienced traders lose money, starting with style drift and missing a regime change. When the P&L bleeds, the page swaps the excuse \"it's not my market\" for a search: which trap am I in?",
+ "a": "From an SMB Capital desk reset meeting, the seven trading traps are the historical reasons experienced traders lose money: style drift, missing a market regime change, holding for grand slams, weak selectivity, too few easy trades, poor sizing and overusing options. When the P&L bleeds, swap the excuse \"it's not my market\" for a search: which trap am I in?",
  "faq": [
   ("What is style drift?", "Abandoning your proven setups for trades outside your playbook, like a short-term momentum team buying calls far out in time and holding longer, where they had no statistical edge."),
   ("Why is \"it's not my market\" dangerous?", "It means waiting it out and changing nothing. The page treats a losing stretch as a reason to scrutinize your trading against each trap and adapt."),
@@ -749,7 +749,7 @@ FAQ = {
 },
 "/six-momentum-trades.html": {
  "q": "What are the six momentum trades?",
- "a": "Most strategy names aren't different trades. They describe a location (VWAP, high of day), a shape (bull flag) or a behavior (failed breakout). This page groups them into six things price can actually do, such as a pullback continuation, a consolidation continuation or a breakout, so you ask what the market is doing instead of which pattern this is.",
+ "a": "In an SMB Capital video, most strategy names turn out not to be different trades. They describe a location (VWAP, high of day), a shape (bull flag) or a behavior (failed breakout). Underneath sit six momentum trades, such as a pullback continuation or a breakout, so you ask what the market is doing instead of which pattern this is.",
  "faq": [
   ("Is a VWAP pullback a different trade from a 9 EMA pullback?", "No. VWAP and the 9 EMA are opportunity zones, places to look. The trade underneath both is a pullback continuation."),
   ("What are the five checks before an entry?", "Stock in play, setup, momentum trade, opportunity zone and trigger, in that order. Then the plan: allocation, stop, entry and target."),
@@ -759,7 +759,7 @@ FAQ = {
 },
 "/expected-move.html": {
  "q": "What is the expected move?",
- "a": "The expected move is the range the options market is pricing for a stock between now and an expiration, usually one standard deviation either side of the price. In a simplified bell-curve model, price has about a 68% chance of finishing inside it at expiration. This page's calculator draws it on a chart from the at-the-money straddle, a straddle plus strangle, implied volatility or the 16 delta strikes.",
+ "a": "The expected move is the range the options market prices for a stock up to an expiration, about one standard deviation either side. In a simple bell-curve model price finishes inside it about 68% of the time. Read it from the at-the-money straddle or the 16 delta strikes, and compare it with GEX levels or a covered call strike.",
  "faq": [
   ("Does 68% mean price stays inside the range all week?", "No. 68% is where it finishes, not where it travels. In the same model the odds of never trading outside the range all week are only about 37%, so a mid-week touch of an edge is normal."),
   ("Which expiration should you use?", "Any. A weekly read uses the coming Friday's expiration; a monthly read often uses the standard monthly about a month out."),

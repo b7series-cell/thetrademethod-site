@@ -381,7 +381,7 @@
     for (var d = 0; d <= D; d++) TV.push(200 * Math.sqrt((D - d) / D));
     var ST = [
       { at: 0, title: "A lit fuse", text: "Made-up shape. Anna's $200 call is mostly time value: the chance the stock moves before expiration. If the stock just sits at $100, that value shrinks every day." },
-      { at: 3.5, title: "It speeds up", text: "Decay is slow with lots of time left and fast in the final days and weeks. Three weeks of nothing and most of the $200 is gone." },
+      { at: 3.5, title: "It speeds up", text: "Decay is slow with lots of time left and fast in the final days and weeks. Three weeks of nothing and about half of the $200 is gone; the last week takes the rest." },
       { at: 7, title: "Right, but out of time", text: "At expiration, with the stock still at $100, the option is worth $0. Not because Anna was wrong about the direction. She ran out of time." },
       { at: 10, title: "The volatility crush", text: "Another trade. Anna pays $200 right before earnings, when fear makes options expensive. The report comes out, the stock barely moves, the fear is gone: the option is worth $80." },
       { at: 13.5, title: "Marco buys it back", text: "Marco sold that call for $200. He buys it back at $80 and locks in $120, instead of waiting weeks for the last $80 and risking a bad headline." }
@@ -772,7 +772,7 @@
       frame: function (T, L) {
         var n = L.narrow, s = "";
         var cx = n ? 220 : 330, cy = n ? 420 : 300, R = n ? 130 : 170;
-        var sh = T < 7 ? 1000000 : T < 10.5 ? lerp(1000000, 1250000, ease(fade(T, 7.4, 1))) : T < 14 ? lerp(1250000, 800000, ease(fade(T, 10.8, 1))) : 800000;
+        var sh = T < 7 ? 1000000 : T < 10.5 ? lerp(1000000, 1250000, ease(fade(T, 7.4, 1))) : T < 14 ? lerp(1250000, 800000, ease(fade(T, 10.8, 1))) : lerp(800000, 1000000, ease(fade(T, 14.3, 1)));
         var slices = sh / 125000, showB = win(T, 3.5, 7);
         /* company A cake */
         var ca = 1 - showB * 0.65;

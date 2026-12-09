@@ -422,7 +422,7 @@
     var NV = handProfile([2, 4, 7, 11, 15, 18, 20, 17, 14, 10, 7, 4, 2, 1], 30250, 10);
     var DP = 30120, VL = valP(AB);
     var ST = [
-      { at: 0, title: "The battle", text: "The pre-market profile: the three hours before the New York open. Sellers defend the top of value, buyers defend the bottom. Nobody has shown their hand yet." },
+      { at: 0, title: "The battle", text: "The pre-market profile, before the New York open. Sellers defend the top of value, buyers defend the bottom. Nobody has shown their hand yet." },
       { at: 3.4, title: "Room to run", text: "Look above value: a low volume node, then the next balance far away, from about 30,260. If value moves up there's very little in the way. That's what can make the trade asymmetrical." },
       { at: 6, title: "They show their hand", text: "An initial volume breakout: the first time the buyers show their intention. Value is accepted above the wall. This is the transition candle." },
       { at: 8.6, title: "Profile A to B", text: "Take a profile of just the move from A to B and mark two levels: the delta peak, where buyers were most aggressive, and the value area low. Then add a margin of error above and below." },
@@ -473,7 +473,7 @@
           s += tag(X(30), Y(30262) - 14, n ? "target 30,262" : "target: next value, 30,262", C.up, eo, "middle");
         }
         var no = n ? null : 40;
-        s += note2(g, ["The battle", "Pre-market profile, 3 hours", "before the open. Both sides", "defend their side of value."], C.blue, win(T, 0.4, 3.4), no);
+        s += note2(g, ["The battle", "Pre-market profile, before", "the open. Both sides", "defend their side of value."], C.blue, win(T, 0.4, 3.4), no);
         s += note2(g, ["Room to run", "Thin volume above, the next", "value far away. Little to", "stop a move once it starts."], C.gold, win(T, 3.6, 6), no);
         s += note2(g, ["They show their hand", "An initial volume breakout:", "value accepted above.", "The transition candle."], C.gold, win(T, 6.2, 8.6), no);
         s += note2(g, ["Profile A to B", "Mark the delta peak and", "the value area low, with a", "margin of error around them."], C.up, win(T, 8.8, 11.6), no);
@@ -500,7 +500,7 @@
     for (i = 24; i < N; i++) B[i].l = Math.max(B[i].l, 30262);
     var GH = [[23, 30296], [24, 30280], [25, 30262], [26, 30270], [27, 30250], [28, 30244], [29, 30234]];
     var ST = [
-      { at: 0, title: "The long works", text: "Long 30,120 with the stop at 30,080: 1R is 40 points, call it $1,000. The trade goes well and price runs to 30,280: +4R floating." },
+      { at: 0, title: "The long works", text: "Long 30,120 with the stop at 30,080: 1R is 40 points, call it $1,000. The trade goes well and price runs to about 30,280: close to +4R floating." },
       { at: 3.8, title: "A new area of battle", text: "The market rotates and buyers and sellers build a new range. Two choices: take the position off as soon as the sellers kick in, or manage it and build, when the next balance is far away." },
       { at: 7, title: "Lock it in", text: "Buyers accept above the top of the range with big trades. Move the whole stop to the last invalidation point, 30,240. That locks in +3R, $3,000." },
       { at: 10, title: "Risk one third", text: "Take one third of the locked profit, $1,000 or 1R, and risk it on another trend-following position: add at 30,295 with the stop at 30,255." },
@@ -547,7 +547,7 @@
         if (bo > 0) { s += frameRect(X(22) - bw, Y(B[22].h) - 5, bw * 2, Y(B[22].l) - Y(B[22].h) + 10, C.gold, 2, bo); s += tag(X(22), Y(B[22].h) - 18, n ? "accepted" : "accepted above · big trades", C.gold, bo, "middle"); }
         var xo = fade(T, 17.4, 0.4);
         if (xo > 0) { s += dot(X(37), Y(30360), 6, C.up, xo); s += pill(X(37), Y(30360) - 16, "+7.6R day", C.up, xo, "end"); }
-        s += note2(g, ["The long works", "Long 30,120, stop 30,080.", "1R = 40 points = $1,000.", "Runs to +4R floating."], C.ink, win(T, 0.4, 3.8));
+        s += note2(g, ["The long works", "Long 30,120, stop 30,080.", "1R = 40 points = $1,000.", "Runs to about +4R floating."], C.ink, win(T, 0.4, 3.8));
         s += note2(g, ["A new area of battle", "Exit when sellers kick in,", "or manage and build if the", "next balance is far away."], C.cyan, win(T, 4, 7));
         s += note2(g, ["Lock it in", "Buyers accept above with", "big trades. Whole stop to", "30,240: +3R, $3,000 locked."], C.gold, win(T, 7.2, 10));
         s += note2(g, ["Risk one third", "$1,000 of the $3,000 = 1R.", "Add 30,295, stop 30,255.", "Still trend following."], C.blue, win(T, 10.2, 12.2));

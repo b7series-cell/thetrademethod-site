@@ -320,7 +320,7 @@
     for (i = 9; i < B.length; i++) B[i].l = Math.max(B[i].l, 4766.5);
     var FH = 4766, FL = 4752, N = B.length;
     var ST = [
-      { at: 0, title: "The day before", text: "Two high-to-low days in a row: open near the high, close near the low. Raschke's two-day rhythm (from the Taylor trading technique) says the sellers have exhausted themselves, so lean toward a low-to-high day." },
+      { at: 0, title: "The day before", text: "Two high-to-low days in a row: open near the high, close near the low. Raschke's two-day rhythm says the sellers have exhausted themselves, so lean toward a low-to-high day." },
       { at: 3, title: "The first hour", text: "Box the first hour's range. Breakout and range-expansion trades work best right off a session opening." },
       { at: 6.5, title: "Outside the range", text: "Is the market trading outside the first hour's range? Here it holds above the high, so the trend for the day is up. Trend for the day: that's your friend." },
       { at: 9.5, title: "Catch a swing", text: "The S&P usually makes two or three swings a day that last 60 to 90 minutes. Her day trading was one to three trades, trying to catch one or two of them." },

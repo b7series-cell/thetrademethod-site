@@ -465,7 +465,7 @@
       { at: 3.2, title: "Don't chase the break", text: "It breaks below the pre-market low. You don't sell the breakout. That's where a lot of traders get faked out." },
       { at: 6.4, title: "Short the retest", text: "Price pulls back into the level: support turned resistance. A weak candle there is the low-risk, high-reward entry, looking for a clear low-of-day move." },
       { at: 10.4, title: "The one candle rule", text: "In an uptrend, down-close candles should support price. Mark the last down-close candle, the highest one, and wait for price to come back to it." },
-      { at: 14.8, title: "The candle holds", text: "Price comes back, holds that exact candle, and buyers step in. Long, with the stop under the candle, looking for 2R or a high-of-day move." },
+      { at: 14.8, title: "The candle holds", text: "Price comes back, holds that exact candle, and buyers step in. Long, looking for 2R or a high-of-day move." },
       { at: 20, title: "The 5-minute opening range", text: "Count the first five minutes after the open: 1, 2, 3, 4, 5. Mark the high and the low of that range." },
       { at: 22.8, title: "Break, then retest", text: "Price breaks above the 5-minute high. Again, wait for it to come back and test the level." },
       { at: 25.4, title: "Enter on strong price action", text: "Strong price action at the retest is the entry, looking for the trend to continue. Three setups, and none of them is complicated." }
@@ -563,7 +563,7 @@
       { at: 6.2, title: "No retest of the 5-minute low", text: "It just keeps pushing down. There's no retest of the 5-minute low to sell, so that setup never comes." },
       { at: 9, title: "Mark the last up-close candles", text: "The second setup: in a downtrend, up-close candles should hold price for a move down. Mark the last up-close candles. The retest of them is the trade." },
       { at: 11.2, title: "Short the weak candle", text: "Price comes back to those candles and prints a weak candle. Short there, with the stop a break back above the candle you entered on." },
-      { at: 14.2, title: "About $670 for about $2,070", text: "The target is the $189 whole number. In the video that's about $670 of risk for about $2,070, and the trade is done before the first hour of the open." }
+      { at: 14.2, title: "About $670 for about $2,070", text: "The target is the $189 whole number. In the video that's about $670 of risk for about $2,070, and the day is done inside the first 30 minutes of the open." }
     ];
     var DC = [[0, 0], [2.6, 26]], MC = [[0, 0], [3.6, 0], [5, 5], [6.2, 5], [8, 13], [11.2, 13], [12.6, 20], [14.2, 20], [16.8, 35], [18.6, 46]];
     return {
@@ -621,7 +621,7 @@
           [["No retest, no trade", "The first setup never shows up.", "Don't force it."], C.dim, 6.4, 9],
           [["Second setup", "Last up-close candles should", "hold price for a move down."], C.gold, 9.2, 11.2],
           [["Weak candle at the retest", "Short. Stop a break back above", "the candle you entered on."], C.dn, 11.4, 14.2],
-          [["Risk about $670", "for about $2,070 (the video).", "Done before the first hour."], C.up, 14.4, null]
+          [["Risk about $670", "for about $2,070 (the video).", "Done inside the first 30 minutes."], C.up, 14.4, null]
         ];
         nts.forEach(function (q) { s += n ? callout(14, 18, q[0], q[1], win(T, q[2], q[3])) : callout(822, 50, q[0], q[1], win(T, q[2], q[3])); });
         return s + stamp(L);

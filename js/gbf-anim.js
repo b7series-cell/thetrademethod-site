@@ -652,8 +652,11 @@
           if (m === 0) s += tag(X(r), Y(14) - 14, "scrapped · new strategy", C.dn, fade(T, S1 + 1.6, 0.4) * (1 - fade(T, S2 + 1, 0.4)), "middle");
         });
         var k2 = Math.min(N, Math.floor(sh)), late = X(k2) > x1 - (n ? 110 : 140), lx = late ? X(k2) - 6 : X(k2) + 8, la = late ? "end" : "start";
-        s += txt(lx, Y(BUILD[k2]) - 10, "Kept one setup", C.up, 12, la, 700, fade(T, 0.6, 0.4));
-        s += txt(lx, Y(HOP[k2]) - 12, "Kept switching", C.orange, 12, la, 700, fade(T, 0.6, 0.4));
+        if (Math.abs(Y(BUILD[k2]) - Y(HOP[k2])) < 18) s += txt(lx, Y(BUILD[k2]) - 10, "Both traders", C.ink, 12, la, 700, fade(T, 0.6, 0.4));
+        else {
+          s += txt(lx, Y(BUILD[k2]) - 10, "Kept one setup", C.up, 12, la, 700, fade(T, 0.6, 0.4));
+          s += txt(lx, Y(HOP[k2]) - 12, "Kept switching", C.orange, 12, la, 700, fade(T, 0.6, 0.4));
+        }
         s += note({ n: n }, ["Started over " + count + (count === 1 ? " time" : " times"), "the clock reset every time"], C.orange, fade(T, S2 + 0.6, 0.4) * (1 - fade(T, S3 + 2.6, 0.4)), x0 + 10, y0 + 4);
         s += note({ n: n }, ["Same two years", "only one of them built anything"], C.gold, fade(T, S3 + 3, 0.5), x0 + 10, y0 + 4);
         s += txt(L.W - 14, L.H - 8, "Illustrative · made-up curves", C.faint, 11, "end");

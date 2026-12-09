@@ -15,11 +15,11 @@ AnimKit.mount("edge", function (K) {
   var C = K.C, W = K.W, fade = K.fade, txt = K.txt, clamp01 = K.clamp01;
   var S = [0, 5.8, 11.2, 16.2, 20.8, 25.4], END = 29.6;
   var ST = [
-    { at: S[0], title: "Read every time frame", text: "Start on the daily, then step down to hourly, 15-minute and 2-minute. You want the same story on each one, here an uptrend with higher lows, not a new pattern on every chart." },
+    { at: S[0], title: "Read every time frame", text: "Start on the daily, then step down to hourly, then lower, to the 1-minute. You want the same story on each one, here an uptrend with higher lows, not a new pattern on every chart." },
     { at: S[1], title: "Catalyst, setup, trade", text: "Edge needs all three links. Flesh out four ideas: three are missing a link and get cut. Only the one with a catalyst, a setup and a scoped trade gets risk." },
     { at: S[2], title: "Start with your stop", text: "Find where the edge began: the higher low at 49.45. The stop goes just under it at 49.40. Buying 50.00 risks 0.60 a share, so a $300 risk budget buys 500 shares." },
     { at: S[3], title: "An inch wide, miles deep", text: "At the trigger the what-ifs show up: fear, FOMO, greed. That field is a mile wide and an inch deep. Your edge is the opposite: one catalyst, one setup, one read. Stand in that." },
-    { at: S[4], title: "Same trades, two mindsets", text: "Ten trades, same entries, same 1R stops. Letting the what-ifs cut winners at +0.5R wins 6 of 10 and still loses 1R. Holding the edge to +2R wins only 4 of 10 and makes +2R." },
+    { at: S[4], title: "Same trades, two mindsets", text: "Our illustration: ten trades, same entries, same 1R stops. Letting the what-ifs cut winners at +0.5R wins 6 of 10 and still loses 1R. Holding the edge to +2R wins only 4 of 10 and makes +2R." },
     { at: S[5], title: "The math", text: "Expectancy = win rate × average win − loss rate × average loss. Cutting early: 0.6 × 0.5R − 0.4 × 1R = −0.1R a trade. Holding the edge: 0.4 × 2R − 0.6 × 1R = +0.2R a trade." }
   ];
   /* scene opacity: in at its start, out when the next one starts */
@@ -34,7 +34,7 @@ AnimKit.mount("edge", function (K) {
 
   /* ---------- scene 1: four time frames ---------- */
   var BASE = [[0, 0.10], [1, 0.34], [2, 0.22], [3, 0.50], [4, 0.38], [5, 0.66], [6, 0.53], [7, 0.80], [8, 0.68], [9, 0.94]];
-  var TF = [["Daily", "Trending up, higher lows."], ["Hourly", "Same shape, smaller scale."], ["15-minute", "Still the same story."], ["2-minute", "Agreement. This is the read."]];
+  var TF = [["Daily", "Trending up, higher lows."], ["Hourly", "Same shape, smaller scale."], ["Intraday", "Still the same story."], ["1-minute", "Agreement. This is the read."]];
   function tfPts(k) {           /* the same zigzag, with more small wiggles on each lower time frame */
     var pts = [], sub = k + 1;
     for (var j = 0; j < BASE.length - 1; j++) for (var m = 0; m < sub; m++) {
