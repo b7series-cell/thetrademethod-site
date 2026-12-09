@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/six-momentum-trades.html",
  "mainEntityOfPage": "https://thetrademethod.com/six-momentum-trades.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -190,12 +190,30 @@
     .panel,.filter,.rule,.stage,table { break-inside:avoid; }
     @page { size:A3 landscape; margin:12mm; }
   }
+/* ---------- indicators ---------- */
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
 </style>
 <!-- site shell (Apple style) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
 <style>
   /* ---------- page-only rules (after apple.css so they win) ---------- */
   .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
@@ -323,10 +341,10 @@
   },
   {
    "@type": "Question",
-   "name": "Why do fewer trades get through?",
+   "name": "Does trading the six momentum trades work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Running all five layers every time filters out trades taken on \"I see a pattern, I'm in\". That's the point."
+    "text": "Not on their own in our test. Across 156,228 triggers on five years of 5-minute bars for 32 stocks, five of the six lost money (-0.07R to -0.17R a trade) and the trend trade only broke even. The checklist helped: in-play stocks lost 0.06R against 0.10R, and in-play stocks in a trending setup lost only 0.03R."
    }
   }
  ]
@@ -381,6 +399,7 @@
         <div><b>5</b><small>checks before any entry</small></div>
         <div><b>1</b><small>better question</small></div>
       </div>
+      <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Checklist helped, still lost</b></a><!--/tested-chip-->
     </div>
   </header>
   <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What are the six momentum trades?</h2><p>In an SMB Capital video, most strategy names turn out not to be different trades. They describe a location (VWAP, high of day), a shape (bull flag) or a behavior (failed <a href="/setups/opening-range-break.html">breakout</a>). Underneath sit six momentum trades, such as a <a href="/setups/nine-ema-continuation.html">pullback continuation</a> or a breakout, so you ask what the market is doing instead of which pattern this is.</p></section><!-- /define -->
@@ -914,12 +933,68 @@
     </div>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-mixed" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Checklist helped, still lost</span></div>
+    <h2 id="tested-h">The checklist pointed the right way, but none of the six trades made money</h2>
+    <p class="tested-lead">We coded all six momentum trades on five years of 5-minute bars for 32 stocks and ETFs, then sorted every trigger by the video's first two checks: is the stock in play, and is the daily setup trending? Both checks helped, as the video says, and an overextended setup did worst. But five of the six lost on their own, the sixth only broke even, and trades that passed both checks still lost a little while random entries the same day made money.</p>
+    <ul class="tested-stats">
+      <li><b>156,228</b><span>triggers across the six trades</span></li>
+      <li><b class="neg">&minus;0.06R</b><span>on in-play days</span></li>
+      <li><b class="neg">&minus;0.10R</b><span>when the stock wasn't in play</span></li>
+      <li><b class="neg">&minus;0.03R</b><span>in play and a trending setup</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Momentum trade</th><th scope="col">Trades</th><th scope="col">Win %</th><th scope="col">Avg R</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>1 Breakout</td><td>39,147</td><td>35%</td><td>&minus;0.10R</td><td>+0.06R</td></tr>
+        <tr><td>2 Breakout and retest</td><td>21,493</td><td>33%</td><td>&minus;0.17R</td><td>&minus;0.05R</td></tr>
+        <tr><td>3 Pullback continuation</td><td>47,977</td><td>37%</td><td>&minus;0.08R</td><td>+0.12R</td></tr>
+        <tr><td>4 Consolidation continuation</td><td>5,993</td><td>36%</td><td>&minus;0.10R</td><td>+0.09R</td></tr>
+        <tr><td>5 Trend continuation (trending setups only)</td><td>2,701</td><td>44%</td><td>+0.01R</td><td>+0.26R</td></tr>
+        <tr><td>6 Reclaim</td><td>38,917</td><td>38%</td><td>&minus;0.07R</td><td>&minus;0.07R</td></tr>
+        <tr><td>All six, stock in play</td><td>25,337</td><td>36%</td><td>&minus;0.06R</td><td>+0.08R</td></tr>
+        <tr><td>All six, not in play</td><td>130,891</td><td>36%</td><td>&minus;0.10R</td><td>+0.03R</td></tr>
+        <tr><td>All six, trending daily setup</td><td>55,059</td><td>36%</td><td>&minus;0.09R</td><td>+0.04R</td></tr>
+        <tr><td>All six, overextended setup</td><td>7,339</td><td>35%</td><td>&minus;0.11R</td><td>0.00R</td></tr>
+        <tr><td>In play and trending (both checks)</td><td>8,694</td><td>37%</td><td>&minus;0.03R</td><td>+0.07R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Stock in play first held up: every one of the six lost less on in-play days except the consolidation and the trend trade.</li>
+      <li>The setup mattered as the video says, but only a little: trending setups lost least, overextended ones most.</li>
+      <li>Trend continuation, which the video saves for trending setups, was the only trade to break even (+0.01R). Random entries on those same strong days did far better (+0.26R): the day trended, and waiting for a new high of day was a late, tight entry.</li>
+      <li>The reclaim was the only trade that matched random entries (&minus;0.07R each).</li>
+      <li>Our indicator, run on TradingView's AMD 5-minute chart from Oct 26 to Nov 16, 2026, fired 52 of the test's 53 signals on the same days, trades and sides.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. Ours, because the video gives no numbers: in play = first-30-minute volume at least 2x its 20-day average, or a gap of 2% or more; a trending setup = prior close above a rising 20-day average (mirrored for shorts); overextended = more than 3 daily ATRs past it. Triggers from 10:00 to 3:00, the first of each trade per side per day: breakout = first close past the 9:30-10:00 range; retest = within 2 hours, back within 0.1 ATR of that level and closing on the new side; pullback = above VWAP with the 9 EMA over the 20, a tag of the 9 EMA, then a close over that bar's high within 3 bars; consolidation = a 2-ATR run, 4 bars inside 1 ATR holding its top half, then a close out of them; trend = new high-of-day close after 11:00 with every close since 10:00 above VWAP; reclaim = 2 or more closes below VWAP, then a close back above within an hour. Stops past the trigger structure, 2R target, out at 3:55, stop first. Random entries: 3 per trade, a random bar from 10:00 to 3:00 the same day, same side, the same stop as a share of price, 2R. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) that names the momentum trade on a 5-minute chart and runs the first two checks for you. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Six Momentum Trades</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Labels the trigger of each of the six trades as it happens (breakout, breakout and retest, pullback continuation, consolidation continuation, trend continuation and reclaim) with a dashed stop line. Every label also says whether the stock is in play today and whether its daily setup is trending, overextended or neither. Switches let you hide any trade, or show only in-play stocks or trending setups.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The rules are ours, the same ones as our test; the video gives no numbers. On TradingView&rsquo;s AMD 5-minute chart from Oct 26 to Nov 16, 2026 it fired 52 of the test&rsquo;s 53 signals on the same days, trades and sides.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/six-momentum-trades.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>Is a VWAP pullback a different trade from a 9 EMA pullback?</h3><p>No. VWAP and the 9 EMA are opportunity zones, places to look. The trade underneath both is a pullback continuation.</p></div>
     <div class="qa"><h3>What are the five checks before an entry?</h3><p>Stock in play, setup, momentum trade, opportunity zone and trigger, in that order. Then the plan: allocation, stop, entry and target.</p></div>
     <div class="qa"><h3>What is a trigger?</h3><p>The price action event that tells you the move is actually happening, not that it might.</p></div>
-    <div class="qa"><h3>Why do fewer trades get through?</h3><p>Running all five layers every time filters out trades taken on "I see a pattern, I'm in". That's the point.</p></div>
+    <div class="qa"><h3>Does trading the six momentum trades work?</h3><p>Not on their own in our test. Across 156,228 triggers on five years of 5-minute bars for 32 stocks, five of the six lost money (&minus;0.07R to &minus;0.17R a trade) and the trend trade only broke even. The checklist helped: in-play stocks lost 0.06R against 0.10R, and in-play stocks in a trending setup lost only 0.03R.</p></div>
   </div><!-- /faq -->
   <div class="rule">
     <div>

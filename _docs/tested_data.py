@@ -1234,6 +1234,48 @@ PAGES = [
          "each tail)."),
 },
 {
+ "path": "six-momentum-trades.html", "name": "Six Momentum Trades", "group": "Fundamentals",
+ "verdict": "mixed", "chip": "Checklist helped, still lost",
+ "headline": "The checklist pointed the right way, but none of the six trades made money",
+ "lead": "We coded all six momentum trades on five years of 5-minute bars for 32 stocks and ETFs, then sorted every trigger by "
+         "the video's first two checks: is the stock in play, and is the daily setup trending? Both checks helped, as the video "
+         "says, and an overextended setup did worst. But five of the six lost on their own, the sixth only broke even, and trades that passed both "
+         "checks still lost a little while random entries the same day made money.",
+ "stats": [["156,228", "triggers across the six trades"], ["&minus;0.06R", "on in-play days", "neg"],
+           ["&minus;0.10R", "when the stock wasn't in play", "neg"], ["&minus;0.03R", "in play and a trending setup", "neg"]],
+ "table": {"head": ["Momentum trade", "Trades", "Win %", "Avg R", "Random entries"],
+           "rows": [["1 Breakout", "39,147", "35%", "&minus;0.10R", "+0.06R"],
+                    ["2 Breakout and retest", "21,493", "33%", "&minus;0.17R", "&minus;0.05R"],
+                    ["3 Pullback continuation", "47,977", "37%", "&minus;0.08R", "+0.12R"],
+                    ["4 Consolidation continuation", "5,993", "36%", "&minus;0.10R", "+0.09R"],
+                    ["5 Trend continuation (trending setups only)", "2,701", "44%", "+0.01R", "+0.26R"],
+                    ["6 Reclaim", "38,917", "38%", "&minus;0.07R", "&minus;0.07R"],
+                    ["All six, stock in play", "25,337", "36%", "&minus;0.06R", "+0.08R"],
+                    ["All six, not in play", "130,891", "36%", "&minus;0.10R", "+0.03R"],
+                    ["All six, trending daily setup", "55,059", "36%", "&minus;0.09R", "+0.04R"],
+                    ["All six, overextended setup", "7,339", "35%", "&minus;0.11R", "0.00R"],
+                    ["In play and trending (both checks)", "8,694", "37%", "&minus;0.03R", "+0.07R"]]},
+ "notes": ["Stock in play first held up: every one of the six lost less on in-play days except the consolidation and the trend "
+           "trade.",
+           "The setup mattered as the video says, but only a little: trending setups lost least, overextended ones most.",
+           "Trend continuation, which the video saves for trending setups, was the only trade to break even (+0.01R). Random "
+           "entries on those same strong days did far better (+0.26R): the day trended, and waiting for a new high of day was "
+           "a late, tight entry.",
+           "The reclaim was the only trade that matched random entries (&minus;0.07R each).",
+           "Our indicator, run on TradingView's AMD 5-minute chart from Oct 26 to Nov 16, 2026, fired 52 of the test's 53 "
+           "signals on the same days, trades and sides."],
+ "how": ("5-minute regular-hours bars, Nov 2021 to Nov 2026, our 32 default stocks and ETFs, 1 bp a side, R capped at +10. "
+         "Ours, because the video gives no numbers: in play = first-30-minute volume at least 2x its 20-day average, or a gap of "
+         "2% or more; a trending setup = prior close above a rising 20-day average (mirrored for shorts); overextended = more "
+         "than 3 daily ATRs past it. Triggers from 10:00 to 3:00, the first of each trade per side per day: breakout = first "
+         "close past the 9:30-10:00 range; retest = within 2 hours, back within 0.1 ATR of that level and closing on the new "
+         "side; pullback = above VWAP with the 9 EMA over the 20, a tag of the 9 EMA, then a close over that bar's high within "
+         "3 bars; consolidation = a 2-ATR run, 4 bars inside 1 ATR holding its top half, then a close out of them; trend = new "
+         "high-of-day close after 11:00 with every close since 10:00 above VWAP; reclaim = 2 or more closes below VWAP, then a "
+         "close back above within an hour. Stops past the trigger structure, 2R target, out at 3:55, stop first. Random "
+         "entries: 3 per trade, a random bar from 10:00 to 3:00 the same day, same side, the same stop as a share of price, 2R."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

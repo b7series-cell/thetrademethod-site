@@ -754,7 +754,7 @@ FAQ = {
   ("Is a VWAP pullback a different trade from a 9 EMA pullback?", "No. VWAP and the 9 EMA are opportunity zones, places to look. The trade underneath both is a pullback continuation."),
   ("What are the five checks before an entry?", "Stock in play, setup, momentum trade, opportunity zone and trigger, in that order. Then the plan: allocation, stop, entry and target."),
   ("What is a trigger?", "The price action event that tells you the move is actually happening, not that it might."),
-  ("Why do fewer trades get through?", "Running all five layers every time filters out trades taken on \"I see a pattern, I'm in\". That's the point."),
+  ("Does trading the six momentum trades work?", "Not on their own in our test. Across 156,228 triggers on five years of 5-minute bars for 32 stocks, five of the six lost money (-0.07R to -0.17R a trade) and the trend trade only broke even. The checklist helped: in-play stocks lost 0.06R against 0.10R, and in-play stocks in a trending setup lost only 0.03R."),
  ],
 },
 "/expected-move.html": {
