@@ -473,7 +473,7 @@ FAQ = {
 },
 "/covered-calls.html": {
  "q": "What is a covered call?",
- "a": "A covered call is selling a call option on stock you already own, 100 shares per contract. You collect the premium today and keep it whatever happens. In exchange your upside stops at the strike, and the stock can still fall. In the page's example, with INTC at $32, selling the $34 call two months out paid $1.50 a share.",
+ "a": "A covered call is selling a call option on stock you already own, 100 shares per contract. You keep the premium, but upside stops at the strike and the stock can still fall. In the video's INTC example, the $34 call two months out paid $1.50 a share. New to options? Read options basics, then why letting winners run matters.",
  "faq": [
   ("What is the most you can make on a covered call?", "The rise to the strike plus the premium. In the INTC example that's $2 plus $1.50, or $350 per contract, about 10.9% over two months."),
   ("What is the break-even?", "The stock price you paid minus the premium: $32 minus $1.50 is $30.50 in the example."),
@@ -644,7 +644,7 @@ FAQ = {
 },
 "/analysis-types.html": {
  "q": "What is the difference between fundamental, technical and macro analysis?",
- "a": "Fundamental analysis works out what a company is worth from its financial statements and qualities like its brand and leadership. Technical analysis reads the price chart: price, volume, trends, support and resistance. Macro analysis looks at the economy: interest rates, government spending, GDP, jobs and world events. Start with EPS and the P/E ratio, or relative volume.",
+ "a": "Fundamental analysis works out what a company is worth from its financial statements and qualities like its brand and leadership. Technical analysis reads the price chart: price, volume, trends, support and resistance. Macro analysis looks at the economy: interest rates, government spending, GDP, jobs and world events. New to options? Read EPS and the P/E ratio, or relative volume.",
  "faq": [
   ("What is quantitative vs qualitative analysis?", "Quantitative analysis uses numbers you can measure, from the income statement, balance sheet and cash flow report. Qualitative analysis judges what's hard to measure: brand strength, leadership, competitive advantage and industry trends."),
   ("What are support and resistance?", "Support is a price floor where buyers tend to step in and the stock stops falling. Resistance is a ceiling where sellers tend to take profits and the stock stops rising."),
