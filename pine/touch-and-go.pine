@@ -1,0 +1,239 @@
+//@version=6
+// =====================================================================
+// Touch and Go (Three Price Action Rules) — thetrademethod.com
+// https://thetrademethod.com/price-action-rules.html
+//
+// SMB Capital's continuation trade (Mike Bellafiore), the same rules as our test
+// (scripts/par_backtest.py):
+//   Read on 15-minute bars, built here from the chart's bars (use a 1-minute chart):
+//     - consolidation: the last 4 fifteen-minute bars inside 1.0 x ATR(14)        (ours)
+//     - break: a 15m bar CLOSES below the consolidation low (short) / above its high (long)
+//     - touch: within 8 bars, a 15m bar pops back to within 0.1 ATR of the broken level   (ours)
+//       and closes back on the break side; a close through the level cancels it
+//   Go (execute on the 1-minute): a bar trades through the touch candle's low (short) / high (long)
+//   Stop: just past the touch candle's other side.  Target: the low (high) of the original move.
+//   Same day only, flat at the close, one trade at a time. No adds.
+// The 4-bar / 1.0 ATR / 8-bar / 0.1 ATR numbers are ours: the video shows the shape, not cut-offs.
+// =====================================================================
+indicator("Touch and Go", shorttitle = "Touch&Go", overlay = true, max_labels_count = 300, max_lines_count = 300)
+
+gS = "Setup (ours)"
+consN  = input.int(4, "Consolidation: 15m bars", minval = 2, group = gS)
+consK  = input.float(1.0, "Consolidation: max range x ATR", minval = 0.1, step = 0.05, group = gS)
+touchW = input.int(8, "Touch must come within N 15m bars", minval = 1, group = gS)
+tolK   = input.float(0.1, "Touch: within x ATR of the level", minval = 0, step = 0.05, group = gS)
+sideIn = input.string("Both", "Side", options = ["Both", "Long", "Short"], group = gS)
+gD = "Display"
+showLv = input.bool(true, "Show levels and labels", group = gD)
+gA = "Alerts"
+alTouch = input.bool(true, "Alert on the touch (get ready)", group = gA)
+alEntry = input.bool(true, "Alert on the go (entry)", group = gA)
+alExit  = input.bool(true, "Alert on exit", group = gA)
+
+tz = "America/New_York"
+int mins = hour(time, tz) * 60 + minute(time, tz)
+bool rth = mins >= 570 and mins < 960
+int bucket = rth ? math.floor((mins - 570) / 15) : -1
+bool newDay = dayofmonth(time, tz) != dayofmonth(time[1], tz)
+
+// ---- 15-minute bars of today
+var aH = array.new_float()
+var aL = array.new_float()
+var aC = array.new_float()
+var aA = array.new_float()
+var trs = array.new_float()
+var float cH = na
+var float cL = na
+var float cC = na
+var int   cB = -1
+var float prevC15 = na
+
+// breaks waiting for their touch (every break is tracked on its own)
+var lS   = array.new_int()
+var lLvl = array.new_float()
+var lExt = array.new_float()
+var lI   = array.new_int()
+var lAtr = array.new_float()
+// armed touches, per side: index 0 = short, 1 = long
+var armd = array.from(false, false)
+var tH   = array.from(0.0, 0.0)
+var tL   = array.from(0.0, 0.0)
+var tExt = array.from(0.0, 0.0)
+
+var bool  inTrade = false
+var int   tSide = 0
+var float ent = na
+var float stp = na
+var float tgt = na
+
+bool sigTouch = false
+bool sigEntry = false
+bool sigExit = false
+float exitPx = na
+
+// the day's last 15m bucket: count its true range for the ATR, then start fresh
+if (newDay or not rth) and cB >= 0
+    float tr0 = na(prevC15) ? cH - cL : math.max(cH - cL, math.max(math.abs(cH - prevC15), math.abs(cL - prevC15)))
+    array.push(trs, tr0)
+    if array.size(trs) > 14
+        array.shift(trs)
+    prevC15 := cC
+    cB := -1
+if newDay
+    array.clear(aH)
+    array.clear(aL)
+    array.clear(aC)
+    array.clear(aA)
+    array.clear(lS)
+    array.clear(lLvl)
+    array.clear(lExt)
+    array.clear(lI)
+    array.clear(lAtr)
+    for s = 0 to 1
+        array.set(armd, s, false)
+
+// close the previous 15m bucket when a new one starts
+bool closed15 = false
+if rth and bucket != cB and cB >= 0
+    float tr = na(prevC15) ? cH - cL : math.max(cH - cL, math.max(math.abs(cH - prevC15), math.abs(cL - prevC15)))
+    array.push(trs, tr)
+    if array.size(trs) > 14
+        array.shift(trs)
+    float atr = array.size(trs) == 14 ? array.avg(trs) : na
+    array.push(aH, cH)
+    array.push(aL, cL)
+    array.push(aC, cC)
+    array.push(aA, atr)
+    prevC15 := cC
+    closed15 := true
+
+// process the 15m bar that just closed
+if closed15
+    int i = array.size(aH) - 1
+    float bh = array.get(aH, i)
+    float bl = array.get(aL, i)
+    float bc = array.get(aC, i)
+    // waiting breaks: look for the touch
+    int nP = array.size(lS)
+    if nP > 0
+        for j = nP - 1 to 0
+            int s = array.get(lS, j)
+            float lvl = array.get(lLvl, j)
+            float ta0 = array.get(lAtr, j)
+            bool drop = false
+            if i - array.get(lI, j) > touchW
+                drop := true
+            else if (s == 0 and bc >= lvl) or (s == 1 and bc <= lvl)
+                drop := true
+            else if (s == 0 and bh >= lvl - tolK * ta0) or (s == 1 and bl <= lvl + tolK * ta0)
+                array.set(armd, s, true)
+                array.set(tH, s, bh)
+                array.set(tL, s, bl)
+                array.set(tExt, s, array.get(lExt, j))
+                sigTouch := true
+                drop := true
+            else
+                array.set(lExt, j, s == 0 ? math.min(array.get(lExt, j), bl) : math.max(array.get(lExt, j), bh))
+            if drop
+                array.remove(lS, j)
+                array.remove(lLvl, j)
+                array.remove(lExt, j)
+                array.remove(lI, j)
+                array.remove(lAtr, j)
+    // new break
+    float a = array.get(aA, i)
+    if i >= consN and not na(a)
+        float ch = array.get(aH, i - consN)
+        float cl = array.get(aL, i - consN)
+        for k = i - consN to i - 1
+            ch := math.max(ch, array.get(aH, k))
+            cl := math.min(cl, array.get(aL, k))
+        if ch - cl <= consK * a
+            for s = 0 to 1
+                bool okSide = sideIn == "Both" or (s == 0 and sideIn == "Short") or (s == 1 and sideIn == "Long")
+                float lvl = s == 0 ? cl : ch
+                bool brk = s == 0 ? bc < lvl : bc > lvl
+                if okSide and brk
+                    array.push(lS, s)
+                    array.push(lLvl, lvl)
+                    array.push(lExt, s == 0 ? bl : bh)
+                    array.push(lI, i)
+                    array.push(lAtr, a)
+                    if showLv
+                        line.new(bar_index - 15, lvl, bar_index, lvl, color = color.new(color.gray, 30), style = line.style_dashed)
+
+// start / extend the current 15m bucket
+if rth
+    if bucket != cB
+        cH := high
+        cL := low
+        cC := close
+        cB := bucket
+    else
+        cH := math.max(cH, high)
+        cL := math.min(cL, low)
+        cC := close
+
+// ---- manage an open trade (stop first, then target, flat at the close)
+if inTrade and rth
+    if (tSide < 0 and high >= stp) or (tSide > 0 and low <= stp)
+        sigExit := true
+        exitPx := stp
+    else if (tSide < 0 and low <= tgt) or (tSide > 0 and high >= tgt)
+        sigExit := true
+        exitPx := tgt
+    else if mins >= 959
+        sigExit := true
+        exitPx := close
+
+// ---- the go: armed touches, on the chart bars after the touch candle closed
+if rth and not inTrade and not sigExit and barstate.isconfirmed
+    for s = 0 to 1
+        if array.get(armd, s) and not sigEntry
+            float th = array.get(tH, s)
+            float tl = array.get(tL, s)
+            float ex = array.get(tExt, s)
+            if (s == 0 and high > th) or (s == 1 and low < tl)
+                array.set(armd, s, false)
+            else
+                float trig = s == 0 ? tl - syminfo.mintick : th + syminfo.mintick
+                if (s == 0 and low <= trig) or (s == 1 and high >= trig)
+                    float e = s == 0 ? math.min(open, trig) : math.max(open, trig)
+                    array.set(armd, s, false)
+                    if (s == 0 and ex < e) or (s == 1 and ex > e)
+                        inTrade := true
+                        tSide := s == 0 ? -1 : 1
+                        ent := e
+                        stp := s == 0 ? th + syminfo.mintick : tl - syminfo.mintick
+                        tgt := ex
+                        sigEntry := true
+                        // same-bar stop / target
+                        if (tSide < 0 and high >= stp) or (tSide > 0 and low <= stp)
+                            sigExit := true
+                            exitPx := stp
+                        else if (tSide < 0 and low <= tgt) or (tSide > 0 and high >= tgt)
+                            sigExit := true
+                            exitPx := tgt
+
+float rr = na
+if sigEntry and showLv
+    label.new(bar_index, tSide < 0 ? high : low, (tSide < 0 ? "Short " : "Long ") + str.tostring(ent, format.mintick) + "\nstop " + str.tostring(stp, format.mintick) + "\ntarget " + str.tostring(tgt, format.mintick), style = tSide < 0 ? label.style_label_down : label.style_label_up, color = tSide < 0 ? color.new(color.red, 15) : color.new(color.teal, 15), textcolor = color.white, size = size.small)
+if sigEntry and alEntry
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"touch_and_go_' + (tSide < 0 ? "short" : "long") + '","price":' + str.tostring(ent) + ',"stop":' + str.tostring(stp) + ',"target":' + str.tostring(tgt) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+if sigTouch and alTouch
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"touch_and_go_touch","price":' + str.tostring(close) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+if sigExit and inTrade
+    rr := tSide * (exitPx - ent) / math.abs(ent - stp)
+    if showLv
+        label.new(bar_index, tSide < 0 ? low : high, "Out " + str.tostring(exitPx, format.mintick) + " " + str.tostring(rr, "+#.##;-#.##") + "R", style = tSide < 0 ? label.style_label_up : label.style_label_down, color = color.new(color.gray, 20), textcolor = color.white, size = size.small)
+    if alExit
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"touch_and_go_exit","price":' + str.tostring(exitPx) + ',"r":' + str.tostring(rr, "#.##") + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+    inTrade := false
+
+plot(showLv and inTrade ? stp : na, "Stop", color.red, 1, plot.style_linebr)
+plot(showLv and inTrade ? tgt : na, "Target", color.teal, 1, plot.style_linebr)
+plotshape(sigTouch, "Touch", shape.diamond, location.abovebar, color.orange, size = size.tiny)
+
+alertcondition(sigTouch, "Touch and Go: touch", "Touch of the broken level on {{ticker}}")
+alertcondition(sigEntry, "Touch and Go: entry", "Touch and Go entry on {{ticker}} @ {{close}}")
+alertcondition(sigExit, "Touch and Go: exit", "Touch and Go exit on {{ticker}}")

@@ -723,8 +723,8 @@ FAQ = {
  "faq": [
   ("What is a break, touch and go?", "Price breaks a consolidation's low, pops back up to retest the broken support as resistance, then continues in the original direction. Read it on a higher time frame, like the 15-minute, and execute on the 1 or 2-minute."),
   ("Where do the stop and target go?", "In the continuation example, above the high of the candle that made the touch, with the target at the low of the original move. Know both before you're in."),
-  ("How often should you add to a winner?", "Roughly one in five trades offers a real chance to add. Treat that as the baseline rather than forcing it."),
-  ("What makes a valid add?", "A completely new setup: a fresh, tighter consolidation after the move works, with its own stop above its high and its own entry on the break of its low."),
+  ("Does the touch and go work?", "Not in our test. We coded the break, touch and go on five years of 1-minute bars for 30 stocks: 1,458 trades won 59% of the time but lost 0.08R a trade after costs, while random entries with the same stop and target broke even (+0.01R). The move's low usually sits too close to the entry to pay for the stops."),
+  ("What makes a valid add?", "Only about one trade in five offers one, and it needs a completely new setup: a fresh, tighter consolidation after the move works, with its own stop above its high and its own entry on the break of its low."),
  ],
 },
 "/seven-cheat-codes.html": {

@@ -1036,6 +1036,38 @@ PAGES = [
 
 # ============================ FUNDAMENTALS ============================
 {
+ "path": "price-action-rules.html", "name": "Three Price Action Rules", "group": "Fundamentals",
+ "verdict": "none", "chip": "Worse than random entries",
+ "headline": "The touch and go lost, and random entries did better",
+ "lead": "We coded rule 1's continuation trade on five years of 1-minute bars for 30 stocks and ETFs: a 15-minute break of a "
+         "consolidation, a touch back to the broken level, then the go through the touch candle, with the stop past the touch "
+         "candle and the target at the move's low. It won 59% of the time but lost 0.08R a trade. Random entries with the same "
+         "stop and target broke even.",
+ "stats": [["1,458", "trades, 30 stocks, 1-minute, 5 years"], ["59%", "win rate"], ["&minus;0.08R", "average per trade, after costs", "neg"],
+           ["+0.01R", "random entries, same day, side, stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R", "Random entries"],
+           "rows": [["The video's rules (our 4-bar, 1 ATR consolidation)", "1,458", "&minus;0.08R", "+0.01R"],
+                    ["Shorts", "701", "&minus;0.08R", None],
+                    ["Longs", "757", "&minus;0.07R", None],
+                    ["Wider base (6 bars, 1.5 ATR)", "2,051", "&minus;0.09R", "+0.02R"],
+                    ["Looser touch (0.25 ATR)", "1,273", "&minus;0.09R", "+0.01R"],
+                    ["Tighter base and touch", "236", "&minus;0.09R", "+0.01R"]]},
+ "notes": ["The move's low usually sits close to the entry, so most trades win a little and the stops cost more. Keeping only "
+           "trades with a target at least 1R away made it worse (185 trades, &minus;0.12R).",
+           "Every year from 2022 to 2026 lost, and only 6 of the 30 stocks made money.",
+           "Rule 3's adds weren't tested: we tested the base trade only.",
+           "Our indicator, run on TradingView's AMD 1-minute chart, gave the same two trades as the test from Sep 30 to Nov 16, 2026, "
+           "down to the entry, stop and target."],
+ "how": ("1-minute regular-hours bars, Nov 2021 to Nov 2026, 30 of our 32 default stocks and ETFs (IWM and GLD have no 1-minute "
+         "history), 1 bp a side, R capped at +10. The video's rules: read on the 15-minute; a break of a consolidation, a pop back "
+         "to the broken level, then the go on the 1-minute through the touch candle; stop past the touch candle; target the low "
+         "(high) of the original move; both ways. Ours, because the video doesn't say: the consolidation is 4 fifteen-minute bars "
+         "inside 1 ATR; the break is a 15-minute close beyond it; the touch comes within 8 bars and within 0.1 ATR of the level and "
+         "closes back on the break side; a trade through the touch candle's other side first cancels it; same day only, out at the "
+         "close. Random entries: 10 per trade, a random 1-minute bar from 9:45 to 3:30 the same day, same side, the same stop and "
+         "target as a share of price."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",
