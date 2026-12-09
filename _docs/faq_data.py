@@ -699,7 +699,7 @@ FAQ = {
 },
 "/linda-raschke.html": {
  "q": "What are Linda Raschke's trading rules?",
- "a": "Linda Raschke is a Market Wizard who has day traded the S&P since the day it listed and ran a $300 million fund. Her rules, as this page sums them up: read price, not the tape; know what kind of day it is; bet the same size every time; and pick your exits like an actuary. Get the main idea right and that's 90% of the game.",
+ "a": "Linda Raschke is a Market Wizard who has day traded the S&P since it listed and ran a $300 million fund. Her rules: read price, not order flow; know what kind of day it is; bet the same size every time; and pick your exits like an actuary. Get the main idea right and that's 90% of the game.",
  "faq": [
   ("Why does she prefer price to order flow?", "If buyers are really stepping in, price lifts on a plain bar chart. The biggest players hide their moves across accounts and firms, and the tape is full of algorithm noise."),
   ("What is the volume spike test?", "Take an intraday volume spike, drop to the 1-minute chart and look left. About 80% of volume spikes land on a prior swing point."),
