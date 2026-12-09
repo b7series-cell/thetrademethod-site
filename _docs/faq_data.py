@@ -99,7 +99,7 @@ FAQ = {
 },
 "/four-pillars.html": {
  "q": "What are the four pillars of trading?",
- "a": "The four pillars are a simple framework you can repeat on every trade: levels, the prices the market keeps reacting to; context, the trend and the bigger picture around a level; position sizing, the same small risk on every trade; and discipline, following the plan you wrote while calm instead of chasing.",
+ "a": "The four pillars are a simple framework from Brando Trades you can repeat on every trade: levels, the prices the market keeps reacting to; context, the trend and bigger picture around a level; position sizing, the same small risk every time; and discipline, following the plan you wrote while calm. Compare SMB's dynamic risk sizing and trading edge.",
  "faq": [
   ("Why use fewer indicators?", "Past a certain point more inputs just mean more conflicting signals, and conflict means hesitation at the moment you need clarity. A level the market has proven it respects, plus the context around it, carries most of what the indicators try to say."),
   ("What makes a level worth trading?", "How many times price actually reacted there, across different conditions. A line drawn once and touched once doesn't count, and neither does how clean it looks."),
