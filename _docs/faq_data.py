@@ -749,7 +749,7 @@ FAQ = {
 },
 "/six-momentum-trades.html": {
  "q": "What are the six momentum trades?",
- "a": "Most strategy names aren't different trades. They describe a location (VWAP, high of day), a shape (bull flag) or a behavior (failed breakout). This page groups them into six things price can actually do, such as a pullback continuation, a consolidation continuation or a breakout, so you ask what the market is doing instead of which pattern this is.",
+ "a": "In an SMB Capital video, most strategy names turn out not to be different trades. They describe a location (VWAP, high of day), a shape (bull flag) or a behavior (failed breakout). Underneath sit six momentum trades, such as a pullback continuation or a breakout, so you ask what the market is doing instead of which pattern this is.",
  "faq": [
   ("Is a VWAP pullback a different trade from a 9 EMA pullback?", "No. VWAP and the 9 EMA are opportunity zones, places to look. The trade underneath both is a pullback continuation."),
   ("What are the five checks before an entry?", "Stock in play, setup, momentum trade, opportunity zone and trigger, in that order. Then the plan: allocation, stop, entry and target."),
