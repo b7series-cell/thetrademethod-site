@@ -523,7 +523,7 @@ FAQ = {
 },
 "/edge.html": {
  "q": "What is a trading edge?",
- "a": "A trading edge is a reason a trade should work that doesn't come from a belief about the stock or a good mood about your day. On this page it is built in a fixed order: read the price action across time frames, structure the idea as catalyst, setup and trade, and start with your stop. Once you have it, it's an inch wide and miles deep.",
+ "a": "A trading edge is a reason a trade should work that doesn't come from a belief about the stock. SMB Capital's Jeff Holden builds it in order: read price action across time frames, scope catalyst, setup and trade, then start with your stop and size from it. Real edge is an inch wide and miles deep.",
  "faq": [
   ("How do you know why your trade has edge?", "Structure it as catalyst, setup and trade. The catalyst is why other people have to act, the setup is the price action combination, and the trade is the scoped execution. Know who is on the wrong side and losing money."),
   ("Why start with the stop?", "Your stop sets your risk and your risk sets your size. Put it where the price action shows your edge began, and move it only when price action gives a new reason, never because of your P&L."),
