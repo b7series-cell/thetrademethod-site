@@ -403,7 +403,7 @@ FAQ = {
 },
 "/setups/three-candle-crt.html": {
  "q": "What is a three-candle CRT?",
- "a": "A three-candle CRT is a Candle Range Theory trigger. Candle 1 on the 1-hour, 30 or 15-minute chart marks a range. Candle 2 wicks beyond one side and closes back inside it, a sweep. You enter only if candle 3 breaks candle 2's high (long) or low (short), with the target at the opposing extreme and the stop set to make exactly 1.5R.",
+ "a": "A three-candle CRT is a Candle Range Theory trigger. Candle 1 on the 1-hour, 30 or 15-minute chart marks a range. Candle 2 sweeps one side and closes back inside, much like a look above and fail. Enter when candle 3 breaks candle 2's high or low, target candle 1's far side, stop set for 1.5R.",
  "faq": [
   ("What is the difference between a sweep and a breakout?", "A sweep wicks beyond candle 1's range and closes back inside it. A candle that closes beyond the range is a breakout, and the setup is void."),
   ("What if candle 3 doesn't break candle 2?", "The setup is dead. A fourth or later candle breaking the same level is too low-quality to take."),

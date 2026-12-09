@@ -52,7 +52,7 @@
     { at: 4.8,  title: "Candle 1 marks the range", text: "The 9:30 fifteen-minute candle closes. Its high, " + C1[1].toFixed(2) + ", and low, " + C1[2].toFixed(2) + ", are the reference. Nothing to do yet." },
     { at: 8.0,  title: "Candle 2 sweeps the low and closes back inside", text: "The 9:45 candle wicks under candle 1's low to " + C2[2].toFixed(2) + ", then closes back inside the range at " + C2[3].toFixed(2) + ". Liquidity taken and rejected. The trigger is candle 2's high, " + LVL.toFixed(2) + "." },
     { at: 11.2, title: "Candle 3 has the clock", text: "The trade has to trigger before the 10:00 candle closes. At 10:03 price breaks " + LVL.toFixed(2) + " for the first time. With the rebreak entry, that first break isn't the entry yet." },
-    { at: 14.4, title: "The rebreak entry, on 1-minute bars", text: "A bar closes back below the level, then price breaks it a second time at 10:08. That second break is the entry: a buy stop at " + LVL.toFixed(2) + "." },
+    { at: 14.4, title: "The rebreak entry, on 1-minute bars", text: "A bar closes back below the level, then price breaks it a second time at 10:08. That second break is the entry: a buy stop-limit at " + LVL.toFixed(2) + "." },
     { at: 17.8, title: "Target first, then drag the stop to 1.5R", text: "The target goes on candle 1's high, " + TP.toFixed(2) + ": " + (TP - LVL).toFixed(2) + " of reward. The stop is dragged to whatever makes that exactly 1.5R: " + SL.toFixed(2) + ", " + (LVL - SL).toFixed(2) + " of risk." }
   ];
   var TB = [];
