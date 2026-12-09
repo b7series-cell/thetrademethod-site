@@ -644,11 +644,11 @@ FAQ = {
 },
 "/analysis-types.html": {
  "q": "What is the difference between fundamental, technical and macro analysis?",
- "a": "Fundamental analysis works out what a company is worth from its financial statements and qualities like its brand and leadership. Technical analysis reads the price chart: price, volume, trends, support and resistance. Macro analysis looks at the economy: interest rates, government spending, GDP, jobs and world events.",
+ "a": "Fundamental analysis works out what a company is worth from its financial statements and qualities like its brand and leadership. Technical analysis reads the price chart: price, volume, trends, support and resistance. Macro analysis looks at the economy: interest rates, government spending, GDP, jobs and world events. Start with EPS and the P/E ratio, or relative volume.",
  "faq": [
   ("What is quantitative vs qualitative analysis?", "Quantitative analysis uses numbers you can measure, from the income statement, balance sheet and cash flow report. Qualitative analysis judges what's hard to measure: brand strength, leadership, competitive advantage and industry trends."),
   ("What are support and resistance?", "Support is a price floor where buyers tend to step in and the stock stops falling. Resistance is a ceiling where sellers tend to take profits and the stock stops rising."),
-  ("What is a fakeout?", "A move through support or resistance that quickly snaps back inside. It can trap traders who jumped in too soon, which is why many wait for a close beyond the level."),
+  ("What is a fakeout?", "A move through support or resistance that quickly snaps back inside. It can trap traders who jumped in too soon. The video gives no rule for telling a fakeout from a real break. Waiting for a close beyond the level is a common check, but that's ours, not the video's."),
   ("How do interest rates affect stocks?", "Low rates make borrowing cheap, so companies expand and people spend, which often pushes stocks higher. Rising rates slow borrowing and spending, and stocks usually take a hit."),
   ("Which type of analysis is best?", "Each has a blind spot. Fundamentals don't time entries, technicals don't explain why price moves, and macro says nothing about a single company. Many investors combine them."),
  ],
