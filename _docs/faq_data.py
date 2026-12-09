@@ -709,7 +709,7 @@ FAQ = {
 },
 "/mistakes.html": {
  "q": "What are the biggest support and resistance mistakes?",
- "a": "A support or resistance level is just an input. This page covers the five mistakes that cost traders money around it: trading the level without the bigger picture, treating every level the same, not looking left on the chart, ignoring volume at the level, and not planning what to do if the level actually works.",
+ "a": "A support or resistance level is just an input. The five mistakes that cost traders money around it: trading the level without the bigger picture, treating every level the same, not looking left on the chart, ignoring volume at the level, and not planning what to do if the level actually works.",
  "faq": [
   ("Why check the market before trading a level?", "On a day when the index trends hard and everything is being sold, a support level often sets up a better trade the other way: the break, not the bounce."),
   ("What does looking left mean?", "Checking the daily or weekly chart for important levels from prior sessions. An intraday low can sit right above much stronger support."),
