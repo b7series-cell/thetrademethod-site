@@ -533,7 +533,7 @@ FAQ = {
 },
 "/stop-placement.html": {
  "q": "Where should you put your stop loss?",
- "a": "Where the trade is proven wrong, not where it feels comfortable. On this page, from an SMB Capital video, Jeff Holden says the question isn't how to avoid being wrong, it's what price would have to do to prove the trade has changed. For an opening range break that's back inside the range and under VWAP, which is usually much closer than the low of the day.",
+ "a": "Where the trade is proven wrong, not where it feels comfortable. In an SMB Capital video, Jeff Holden says the question isn't how to avoid being wrong, it's what price would have to do to prove the trade has changed. For an opening range break, that's back inside the range and under VWAP, much closer than the low of day.",
  "faq": [
   ("Why is a low-of-day stop often wrong for a breakout?", "It sits far past the point where the breakout has already failed. On the CRWV trade in the video it risked about 3.82 to make 2.18, so the trade had to win about 64% of the time just to break even."),
   ("Does a closer stop lower the win rate?", "A little, sometimes. In a choppy opening range a failed break usually runs back to the other side fast, so a stop under VWAP barely changes the odds while cutting the risk roughly in half."),
