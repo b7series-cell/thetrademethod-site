@@ -274,7 +274,7 @@
       { at: 6.8, title: "Group them into one zone", text: "Put a zone between the lowest low and the highest low near it: 7,322 to 7,358. Keep it within reason, about 20 to 30 points on the S&P (roughly 100 on the Nasdaq). The more touches, the better." },
       { at: 9.8, title: "Supply on the 4-hour", text: "Same idea at the highs: 7,648 to 7,665, with highs, lows and a fresh rejection all inside it. That's the next supply." },
       { at: 12.4, title: "Nothing above the extreme", text: "No need to draw levels above a high that's clearly rejecting. If price gets above it, add levels the next day. It saves time, and the big zones stay on the chart until they break." },
-      { at: 14.6, title: "Fill in on the hourly", text: "Between the extremes, add the hourly levels: the 7,469 to 7,490 demand and the 7,590 to 7,600 area. These are the only places you'll look for an entry." }
+      { at: 14.6, title: "Fill in on the hourly", text: "Between the extremes, add the hourly levels: the 7,469 to 7,490 demand and the 7,593 to 7,600 area. These are the only places you'll look for an entry." }
     ];
     return {
       stages: ST, end: 19, size: sizeStd,
@@ -294,8 +294,8 @@
         if (no > 0) { s += rect(g.x0, g.y0, g.x1 - g.x0, Y(7672) - g.y0, C.grey, 3, 0.12 * no); s += tag((g.x0 + g.x1) / 2, (g.y0 + Y(7672)) / 2, n ? "no levels up here" : "no levels above the extreme, for now", C.grey, no, "middle"); }
         var hz = fade(T, 14.8, 0.6);
         s += band(g.x0, g.x1, Y, 7469, 7490, C.up, hz, 0.14);
-        s += band(g.x0, g.x1, Y, 7590, 7600, C.orange, hz, 0.14);
-        if (hz > 0) { post += tag(g.x1 - 4, Y(7469) + 16, n ? "1h 7,469–7,490" : "hourly demand · 7,469 – 7,490", C.up, hz, "end"); post += tag(g.x1 - 4, Y(7600) - 14, n ? "1h 7,590–7,600" : "hourly · 7,590 – 7,600", C.orange, hz, "end"); }
+        s += band(g.x0, g.x1, Y, 7593, 7600, C.orange, hz, 0.14);
+        if (hz > 0) { post += tag(g.x1 - 4, Y(7469) + 16, n ? "1h 7,469–7,490" : "hourly demand · 7,469 – 7,490", C.up, hz, "end"); post += tag(g.x1 - 4, Y(7600) - 14, n ? "1h 7,593–7,600" : "hourly · 7,593 – 7,600", C.orange, hz, "end"); }
         s += drawBars(B, X, Y, cnt, bw) + post;
         var lo1 = fade(T, 3.8, 0.4), lo2 = fade(T, 5, 0.4);
         if (lo1 > 0) { s += dot(X(7), Y(7322) + 8, 6, C.cyan, lo1, true); s += tag(X(7), Y(7322) + 30, "7,322", C.cyan, lo1 * (1 - fade(T, 7, 0.3)), "middle"); }
@@ -309,7 +309,7 @@
         s += note2(g, ["One zone: 7,322 – 7,358", "Lowest low to highest low.", "About 20–30 pts on the ES,", "~100 on the Nasdaq."], C.blue, win(T, 7, 9.8));
         s += note2(g, ["4-hour supply", "7,648 – 7,665: highs, lows", "and a fresh rejection.", "More touches, more trust."], C.dn, win(T, 10, 12.4));
         s += note2(g, ["Skip what's above", "No levels above a high", "that's clearly rejecting.", "Adjust if it breaks."], C.grey, win(T, 12.6, 14.6));
-        s += note2(g, ["Fill in on the hourly", "7,469 – 7,490 demand and", "7,590 – 7,600. Only these", "zones get your attention."], C.up, fade(T, 14.8, 0.4));
+        s += note2(g, ["Fill in on the hourly", "7,469 – 7,490 demand and", "7,593 – 7,600. Only these", "zones get your attention."], C.up, fade(T, 14.8, 0.4));
         return s + stamp(L);
       }
     };
@@ -328,7 +328,7 @@
       { at: 0, title: "Stair-stepping higher", text: "Before Friday the S&P was building a clean bullish structure: each push makes a new high, and the old highs turn into the new lows. One, two, three." },
       { at: 4.6, title: "Highs turn into lows", text: "As long as that structure lasts, you look for the direction to continue. The old highs at 7,565 and 7,612 held as support on the way up." },
       { at: 8.2, title: "Structure lost", text: "How do you know when it flips? The market loses the structure: it breaks back under the last higher low and a previous high turns back into a ceiling." },
-      { at: 11.4, title: "A lower high under 7,600", text: "The bounce stalls under the 7,590 to 7,600 level, and the S&P had also rejected a daily 20 SMA and a triple top. The bulls couldn't hold the key lows." },
+      { at: 11.4, title: "A lower high under 7,600", text: "The bounce stalls under the 7,593 to 7,600 level, and the S&P had also rejected a daily 20 SMA and a triple top. The bulls couldn't hold the key lows." },
       { at: 14.6, title: "The game plan", text: "Monday's plan, written before the open: if the S&P pushes back into 7,600 and starts to fail, fade it toward Friday's low or the 7,469 to 7,490 demand. If it never gets there, no trade." }
     ];
     return {
@@ -340,7 +340,7 @@
         s += axis(g, lo, hi, 50, Y, 0);
         s += txt(g.x0, g.y0 - 14, n ? "S&P future · hourly (made up)" : "S&P 500 future · hourly bars (made up)", C.faint, 12, "start", 600);
         var zo = fade(T, 11.6, 0.5);
-        s += band(g.x0, g.x1, Y, 7590, 7600, C.orange, zo);
+        s += band(g.x0, g.x1, Y, 7593, 7600, C.orange, zo);
         var dz = fade(T, 14.8, 0.5);
         s += band(g.x0, g.x1, Y, 7469, 7490, C.up, dz);
         if (dz > 0) s += tag(g.x0 + 4, Y(7469) + 16, n ? "7,469–7,490" : "demand 7,469 – 7,490", C.up, dz, "start");
@@ -502,17 +502,17 @@
          hold it with intraday structure and the cloud
      ===================================================================== */
   function pdlSpec() {
-    var N = 60, lo = 25330, hi = 25700, i;
-    var CL = noisy(N, [[0, 25640], [2, 25610], [9, 25520], [12, 25500], [15, 25540], [19, 25485], [22, 25520], [24, 25472], [26, 25456],
-                       [28, 25468], [30, 25440], [34, 25420], [37, 25438], [41, 25400], [44, 25414], [48, 25378], [51, 25392], [54, 25360], [57, 25392], [59, 25412]], 5, 71);
-    var B = mkBars(CL, 25660, 72, 7);
-    B[0] = { o: 25660, h: 25668, l: 25612, c: 25630 };
-    B[3].l = Math.min(B[3].l, 25603); B[4].h = Math.min(B[4].h, 25612);
-    B[12].l = 25494; B[19].l = 25482;
-    B[27] = { o: 25458, h: 25478, l: 25452, c: 25474 }; B[28] = { o: 25474, h: 25481, l: 25464, c: 25466 }; B[29] = { o: 25466, h: 25468, l: 25436, c: 25440 };
-    B[57] = { o: 25362, h: 25398, l: 25360, c: 25395 }; B[58] = { o: 25395, h: 25416, l: 25390, c: 25410 };
+    var N = 60, lo = 28130, hi = 28500, i;
+    var CL = noisy(N, [[0, 28440], [2, 28410], [9, 28320], [12, 28300], [15, 28340], [19, 28285], [22, 28320], [24, 28272], [26, 28256],
+                       [28, 28268], [30, 28240], [34, 28220], [37, 28238], [41, 28200], [44, 28214], [48, 28178], [51, 28192], [54, 28160], [57, 28192], [59, 28212]], 5, 71);
+    var B = mkBars(CL, 28460, 72, 7);
+    B[0] = { o: 28460, h: 28468, l: 28412, c: 28430 };
+    B[3].l = Math.min(B[3].l, 28403); B[4].h = Math.min(B[4].h, 28412);
+    B[12].l = 28294; B[19].l = 28282;
+    B[27] = { o: 28258, h: 28278, l: 28252, c: 28274 }; B[28] = { o: 28274, h: 28281, l: 28264, c: 28266 }; B[29] = { o: 28266, h: 28268, l: 28236, c: 28240 };
+    B[57] = { o: 28162, h: 28198, l: 28160, c: 28195 }; B[58] = { o: 28195, h: 28216, l: 28190, c: 28210 };
     var E8 = emaOf(B, 8), E21 = emaOf(B, 21);
-    var LH = [[37, 25446], [44, 25420], [51, 25399]];
+    var LH = [[37, 28246], [44, 28220], [51, 28199]];
     for (i = 0; i < LH.length; i++) B[LH[i][0]].h = LH[i][1];
     var ST = [
       { at: 0, title: "The first candle low", text: "Mark the low of the first one-minute candle of the day. It's an experiment Vincent has been running this year, not a rule, but it keeps showing up as an inflection." },
@@ -533,12 +533,12 @@
         s += axis(g, lo, hi, 50, Y, 0);
         s += txt(g.x0, g.y0 - 14, n ? "Nasdaq future · 5-min (made up)" : "Nasdaq 100 future · Friday, 5-minute bars (made up)", C.faint, 12, "start", 600);
         var fo = fade(T, 0.4, 0.5);
-        s += line(X(0), Y(25612), g.x1, Y(25612), C.cyan, 1.4, "5 4", fo * (1 - 0.6 * fade(T, 2.6, 0.4)));
-        s += tag(X(1), Y(25612) + 16, "first candle low", C.cyan, fo * (1 - 0.6 * fade(T, 2.6, 0.4)), "start");
+        s += line(X(0), Y(28412), g.x1, Y(28412), C.cyan, 1.4, "5 4", fo * (1 - 0.6 * fade(T, 2.6, 0.4)));
+        s += tag(X(1), Y(28412) + 16, "first candle low", C.cyan, fo * (1 - 0.6 * fade(T, 2.6, 0.4)), "start");
         var mo = fade(T, 5.8, 0.4);
-        if (mo > 0) { s += poly([[X(0), Y(25520)], [g.x1, Y(25470)]], C.gold, 2, null, mo); post += tag(X(50), Y(25478) - 16, n ? "200 MA" : "200 moving average", C.gold, mo, "middle"); }
+        if (mo > 0) { s += poly([[X(0), Y(28320)], [g.x1, Y(28270)]], C.gold, 2, null, mo); post += tag(X(50), Y(28278) - 16, n ? "200 MA" : "200 moving average", C.gold, mo, "middle"); }
         var po = fade(T, 8.4, 0.4), broke = fade(T, 11, 0.4);
-        if (po > 0) { s += line(g.x0, Y(25462), g.x1, Y(25462), broke > 0 ? C.dn : C.blue, 2, null, po); post += tag(g.x0 + 4, Y(25462) + 16, n ? "PDL 25,462" : "previous day low 25,462", broke > 0 ? C.dn : C.blue, po, "start"); }
+        if (po > 0) { s += line(g.x0, Y(28262), g.x1, Y(28262), broke > 0 ? C.dn : C.blue, 2, null, po); post += tag(g.x0 + 4, Y(28262) + 16, n ? "PDL 28,262" : "previous day low 28,262", broke > 0 ? C.dn : C.blue, po, "start"); }
         /* the EMA cloud, drawn up to the last printed bar */
         var co = fade(T, 13.8, 0.5);
         if (co > 0 && full > 2) {
@@ -548,26 +548,26 @@
           s += tag(X(36), Y(E21[36]) - 18, n ? "cloud" : "EMA cloud", C.dn, co * (1 - fade(T, 17, 0.4)), "middle");
         }
         var nl = win(T, 2.8, 5.6);
-        if (nl > 0) post += tag(X(16), Y(25578), "no level · no trade", C.grey, nl, "middle");
+        if (nl > 0) post += tag(X(16), Y(28378), "no level · no trade", C.grey, nl, "middle");
         var no1 = win(T, 5.8, 13.6);
-        if (no1 > 0) post += tag(X(12), Y(25494) + 22, n ? "no short" : "no short into the 200", C.gold, no1, "middle");
+        if (no1 > 0) post += tag(X(12), Y(28294) + 22, n ? "no short" : "no short into the 200", C.gold, no1, "middle");
         var no2 = win(T, 8.4, 13.6);
-        if (no2 > 0) post += tag(X(19), Y(25462) + 40, n ? "no short" : "no short into the PDL", C.blue, no2, "middle");
+        if (no2 > 0) post += tag(X(19), Y(28262) + 40, n ? "no short" : "no short into the PDL", C.blue, no2, "middle");
         var en = fade(T, 11, 0.4);
         if (en > 0) {
-          s += frameRect(X(27) - bw, Y(25484), X(28) - X(27) + 2 * bw, Y(25460) - Y(25484), C.dn, 2, en * (1 - 0.6 * fade(T, 13.6, 0.4)));
-          post += tag(X(28) + bw + 4, Y(25462) + 40, n ? "retest rejects · short" : "retest from below rejects · short 25,462", C.dn, en * (1 - fade(T, 13.6, 0.4)), "start");
+          s += frameRect(X(27) - bw, Y(28284), X(28) - X(27) + 2 * bw, Y(28260) - Y(28284), C.dn, 2, en * (1 - 0.6 * fade(T, 13.6, 0.4)));
+          post += tag(X(28) + bw + 4, Y(28262) + 40, n ? "retest rejects · short" : "retest from below rejects · short 28,262", C.dn, en * (1 - fade(T, 13.6, 0.4)), "start");
         }
         s += drawBars(B, X, Y, cnt, bw) + post;
         var so = fade(T, 13.8, 0.4);
         if (so > 0) {
-          var stp = 25484;
+          var stp = 28284;
           LH.forEach(function (p, k) { var o = fade(T, 13.8 + k * 0.9, 0.4); if (o > 0) { s += dot(X(p[0]), Y(p[1]) - 8, 5.5, C.orange, o, true); stp = Math.min(stp, p[1] + 4); } });
-          s += line(X(28), Y(25484), X(Math.min(N - 1, full)), Y(stp), C.orange, 1.6, "5 4", so * (1 - fade(T, 17.2, 0.4)));
-          s += tag(X(44), Y(25426) - 18, n ? "lower highs" : "lower highs · trail the stop above them", C.orange, so * (1 - fade(T, 17.2, 0.4)), "middle");
+          s += line(X(28), Y(28284), X(Math.min(N - 1, full)), Y(stp), C.orange, 1.6, "5 4", so * (1 - fade(T, 17.2, 0.4)));
+          s += tag(X(44), Y(28226) - 18, n ? "lower highs" : "lower highs · trail the stop above them", C.orange, so * (1 - fade(T, 17.2, 0.4)), "middle");
         }
         var xo = fade(T, 17.2, 0.4);
-        if (xo > 0) { s += frameRect(X(57) - bw, Y(25418), X(58) - X(57) + 2 * bw, Y(25358) - Y(25418), C.up, 2, xo); s += tag(X(57) - bw - 4, Y(25430), n ? "exit" : "structure breaks · exit", C.up, xo, "end"); }
+        if (xo > 0) { s += frameRect(X(57) - bw, Y(28218), X(58) - X(57) + 2 * bw, Y(28158) - Y(28218), C.up, 2, xo); s += tag(X(57) - bw - 4, Y(28230), n ? "exit" : "structure breaks · exit", C.up, xo, "end"); }
         s += note2(g, ["The first candle low", "An experiment, not a rule:", "mark the first 1-min", "candle's low and watch it."], C.cyan, win(T, 0.4, 2.6));
         s += note2(g, ["Sliding, no level", "Straight down all morning.", "Nothing to base a trade on,", "so no trade."], C.grey, win(T, 2.8, 5.6));
         s += note2(g, ["Not into the 200", "Shorting into the 200 MA", "is how you get squeezed.", "Pass."], C.gold, win(T, 5.8, 8.2));
