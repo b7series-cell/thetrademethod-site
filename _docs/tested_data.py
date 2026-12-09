@@ -1163,6 +1163,36 @@ PAGES = [
          "Random entries: 5 per trade, a random bar from 9:45 to 3:00 the same day, same side, the same stop as a share of price, 2R."),
 },
 {
+ "path": "auction-market-theory.html", "name": "Auction Market Theory", "group": "Fundamentals",
+ "verdict": "none", "chip": "Loses",
+ "headline": "Small targets did beat big ones inside balance, but wall to wall still lost",
+ "lead": "We coded a balanced market and its walls on 16 years of Nasdaq futures 5-minute bars: the last 10 sessions' value area, "
+         "with most closes inside it. Fading a poke past a wall lost money with every target. The video's 1.5R and 2R targets "
+         "lost least and the far wall lost most. Trading the transition out of balance lost more, and random entries did better.",
+ "stats": [["979", "wall trades in balance, NQ 5-minute, 2011-2026"], ["&minus;0.07R", "with a 2R target", "neg"],
+           ["&minus;0.13R", "target at the far wall", "neg"], ["&minus;0.15R", "transition trades, 2R target", "neg"]],
+ "table": {"head": ["Trade and target", "Trades", "Win %", "Avg R", "Random entries"],
+           "rows": [["Wall trade, 1.5R", "979", "41%", "&minus;0.08R", "&minus;0.08R"],
+                    ["Wall trade, 2R", "979", "35%", "&minus;0.07R", "&minus;0.09R"],
+                    ["Wall trade, 5R", "979", "23%", "&minus;0.09R", "&minus;0.02R"],
+                    ["Wall trade, to the far wall", "979", "21%", "&minus;0.13R", "&minus;0.08R"],
+                    ["Transition, 2R", "1,254", "34%", "&minus;0.15R", "+0.02R"],
+                    ["Transition, 5R", "1,254", "28%", "&minus;0.12R", "+0.15R"]]},
+ "notes": ["The video's point about targets held: inside balance, 1.5R to 2R did better than 5R or the far wall. None of them paid.",
+           "Wall trades lost far more from 2011 to 2018 (&minus;0.10R to &minus;0.22R) than from 2019 on (&minus;0.05R to +0.01R), so recent years were close to break-even.",
+           "The video reads order flow (trapped buyers, absorption, delta) at the wall before trading it. This test only had price "
+           "and volume bars, so it trades every poke and close back inside, which is a looser version.",
+           "The data is the continuous front-month contract, not adjusted for rolls, so four times a year the 10-day value area "
+           "spans a roll gap."],
+ "how": ("NQ futures 5-minute regular-hours bars, 2011 to Nov 2026, 0.5 points of costs a round trip, R capped at +10. Ours, "
+         "because the video gives no numbers: the composite is the last 10 sessions' value area (70% of the volume around the "
+         "point of control, 5-point bins, each bar's volume at its typical price); the market is in balance when at least 7 of "
+         "those 10 closes are inside it. Wall trade: in balance, a bar pokes past a wall and closes back inside; enter at the "
+         "close, stop a tick past the bar. Transition: six 5-minute closes in a row outside the area; enter with it, stop a tick "
+         "back inside the wall. Signals 9:45 to 3:30, first per side a day, out at 3:55, stop first. Random entries: 5 per trade, "
+         "a random bar the same day, same side, the same stop and target in points."),
+},
+{
  "path": "level-radar.html", "name": "Level Radar", "group": "Fundamentals",
  "verdict": "info", "chip": "Accurate on SPY/QQQ",
  "headline": "Well calibrated on index ETFs, too hopeful on single stocks",

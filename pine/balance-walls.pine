@@ -1,0 +1,145 @@
+//@version=6
+// =====================================================================
+// Balance Walls (Auction Market Theory) — thetrademethod.com
+// https://thetrademethod.com/auction-market-theory.html
+//
+// Fabio Valentini's first question, on the chart: is the market in balance or not?
+//   - Composite value area of the last 10 sessions (70% of volume around the POC). Its
+//     edges are the walls.
+//   - Balance: at least 7 of those 10 closes inside the area (ours). Shaded when in balance.
+//   - Wall trade (in balance): a bar pokes past a wall and closes back inside: the other
+//     side of the range is the path of least resistance. Marked with a 1.5R and a 2R target
+//     (the video: 1:1.5 to 1:2 inside balance) and the other wall.
+//   - Transition: 30 minutes of closes outside the area (6 five-minute bars) = value
+//     accepted outside, the regime may be changing. Stop trying to fade it.
+// The same rules as our test (scripts/amt_backtest.py), which ran on NQ futures 5-minute
+// bars. Bin size, 10 sessions, 7 of 10 and 6 bars are ours. Use a 5-minute chart.
+// =====================================================================
+indicator("Balance Walls", shorttitle = "Walls", overlay = true, max_labels_count = 200, max_bars_back = 2000)
+
+gC = "Composite (ours)"
+nSess  = input.int(10, "Sessions in the composite", minval = 2, maxval = 20, group = gC)
+needIn = input.int(7, "Balance: closes inside, of those sessions", minval = 1, group = gC)
+binSz  = input.float(5.0, "Price bin (points)", minval = 0.01, group = gC)
+vaPct  = input.float(70, "Value area %", minval = 50, maxval = 95, group = gC)
+accBars = input.int(6, "Transition: bars closing outside", minval = 2, group = gC)
+gD = "Display"
+showShade = input.bool(true, "Shade balance days", group = gD)
+gA = "Alerts"
+alWall = input.bool(true, "Alert on a wall trade", group = gA)
+alTr   = input.bool(true, "Alert on a transition", group = gA)
+
+tz = "America/New_York"
+int mins = hour(time, tz) * 60 + minute(time, tz)
+bool rth = mins >= 570 and mins < 960
+bool newDay = rth and (dayofmonth(time, tz) != dayofmonth(time[1], tz) or not rth[1])   // first regular-hours bar (works on 23-hour futures too)
+
+// store every RTH bar of recent sessions: typical price bin, volume, session number
+var tpA = array.new_float()
+var vA  = array.new_float()
+var sA  = array.new_int()
+var cl  = array.new_float()     // session closes
+var int sess = 0
+var float vah = na
+var float val = na
+var float poc = na
+var bool bal = false
+var float lastRth = na
+
+if newDay and not na(lastRth)
+    array.push(cl, lastRth)
+    if array.size(cl) > nSess
+        array.shift(cl)
+    sess += 1
+    // drop bars older than nSess sessions
+    while array.size(sA) > 0 and array.get(sA, 0) < sess - nSess
+        array.shift(sA)
+        array.shift(tpA)
+        array.shift(vA)
+    // build the profile
+    if array.size(cl) == nSess and array.size(tpA) > 0
+        float lo = array.min(tpA)
+        float hi = array.max(tpA)
+        int nb = int(math.round((hi - lo) / binSz)) + 1
+        if nb <= 5000
+            prof = array.new_float(nb, 0.0)
+            for j = 0 to array.size(tpA) - 1
+                int b = int(math.round((array.get(tpA, j) - lo) / binSz))
+                array.set(prof, b, array.get(prof, b) + array.get(vA, j))
+            int p = array.indexof(prof, array.max(prof))
+            int a = p
+            int z = p
+            float tot = array.sum(prof)
+            float acc = array.get(prof, p)
+            while acc < vaPct / 100 * tot and (a > 0 or z < nb - 1)
+                float dn = a > 0 ? array.get(prof, a - 1) : -1.0
+                float up = z < nb - 1 ? array.get(prof, z + 1) : -1.0
+                if up >= dn
+                    z += 1
+                    acc += up
+                else
+                    a -= 1
+                    acc += dn
+            val := lo + a * binSz
+            vah := lo + z * binSz
+            poc := lo + p * binSz
+            int nIn = 0
+            for c in cl
+                if c >= val and c <= vah
+                    nIn += 1
+            bal := nIn >= needIn
+
+if rth and barstate.isconfirmed
+    lastRth := close
+    array.push(tpA, math.round(hlc3 / binSz) * binSz)
+    array.push(vA, volume)
+    array.push(sA, sess)
+
+// signals
+var bool doneS = false
+var bool doneL = false
+var bool doneTU = false
+var bool doneTD = false
+if newDay
+    doneS := false
+    doneL := false
+    doneTU := false
+    doneTD := false
+bool okT = mins >= 585 and mins <= 930 and barstate.isconfirmed and not na(vah)
+bool sigWall = false
+bool sigTr = false
+if okT and bal and not doneS and high > vah and close < vah and close > val
+    doneS := true
+    sigWall := true
+    float r = high + syminfo.mintick - close
+    label.new(bar_index, high, "Wall short " + str.tostring(close, format.mintick) + "\nstop " + str.tostring(high + syminfo.mintick, format.mintick) + "\n1.5R " + str.tostring(close - 1.5 * r, format.mintick) + " · 2R " + str.tostring(close - 2 * r, format.mintick), style = label.style_label_down, color = color.new(color.red, 15), textcolor = color.white, size = size.small)
+if okT and bal and not doneL and low < val and close > val and close < vah
+    doneL := true
+    sigWall := true
+    float r2 = close - (low - syminfo.mintick)
+    label.new(bar_index, low, "Wall long " + str.tostring(close, format.mintick) + "\nstop " + str.tostring(low - syminfo.mintick, format.mintick) + "\n1.5R " + str.tostring(close + 1.5 * r2, format.mintick) + " · 2R " + str.tostring(close + 2 * r2, format.mintick), style = label.style_label_up, color = color.new(color.teal, 15), textcolor = color.white, size = size.small)
+bool outUp = true
+bool outDn = true
+for j = 0 to accBars - 1
+    outUp := outUp and close[j] > vah
+    outDn := outDn and close[j] < val
+if okT and not doneTU and outUp and not (close[accBars] > vah)
+    doneTU := true
+    sigTr := true
+    label.new(bar_index, high, "Transition up: value accepted above", style = label.style_label_down, color = color.new(color.blue, 15), textcolor = color.white, size = size.small)
+if okT and not doneTD and outDn and not (close[accBars] < val)
+    doneTD := true
+    sigTr := true
+    label.new(bar_index, low, "Transition down: value accepted below", style = label.style_label_up, color = color.new(color.blue, 15), textcolor = color.white, size = size.small)
+
+plot(rth ? vah : na, "Upper wall (VAH)", color.new(color.red, 20), 2, plot.style_linebr)
+plot(rth ? val : na, "Lower wall (VAL)", color.new(color.teal, 20), 2, plot.style_linebr)
+plot(rth ? poc : na, "POC", color.new(color.gray, 40), 1, plot.style_linebr)
+bgcolor(showShade and rth and bal ? color.new(color.blue, 94) : na, title = "Balance")
+
+if sigWall and alWall
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"balance_wall","price":' + str.tostring(close) + ',"vah":' + str.tostring(vah) + ',"val":' + str.tostring(val) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+if sigTr and alTr
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"balance_transition","price":' + str.tostring(close) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(sigWall, "Wall trade", "Wall rejection inside balance on {{ticker}} @ {{close}}")
+alertcondition(sigTr, "Transition", "Value accepted outside the balance area on {{ticker}} @ {{close}}")

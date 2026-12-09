@@ -458,7 +458,7 @@ FAQ = {
   ("Can a trending market be in balance?", "Yes. Through one summer the Nasdaq rotated inside a three-month range on the composite profile, running to one extreme, getting rejected and running to the other."),
   ("What ends a balance?", "A transition candle, also called an initiative auction, where big orders accept value outside the area. Long term, a fundamental catalyst is usually the reason a market leaves balance."),
   ("How do you trade inside balance?", "Wall to wall. Trade the rejection at one wall toward the other, then expect the opposite at the other boundary. The realistic target is about 1:1.5 to 1:2, not 1:5."),
-  ("How much should you risk on an add?", "About a third of the profit you've already locked in."),
+  ("Does trading wall to wall work?", "Not on its own in our test. On NQ futures 5-minute bars from 2011 to 2026, 979 wall rejections in a balanced market lost 0.07R to 0.08R a trade with 1.5R or 2R targets, a bit better than a 5R target (-0.09R) or the far wall (-0.13R), as the video says. Trading the transition out of balance lost more (-0.15R) and did worse than random entries."),
  ],
 },
 "/pyramiding.html": {
