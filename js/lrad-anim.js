@@ -562,11 +562,11 @@
   function decaySpec() {
     var RB = 48, N = 78;
     var D = [{ d: 12, k: "12 pts away (¼ of the usual range)", c: C.up }, { d: 24, k: "24 pts away (½ the usual range)", c: C.gold }];
-    function p(d, i) { var tau = (N - 1 - i) / N; return tau <= 0 ? 0 : odds(d / scaleOf(RB, tau, 1)); }
+    function p(d, i) { var tau = (N - i) / N; return tau <= 0 ? 0 : odds(d / scaleOf(RB, tau, 1)); }
     var MARK = [0, 24, 54, 72];
     var ST = MARK.map(function (i, k) {
       var a = pct(p(12, i)), b = pct(p(24, i));
-      var t = ["Right after the open", "11:30", "14:00", "15:30, 25 minutes left"][k];
+      var t = ["Right after the open", "11:30", "14:00", "15:30, 30 minutes left"][k];
       var body = ["Price doesn't move all day. Two levels sit 12 and 24 points away, with a usual range of 48. Right after the open they show " + a + " and " + b + ".",
                   "Two hours in, same distance, same quiet market. The odds have slipped to " + a + " and " + b + ".",
                   "By the afternoon there's far less day left to travel in: " + a + " and " + b + ".",
@@ -581,7 +581,7 @@
         s += txt(g.x0, g.y0 - 20, n ? "Touch odds as the day runs out" : "Touch odds to the close as the day runs out · price not moving", C.faint, 12, "start", 600);
         [0, 0.25, 0.5, 0.75].forEach(function (v) { s += line(g.x0, Y(v), g.x1, Y(v), "#2c2c2e", 1) + txt(g.x0 - 8, Y(v) + 4, Math.round(v * 100) + "%", C.faint, 11, "end"); });
         (n ? [0, 24, 54, 77] : [0, 18, 42, 66, 77]).forEach(function (k) { s += txt(X(k), g.y1 + 20, clock(k), C.faint, 11, "middle"); });
-        var cur = track([[0, 0], [1, 0], [3.6, 24], [7.2, 54], [10.8, 72], [16, 72]], T);
+        var cur = track([[0, 0], [3.6, 0], [5.0, 24], [7.2, 24], [8.6, 54], [10.8, 54], [12.2, 72], [16, 72]], T);
         D.forEach(function (o, k) {
           var pts = [];
           for (var i = 0; i < N; i++) pts.push([X(i), Y(p(o.d, i))]);
@@ -593,7 +593,7 @@
           s += txt(n ? g.x0 : g.x0 + 10, n ? 30 + k * 22 : g.y0 + 10 + k * 22, "● " + o.k, o.c, 12.5, "start", 600);
         });
         if (!n) s += callout(830, 60, ["Less time, less room", "The room left shrinks with", "the square root of the time", "left in the session."], C.blue, 1);
-        s += callout(n ? 14 : 830, n ? 84 : 190, ["The clock", clock(Math.round(cur)) + " · " + Math.round((N - 1 - cur) / N * 390) + " min left"], C.gold, 1);
+        s += callout(n ? 14 : 830, n ? 84 : 190, ["The clock", clock(Math.round(cur)) + " · " + Math.round((N - cur) / N * 390) + " min left"], C.gold, 1);
         return s + stamp(L, "Illustrative · usual range 48 pts · random-walk law");
       }
     };

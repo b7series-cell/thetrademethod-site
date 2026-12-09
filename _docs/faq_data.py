@@ -503,7 +503,7 @@ FAQ = {
 },
 "/level-radar.html": {
  "q": "What is Level Radar?",
- "a": "Level Radar is a TradingView indicator that shows, for ten levels day traders watch, the chance in percent that price touches each one before the session ends. The levels are the previous day's high, low and close, the overnight high and low, today's open, the opening range high and low, and today's high and low so far. The odds update on every bar.",
+ "a": "Level Radar is a free TradingView indicator that shows, for ten levels day traders watch, the chance in percent that price touches each one before the session ends: the previous day's high, low and close, the overnight high and low, today's open, the opening range high and low, and today's high and low so far.",
  "faq": [
   ("How are the odds worked out?", "It compares each level's distance with how far price usually still travels in the time left today, using the last ten sessions' range, shrunk as the session runs out, then checks how often price went that far on past days at the same time of day."),
   ("What do the colors mean?", "Green levels are above price and red below. Brighter and thicker means higher odds. A tick mark means the level was already touched today."),
