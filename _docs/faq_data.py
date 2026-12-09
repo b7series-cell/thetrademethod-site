@@ -513,7 +513,7 @@ FAQ = {
 },
 "/get-better-faster.html": {
  "q": "How do you get better at trading faster?",
- "a": "Shorten the feedback loop. Pick one setup, trade it, review it, correct it and see it again, until the pattern becomes obvious. Watching videos, following alerts, changing strategies and adding indicators feel like work, but if none of it changes how you execute, you're staying busy rather than improving.",
+ "a": "Shorten the feedback loop. Pick one setup, trade it, review it, correct it and see it again, until the pattern becomes obvious. Watching videos, following alerts, changing strategies and adding indicators feel like work, but if none of it changes how you execute, you're staying busy rather than improving. That's how you find your trading edge.",
  "faq": [
   ("Why one setup instead of trading in general?", "Trading is too broad to get good at. One setup that shows up often enough to study, recognize and improve at gives you depth. The page's goal is 100 examples of one setup, not 50 strategies."),
   ("How do you know if you have a setup?", "You can answer six questions before the trade: why the stock is in play, the level, the trigger, where you're wrong, the target, and what would make you pass."),
