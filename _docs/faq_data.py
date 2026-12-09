@@ -211,12 +211,12 @@ FAQ = {
 },
 "/setups/the-strat.html": {
  "q": "What is The Strat?",
- "a": "The Strat is a way of reading price that numbers every bar 1, 2 or 3. A 1 stays inside the last bar, a 2 takes out one side and a 3 takes out both. You use the broadening formation as a map, check whether price is above or below the quarter, month, week and day opens, and trade only when a whole group of related assets breaks the same level at the same time.",
+ "a": "The Strat is Rob Smith's way of reading price that numbers every bar 1, 2 or 3. A 1 stays inside the last bar, a 2 takes out one side and a 3 takes out both. You map the broadening formation, check the quarter, month, week and day opens, and trade only when a related group breaks together.",
  "faq": [
   ("What do 1, 2 and 3 mean in The Strat?", "A 1 is an inside bar that stays inside the last bar's range. A 2 takes out the high (2 up) or the low (2 down). A 3 is an outside bar that takes out both. The break decides the number, not the candle's color."),
   ("What is time frame continuity?", "Checking last price against the opens of four time frames. Above all four, the buyers in every group are more aggressive; below all four, the sellers are. The bigger the time frame, the bigger the money."),
   ("What is a simultaneous break?", "Two or more correlated assets, like the major indexes, sector ETFs, or a sector and its holdings, breaking a 2 in the same direction at the same time. Only an institution is big enough to do that, so it is the evidence the page waits for."),
-  ("Where do the stop and target go?", "At worst, just past the current bar's other extreme, for a weekly short just above this week's high. A lower time frame inside bar lets you tighten it."),
+  ("Does The Strat work?", "We haven't tested it yet, so we can't say. The video shows three Sunday-night calls (the energies, the bitcoin miners and the semis) that worked, but three picked examples are not a win rate. A fair test needs every stock in a group, the four opens and last week's levels on every bar. Until then, treat it as a way to read bars, not a proven edge."),
  ],
 },
 "/setups/fib-ote.html": {
