@@ -42,7 +42,7 @@ PAGES = [
  "verdict": "edge", "chip": "Beat random entries",
  "headline": "One of three setups that beat random entries",
  "lead": "Of every setup on this site we could code, this is one of three (with Day Three Breakout and Gap Give and Go) that clearly did better than random entries with the "
-         "same exits. It still loses on most trades: the profit comes from a few big trend trades.",
+         "same exits. It still loses on most trades: the profit comes from a few big trend trades. On the whole-market scan it beat random but lost.",
  "stats": [["158", "trades, daily + 5-minute ORH"], ["35%", "win rate"], ["+0.63R", "average per trade", "pos"],
            ["&minus;0.21R", "random entries, same exits", "neg"]],
  "table": {"head": ["Entry", "Trail", "Trades", "Avg R"],
@@ -50,14 +50,18 @@ PAGES = [
                     ["5-minute opening range", "10-day", "158", "+0.62R"],
                     ["15-minute opening range", "20-day", "110", "+0.84R"],
                     ["30-minute opening range", "20-day", "97", "+1.00R"],
-                    ["Daily close", "20-day", "82", "+0.87R"]]},
+                    ["Daily close", "20-day", "82", "+0.87R"],
+                    ["Whole market, daily close", "10-day", "536", "&minus;0.14R"]]},
  "notes": ["Positive in both halves: +0.47R before June 2024, +0.75R after, and on 11 of the 11 tickers that traded.",
            "Each filter adds to it. A plain opening-range break on any day made +0.03R; add the uptrend, the tight base and the "
            "30% prior move and it climbs to +0.63R.",
            "The catch: it lost in 2022 (&minus;0.73R) and so far in 2026 (&minus;0.39R). The median trade is a 1R loss, and the "
            "top 5 trades made 46 of the 99R.",
-           "The real setup scans the whole market for the top 1 to 2% of movers. This test only had 12 hand-picked tickers, "
-           "which flatters it. A whole-market run is next."],
+           "The real setup scans the whole market for the top 1 to 2% of movers, and the 12 hand-picked tickers flattered it. "
+           "Run on that scan across every US stock (top 2% by 1, 3 or 6-month gain, daily close entry, low-of-day stop, a third "
+           "off on day 3 with the stop to breakeven, trail the 10-day), it made 536 trades at &minus;0.14R a trade: still well ahead "
+           "of random stocks bought the same days with the same exits (&minus;0.41R), but a loss. The 20-day trail did worse "
+           "(&minus;0.22R), and the Nasdaq 10/20-day filter didn't help."],
  "how": LOCAL,
 },
 {
@@ -949,13 +953,23 @@ PAGES = [
 },
 {
  "path": "setups/knock-twice.html", "name": "Knock Twice", "group": "Setups",
- "verdict": "thin", "chip": "Too few trades",
- "headline": "Too few trades to judge",
- "lead": "The rules are strict, so only 33 trades turned up in a 3.5-month test on 10 stocks. Its one-tick stops also got "
-         "distorted by overnight gaps.",
- "stats": [["33", "trades, 5-minute"], ["Not judged", "too small a sample"]],
- "notes": ["A five-year run is still to do."],
- "how": TV_STOCKS,
+ "verdict": "none", "chip": "No better than random",
+ "headline": "Five years, and no better than random entries",
+ "lead": "Over five years on 32 stocks and ETFs, the indicator's knock entries lost a little more than random entries with the same "
+         "side, stop size and T2. Most trades hit the one-tick stop before T2.",
+ "stats": [["5,933", "trades, 5-minute, 32 tickers"], ["21.5%", "win rate"], ["&minus;0.13R", "average per trade", "neg"],
+           ["&minus;0.11R", "random entries, same risk and T2", "neg"]],
+ "table": {"head": ["Slice", "Trades", "Avg R"],
+           "rows": [["Longs", "3,209", "&minus;0.15R"], ["Shorts", "2,724", "&minus;0.11R"],
+                    ["2021&ndash;2022", "1,402", "+0.02R"], ["2023&ndash;2026", "4,531", "&minus;0.18R"]]},
+ "notes": ["The stop sits a tick under the knock, a median 0.15% of price, so normal noise takes most trades out: 4,004 of 5,933 hit "
+           "the stop, 557 reached T2.",
+           "It broke even in 2021 and 2022 and lost every year since. The earlier 33-trade TradingView run was too small to judge."],
+ "how": ("Five years of 5-minute regular-hours bars, Nov 2021 to Nov 2026, on 32 liquid stocks and ETFs. Rules ported line for line "
+         "from this page's indicator at default settings. Enter at the knock's close, stop 1 tick under the knock (or the 4-tick line), "
+         "target T2 = new high + leg, out on the indicator's cancel close while the setup is open. Ours: flat at 4:00, one trade per "
+         "ticker at a time, 0.5 bp a side, R capped at +10R. Random entries: same ticker, a random bar from 9:35 to 3:30, same side, "
+         "same stop size and T2 in R, 5 seeds."),
 },
 {
  "path": "setups/liquidity-refill.html", "name": "Liquidity Refill", "group": "Setups",
@@ -1834,19 +1848,21 @@ PAGES = [
 {
  "path": "famous-strategies/post-earnings-drift.html", "name": "Post-Earnings Drift", "group": "Famous strategies",
  "verdict": "none", "chip": "Weak",
- "headline": "A weak drift, positive about half the time",
- "lead": "The biggest earnings surprises beat the biggest misses by about 1% over the next 60 days, and that held in only 11 of "
-         "20 quarters.",
- "stats": [["+1.0%", "per 60 days, top minus bottom tenth"], ["11 of 20", "quarters positive"]],
- "notes": ["The surprise was measured from the 10-Q filing date, which comes after the press release, so some of the drift "
-           "had already happened. Consensus estimates weren't available."],
+ "headline": "A real drift, but smaller than in the paper",
+ "lead": "Measured from the press release with the paper's own forecast, the biggest earnings surprises beat the biggest misses "
+         "by about 1.3% over the next 60 days, positive in 14 of 20 quarters.",
+ "stats": [["+1.3%", "per 60 days, top minus bottom tenth"], ["14 of 20", "quarters positive"], ["28,276", "earnings releases"]],
+ "notes": ["Surprise scored as the paper does: this quarter's EPS minus the same quarter last year, minus the company's usual growth, "
+           "divided by how much that change usually varies. Held from the release day's close for 60 trading days.",
+           "An earlier run dated each surprise from the later 10-Q filing and found +1.0%, positive in 11 of 20 quarters. "
+           "Consensus estimates weren't available."],
  "how": FAMOUS,
 },
 {
  "path": "famous-strategies/pairs-trading.html", "name": "Pairs Trading", "group": "Famous strategies",
  "verdict": "none", "chip": "No edge",
  "headline": "Lost a little on each pair trade",
- "lead": "Entering at a z-score of 2 and exiting on the return to the mean lost about a fifth of a percent per trade after costs.",
+ "lead": "Opening a pair the day after a two-standard-deviation gap and closing it when the prices crossed, as in the paper, lost about a fifth of a percent per trade after costs.",
  "stats": [["1,457", "pair trades"], ["&minus;0.19%", "a trade", "neg"]],
  "how": FAMOUS,
 },

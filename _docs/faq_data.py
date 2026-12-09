@@ -139,12 +139,12 @@ FAQ = {
 },
 "/setups/qullamaggie.html": {
  "q": "What is the Qullamaggie breakout setup?",
- "a": "It's Kristjan Kullamägi's momentum swing trade. Find the top 1 to 2% of stocks by recent gains, wait for a tight base on the 10 and 20-day averages, buy the opening range high on breakout day with the stop at the low of the day, sell a third to a half after three to five days, and trail the rest on the 10 or 20-day.",
+ "a": "Kristjan Kullamägi's momentum swing trade: find the top 1 to 2% of stocks by gains, wait for a tight base on the 10 and 20-day averages, buy the opening range high with the stop at the low of the day, sell a third after 3 to 5 days and trail the rest. See CAN SLIM and the Cup and Handle.",
  "faq": [
   ("How much does Qullamaggie risk per trade?", "About 0.5% of the account, and never more than 1%. Skip the trade if the low of the day is further from the entry than the stock's average daily range."),
   ("What makes a good base?", "Two weeks to two months of sideways action after a big move, with higher lows, tighter ranges, drying volume, and price riding on top of the 10 and 20-day averages."),
   ("When do you sell the rest of the position?", "On the first daily close below the trailing average: the 10-day for faster, more extended stocks and the 20-day for slower ones. There are no price targets."),
-  ("Does the Qullamaggie breakout work?", "It was one of three setups on this site (with Day Three Breakout and Gap Give and Go) that clearly beat random entries in our tests: 158 trades with a 5-minute opening range entry averaged +0.63R against -0.21R for random entries with the same exits, though only 35% of trades won."),
+  ("Does the Qullamaggie breakout work?", "It beat random entries in both our tests. On 12 tickers, 158 trades with a 5-minute opening range entry averaged +0.63R against -0.21R for random entries, though only 35% won. On the whole-market scan with a daily close entry, 536 trades lost -0.14R a trade, still well ahead of random stocks (-0.41R)."),
  ],
 },
 "/setups/pmh-break.html": {
@@ -292,12 +292,13 @@ FAQ = {
 },
 "/setups/knock-twice.html": {
  "q": "What is the Knock Twice setup?",
- "a": "Knock Twice is a break of structure trade on the 5-minute chart. After price breaks an old swing high and makes a new high, it comes back, touches the old high once and closes back above it. That's the knock. You enter on that close with the stop a tick under the knock candle, and a close above the new high confirms it.",
+ "a": "Knock Twice is a 5-minute break of structure trade. Price breaks an old swing high and makes a new high, then comes back, touches the old high once and closes back above it. That's the knock: enter on that close, stop a tick under the knock candle. Thesis to Trade and Six Momentum Trades also wait for the retest.",
  "faq": [
   ("Why not buy the first break?", "Plenty of first breaks close straight back under the level. Waiting for price to go away and come back to hold the old high from above is what separates a real break from a stop run."),
   ("What are the four filters?", "At least 5 bars clear of the old high after the break, a leg of 0.6 to 3 times the 14-bar ATR, a close back on the right side of the level, and new breaks only between 9:35 and 3:30."),
   ("What is the target?", "T2 is the new high plus the leg from the old high to the new one, a measured move. With the stop this close, it is usually several times the risk."),
   ("What cancels a Knock Twice trade?", "A close more than 4 ticks back through the old level, no close above the new high within 24 bars of the knock, or a fresh break the other way."),
+  ("Does Knock Twice work?", "Not in our five-year test. On 5-minute bars of 32 stocks and ETFs from 2021 to 2026, the indicator's knock entries made 5,933 trades at -0.13R a trade, against -0.11R for random entries with the same side, stop size and T2. Most trades hit the one-tick stop before T2."),
  ],
 },
 "/setups/day-three-breakout.html": {
@@ -383,7 +384,7 @@ FAQ = {
 },
 "/setups/gex-levels.html": {
  "q": "What are GEX levels?",
- "a": "GEX levels are prices where options dealers' hedging is concentrated, measured as gamma exposure at each strike. The call wall is the strike above price with the biggest call gamma and tends to act as resistance. The put wall is the strike below price with the biggest put gamma and tends to act as support. The gamma flip is where total gamma crosses zero, and it sets the regime: fade the walls above it, follow the break below it.",
+ "a": "GEX levels are the prices where options dealers' hedging is concentrated, measured as gamma exposure at each strike. The call wall above price tends to act as resistance and the put wall below as support. The gamma flip sets the regime: fade the walls above it, follow breaks below it. See the Gamma Wall Footprint and the Expected Move.",
  "faq": [
   ("How is gamma exposure calculated?", "For each strike: gamma times open interest times 100 times spot squared times 1%. Calls count positive and puts negative. The page uses expirations out to 30 days, priced at the 9:30 open."),
   ("What does the gamma flip tell you?", "Not direction, but how price moves. Above it dealers are long gamma, sell rips and buy dips, so moves get damped. Below it they hedge with the move, so moves stretch."),
@@ -666,8 +667,8 @@ FAQ = {
  ],
 },
 "/24-hour-stock-trading.html": {
- "q": "When does 24-hour stock trading start?",
- "a": "Sunday, Dec 6, 2026 at 9 PM ET. From then on, US stocks trade from Sunday 9 PM to Friday 8 PM, with a one-hour pause from 8 to 9 PM each weeknight. The new part is an overnight session from 9 PM to 4 AM on Nasdaq, NYSE Arca, Cboe EDGX, MEMX and 24X.",
+ "q": "When did 24-hour stock trading start?",
+ "a": "On Sunday, Dec 6, 2026 at 9 PM ET. US stocks now trade from Sunday 9 PM to Friday 8 PM, with a one-hour pause from 8 to 9 PM each weeknight. The new overnight session runs 9 PM to 4 AM on Nasdaq, NYSE Arca, Cboe EDGX, MEMX and 24X. See How does 23-hour stock trading work?.",
  "faq": [
   ("Do premarket and regular hours change?", "No. Premarket (4:00 to 9:30), regular hours (9:30 to 4:00) and after-hours (4:00 to 8:00) stay the same, and so do the 9:30 open and 4:00 close auctions and the official close."),
   ("Which day does an overnight trade count toward?", "The next one. Trades between 9 PM and midnight count toward the next day, the way futures work."),
@@ -769,7 +770,7 @@ FAQ = {
 },
 "/famous-strategies/can-slim.html": {
  "q": "What is CAN SLIM?",
- "a": "CAN SLIM is William O'Neil's growth stock method from How to Make Money in Stocks (1988). Each letter is a test a stock must pass before its big move: strong current and annual earnings, something new, supply and demand, a market leader, institutional sponsorship, and a market in a confirmed uptrend. You buy the breakout from a sound base on heavy volume and cut every loss at 7 to 8%.",
+ "a": "CAN SLIM is William O'Neil's growth stock method from How to Make Money in Stocks (1988). Each letter is a test: strong earnings, something new, supply and demand, a leader, institutional sponsorship and a rising market. Buy the breakout from a sound base and cut every loss at 7 to 8%. See also Qullamaggie and Dual Momentum.",
  "faq": [
   ("What earnings does CAN SLIM look for?", "Quarterly and annual earnings per share growth of 25% or more, with return on equity of 17% or more."),
   ("When do you buy a CAN SLIM stock?", "Only when the general market is in a confirmed uptrend, on a breakout over the pivot of a sound base with volume 40 to 50% or more above normal, within 5% of the pivot."),
@@ -779,7 +780,7 @@ FAQ = {
 },
 "/famous-strategies/cross-sectional-momentum.html": {
  "q": "What is cross-sectional momentum?",
- "a": "Cross-sectional momentum ranks every stock on its return over the past 3 to 12 months, buys the top tenth and sells short the bottom tenth, and holds for a few months. Jegadeesh and Titman's 1993 paper found the winners kept beating the losers, with the best version earning 1.49% a month.",
+ "a": "Cross-sectional momentum ranks every stock on its past 3 to 12-month return, buys the top tenth, shorts the bottom tenth and holds a few months. Jegadeesh and Titman (1993) found the winners kept beating the losers, by up to 1.49% a month. Sector Rotation and Dual Momentum apply it to funds.",
  "faq": [
   ("How is it different from trend following?", "Cross-sectional momentum ranks each stock against every other stock on the same date. Trend following, or time-series momentum, compares a stock with its own past. In a crash the cross-sectional winners can be the stocks that fell least."),
   ("Is there a stop or a target?", "No. The ranking does all the work. A fresh portfolio is built every month and each one is held for its set period."),
@@ -789,17 +790,17 @@ FAQ = {
 },
 "/famous-strategies/dual-momentum.html": {
  "q": "What is dual momentum?",
- "a": "Dual momentum is Gary Antonacci's method from Dual Momentum Investing (2014). Once a month, relative momentum picks the stronger of US and non-US stocks over 12 months, and absolute momentum checks whether US stocks beat T-bills. If they didn't, the money goes to US aggregate bonds. His Global Equities Momentum (GEM) model uses both.",
+ "a": "Dual momentum is Gary Antonacci's method from Dual Momentum Investing (2014). Each month-end, hold the stronger of US and non-US stocks over 12 months, but only if US stocks beat T-bills; otherwise hold US aggregate bonds. Compare the 10-Month Moving Average and Cross-Sectional Momentum.",
  "faq": [
   ("What is the difference between relative and absolute momentum?", "Relative momentum picks which market is stronger, so it always holds something. Absolute momentum asks whether stocks are beating cash at all, and steps into bonds when they aren't."),
   ("How often do you check it?", "At each month-end, using 12-month total returns."),
   ("What did the book's backtest show?", "From 1974 to 2013, before costs and taxes, GEM made 17.43% a year with a worst drawdown of 22.72%, against 8.85% and 60.21% for world stocks."),
-  ("Does dual momentum work?", "It trailed holding SPY in our test: +13.8% a year for GEM against +17.6% for SPY held, over five years with no long bear market."),
+  ("Does dual momentum work?", "It trailed holding SPY in our test: +13.8% a year for GEM against +17.6% for SPY held, over four years of monthly results (Nov 2022 to Oct 2026) with no long bear market."),
  ],
 },
 "/famous-strategies/intraday-momentum.html": {
  "q": "What is intraday momentum?",
- "a": "Intraday momentum is the link Gao, Han, Li and Zhou (2018) found on SPY: the return from yesterday's 4:00 pm close to 10:00 am today tends to point the way the last half-hour goes. At 3:30 pm you buy SPY if that return was positive, or short it if negative, and close at 4:00.",
+ "a": "Intraday momentum is the link Gao, Han, Li and Zhou (2018) found on SPY: the return from yesterday's close to 10:00 am points the way the last half-hour goes. At 3:30 pm buy SPY if it was positive, short if negative, and close at 4:00. See also the Overnight Effect and the Opening Range Breakout.",
  "faq": [
   ("Why would the morning predict the close?", "The paper gives two reasons: funds and hedgers who rebalance once a day near the close, and traders who act late on the morning's news, both push price the way the morning pointed."),
   ("How strong was the effect?", "Small and daily. From 1993 to 2013 the timing rule was right on 54.37% of days and made 6.67% a year, with an R-squared of 1.6%."),
@@ -809,7 +810,7 @@ FAQ = {
 },
 "/famous-strategies/low-volatility.html": {
  "q": "What is the low-volatility anomaly?",
- "a": "The low-volatility anomaly is the finding that the calmest stocks earned about as much as the riskiest, and the noisiest did worst, against the textbook idea that more risk pays more. It comes from Ang, Hodrick, Xing and Zhang (2006) and Frazzini and Pedersen's Betting Against Beta (2014). The strategy owns the calm stocks and rebalances on a schedule.",
+ "a": "The low-volatility anomaly is the finding that the calmest stocks earned about as much as the riskiest, and the noisiest did worst (Ang, Hodrick, Xing and Zhang, 2006; Frazzini and Pedersen, 2014). The strategy owns the calm stocks and rebalances on a schedule. Value and Size and the Magic Formula are other factor tilts.",
  "faq": [
   ("Volatility or beta?", "Two ways to measure calm. Volatility is how much a stock swings; beta is how much it moves with the market. They mostly agree."),
   ("How big was the effect in the papers?", "The noisiest fifth of stocks trailed the calmest by 1.06% a month. Lowest-beta stocks had a 0.70 Sharpe ratio against 0.28 for the highest, and betting against beta had a 0.78 Sharpe from 1926 to 2012."),
@@ -819,7 +820,7 @@ FAQ = {
 },
 "/famous-strategies/magic-formula.html": {
  "q": "What is the Magic Formula?",
- "a": "The Magic Formula is Joel Greenblatt's stock-picking method from The Little Book That Beats the Market (2005). Rank the largest US stocks on earnings yield (EBIT divided by enterprise value) and return on capital, add the two ranks, buy the 20 to 30 best totals, hold each for a year and replace it.",
+ "a": "The Magic Formula is Joel Greenblatt's method from The Little Book That Beats the Market (2005). Rank large US stocks on earnings yield and return on capital, add the ranks, buy the 20 to 30 best totals and hold each for a year. Value and Size and Low-Volatility are other factor tilts.",
  "faq": [
   ("Why exclude financials and utilities?", "Their balance sheets don't fit the formula."),
   ("Why EBIT and enterprise value instead of P/E?", "EBIT is operating profit before interest and taxes, so companies with different debt and tax situations compare on the same footing. Enterprise value counts debt, so a cheap P/E bought with a pile of debt doesn't look cheap."),
@@ -829,7 +830,7 @@ FAQ = {
 },
 "/famous-strategies/opening-range-breakout.html": {
  "q": "What is the opening range breakout strategy?",
- "a": "This version, from Toby Crabel (1990) as tested by Zarattini, Barbon and Aziz (2024), trades the first 5-minute candle. A green candle means longs only, red shorts only. You place a stop order at its high or low, risk 10% of the 14-day ATR sized to 1% of capital, and hold to the 4:00 close, on stocks in play.",
+ "a": "This version, from Toby Crabel (1990) as tested by Zarattini, Barbon and Aziz (2024), trades the first 5-minute candle: green means longs only, red shorts only. Use a stop order at its high or low, a stop 10% of the 14-day ATR, and hold to the close, on stocks in play. See Opening Range Break and Intraday Momentum.",
  "faq": [
   ("What counts as a stock in play?", "In the paper, the 20 US stocks with the highest relative volume that day, at 100% or more above normal."),
   ("How did it do in the paper?", "1,637% net from 2016 to 2023 on stocks in play, with a 2.81 Sharpe ratio. The same rules on every stock made 29%."),
@@ -839,7 +840,7 @@ FAQ = {
 },
 "/famous-strategies/overnight-effect.html": {
  "q": "What is the overnight effect?",
- "a": "The overnight effect is the finding that since the 1990s the US market's gain has come almost entirely between the 4:00 pm close and the next morning's open, not during the trading day. Cliff, Cooper and Gulen (2008) found nights beat days in all 14 big ETFs they studied.",
+ "a": "The overnight effect is the finding that since the 1990s the US market's gain has come almost entirely between the 4:00 pm close and the next open. Cliff, Cooper and Gulen (2008) found nights beat days in all 14 big ETFs they studied. See also Turn of the Month and Intraday Momentum.",
  "faq": [
   ("How do you trade the overnight effect?", "Buy a broad index fund such as SPY at the 4:00 pm close, sell at the 9:30 am open, and stay flat during the day. That's about 252 round trips a year."),
   ("What did the research find?", "From 1993 to 2006, S&P 500 stocks averaged 0.028% to 0.048% a night and -0.028% to 0.002% a day. On SPY, nights beat days by 0.068% a day."),
@@ -849,27 +850,27 @@ FAQ = {
 },
 "/famous-strategies/pairs-trading.html": {
  "q": "What is pairs trading?",
- "a": "Pairs trading bets on the gap between two stocks that have moved together. In Gatev, Goetzmann and Rouwenhorst's 2006 paper, each stock is paired with the one whose price line stayed closest to its own over 12 months. When the gap reaches two standard deviations, you short the leader and buy the laggard, and close both when their prices cross.",
+ "a": "Pairs trading bets on the gap between two stocks that move together. Gatev, Goetzmann and Rouwenhorst (2006) paired each stock with the one whose price line stayed closest over 12 months, shorted the leader and bought the laggard at a two-standard-deviation gap, and closed at the cross. Low-Volatility is another market-neutral idea.",
  "faq": [
   ("How are the pairs chosen?", "By distance, not industry: the smallest sum of squared gaps between prices normalized to start at $1 over the 12-month formation period."),
   ("How long is a pair traded?", "For the next six months. Anything still open then is closed, and a new cycle starts every month."),
   ("How did it do in the paper?", "Up to about 11% a year above the risk-free rate on liquid US stocks from 1962 to 2002."),
-  ("Does pairs trading work?", "Not in our test: 1,457 pair trades lost about 0.19% a trade after costs."),
+  ("Does pairs trading work?", "Not in our test. With the paper's rules (pairs formed over 12 months, opened the day after a two-standard-deviation gap, closed at the cross), 1,457 pair trades from 2021 to 2026 lost about 0.19% a trade after costs."),
  ],
 },
 "/famous-strategies/post-earnings-drift.html": {
  "q": "What is post-earnings announcement drift?",
- "a": "Post-earnings announcement drift (PEAD) is the tendency of stocks with big earnings surprises to keep moving the same way for weeks. Bernard and Thomas (1989) scored each surprise against the company's own history, bought the biggest beats, shorted the biggest misses and held for about 60 days.",
+ "a": "Post-earnings announcement drift (PEAD) is the tendency of stocks with big earnings surprises to keep moving the same way for weeks. Bernard and Thomas (1989) bought the biggest beats, shorted the biggest misses and held about 60 days. The Magic Formula and CAN SLIM also start from earnings.",
  "faq": [
   ("What is SUE?", "Standardized unexpected earnings: reported earnings minus what was expected, divided by how much the company's earnings usually miss the forecast."),
   ("How strong was the drift in the paper?", "The long-short made money in 41 of 48 quarters from 1974 to 1985, and 25 to 30% of the drift landed at the next earnings reports."),
   ("Who found it first?", "Ball and Brown, in 1968."),
-  ("Does post-earnings drift still work?", "Weakly in our test. The biggest surprises beat the biggest misses by about 1% over 60 days, positive in only 11 of 20 quarters, though our surprise date came from the later 10-Q filing."),
+  ("Does post-earnings drift still work?", "Weakly in our test. Measured from the press release with the paper's own forecast, the biggest surprises beat the biggest misses by about 1.3% over 60 days, positive in 14 of 20 quarters from 2021 to 2026."),
  ],
 },
 "/famous-strategies/rsi-2.html": {
  "q": "What is the RSI(2) strategy?",
- "a": "RSI(2) is Larry Connors and Cesar Alvarez's pullback strategy for index ETFs like SPY and QQQ. Buy when the 2-period RSI closes at or below 5 while price is above its 200-day average, and sell on the first close above the 5-day average.",
+ "a": "RSI(2) is Larry Connors and Cesar Alvarez's pullback strategy for index ETFs like SPY and QQQ. Buy when the 2-period RSI closes at or below 5 while price is above its 200-day average, and sell on the first close above the 5-day average. Intraday Momentum and Turn of the Month are other short-term ETF rules.",
  "faq": [
   ("Why a 2-period RSI?", "Looking back two days instead of fourteen turns a slow gauge into one that hits extremes on almost every pullback."),
   ("Does RSI(2) use a stop?", "No. Connors found stops hurt results on indexes."),
@@ -879,7 +880,7 @@ FAQ = {
 },
 "/famous-strategies/sector-rotation.html": {
  "q": "What is sector rotation?",
- "a": "Sector rotation ranks industry sectors on their recent returns, holds the top few and swaps out any that fall behind. Based on Moskowitz and Grinblatt (1999) and tested by Mebane Faber (2010), it ranks ten sectors each month and holds the top three, a third each, with no view on the economy needed.",
+ "a": "Sector rotation ranks industry sectors on their recent returns, holds the top few and swaps out any that fall behind. From Moskowitz and Grinblatt (1999) and Mebane Faber (2010): rank ten sectors each month and hold the top three. It's Cross-Sectional Momentum on funds; the 10-Month Moving Average adds its trend filter.",
  "faq": [
   ("How are sectors ranked?", "By trailing total return. Faber's combined score averages the 1, 3, 6, 9 and 12-month returns."),
   ("How did it do in Faber's test?", "About 3 to 6% a year over holding all ten sectors, before costs, beating buy and hold in roughly 70% of years."),
@@ -889,17 +890,17 @@ FAQ = {
 },
 "/famous-strategies/ten-month-sma.html": {
  "q": "What is the 10-month moving average strategy?",
- "a": "Mebane Faber's 2007 timing rule: on the last trading day of each month, if the price closed above its 10-month simple moving average, own the asset for the next month. If it closed below, sell and hold 90-day T-bills.",
+ "a": "Mebane Faber's 2007 timing rule: on the last trading day of each month, if the price closed above its 10-month simple moving average, own the asset for the next month. If it closed below, sell and hold 90-day T-bills. Dual Momentum and Sector Rotation use the same monthly check.",
  "faq": [
   ("Why does it help?", "The worst stretches for stocks have tended to happen when prices were already below their long-term trend, so stepping aside then cuts the deepest drops."),
   ("What did Faber's test show?", "On the S&P 500 from 1901 to 2012, 10.2% a year timed against 9.3% held, with the worst drawdown cut from 83.5% to 50.3%, before costs and taxes."),
   ("What is the downside?", "Whipsaws and lag. It sells after a decline has started and buys back after a rebound, so it trails in choppy markets."),
-  ("Does the 10-month moving average work?", "It cut the drops and the gains with them in our test: +9.5% a year on SPY timed against +17.6% held, over five years with no long bear market."),
+  ("Does the 10-month moving average work?", "It cut the drops and the gains with them in our test: +9.5% a year on SPY timed against +17.6% held, over four years of monthly results (Nov 2022 to Oct 2026) with no long bear market."),
  ],
 },
 "/famous-strategies/turn-of-the-month.html": {
  "q": "What is the turn of the month effect?",
- "a": "The turn of the month effect is the finding that US stocks earned most of their return on four trading days each month: the last day of the month and the first three of the next. McConnell and Xu (2008) found 0.15% a day in that window from 1926 to 2005, and about nothing on other days.",
+ "a": "The turn of the month effect is the finding that US stocks earned most of their return on four trading days a month: the last day and the first three of the next. McConnell and Xu (2008) found 0.15% a day in that window, 1926 to 2005, and about nothing on other days. See the Overnight Effect and RSI(2).",
  "faq": [
   ("How do you trade the turn of the month?", "Buy a broad index fund at the close of the day before the month's last trading day, and sell at the close of the third trading day of the new month."),
   ("Is it only a US effect?", "No. McConnell and Xu found it in 31 of 35 countries."),
@@ -909,7 +910,7 @@ FAQ = {
 },
 "/famous-strategies/value-and-size.html": {
  "q": "What is the value and size effect?",
- "a": "Fama and French's 1992 paper found two easy numbers lined up with stock returns far better than beta: size (small stocks earned more) and book-to-market (cheap stocks earned more). The strategy tilts toward small and cheap stocks and rebalances once a year.",
+ "a": "Fama and French's 1992 paper found two easy numbers lined up with stock returns far better than beta: size (small stocks earned more) and book-to-market (cheap stocks earned more). The strategy tilts toward small and cheap stocks and rebalances once a year. See the Magic Formula and Low-Volatility.",
  "faq": [
   ("What is book-to-market?", "A company's book value of equity divided by its market value. A high number means a stock is priced cheaply against its book value."),
   ("How big was the value premium?", "From 1963 to 1990, value beat growth by 1.53% a month. After 1991 the value premium shrank to about 0.11% a month."),

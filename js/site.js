@@ -144,7 +144,7 @@
     "/setups/macd-continuation-scalp.html": ["none", "No better than random"],
     "/setups/nine-ema-continuation.html": ["none", "Loses"],
     "/setups/qqe-mod.html": ["none", "No better than random"],
-    "/setups/knock-twice.html": ["thin", "Too few trades"],
+    "/setups/knock-twice.html": ["none", "No better than random"],
     "/setups/liquidity-refill.html": ["none", "No edge on NQ"],
     "/setups/gamma-wall-footprint.html": ["none", "Worse than random entries"],
     "/setups/gex-levels.html": ["mixed", "Levels matter, trades broke even"],

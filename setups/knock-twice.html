@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/knock-twice.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/knock-twice.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -227,7 +227,7 @@
 <link rel="stylesheet" href="/css/apple.css?v=29">
 <link rel="stylesheet" href="/css/tested.css?v=4">
 <script src="/js/nav.js?v=58" defer></script>
-<script src="/js/site.js?v=108" defer></script>
+<script src="/js/site.js?v=109" defer></script>
 <script src="/js/kt-anim.js?v=1" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
 <script src="/js/live-kit.js?v=3" defer></script>
@@ -272,7 +272,7 @@
    "name": "What is the Knock Twice setup?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Knock Twice is a break of structure trade on the 5-minute chart. After price breaks an old swing high and makes a new high, it comes back, touches the old high once and closes back above it. That's the knock. You enter on that close with the stop a tick under the knock candle, and a close above the new high confirms it."
+    "text": "Knock Twice is a 5-minute break of structure trade. Price breaks an old swing high and makes a new high, then comes back, touches the old high once and closes back above it. That's the knock: enter on that close, stop a tick under the knock candle. Thesis to Trade and Six Momentum Trades also wait for the retest."
    }
   },
   {
@@ -305,6 +305,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "A close more than 4 ticks back through the old level, no close above the new high within 24 bars of the knock, or a fresh break the other way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Knock Twice work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in our five-year test. On 5-minute bars of 32 stocks and ETFs from 2021 to 2026, the indicator's knock entries made 5,933 trades at -0.13R a trade, against -0.11R for random entries with the same side, stop size and T2. Most trades hit the one-tick stop before T2."
    }
   }
  ]
@@ -360,10 +368,10 @@
         <div><b>0.6&ndash;3</b><small>ATR leg</small></div>
         <div><b>24</b><small>bars for the new high to break</small></div>
       </div>
-      <!--tested-chip--><a class="tested-chip v-thin" href="#tested"><i aria-hidden="true"></i>Tested: <b>Too few trades</b></a><!--/tested-chip-->
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
     </div>
   </header>
-  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the Knock Twice setup?</h2><p>Knock Twice is a break of structure trade on the 5-minute chart. After price breaks an old swing high and makes a new high, it comes back, touches the old high once and closes back above it. That's the knock. You enter on that close with the stop a tick under the knock candle, and a close above the new high confirms it.</p></section><!-- /define -->
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the Knock Twice setup?</h2><p>Knock Twice is a 5-minute break of structure trade. Price breaks an old swing high and makes a new high, then comes back, touches the old high once and closes back above it. That's the knock: enter on that close, stop a tick under the knock candle. <a href="/thesis-to-trade.html">Thesis to Trade</a> and <a href="/six-momentum-trades.html">Six Momentum Trades</a> also wait for the retest.</p></section><!-- /define -->
 
   <nav class="ribbon">
     <div><div class="t">the level</div><div class="n">An old swing high</div></div>
@@ -603,18 +611,30 @@
   </section>
 
   <!--tested:start-->
-  <section class="tested v-thin" id="tested" aria-labelledby="tested-h">
-    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Too few trades</span></div>
-    <h2 id="tested-h">Too few trades to judge</h2>
-    <p class="tested-lead">The rules are strict, so only 33 trades turned up in a 3.5-month test on 10 stocks. Its one-tick stops also got distorted by overnight gaps.</p>
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">Five years, and no better than random entries</h2>
+    <p class="tested-lead">Over five years on 32 stocks and ETFs, the indicator's knock entries lost a little more than random entries with the same side, stop size and T2. Most trades hit the one-tick stop before T2.</p>
     <ul class="tested-stats">
-      <li><b>33</b><span>trades, 5-minute</span></li>
-      <li><b>Not judged</b><span>too small a sample</span></li>
+      <li><b>5,933</b><span>trades, 5-minute, 32 tickers</span></li>
+      <li><b>21.5%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.13R</b><span>average per trade</span></li>
+      <li><b class="neg">&minus;0.11R</b><span>random entries, same risk and T2</span></li>
     </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Slice</th><th scope="col">Trades</th><th scope="col">Avg R</th></tr></thead>
+      <tbody>
+        <tr><td>Longs</td><td>3,209</td><td>&minus;0.15R</td></tr>
+        <tr><td>Shorts</td><td>2,724</td><td>&minus;0.11R</td></tr>
+        <tr><td>2021&ndash;2022</td><td>1,402</td><td>+0.02R</td></tr>
+        <tr><td>2023&ndash;2026</td><td>4,531</td><td>&minus;0.18R</td></tr>
+      </tbody>
+    </table></div>
     <ul class="tested-notes">
-      <li>A five-year run is still to do.</li>
+      <li>The stop sits a tick under the knock, a median 0.15% of price, so normal noise takes most trades out: 4,004 of 5,933 hit the stop, 557 reached T2.</li>
+      <li>It broke even in 2021 and 2022 and lost every year since. The earlier 33-trade TradingView run was too small to judge.</li>
     </ul>
-    <p class="tested-how"><b>How we tested.</b> TradingView backtest of the 10 large-cap stocks (AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, TSLA) together on 5-minute bars, Aug to Nov 2026 (the last 5,000 bars, so about 3.5 months). Rules coded from this page, 0.5 bp a side for the spread. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+    <p class="tested-how"><b>How we tested.</b> Five years of 5-minute regular-hours bars, Nov 2021 to Nov 2026, on 32 liquid stocks and ETFs. Rules ported line for line from this page's indicator at default settings. Enter at the knock's close, stop 1 tick under the knock (or the 4-tick line), target T2 = new high + leg, out on the indicator's cancel close while the setup is open. Ours: flat at 4:00, one trade per ticker at a time, 0.5 bp a side, R capped at +10R. Random entries: same ticker, a random bar from 9:35 to 3:30, same side, same stop size and T2 in R, 5 seeds. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
   </section>
   <!--tested:end-->
 
@@ -645,6 +665,7 @@
     <div class="qa"><h3>What are the four filters?</h3><p>At least 5 bars clear of the old high after the break, a leg of 0.6 to 3 times the 14-bar ATR, a close back on the right side of the level, and new breaks only between 9:35 and 3:30.</p></div>
     <div class="qa"><h3>What is the target?</h3><p>T2 is the new high plus the leg from the old high to the new one, a measured move. With the stop this close, it is usually several times the risk.</p></div>
     <div class="qa"><h3>What cancels a Knock Twice trade?</h3><p>A close more than 4 ticks back through the old level, no close above the new high within 24 bars of the knock, or a fresh break the other way.</p></div>
+    <div class="qa"><h3>Does Knock Twice work?</h3><p>Not in our five-year test. On 5-minute bars of 32 stocks and ETFs from 2021 to 2026, the indicator's knock entries made 5,933 trades at -0.13R a trade, against -0.11R for random entries with the same side, stop size and T2. Most trades hit the one-tick stop before T2.</p></div>
   </div><!-- /faq -->
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
