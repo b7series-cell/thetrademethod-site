@@ -453,7 +453,7 @@ FAQ = {
 },
 "/auction-market-theory.html": {
  "q": "What is auction market theory?",
- "a": "Auction market theory describes the market as an auction that moves through three phases: balance, where price rotates between two walls; transition, where big orders accept value outside the range; and imbalance, a trend toward the next area of value where a new balance forms. On this page, from Fabio Valentini's video, the first step is reading which regime the market is in before picking a trade.",
+ "a": "Auction market theory treats the market as an auction with three phases: balance, where price rotates between two walls; transition, where big orders accept value outside the range; and imbalance, a trend toward the next area of value. Fabio Valentini's first step is naming the phase, then reading it with order flow and the volume profile.",
  "faq": [
   ("Can a trending market be in balance?", "Yes. Through one summer the Nasdaq rotated inside a three-month range on the composite profile, running to one extreme, getting rejected and running to the other."),
   ("What ends a balance?", "A transition candle, also called an initiative auction, where big orders accept value outside the area. Long term, a fundamental catalyst is usually the reason a market leaves balance."),
