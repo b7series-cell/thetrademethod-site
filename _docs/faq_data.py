@@ -679,7 +679,7 @@ FAQ = {
 },
 "/eight-trading-rules.html": {
  "q": "How do you get out of a trading slump?",
- "a": "Make the game easier. On this page, from an SMB Capital video, Mike Bellafiore gives a struggling trader eight rules: lower your size and risk, be more selective, shorten your time frame, don't do it alone, aim for one good trade, grade your entries daily, keep your heart rate low, and write your solution down and send it to someone.",
+ "a": "Make the game easier. In an SMB Capital video, Mike Bellafiore gives a slumping trader eight rules: lower size and risk, be more selective, shorten your time frame, don't do it alone, one good trade, grade entries daily, keep your heart rate low, and write the plan down. See also dynamic risk sizing and the seven trading traps.",
  "faq": [
   ("Is a trading slump normal?", "Yes. Every trader goes through one. What isn't okay is struggling and not changing anything."),
   ("Why lower size in a slump?", "Smaller size and risk take pressure off, so you can get back to executing what used to work without each loss doing more damage."),
