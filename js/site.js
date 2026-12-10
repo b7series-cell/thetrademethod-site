@@ -7,7 +7,8 @@
      [data-gnav]     global nav bar (every page)
      [data-lnav]     sticky local nav with the page name (every page)
      [data-gfooter]  footer with every setup grouped by session (every page)
-     [data-promo]    "New: …" banner for the newest setup (homepage)
+     [data-promo]    "New: …" banner for the newest page (homepage). Every new
+                     page sets added: "YYYY-MM-DD" (nav.js SETUPS or FUNDAMENTALS)
      [data-stat]     live counts — setups, stages, filters, sessions, indicators
      #sw-*           "Choose your session" swatch picker (homepage)
      #day-*          trading-day timeline (homepage)
@@ -251,7 +252,14 @@
     return null;
   }
 
-  var newest = live[live.length - 1];
+  /* Newest setup = latest `added` date in nav.js (same day: the one listed
+     later wins); setups without `added` count as older than any dated one.
+     Drives the homepage "New:" bar and the "New" tag on setup cards. */
+  var newest = live.reduce(function (best, s) {
+    if (!best) return s;
+    var a = s.added || "", b = best.added || "";
+    return a >= b ? s : best;
+  }, null);
 
   /* ---------- global nav ---------- */
   var REVIEW_URL = "https://journal.thetrademethod.com/";    // the Trade Review site (subdomain)
@@ -435,6 +443,15 @@
   function renderPromo() {
     var el = document.querySelector("[data-promo]");
     if (!el || !newest) return;
+    /* Rule (Bryant 2026-12-10): every new page goes in this bar. A dated
+       fundamentals page (added: "YYYY-MM-DD" in FUNDAMENTALS) newer than the
+       newest setup takes the spot; a same-day tie goes to the fundamentals page. */
+    var fNew = FUNDAMENTALS.filter(function (f) { return f.added; })
+      .sort(function (a, b) { return a.added < b.added ? -1 : a.added > b.added ? 1 : 0; }).pop();
+    if (fNew && fNew.added >= (newest.added || "")) {
+      el.innerHTML = "New: " + esc(fNew.title) + '. <a href="' + esc(fNew.href) + '">Read the page &rsaquo;</a>';
+      return;
+    }
     var withInd = fileIndicators(newest) > 0 ? ", with its own TradingView indicator" : "";
     el.innerHTML = "New: " + esc(newest.nav) + withInd + '. <a href="' + esc(newest.href) + '">Read the setup &rsaquo;</a>';
   }
