@@ -499,6 +499,29 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "nine-sma-reversal",
+    href:    "/setups/nine-sma-reversal.html",
+    nav:     "9 SMA Reversal",
+    title:   "9 SMA Reversal — Manny Lee's 70% rule, tested on NQ",
+    thesis:  "Price runs away from the 2-minute 9 SMA and comes back. The attention candle has to sit 70% past the average and within 5 points of it; take the first break back through. His journal said the 70% rule was the one that mattered.",
+    session: "NQ · 2-minute · 9:00 – 12:58",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 3,
+    status:  "live",
+    indicators: [
+      {
+        name:  "9 SMA Reversal",
+        blurb: "The 2-minute 9 SMA, every attention candle labelled with its 70% value and distance from the average, failures greyed out, first-trigger entries one tick past the candle, our stop and 2R target, and alerts. Matches our NQ test trade for trade.",
+        url:   "",
+        file:  "/pine/nine-sma-reversal.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "volume-reclaim-nodes",
     href:    "/setups/volume-reclaim-nodes.html",
     nav:     "Volume Reclaim Nodes",

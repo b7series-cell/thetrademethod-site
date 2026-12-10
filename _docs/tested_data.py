@@ -227,6 +227,34 @@ PAGES = [
          "VWAP from (high + low + close) / 3, one contract, 1 tick + $2 a side per fill. Random: the same flips per day at random minutes, random side, 100 runs."),
 },
 {
+ "path": "setups/nine-sma-reversal.html", "name": "9 SMA Reversal", "group": "Setups",
+ "verdict": "none", "chip": "Worse than random entries",
+ "headline": "As a mechanical entry it lost, and the 70% rule didn't save it",
+ "lead": "With the video's checks (attention candle 70% past the 2-minute 9 SMA, within 5 points of it, first trigger only), our stop one tick past the candle and a 2R target, NQ futures from Oct 2025 to Nov 2026 gave 2,557 trades that lost 0.15R each after costs. "
+         "Random entries at the same bars with the same stop and target lost 0.06R, and all 100 random runs did better. "
+         "The 70% rule didn't help: candles that failed it did about the same (&minus;0.15R) as the ones that passed.",
+ "stats": [["2,557", "valid attention candles traded, NQ 2-minute, Oct 2025 to Nov 2026"], ["30%", "win rate with a 2R target"], ["&minus;0.15R", "average per trade, after a tick of slippage each way and fees", "neg"],
+           ["&minus;0.06R", "random side at the same bars, same stop and target (median of 100 runs)"]],
+ "table": {"head": ["Version", "Trades", "Avg R"],
+           "rows": [["Valid: 70% rule + 5 point touch + first trigger (the video's checklist)", "2,557", "&minus;0.15R"],
+                    ["Random side, same bars, stop and target (median of 100)", "2,557", "&minus;0.06R"],
+                    ["Every candidate, no checks", "3,582", "&minus;0.17R"],
+                    ["&nbsp;&nbsp;of those: failed the 70% rule / passed both", "668 / 1,125", "&minus;0.15R / &minus;0.15R"],
+                    ["&nbsp;&nbsp;of those: passed 70%, failed the 5 point touch", "1,789", "&minus;0.19R"],
+                    ["Only candles that fail the 70% rule", "2,046", "&minus;0.09R"],
+                    ["Valid: longs / shorts", "1,291 / 1,266", "&minus;0.20R / &minus;0.09R"],
+                    ["Valid: Oct-Dec 2025 / Jan-Jun 2026 / Jul-Nov 2026", "556 / 1,112 / 889", "&minus;0.16R / &minus;0.08R / &minus;0.22R"],
+                    ["Valid: 9:00-9:29 / 9:30-10:59 / 11:00-12:58", "472 / 888 / 1,197", "&minus;0.32R / &minus;0.14R / &minus;0.09R"]]},
+ "notes": ["The 2-minute bars reproduce every number on the video's charts: the Nov 19 candle 5.47 points from the SMA (short 27,222.75), the Nov 23 candles 32% above and 47% below, the Nov 2 candle 31.86 points away, and the Nov 20 first trigger at 26,334.75, which the test takes and wins (+2R).",
+           "Manny's own month says the 70% rule matters (six breaks, six losses). Over 14 months of every qualifying candle it made no difference, and the 5 point touch helped a little.",
+           "The test can't see his plan levels or his read of structure, and the video gives no stop or target, so this tests the checklist, not his whole method.",
+           "One month of a trader's journal is a small sample; this is 2,557 trades with fixed rules."],
+ "how": ("Databento NQ front-month 1-minute bars, overnight included, Oct 6, 2025 to Nov 24, 2026, rolled up to 2-minute bars; 9-period simple average of the closes. "
+         "Short when the bar before the attention candle closed above the SMA, long when below (ours). Checks: at least 70% of the candle's range past the SMA and its near end within 5 points of it (through it counts). "
+         "Entry: a stop order one tick past the candle, live for 3 bars, oldest order first, one trade at a time; stop one tick past the other end, target 2R, out at the close of the 15:54 bar; attention candles 9:00 to 12:58 New York (ours). "
+         "Costs: 1 tick each way plus $4.50 a round trip on NQ. Random: a random side at the open of the same entry bar, same risk, stop and target, 100 runs."),
+},
+{
  "path": "setups/volume-reclaim-nodes.html", "name": "Volume Reclaim Nodes", "group": "Setups",
  "verdict": "none", "chip": "No better than random",
  "headline": "The crater breakout broke even, and so did random entries",

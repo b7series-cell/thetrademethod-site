@@ -8,7 +8,7 @@
    Scenes are listed in SCENES below. Each one has:
      init(st)       optional, once
      story(st)      returns the next chapter: [[count, fn(st, k)], …]; fn returns bar(st, {...})
-     ind            indicators to compute: st (SuperTrend), ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, ma16, qqe, vavg, avwap
+     ind            indicators to compute: st (SuperTrend), ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, ma16, sma9, qqe, vavg, avwap
                     (avwap: anchored from the bar a story marks with st.anchorNext = true, source low)
      lines, bands   series drawn through the chart
      floor          "vol" (default), "macd", "qqe" or "rvol"
@@ -1248,6 +1248,34 @@
       }
     },
 
+    /* 9 SMA Reversal: price runs away from the 9 SMA, an attention candle comes back and tags it with 70%+ still
+       on the far side, the break of its low is the first trigger; then the mirror long; then a 70% rule failure */
+    "nine-sma-reversal": {
+      ind: ["sma9"],
+      lines: [{ k: "s9", col: PURPLE, w: 2.2, glow: true, label: "9 SMA" }],
+      story: function (st) {
+        var dir = st.dir = -(st.dir || 1), sma = function () { return st.ser.s9 != null ? st.ser.s9 : st.price; };
+        return [
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: dir * 1.4, n: 0.4, v: 0.7 }); }),
+          rep(7, function (st) { return bar(st, { d: dir * 1.25, n: 0.6, v: rnd(0.5, 0.8) }); }),
+          rep(3, function (st) { return bar(st, { d: dir * 0.2, n: 0.8, v: 0.5 }); }),
+          rep(3, function (st) { return bar(st, { to: sma() + dir * 1.2, pull: 0.55, n: 0.3, v: 0.4 }); }),
+          rep(1, function (st) {
+            var m = sma(), q = bar(st, { to: m + dir * 0.9, pull: 0.8, n: 0.15, v: 0.55, mk: { t: dir < 0 ? "Attention candle \u00b7 70%+ below the 9 SMA \u00b7 high within 5 pts" : "Attention candle \u00b7 70%+ above the 9 SMA \u00b7 low within 5 pts", col: ORANGE, below: dir > 0 } });
+            if (dir > 0) { q.l = Math.min(q.l, m + 0.1); q.h = Math.max(q.h, m + 2.4); } else { q.h = Math.max(q.h, m - 0.1); q.l = Math.min(q.l, m - 2.4); }
+            st.trig = dir > 0 ? q.l : q.h; return q;
+          }),
+          rep(1, function (st) { return bar(st, { open: st.price, d: -dir * 2.6, n: 0.2, v: 1, flash: dir > 0 ? RED : GREEN, lo: dir > 0 ? st.trig - 0.6 : null, hi: dir < 0 ? st.trig + 0.6 : null, mk: { t: dir > 0 ? "First trigger \u00b7 short under its low" : "First trigger \u00b7 long over its high", col: dir > 0 ? RED : GREEN, below: dir > 0 } }); }),
+          rep(6, function (st) { return bar(st, { d: -dir * 1.1, n: 0.6, v: rnd(0.5, 0.85) }); }),
+          rep(1, function (st) { return bar(st, { d: -dir * 0.6, n: 0.4, mk: { t: "2R target", col: dir > 0 ? RED : GREEN, below: dir > 0 } }); }),
+          rep(4, function (st) { return bar(st, { d: dir * 0.3, n: 1, v: 0.4 }); }),
+          rep(3, function (st) { return bar(st, { to: sma(), pull: 0.6, n: 0.6, v: 0.4 }); }),
+          rep(1, function (st) { var m = sma(); return bar(st, { open: m - dir * 0.3, to: m + dir * 0.2, pull: 1, n: 0.1, hi: m + 1.6, lo: m - 1.6, v: 0.45, mk: { t: "Straddles the SMA \u00b7 under 70% \u00b7 skip", col: SILK, below: dir < 0 } }); }),
+          rep(4, function (st) { return bar(st, { d: rnd(-0.6, 0.6), n: 1, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Volume Reclaim Nodes: a flat rectangle with a crater in it, the close below support, the Andean
        confirmation, the short to a target one box-height down, then a pullback to the crater level */
     "volume-reclaim-nodes": {
@@ -1951,6 +1979,7 @@
       I.m12 = ema(I.m12, q.c, 12); I.m26 = ema(I.m26, q.c, 26); var mc = I.m12 - I.m26;
       I.sig = ema(I.sig, mc, 9); q.fv = mc - I.sig;
     }
+    if (IND.indexOf("sma9") >= 0) { var c9 = cs.slice(-9), a9 = 0; c9.forEach(function (x) { a9 += x.c; }); q.s9 = a9 / c9.length; }
     if (IND.indexOf("ma16") >= 0) { var c16 = cs.slice(-16), a16 = 0; c16.forEach(function (x) { a16 += x.c; }); q.m16 = a16 / c16.length; }
     if (IND.indexOf("ma") >= 0) {
       var c10 = cs.slice(-10), c20 = cs.slice(-20), a10 = 0, a20 = 0;

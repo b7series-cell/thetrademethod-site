@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/nine-sma-reversal.html": {
+ "q": "What is the 9 SMA reversal?",
+ "a": "The 9 SMA reversal is Manny Lee's NQ futures entry on the 2-minute chart. After price runs away from the 9-period simple moving average, an attention candle comes back to it with at least 70% of its range still on the far side and within 5 points of the average, and he trades the first break back through it.",
+ "faq": [
+  ("What is the 70% rule?", "At least 70% of the attention candle's range must sit above the 2-minute 9 SMA for a short, or below it for a long. In Manny Lee's November journal the six trades that broke it all lost, $1,415 together, and skipping them would have lifted his month from $3,354 to $4,769."),
+  ("What is an attention candle?", "The candle that sets up the entry, back at the 9 SMA after a move away from it. The trigger is one tick past it: under its low for a short, over its high for a long. No attention candle, no trade. The video doesn't define it further."),
+  ("What did Claude find in his trading journal?", "Of 47 November trades, 23 followed every rule and made $2,595.50, less than the $3,354 he made, because his two biggest winners broke the 5 point touch and first trigger rules. Only the 70% rule cost him money in every view, and the level tier he traded at made no clear difference."),
+  ("Does the 9 SMA reversal work?", "Not as a mechanical entry in our test. With the video's checks, our stop one tick past the attention candle and a 2R target, 2,557 trades on NQ 2-minute bars from Oct 2025 to Nov 2026 lost 0.15R a trade after costs, worse than random entries (-0.06R), and the 70% rule did not help. His plan levels and read weren't part of the test."),
+ ],
+},
 "/setups/volume-reclaim-nodes.html": {
  "q": "What are Volume Reclaim Nodes?",
  "a": "Volume Reclaim Nodes is a free TradingView indicator by Zeiierman that marks craters: prices the market keeps leaving and coming back to, weighted by the volume on each return and how far price went before it came back. Soheil PKO trades a crater inside a flat range as a breakout, confirmed by the Andean Oscillator, on EUR/USD 1-hour.",
