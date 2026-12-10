@@ -499,6 +499,29 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "volume-reclaim-nodes",
+    href:    "/setups/volume-reclaim-nodes.html",
+    nav:     "Volume Reclaim Nodes",
+    title:   "Volume Reclaim Nodes — the crater breakout on EUR/USD, tested",
+    thesis:  "Price keeps leaving a level and coming back, and the volume piles up on the returns. Zeiierman's Volume Reclaim Nodes draws that spot as a crater. Inside a flat rectangle, a close outside plus the Andean Oscillator's red line over orange is the breakout; target one rectangle height.",
+    session: "EUR/USD · 1-hour · any session",
+    group:   "swing",
+    side:    "both",
+    stages:  6,
+    filters: 0,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Volume Crater Breakout",
+        blurb: "Zeiierman's crater rules at their defaults, the Andean Oscillator 50/9 computed inside, the 36-candle rectangle, the close outside and the Andean confirmation, with box, target and stop drawn, pullback marks on broken craters, and alerts. Takes both of the video's EUR/USD shorts.",
+        url:   "",
+        file:  "/pine/volume-crater-breakout.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "vwap-holy-grail",
     href:    "/setups/vwap-holy-grail.html",
     nav:     "VWAP Holy Grail",

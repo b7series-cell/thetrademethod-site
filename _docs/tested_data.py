@@ -227,6 +227,33 @@ PAGES = [
          "VWAP from (high + low + close) / 3, one contract, 1 tick + $2 a side per fill. Random: the same flips per day at random minutes, random side, 100 runs."),
 },
 {
+ "path": "setups/volume-reclaim-nodes.html", "name": "Volume Reclaim Nodes", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "The crater breakout broke even, and so did random entries",
+ "lead": "Run with the video's rules on seven major forex pairs, 1-hour candles, Dec 2024 to Dec 2026, the crater breakout took 562 trades and lost 0.009R a trade after a 1-pip cost. "
+         "Random entries with the same side, stop and target lost 0.015R, and rectangle breaks with no crater inside did no worse (+0.007R). "
+         "The pullback to a broken crater, with our own stop and target, made +0.087R against &minus;0.084R for random, but lost in 2025 and made all of it in 2026.",
+ "stats": [["562", "crater breakouts, 7 forex pairs, 1-hour, Dec 2024 to Dec 2026"], ["60%", "win rate (target about 1R)"], ["&minus;0.009R", "average per trade, after a 1-pip cost", "neg"],
+           ["&minus;0.015R", "random entries, same side, stop and target"]],
+ "table": {"head": ["Version", "Trades", "Avg R"],
+           "rows": [["Crater breakout, the video's rules (both shorts from the video taken)", "562", "&minus;0.009R"],
+                    ["Random entries, same side, stop and target", "562", "&minus;0.015R"],
+                    ["Same rectangle breaks, crater not required", "763", "+0.007R"],
+                    ["Crater breakout: shorts / longs", "268 / 294", "+0.043R / &minus;0.056R"],
+                    ["Crater breakout: 2025 / 2026", "321 / 238", "+0.003R / &minus;0.018R"],
+                    ["Pullback to a broken crater (our stop and 2R target)", "600", "+0.087R"],
+                    ["Pullback, random entries", "600", "&minus;0.084R"],
+                    ["Pullback: 2025 / 2026", "294 / 305", "&minus;0.042R / +0.206R"]]},
+ "notes": ["It takes both of the video's trades: the EUR/USD short at the Mon Nov 23, 2026 8:00 ET open (1.09457, target 1.0905 hit) and the Fri Nov 27 11:00 ET open (1.09399, target 1.0891 hit).",
+           "The crater added nothing. Rectangle breaks without one did a little better, and changing the rectangle (24, 48 or 72 candles, 0.6 or 1.5 ATR) or the Andean window didn't change the answer.",
+           "The video gives no stop. With ours on the far side of the rectangle the target is about 1R, so a 60% win rate is roughly break-even.",
+           "Our data provider only has two years of 1-hour forex bars, so this is a short test, and it has no real volume: forex volume here is tick counts from one feed, like TradingView's."],
+ "how": ("Massive 1-hour bars for EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF and NZD/USD, Dec 9, 2024 to Dec 9, 2026; days start at 17:00 New York. "
+         "Craters coded line for line from Zeiierman's open-source script at its defaults (one-day memory on 1-hour); Andean Oscillator 50 and 9. Rectangle: last 36 candles, no taller than one prior-day ATR(14), two swing highs in its top quarter, two swing lows in its bottom quarter, the Andean signal line on top at least once, a crater inside. "
+         "Entry the open after the Andean red (or green) line closes over orange, within 6 candles of the first close outside; stop the far side, target one rectangle height, out after 120 candles; 1 pip a round trip. "
+         "Random: 100 random candles per trade, same side, stop and target, averaged."),
+},
+{
  "path": "setups/noise-band-trend.html", "name": "Noise Band Trend", "group": "Setups",
  "verdict": "edge", "chip": "Beat random entries",
  "headline": "Beat every coin flip, on the video's years and the nine before",

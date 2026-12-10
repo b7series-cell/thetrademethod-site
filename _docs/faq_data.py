@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/volume-reclaim-nodes.html": {
+ "q": "What are Volume Reclaim Nodes?",
+ "a": "Volume Reclaim Nodes is a free TradingView indicator by Zeiierman that marks craters: prices the market keeps leaving and coming back to, weighted by the volume on each return and how far price went before it came back. Soheil PKO trades a crater inside a flat range as a breakout, confirmed by the Andean Oscillator, on EUR/USD 1-hour.",
+ "faq": [
+  ("How is a crater different from a volume profile?", "A volume profile or point of control only counts the volume traded at each price. A crater also weighs how far price travelled before it returned, how many times it returned and from which side. Green craters were returns mostly from below, red from above, amber mixed."),
+  ("What are the breakout rules?", "A crater inside a flat rectangle with at least two highs and two lows, a candle closing outside the rectangle, and the Andean Oscillator's red line (short) or green line (long) closing above the orange signal line. Enter at the next open and target one rectangle height from the breakout. The video gives no stop."),
+  ("What Andean Oscillator settings does the video use?", "Length 50 and signal 9 on alexgrover's Andean Oscillator. When the orange signal line is above both the green and red lines the market is flat; red closing above orange means downside momentum is coming in."),
+  ("Do Volume Reclaim Nodes work?", "Not as a breakout filter in our test. On seven major forex pairs, 1-hour, Dec 2024 to Dec 2026, the crater breakout took 562 trades and lost 0.009R a trade after costs, against -0.015R for random entries, and breaks without a crater did no worse. Pullbacks to a broken crater made +0.087R with our own stop and target, all of it in 2026."),
+ ],
+},
 "/setups/vwap-holy-grail.html": {
  "q": "What is the VWAP Holy Grail strategy?",
  "a": "The VWAP Holy Grail is an always-in day trading strategy for QQQ from Carlo Zarattini and Andrew Aziz's 2023 paper. On 1-minute candles you are long while price closes above the session VWAP and short while it closes below, flipping on every close across the line, and flat at 4:00 PM.",

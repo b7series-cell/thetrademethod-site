@@ -1248,6 +1248,32 @@
       }
     },
 
+    /* Volume Reclaim Nodes: a flat rectangle with a crater in it, the close below support, the Andean
+       confirmation, the short to a target one box-height down, then a pullback to the crater level */
+    "volume-reclaim-nodes": {
+      story: function (st) {
+        var hi, lo, mid, i0, R, S, Cz;
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); i0 = st.candles.length; mid = st.price; hi = mid + 3.2; lo = mid - 3.2; return bar(st, { n: 1.2, cap: hi, flo: lo }); }),
+          rep(5, function (st) { return bar(st, { to: mid, pull: 0.3, n: 2.2, cap: hi, flo: lo }); }),
+          rep(1, function (st) { R = level(st, hi, "Resistance \u00b7 two highs", GRAY); R.i0 = i0; S = level(st, lo, "Support \u00b7 two lows", GRAY); S.i0 = i0; return bar(st, { to: mid, pull: 0.4, n: 1.6, cap: hi, flo: lo }); }),
+          rep(6, function (st) { return bar(st, { to: mid, pull: 0.45, n: 2.0, cap: hi, flo: lo, v: rnd(0.45, 0.7) }); }),
+          rep(1, function (st) { Cz = level(st, mid, "Crater \u00b7 price keeps coming back here", GREEN, true); Cz.i0 = i0; st.boxes.push({ i0: i0, i1: st.candles.length + 5, y0: mid - 0.7, y1: mid + 0.7, col: GREEN }); return bar(st, { to: mid, pull: 0.6, n: 1.2, cap: hi, flo: lo, v: 0.8, mk: { t: "Volume piles up on every return", col: GREEN, below: false } }); }),
+          rep(5, function (st) { return bar(st, { to: mid, pull: 0.4, n: 2.0, cap: hi, flo: lo, v: rnd(0.45, 0.7) }); }),
+          rep(1, function (st) { st.boxes.push({ i0: i0, i1: st.candles.length, y0: lo, y1: hi, col: BLUE }); return bar(st, { d: -1.5, n: 0.4, cap: hi }); }),
+          rep(1, function (st) { S.col = RED; S.label = "Support, closed below"; closeLevels(st); return bar(st, { open: st.price, d: -(st.price - lo) - 1.6, n: 0.2, v: 1, flash: RED, mk: { t: "Close below support", col: RED, below: true } }); }),
+          rep(1, function (st) { level(st, lo - (hi - lo), "Target \u00b7 one box height down", GREEN, true); return bar(st, { d: -0.6, n: 0.4, v: 0.9, mk: { t: "Andean: red over orange \u00b7 short next open", col: RED, below: true } }); }),
+          rep(6, function (st) { return bar(st, { d: -0.95, n: 0.6, v: rnd(0.6, 0.85) }); }),
+          rep(1, function (st) { return bar(st, { d: -0.4, n: 0.4, mk: { t: "Target hit", col: GREEN, below: true } }); }),
+          rep(5, function (st) { return bar(st, { d: 0.9, n: 0.7 }); }),
+          rep(4, function (st) { return bar(st, { to: mid, pull: 0.35, n: 0.6, cap: mid + 0.3 }); }),
+          rep(1, function (st) { return bar(st, { to: mid, pull: 0.8, n: 0.2, hi: mid + 0.2, cap: mid + 0.3, mk: { t: "Pullback to the crater \u00b7 now resistance", col: RED, below: false } }); }),
+          rep(6, function (st) { return bar(st, { d: -0.9, n: 0.7 }); }),
+          rep(3, function (st) { return bar(st, { d: rnd(-0.4, 0.4), n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Three statistical models: balance, tap the value area high, second candle sells (negative delta), short, POC target */
     "three-statistical-models": {
       profile: true,
