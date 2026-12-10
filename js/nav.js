@@ -501,6 +501,7 @@ const SETUPS = [
   ,{
     slug:    "nine-sma-reversal",
     href:    "/setups/nine-sma-reversal.html",
+    added:   "2026-12-10",
     nav:     "9 SMA Reversal",
     title:   "9 SMA Reversal — Manny Lee's 70% rule, tested on NQ",
     thesis:  "Price runs away from the 2-minute 9 SMA and comes back. The attention candle has to sit 70% past the average and within 5 points of it; take the first break back through. His journal said the 70% rule was the one that mattered.",
@@ -871,6 +872,7 @@ const SETUPS = [
     stages:  6,
     filters: 4,
     status:  "draft",          // "live" | "draft" — drafts are hidden
+    added:   "2026-12-31",     // date it went live; the newest date drives the homepage "New:" bar
     indicators: []
   }
   ------------------------------------------------------------------- */
