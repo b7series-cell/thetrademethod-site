@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 SMA Reversal Strategy: The 70% Rule, Tested | The Trade Method</title>
+<meta name="description" content="9 SMA reversal strategy on 2-minute NQ: Manny Lee's attention candle, 70% rule and 5 point touch, what each rule cost his month, and our NQ test.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/setups/nine-sma-reversal.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="9 SMA Reversal: Manny Lee's 70% rule, tested on NQ">
+<meta property="og:description" content="9 SMA reversal strategy on 2-minute NQ: Manny Lee's attention candle, 70% rule and 5 point touch, what each rule cost his month, and our NQ test.">
+<meta property="og:url" content="https://thetrademethod.com/setups/nine-sma-reversal.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="9 SMA Reversal: Manny Lee's 70% rule, tested on NQ">
+<meta name="twitter:description" content="9 SMA reversal strategy on 2-minute NQ: Manny Lee's attention candle, 70% rule and 5 point touch, what each rule cost his month, and our NQ test.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "9 SMA Reversal: Manny Lee's 70% rule, tested on NQ",
+ "name": "9 SMA Reversal",
+ "description": "9 SMA reversal strategy on 2-minute NQ: Manny Lee's attention candle, 70% rule and 5 point touch, what each rule cost his month, and our NQ test.",
+ "url": "https://thetrademethod.com/setups/nine-sma-reversal.html",
+ "mainEntityOfPage": "https://thetrademethod.com/setups/nine-sma-reversal.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-10",
+ "inLanguage": "en",
+ "author": {"@type": "Person", "name": "Bryant", "url": "https://thetrademethod.com/about.html"},
+ "publisher": {"@type": "Organization", "name": "The Trade Method", "logo": {"@type": "ImageObject", "url": "https://thetrademethod.com/assets/apple-touch-icon.png"}},
+ "isPartOf": {"@type": "WebSite", "name": "The Trade Method", "url": "https://thetrademethod.com/"}
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(42px,6.2vw,78px); line-height:0.92; letter-spacing:-0.035em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--blue); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--blue); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--blue); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--blue); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- risk ---------- */
+  .risk { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+  .calc { font-family:var(--mono); font-size:14px; line-height:2.0; }
+  .calc .row { display:flex; justify-content:space-between; border-bottom:1px dotted #24384f; }
+  .calc .row b { font-weight:700; }
+  .calc .row.tot { border-bottom:none; border-top:2px solid var(--blue); color:var(--blue); font-weight:700; }
+  .warn { background:#1a1013; border:1px solid #5e2a30; border-radius:11px; padding:16px 18px; }
+  .warn h4 { margin:0 0 8px; color:var(--down); font-size:17px; }
+  .warn p { margin:0 0 10px; font-size:14px; }
+  .warn .big { font-family:var(--mono); font-size:15px; color:var(--down); font-weight:700; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #2a5f8f; background:#0b1826; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.risk,.rule { grid-template-columns:1fr; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+</style>
+<style>
+  .ribbon { grid-template-columns:repeat(6,1fr); }
+  .anim + .anim { margin-top:0; }
+  .sheet .tsm-main { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tsm-main > *, .panelrow > * { min-width:0; }
+  .stagegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sheet .stagegrid .stage { background:var(--charcoal); }
+  .panelrow { display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px; }
+  .stagegrid .sbs { border-radius:22px; }
+  .tsm-main + .anim { margin-top:44px; }
+  .stagegrid .sbs .timing { grid-template-columns:1fr; }
+  .panelrow .panel + .panel { margin-top:0; }
+  .panelrow .timing { grid-template-columns:1fr; }
+  @media (max-width:1100px) { .stagegrid, .panelrow { grid-template-columns:minmax(0,1fr); } .stagegrid { gap:0; } .sheet .stagegrid .stage { background:none; } .sheet .stagegrid .stage:nth-child(odd) { background:var(--charcoal); } }
+  .modelcards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modelcards .filter { border-top-color:var(--blue); }
+  .modelcards .filter.m2 { border-top-color:var(--gold); }
+  .modelcards .filter.m3 { border-top-color:var(--up); }
+  .ours { font-size:11px; font-family:var(--mono); color:var(--gold); border:1px solid #4a3a12; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  .svg-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .notstated { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .notstated li { margin-bottom:6px; }
+  @media (max-width:1100px) { .modelcards { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .svg-scroll svg { min-width:760px; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:1fr; }
+    .section-head { margin-top:36px; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=29">
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<script src="/js/nav.js?v=60" defer></script>
+<script src="/js/site.js?v=111" defer></script>
+<script src="/js/anim-kit.js?v=2" defer></script>
+<script src="/js/nsr-anim.js?v=1" defer></script>
+<style>
+  /* video (same as relative-volume.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+</style>
+<style>
+  .panelrow.two { grid-template-columns:1fr 1fr; }
+  .sbs.four .timing { grid-template-columns:1fr 1fr; }
+  .top10 { margin:0; padding-left:22px; font-size:14px; color:var(--dim); }
+  .top10 li { margin-bottom:5px; }
+  .top10 b { color:var(--ink); }
+  .used { font-size:11px; font-family:var(--mono); color:var(--up); border:1px solid #1f5a3a; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  a.clip { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap; }
+  a.clip:hover { text-decoration:underline; }
+  .section-head p a { color:var(--blue); }
+  .calc .row small { font-weight:400; color:var(--dim); }
+  .calc .row small.neg { color:var(--down); }
+  .tblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tblwrap + .panelrow { margin-top:22px; }
+  .tlist td { white-space:nowrap; }
+  @media (max-width:1100px) { .panelrow.two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:680px) { .sbs.four .timing { grid-template-columns:1fr; } .tblwrap table { min-width:640px; } .tblwrap table.tlist { min-width:760px; } }
+</style>
+<link rel="stylesheet" href="/css/candle-bg.css?v=3">
+<script src="/js/candle-bg.js?v=62" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the 9 SMA reversal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The 9 SMA reversal is Manny Lee's NQ futures entry on the 2-minute chart. After price runs away from the 9-period simple moving average, an attention candle comes back to it with at least 70% of its range still on the far side and within 5 points of the average, and he trades the first break back through it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the 70% rule?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At least 70% of the attention candle's range must sit above the 2-minute 9 SMA for a short, or below it for a long. In Manny Lee's November journal the six trades that broke it all lost, $1,415 together, and skipping them would have lifted his month from $3,354 to $4,769."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is an attention candle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The candle that sets up the entry, back at the 9 SMA after a move away from it. The trigger is one tick past it: under its low for a short, over its high for a long. No attention candle, no trade. The video doesn't define it further."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What did Claude find in his trading journal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Of 47 November trades, 23 followed every rule and made $2,595.50, less than the $3,354 he made, because his two biggest winners broke the 5 point touch and first trigger rules. Only the 70% rule cost him money in every view, and the level tier he traded at made no clear difference."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the 9 SMA reversal work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not as a mechanical entry in our test. With the video's checks, our stop one tick past the attention candle and a 2R target, 2,557 trades on NQ 2-minute bars from Oct 2025 to Nov 2026 lost 0.15R a trade after costs, worse than random entries (-0.06R), and the 70% rule did not help. His plan levels and read weren't part of the test."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Setups",
+   "item": "https://thetrademethod.com/setups/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "9 SMA Reversal Strategy",
+   "item": "https://thetrademethod.com/setups/nine-sma-reversal.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav></div>
+<main class="sheet">
+
+  <a class="back" href="/setups/">&lsaquo; All setups</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-10">Dec 10, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="nine-sma-reversal">
+    <div>
+      <p class="kicker">NQ futures &middot; 2-minute chart &middot; a reversal back through the 9 SMA &middot; from Manny Lee&rsquo;s November journal</p>
+      <h1>9 SMA <span>Reversal</span></h1>
+    </div>
+    <div>
+      <p class="thesis">Price runs away from the 2-minute 9 SMA, comes back, and an &ldquo;attention candle&rdquo; tags the average. <em>Manny Lee gave Claude his 47 November trades and asked which of his own rules paid.</em>
+      The answer: one rule, the 70% rule, cost him $1,415 in six trades. Skip those and his month goes from $3,354 to $4,769.</p>
+      <div class="counts">
+        <div><b>47</b><small>NQ and MNQ trades from his November journal</small></div>
+        <div><b>3</b><small>checks on the attention candle: 70% rule, 5 point touch, first trigger</small></div>
+        <div><b>2m</b><small>NQ chart with a 9-period simple average</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Worse than random entries</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the 9 SMA reversal?</h2><p>The 9 SMA reversal is Manny Lee's NQ futures entry on the 2-minute chart. After price runs away from the 9-period simple moving average, an attention candle comes back to it with at least 70% of its range still on the far side and within 5 points of the average, and he trades the first break back through it.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="The rules at a glance">
+    <div><div class="t">chart</div><div class="n">NQ or MNQ, 2-minute candles</div></div>
+    <div><div class="t">the average</div><div class="n">9-period simple moving average</div></div>
+    <div><div class="t">the setup</div><div class="n">An attention candle at the 9 SMA</div></div>
+    <div><div class="t">70% rule</div><div class="n">70% of the candle past the SMA</div></div>
+    <div><div class="t">5 point touch</div><div class="n">Within 5 points of the SMA</div></div>
+    <div><div class="t">first trigger</div><div class="n">Take the first break, don&rsquo;t chase</div></div>
+  </nav>
+
+  <section class="anim" data-tm-anim="nsr1" aria-label="Animated walkthrough of the video's November 20, 2026 example on real NQ 2-minute bars: price runs about 300 points above the 9 SMA; the 10:02 attention candle has 81% of its range above the SMA and its low under it, so it passes the 70% rule and the 5 point touch; the first trigger at 26,334.75, one tick under its low, fills at 10:06; our stop at 26,402.50 and 2R target at 26,199.25, hit at 10:14. Manny missed it and shorted a follow-up at 26,325.25 at 10:12.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A valid one: the Nov 20 first trigger, on real bars</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 2-minute bars, Nov 20, 2026, 9:46 to 10:22, with the 9 SMA, the 10:02 attention candle, the short trigger at 26,334.75, the stop 26,402.50 and the target 26,199.25."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="main tsm-main">
+    <div class="stagegrid">
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>The setup: back through the 9 SMA</h3>
+          <ul>
+            <li>Manny trades NQ and MNQ futures off a 2-minute chart with a 9-period simple moving average. He calls it his &ldquo;9 SMA reversal entry model.&rdquo; Unlike the <a href="/setups/nine-ema-continuation.html">9 EMA continuation</a> or the <a href="/setups/hitchhiker-scalp.html">Hitchhiker Scalp</a>, which buy a pullback to the 9 in the trend&rsquo;s direction, this trade goes back through the average.</li>
+            <li>In every example on screen, price had run away from the average, came back to it, and the trade goes back through it: a short from above, a long from below.</li>
+            <li>He is &ldquo;a location-based trader&rdquo;: he wants the setup at a level from his morning plan (stage 6).</li>
+          </ul>
+          <p class="why">The video doesn&rsquo;t say how he picks the side. To code it we short when the candle before the attention candle closed above the SMA and go long when it closed below. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>The attention candle</h3>
+          <ul>
+            <li>The candle that sets up the entry. &ldquo;No attention candle means no trade,&rdquo; in Claude&rsquo;s summary of his own definition.</li>
+            <li>His three trades without one made two wins, one loss and &minus;$158.50 together. Claude called that evidence thin.</li>
+          </ul>
+          <p class="why">The video never defines the candle beyond its checks. Ours: any 2-minute candle from 9:00 to 12:58 that comes back toward the SMA. The examples ran from 9:05 to 12:28. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>The 70% rule</h3>
+          <ul>
+            <li>&ldquo;At least 70% of the attention candle&rsquo;s range must be above the 9SMA for a short,&rdquo; and below it for a long.</li>
+            <li>His six breaks of it all lost, &minus;$1,415 together, and they lost at every level tier. It is the only rule whose removal improved every line of his numbers.</li>
+            <li>&ldquo;You can check it before you click, so it is not hindsight.&rdquo;</li>
+          </ul>
+          <p class="why">He says &ldquo;7% rule&rdquo; a few times; he means the 70% rule.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>The 5 point touch</h3>
+          <ul>
+            <li>The attention candle&rsquo;s low must be within five points of the 2-minute 9 SMA for a short (its high, for a long).</li>
+            <li>His nine breaks of it made +$1,171.50, but that is mostly one trade, a +$1,720 winner whose candle was 31.86 points away. Without his best trade the group lost $548.50.</li>
+          </ul>
+          <p class="why">A candle that goes through the SMA counts as touching it. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>First trigger, no chasing</h3>
+          <ul>
+            <li>Take the first break of the attention candle. Missing it and taking a later follow-up entry while the setup is still on counts as a break; so does going past his chase limit.</li>
+            <li>His six first-trigger breaks made +$1,160.50, carried by a +$1,309 winner on Nov 20.</li>
+          </ul>
+          <p class="why">The examples on screen trigger one tick past the attention candle&rsquo;s low (short). We give that stop order 3 candles. The chase limit isn&rsquo;t defined. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>Location: the level tiers</h3>
+          <ul>
+            <li>Top tier: 4-hour and 1-hour zones and moving averages. Mid tier: previous week and previous day highs and lows. Secondary: overnight and London highs and lows, weekly open, New York open.</li>
+            <li>Valid entries made money at every tier, and with 6 to 13 trades per group Claude&rsquo;s advice was &ldquo;Don&rsquo;t filter by tier.&rdquo;</li>
+            <li>Rule breaks away from top-tier levels were costly: not-valid trades at secondary levels lost $963.50 over 8 trades.</li>
+          </ul>
+          <p class="why">Our test can&rsquo;t see his plan levels, so it trades every qualifying candle. Claude&rsquo;s numbers above are the only level data.</p>
+        </div>
+      </section>
+      <div class="panel sbs four">
+        <h4>His checklist in four lines</h4>
+        <div class="timing">
+          <div><b>1 &middot; Attention candle</b><p>No candle setting up the entry, no trade.</p></div>
+          <div><b>2 &middot; 70% rule</b><p>70% of it past the 9 SMA. Never break it.</p></div>
+          <div><b>3 &middot; 5 point touch</b><p>Within 5 points of the 9 SMA. Still on the checklist, not proven.</p></div>
+          <div><b>4 &middot; First trigger</b><p>Take the first break, don&rsquo;t chase. Still on the checklist, not proven.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head" id="journal">
+    <h2>What each rule did to his November</h2>
+    <p>Claude&rsquo;s tables from the video: 47 NQ and MNQ trades, with copies across accounts and two ES trades (+$65) left out. Dollars are as logged, 1 to 5 contracts a trade. Removing a group is hindsight unless you could have seen the rule break before the entry.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <caption>If he had skipped&hellip;</caption>
+    <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Total</th><th scope="col">Without best trade</th><th scope="col">Without best 3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Everything he took</th><td>47</td><td class="pos">+$3,354.00</td><td class="pos">+$1,634.00</td><td class="neg">&minus;$681.50</td></tr>
+      <tr><th scope="row">Skip the 70% rule breaks</th><td>41</td><td class="pos">+$4,769.00</td><td class="pos">+$3,049.00</td><td class="pos">+$733.50</td></tr>
+      <tr><th scope="row">Skip 70% breaks and no attention candle</th><td>38</td><td class="pos">+$4,927.50</td><td class="pos">+$3,207.50</td><td class="pos">+$892.00</td></tr>
+      <tr><th scope="row">All checks passed (valid only)</th><td>23</td><td class="pos">+$2,595.50</td><td class="pos">+$1,589.00</td><td class="neg">&minus;$237.50</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="panelrow two">
+    <div class="panel">
+      <h4>What the mistakes cost</h4>
+      <p class="lead">The 24 not-valid trades, each counted under the first check it failed. <a class="clip" href="https://www.youtube.com/watch?v=jB_2jQa4uvo&amp;t=506s" target="_blank" rel="noopener">&#9654; 8:26</a></p>
+      <div class="calc">
+        <div class="row"><span>70% rule &middot; 6 trades</span><b class="neg">&minus;$1,415.00</b></div>
+        <div class="row"><span>No attention candle &middot; 3</span><b class="neg">&minus;$158.50</b></div>
+        <div class="row"><span>5 point touch &middot; 9</span><b class="pos">+$1,171.50</b></div>
+        <div class="row"><span>First trigger &middot; 6</span><b class="pos">+$1,160.50</b></div>
+        <div class="row tot"><span>All 24 not valid</span><b>+$758.50</b></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>By level tier</h4>
+      <p class="lead">Each trade placed in the best tier it touched. <a class="clip" href="https://www.youtube.com/watch?v=jB_2jQa4uvo&amp;t=780s" target="_blank" rel="noopener">&#9654; 13:00</a></p>
+      <div class="calc">
+        <div class="row"><span>Top &middot; valid 11 / not 13</span><b><span class="pos">+$1,223.50</span> / <span class="pos">+$323.00</span></b></div>
+        <div class="row"><span>Mid &middot; valid 0 / not 1</span><b>&ndash; / <span class="pos">+$1,720.00</span></b></div>
+        <div class="row"><span>Secondary &middot; 6 / 8</span><b><span class="pos">+$1,058.00</span> / <span class="neg">&minus;$963.50</span></b></div>
+        <div class="row"><span>No level &middot; 6 / 2</span><b><span class="pos">+$314.00</span> / <span class="neg">&minus;$321.00</span></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:22px">
+    <h4>Read it with care</h4>
+    <ul class="notstated">
+      <li><b>It leans on a few trades.</b> Without his best three trades, every group except the two &ldquo;skip&rdquo; versions is negative. His style is small losers and a few big winners, so missing one big move costs more than a $350 loss.</li>
+      <li><b>One month.</b> 47 trades, and only six 70% rule breaks. Claude&rsquo;s own limits note: it &ldquo;describes what happened and doesn&rsquo;t predict what comes next.&rdquo;</li>
+      <li><b>Two slips in the voice-over.</b> He reads the valid win rate as about 52 to 60%; the table says 9 wins out of 23 (39%). He reads the secondary-level average as $117 a trade; the screen says +$176.</li>
+      <li><b>Your own journal.</b> The same audit works on any rule set: tag each trade with the first rule it broke and total each group, the review habit in <a href="/get-better-faster.html">Get Better Faster</a>.</li>
+      <li><b>His next step</b> is to log the 70% value at every entry and test the 5 point touch and first trigger over 100 or more trades. Our test below is that, on 14 months of NQ.</li>
+    </ul>
+  </div>
+
+  <section class="anim" data-tm-anim="nsr2" aria-label="Animated walkthrough of the video's November 23, 2026 70% rule example on real NQ 2-minute bars: price chops across the 9 SMA; the 12:26 candle has only 32% of its range above the SMA, failing the 70% rule; the short at 26,820.00 triggers at 12:28 and our stop at 26,865.75 is hit at 12:30.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A 70% rule break: Nov 23, 12:26</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 2-minute bars, Nov 23, 2026, 12:08 to 12:40, with the 9 SMA, the 12:26 candle only 32% above it, the short at 26,820.00 and the stop at 26,865.75 hit at 12:30."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <section class="anim" data-tm-anim="nsr3" aria-label="Animated walkthrough of the video's November 19, 2026 5 point touch example on real NQ 2-minute bars: the 11:06 candle is all above the 9 SMA but its low is 5.47 points above it, failing the 5 point touch by 0.47; Manny shorted 27,222.75 at 11:08 and got out at 27,269.50 for minus 93.50 dollars; our stop at 27,308.50 is hit at 11:28.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A 5 point touch miss: Nov 19, 11:06</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 2-minute bars, Nov 19, 2026, 10:52 to 11:32, with the 9 SMA, the 11:06 candle 5.47 points above it, the short at 27,222.75, his exit at 27,269.50 and our stop at 27,308.50."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head">
+    <h2>The video&rsquo;s trades, found on the chart</h2>
+    <p>The video&rsquo;s charts are NQ1! 2-minute exports. Rebuilt from real 1-minute NQ bars, every number on screen matches to the hundredth of a point. The &#9654; links open the video at that moment.</p>
+  </div>
+  <div class="tblwrap"><table class="tlist">
+    <thead><tr><th scope="col">Trade</th><th scope="col">What the video shows</th><th scope="col">On the chart</th><th scope="col">Our rules</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nov 2, 10:33 <a class="clip" href="https://www.youtube.com/watch?v=jB_2jQa4uvo&amp;t=300s" target="_blank" rel="noopener">&#9654; 5:00</a></th><td class="txt">His biggest winner, +$1,720; attention candle low 31.86 points from the SMA, fails the 5 point touch</td><td class="txt">The 10:26 candle&rsquo;s low is 31.86 above the SMA; one tick under it fills at 10:32</td><td class="txt">Skipped by the touch check. On its own: short 28,834.00, our 2R target hit at 10:56</td></tr>
+      <tr><th scope="row">Nov 19, 11:08 <a class="clip" href="https://www.youtube.com/watch?v=jB_2jQa4uvo&amp;t=605s" target="_blank" rel="noopener">&#9654; 10:05</a></th><td class="txt">Short 27,222.75, out 27,269.50, &minus;$93.50; 5.47 points from the SMA (0.47 too far)</td><td class="txt">11:06 candle, low 27,223.00, SMA 27,217.53</td><td class="txt">Skipped by the touch check. With it off: short 27,222.75, stopped at 27,308.50 at 11:28, &minus;1R</td></tr>
+      <tr><th scope="row">Nov 20, 10:12 <a class="clip" href="https://www.youtube.com/watch?v=jB_2jQa4uvo&amp;t=640s" target="_blank" rel="noopener">&#9654; 10:40</a></th><td class="txt">First trigger 26,334.75 missed; follow-up short 26,325.25, stop 26,417.25 never hit, out 26,141.25, +$1,309</td><td class="txt">10:02 candle, low 26,335.00, 81% above the SMA</td><td class="txt">Valid: short 26,334.75 at 10:06, 2R target 26,199.25 at 10:14, +2R</td></tr>
+      <tr><th scope="row">Nov 23, 11:12 long <a class="clip" href="https://www.youtube.com/watch?v=jB_2jQa4uvo&amp;t=552s" target="_blank" rel="noopener">&#9654; 9:12</a></th><td class="txt">Attention candle only 47% below the SMA, fails the 70% rule</td><td class="txt">11:10 candle, 53% above the SMA</td><td class="txt">Not taken: the bar before closed above the SMA, so our rules look for a short there</td></tr>
+      <tr><th scope="row">Nov 23, 12:28 short <a class="clip" href="https://www.youtube.com/watch?v=jB_2jQa4uvo&amp;t=552s" target="_blank" rel="noopener">&#9654; 9:12</a></th><td class="txt">Attention candle only 32% above the SMA, fails the 70% rule</td><td class="txt">12:26 candle, low 26,820.25</td><td class="txt">Skipped by the 70% rule. On its own: short 26,820.00, stopped at 12:30, &minus;1R</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="section-head">
+    <h2>What the video doesn&rsquo;t say</h2>
+    <p>Where the test and the indicator needed a detail the video doesn&rsquo;t give, we picked one and marked it <span class="ours">ours</span>.</p>
+  </div>
+  <div class="panel">
+    <ul class="notstated">
+      <li><b>A stop and a target.</b> He risks about $350 a trade and lets winners run, but no stop or exit rule is shown. Ours: one tick past the other end of the attention candle, a 2R target, out at 15:56. <span class="ours">ours</span></li>
+      <li><b>How he picks long or short.</b> Ours: the side the bar before the attention candle closed on, so the trade goes back through the SMA. It reproduces four of his five chart examples; the Nov 23 long is the miss. <span class="ours">ours</span></li>
+      <li><b>What makes a candle an attention candle, and the chase limit.</b> Not defined beyond the checks. <span class="ours">ours</span></li>
+      <li><b>How long the trigger stays live, and the hours.</b> Ours: 3 candles; attention candles from 9:00 to 12:58 New York time. <span class="ours">ours</span></li>
+      <li><b>His plan levels.</b> Drawn by hand each morning (4-hour and 1-hour zones, prior day and week, overnight and London). Our test can&rsquo;t see them.</li>
+    </ul>
+  </div>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/jB_2jQa4uvo" title="Claude Showed Me How I Could've Made $4,927 Day Trading in 30 Days (Manny Lee)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Manny Lee hands Claude his November NQ journal and asks what he would have made following his own 9 SMA reversal rules, then which rules matter and whether the level tiers do (25 minutes).</p>
+      <a class="more" href="https://www.youtube.com/watch?v=jB_2jQa4uvo" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Worse than random entries</span></div>
+    <h2 id="tested-h">As a mechanical entry it lost, and the 70% rule didn't save it</h2>
+    <p class="tested-lead">With the video's checks (attention candle 70% past the 2-minute 9 SMA, within 5 points of it, first trigger only), our stop one tick past the candle and a 2R target, NQ futures from Oct 2025 to Nov 2026 gave 2,557 trades that lost 0.15R each after costs. Random entries at the same bars with the same stop and target lost 0.06R, and all 100 random runs did better. The 70% rule didn't help: candles that failed it did about the same (&minus;0.15R) as the ones that passed.</p>
+    <ul class="tested-stats">
+      <li><b>2,557</b><span>valid attention candles traded, NQ 2-minute, Oct 2025 to Nov 2026</span></li>
+      <li><b>30%</b><span>win rate with a 2R target</span></li>
+      <li><b class="neg">&minus;0.15R</b><span>average per trade, after a tick of slippage each way and fees</span></li>
+      <li><b>&minus;0.06R</b><span>random side at the same bars, same stop and target (median of 100 runs)</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R</th></tr></thead>
+      <tbody>
+        <tr><td>Valid: 70% rule + 5 point touch + first trigger (the video's checklist)</td><td>2,557</td><td>&minus;0.15R</td></tr>
+        <tr><td>Random side, same bars, stop and target (median of 100)</td><td>2,557</td><td>&minus;0.06R</td></tr>
+        <tr><td>Every candidate, no checks</td><td>3,582</td><td>&minus;0.17R</td></tr>
+        <tr><td>&nbsp;&nbsp;of those: failed the 70% rule / passed both</td><td>668 / 1,125</td><td>&minus;0.15R / &minus;0.15R</td></tr>
+        <tr><td>&nbsp;&nbsp;of those: passed 70%, failed the 5 point touch</td><td>1,789</td><td>&minus;0.19R</td></tr>
+        <tr><td>Only candles that fail the 70% rule</td><td>2,046</td><td>&minus;0.09R</td></tr>
+        <tr><td>Valid: longs / shorts</td><td>1,291 / 1,266</td><td>&minus;0.20R / &minus;0.09R</td></tr>
+        <tr><td>Valid: Oct-Dec 2025 / Jan-Jun 2026 / Jul-Nov 2026</td><td>556 / 1,112 / 889</td><td>&minus;0.16R / &minus;0.08R / &minus;0.22R</td></tr>
+        <tr><td>Valid: 9:00-9:29 / 9:30-10:59 / 11:00-12:58</td><td>472 / 888 / 1,197</td><td>&minus;0.32R / &minus;0.14R / &minus;0.09R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The 2-minute bars reproduce every number on the video's charts: the Nov 19 candle 5.47 points from the SMA (short 27,222.75), the Nov 23 candles 32% above and 47% below, the Nov 2 candle 31.86 points away, and the Nov 20 first trigger at 26,334.75, which the test takes and wins (+2R).</li>
+      <li>Manny's own month says the 70% rule matters (six breaks, six losses). Over 14 months of every qualifying candle it made no difference, and the 5 point touch helped a little.</li>
+      <li>The test can't see his plan levels or his read of structure, and the video gives no stop or target, so this tests the checklist, not his whole method.</li>
+      <li>One month of a trader's journal is a small sample; this is 2,557 trades with fixed rules.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Databento NQ front-month 1-minute bars, overnight included, Oct 6, 2025 to Nov 24, 2026, rolled up to 2-minute bars; 9-period simple average of the closes. Short when the bar before the attention candle closed above the SMA, long when below (ours). Checks: at least 70% of the candle's range past the SMA and its near end within 5 points of it (through it counts). Entry: a stop order one tick past the candle, live for 3 bars, oldest order first, one trade at a time; stop one tick past the other end, target 2R, out at the close of the 15:54 bar; attention candles 9:00 to 12:58 New York (ours). Costs: 1 tick each way plus $4.50 a round trip on NQ. Random: a random side at the open of the same entry bar, same risk, stop and target, 100 runs. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the video&rsquo;s checks. Put it on a 2-minute NQ1! or MNQ1! chart. It draws the 9 SMA, labels every attention candle with its 70% value and its distance from the SMA (the number Manny wants to log next), greys out the ones that fail, and marks the first trigger, our stop, the 2R target and the exit. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">9 SMA Reversal</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">70% rule and 5 point touch, each with an on/off switch and its own setting, first-trigger stop orders one tick past the attention candle, our stop and target, and alerts for a valid attention candle, the entry and the exit.</p>
+        <p class="ind-blurb" style="color:var(--dim)">On TradingView&rsquo;s NQ1! chart it took the same 28 trades as our test from Nov 19 to 24, 2026, including the video&rsquo;s Nov 20 first trigger at 26,334.75. With the touch check off it also takes the Nov 19 short at 27,222.75.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/nine-sma-reversal.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>What is the 70% rule?</h3><p>At least 70% of the attention candle's range must sit above the 2-minute 9 SMA for a short, or below it for a long. In Manny Lee's November journal the six trades that broke it all lost, $1,415 together, and skipping them would have lifted his month from $3,354 to $4,769.</p></div>
+    <div class="qa"><h3>What is an attention candle?</h3><p>The candle that sets up the entry, back at the 9 SMA after a move away from it. The trigger is one tick past it: under its low for a short, over its high for a long. No attention candle, no trade. The video doesn't define it further.</p></div>
+    <div class="qa"><h3>What did Claude find in his trading journal?</h3><p>Of 47 November trades, 23 followed every rule and made $2,595.50, less than the $3,354 he made, because his two biggest winners broke the 5 point touch and first trigger rules. Only the 70% rule cost him money in every view, and the level tier he traded at made no clear difference.</p></div>
+    <div class="qa"><h3>Does the 9 SMA reversal work?</h3><p>Not as a mechanical entry in our test. With the video's checks, our stop one tick past the attention candle and a 2R target, 2,557 trades on NQ 2-minute bars from Oct 2025 to Nov 2026 lost 0.15R a trade after costs, worse than random entries (-0.06R), and the 70% rule did not help. His plan levels and read weren't part of the test.</p></div>
+  </div><!-- /faq -->
+  <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
+  <div class="relgrid">
+    <a href="/setups/noise-band-trend.html"><span class="k">All session</span><h3>Noise Band Trend</h3><p>Five things true on the same 5-minute close: above a rising 16-period average, over the 8-candle high, efficiency ratio over 0.40, outside the noise band for that time of day, and 9:40 to 15:00.</p></a>
+    <a href="/setups/technical-catalyst-breakout.html"><span class="k">All session</span><h3>Technical Catalyst Breakout</h3><p>No headline needed.</p></a>
+    <a href="/setups/vwap-holy-grail.html"><span class="k">All session</span><h3>VWAP Holy Grail</h3><p>One line and one rule.</p></a>
+    <a href="/setups/qqe-mod.html"><span class="k">All session</span><h3>QQE Mod + EMA 50</h3><p>Let the EMA 50 pick the side.</p></a>
+  </div><!-- /related -->
+  <div class="rule">
+    <div>
+      <h2>A great way to audit a journal. Not an edge on its own.</h2>
+      <p>Checking each trade against your own written rules showed Manny which rule mattered. Run mechanically on 14 months of NQ, though, the same entry lost money, did worse than random entries with the same stop and target, and the 70% rule didn&rsquo;t help.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Write your rules down before you ask what they&rsquo;re worth, then tag every trade with the first rule it broke.</li>
+        <li>Check how much of the month is one or three trades. His goes negative without the best three.</li>
+        <li>Whatever made his entries work, the levels and his read, isn&rsquo;t in the four checks alone.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">From &ldquo;Claude Showed Me How I Could&rsquo;ve Made $4,927 Day Trading in 30 Days&rdquo; on Manny Lee&rsquo;s YouTube channel, published Dec 9, 2026. Journal numbers are Claude&rsquo;s tables as shown in the video. Example bars are real NQ futures 2-minute bars built from Databento 1-minute bars. Not financial advice.</p>
+</main>
+
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>

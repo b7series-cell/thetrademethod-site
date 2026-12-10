@@ -1,0 +1,157 @@
+//@version=6
+// =====================================================================
+// 9 SMA Reversal — thetrademethod.com
+//
+// Manny Lee's 9 SMA reversal entry model, with the checks his Claude
+// journal review used ("Claude Showed Me How I Could've Made $4,927 Day
+// Trading in 30 Days", YouTube jB_2jQa4uvo). Put it on a 2-minute NQ1!
+// or MNQ1! chart. Times are New York.
+//
+// The video's checks on the attention candle:
+//   70% rule       at least 70% of the attention candle's range sits on
+//                  the far side of the 2-minute 9 SMA: above it for a
+//                  short, below it for a long
+//   5 point touch  the candle comes within 5 points of the 9 SMA (its low
+//                  for a short, its high for a long)
+//   first trigger  take the first break of the attention candle, don't
+//                  chase a later follow-up entry
+//
+// Ours (the video doesn't say):
+//   - side: short when the bar before the attention candle closed above
+//     the 9 SMA (a reversal back down through it), long when it closed
+//     below
+//   - entry: a stop order 1 tick past the attention candle's low (short)
+//     or high (long), live for 3 bars
+//   - stop 1 tick past the other end of the attention candle, target 2R,
+//     out at the close of the 15:54 bar
+//   - attention candles from 9:00 to 12:58, one trade at a time
+// With these it takes the video's Nov 20, 2026 first trigger (short
+// 26,334.75) and its Nov 19 trade at 27,222.75 when the touch check is
+// off. It marks trades. It does not place them.
+// =====================================================================
+indicator("9 SMA Reversal [TTM]", shorttitle = "9 SMA Reversal", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+// ---------------------------------------------------------------- inputs
+gR = "Rules (video)"
+smaLen   = input.int(9, "SMA length", minval = 2, group = gR)
+use70    = input.bool(true, "70% rule", group = gR)
+pctMin   = input.float(70, "70% rule: % of the candle past the SMA", minval = 1, maxval = 100, group = gR)
+useTouch = input.bool(true, "5 point touch", group = gR)
+touchPts = input.float(5, "5 point touch: max points from the SMA", minval = 0, step = 0.25, group = gR)
+gO = "Trade (ours, the video doesn't say)"
+winBars  = input.int(3, "Entry order lives (bars)", minval = 1, group = gO)
+tgtR     = input.float(2.0, "Target (R)", minval = 0.5, step = 0.25, group = gO)
+candPts  = input.float(40, "Look at candles within N points of the SMA", minval = 0, group = gO, tooltip = "Only used to draw failed attention candles in grey.")
+gT = "Times (New York)"
+startT   = input.int(900, "First attention candle (bar start, HHMM)", group = gT)
+endT     = input.int(1258, "Last attention candle (bar start, HHMM)", group = gT)
+flatT    = input.int(1554, "Flat at the close of the bar starting (HHMM)", group = gT)
+gS = "Show"
+showLong  = input.bool(true, "Long trades", group = gS)
+showShort = input.bool(true, "Short trades", group = gS)
+showFail  = input.bool(true, "Mark attention candles that fail a check", group = gS)
+showSMA   = input.bool(true, "9 SMA", group = gS)
+gA = "Alerts"
+alertArm   = input.bool(true, "Alert: valid attention candle (order armed)", group = gA)
+alertEntry = input.bool(true, "Alert: entry triggered", group = gA)
+alertExit  = input.bool(true, "Alert: exit", group = gA)
+
+TZ = "America/New_York"
+hhmm(t) => hour(t, TZ) * 100 + minute(t, TZ)
+tick = syminfo.mintick
+
+// ---------------------------------------------------------------- core values
+sma = ta.sma(close, smaLen)
+plot(showSMA ? sma : na, "9 SMA", color = #bf5af2, linewidth = 2)
+
+pctPast(float h, float l, float s, int side) =>
+    float r = h - l
+    float p = 0.0
+    if r > 0
+        p := side < 0 ? (h - math.max(l, math.min(h, s))) / r * 100 : (math.min(h, math.max(l, s)) - l) / r * 100
+    p
+
+// ---------------------------------------------------------------- state
+var int   pSide  = 0      // pending order
+var float pEntry = na
+var float pStop  = na
+var int   pBar   = na
+var int   qSide  = 0      // open trade
+var float qEntry = na
+var float qStop  = na
+var float qTgt   = na
+var line  lnStop = na
+var line  lnTgt  = na
+
+newDay = ta.change(dayofmonth(time, TZ)) != 0
+if newDay
+    pSide := 0
+
+closedNow = false
+if barstate.isconfirmed
+    // drop an expired order
+    if pSide != 0 and bar_index > pBar + winBars
+        pSide := 0
+    // trigger
+    if qSide == 0 and pSide != 0
+        bool hit = pSide < 0 ? low <= pEntry : high >= pEntry
+        if hit
+            qSide := pSide, qEntry := pEntry, qStop := pStop
+            qTgt := pEntry + pSide * tgtR * math.abs(pEntry - pStop)
+            pSide := 0
+            bool show = qSide > 0 ? showLong : showShort
+            if show
+                label.new(bar_index, qSide < 0 ? high : low, (qSide < 0 ? "Short " : "Long ") + str.tostring(qEntry, format.mintick), style = qSide < 0 ? label.style_label_down : label.style_label_up, color = qSide < 0 ? #ff453a : #30d158, textcolor = color.white, size = size.small)
+                lnStop := line.new(bar_index, qStop, bar_index + 1, qStop, color = #ff453a, width = 1)
+                lnTgt  := line.new(bar_index, qTgt, bar_index + 1, qTgt, color = #30d158, width = 1)
+            if alertEntry
+                alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (qSide < 0 ? "short" : "long") + '","price":' + str.tostring(qEntry) + ',"stop":' + str.tostring(qStop) + ',"target":' + str.tostring(qTgt) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+    // manage
+    if qSide != 0
+        string why = ""
+        float px = na
+        if qSide < 0 ? high >= qStop : low <= qStop
+            why := "stop", px := qStop
+        else if qSide < 0 ? low <= qTgt : high >= qTgt
+            why := "target", px := qTgt
+        else if hhmm(time) >= flatT or hhmm(time_close) >= 1600
+            why := "flat", px := close
+        if not na(lnStop)
+            line.set_x2(lnStop, bar_index)
+            line.set_x2(lnTgt, bar_index)
+        if why != ""
+            float r = (px - qEntry) * qSide / math.abs(qEntry - qStop)
+            bool show = qSide > 0 ? showLong : showShort
+            if show
+                label.new(bar_index, qSide < 0 ? low : high, why + " " + str.tostring(r, "#.##") + "R", style = qSide < 0 ? label.style_label_up : label.style_label_down, color = r > 0 ? #30d158 : #636366, textcolor = color.white, size = size.tiny)
+            if alertExit
+                alert('{"ticker":"' + syminfo.ticker + '","signal":"exit","reason":"' + why + '","price":' + str.tostring(px) + ',"r":' + str.tostring(r, "#.##") + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+            qSide := 0, lnStop := na, lnTgt := na
+            closedNow := true
+    // a new attention candle
+    int t = hhmm(time)
+    if qSide == 0 and not closedNow and t >= startT and t <= endT and not na(sma[1])
+        int side = close[1] > sma[1] ? -1 : close[1] < sma[1] ? 1 : 0
+        if side != 0
+            float dist = side < 0 ? low - sma : sma - high
+            float p = pctPast(high, low, sma, side)
+            if dist <= candPts and p > 0
+                bool ok70 = not use70 or p >= pctMin
+                bool okT  = not useTouch or dist <= touchPts
+                string info = str.tostring(p, "#") + "% " + (side < 0 ? "above" : "below") + " · " + str.tostring(math.max(dist, 0), "#.##") + " pts"
+                if ok70 and okT
+                    if pSide == 0
+                        pSide := side, pBar := bar_index
+                        pEntry := side < 0 ? low - tick : high + tick
+                        pStop  := side < 0 ? high + tick : low - tick
+                    bool show = side > 0 ? showLong : showShort
+                    if show
+                        label.new(bar_index, side < 0 ? high : low, "AC " + info, style = side < 0 ? label.style_label_down : label.style_label_up, color = #ff9f0a, textcolor = #000000, size = size.tiny)
+                    if alertArm
+                        alert('{"ticker":"' + syminfo.ticker + '","signal":"attention candle","side":"' + (side < 0 ? "short" : "long") + '","trigger":' + str.tostring(side < 0 ? low - tick : high + tick) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+                else if showFail and dist <= candPts
+                    string f = not ok70 ? "fails 70%" : "fails 5 pt"
+                    label.new(bar_index, side < 0 ? high : low, f + "\n" + info, style = side < 0 ? label.style_label_down : label.style_label_up, color = #3a3a3c, textcolor = #d1d1d6, size = size.tiny)
+
+alertcondition(barstate.isconfirmed and qSide != 0 and qSide[1] == 0 and qSide < 0, "9 SMA Reversal short", "9 SMA Reversal: short triggered on {{ticker}} at {{close}}")
+alertcondition(barstate.isconfirmed and qSide != 0 and qSide[1] == 0 and qSide > 0, "9 SMA Reversal long", "9 SMA Reversal: long triggered on {{ticker}} at {{close}}")
