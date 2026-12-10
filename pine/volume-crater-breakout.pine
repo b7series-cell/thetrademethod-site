@@ -1,0 +1,423 @@
+//@version=6
+// Volume Crater Breakout (The Trade Method)
+// This work is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Craters follow the rules of "Volume Reclaim Nodes" by Zeiierman (CC BY-NC-SA 4.0) at its default settings.
+// The trend filter is the Andean Oscillator by alexgrover (CC BY-NC-SA 4.0), length 50, signal 9.
+// Trade rules are Soheil PKO's (YouTube GNxv2gnnZqw): a crater inside a flat rectangle, a close outside it,
+// and the Andean bearish (bullish) line above its signal line after a flat stretch; enter at the next open; target = the
+// rectangle's height from the breakout level. Marked OURS where the video gives no number.
+indicator("Volume Crater Breakout", overlay = true, max_polylines_count = 100, max_lines_count = 300, max_labels_count = 200)
+
+// ~~ Inputs
+gM = "Craters (Zeiierman defaults)"
+rowsAtr = input.int(40, "Rows per prior-day ATR", minval = 8, maxval = 100, group = gM)
+minRet  = input.int(2, "Minimum return visits", minval = 1, maxval = 5, group = gM)
+minMean = input.float(0.05, "Minimum mean excursion (ATR)", minval = 0, step = 0.05, group = gM)
+sep     = input.float(0.2, "Minimum center separation (ATR)", minval = 0.05, step = 0.05, group = gM)
+maxPer  = input.int(8, "Maximum new craters per day", minval = 1, maxval = 8, group = gM)
+minStr  = input.int(20, "Minimum node strength (%)", minval = 0, maxval = 100, step = 5, group = gM)
+minGap  = input.int(10, "Minimum crater gap (bars)", minval = 0, maxval = 200, group = gM)
+cap     = input.float(0.1, "Maximum radius (ATR)", minval = 0.01, step = 0.05, group = gM)
+halfW   = input.int(40, "Maximum half-width (bars)", minval = 2, maxval = 100, group = gM)
+memTf   = input.timeframe("1D", "Memory period (must be above the chart)", group = gM)
+showCr  = input.bool(true, "Show craters", group = gM)
+showLvl = input.bool(true, "Show crater levels", group = gM)
+
+gA = "Andean Oscillator"
+aLen = input.int(50, "Length", minval = 2, group = gA)
+aSig = input.int(9, "Signal length", minval = 1, group = gA)
+
+gB = "Breakout (video rules, numbers marked OURS)"
+useBo  = input.bool(true, "Show breakout signals", group = gB)
+boxLen = input.int(36, "Rectangle lookback bars (OURS)", minval = 6, maxval = 200, group = gB)
+flat   = input.float(1.0, "Rectangle max height, x prior-day ATR (OURS)", minval = 0.1, step = 0.1, group = gB)
+edge   = input.float(0.25, "Edge zone for highs/lows, fraction of height (OURS)", minval = 0.05, maxval = 0.5, step = 0.05, group = gB)
+needCr = input.bool(true, "Require a crater inside the rectangle", group = gB)
+confWin = input.int(6, "Bars to wait for the Andean confirmation (OURS)", minval = 0, maxval = 48, group = gB)
+showBox = input.bool(true, "Draw the rectangle, stop and target", group = gB)
+
+gP = "Pullback (numbers OURS)"
+usePb  = input.bool(true, "Show pullback signals", group = gP)
+pbAway = input.float(0.25, "Move away before the return (ATR)", minval = 0, step = 0.05, group = gP)
+pbStop = input.float(0.25, "Stop beyond the level (ATR)", minval = 0.05, step = 0.05, group = gP)
+pbWin  = input.int(72, "Bars to wait for the return", minval = 5, group = gP)
+
+gL = "Alerts"
+alBo = input.bool(true, "Alert on breakout signals", group = gL)
+alPb = input.bool(true, "Alert on pullback signals", group = gL)
+
+bCol = input.color(#0dc197, "Crater: returns from below", group = "Colors")
+sCol = input.color(#ef4e6a, "Crater: returns from above", group = "Colors")
+mCol = input.color(#e8ae49, "Crater: mixed", group = "Colors")
+
+// ~~ Andean Oscillator (alexgrover's formula)
+var float up1 = na
+var float up2 = na
+var float dn1 = na
+var float dn2 = na
+alpha = 2.0 / (aLen + 1)
+up1 := na(up1) ? close : math.max(close, open, up1 - (up1 - close) * alpha)
+up2 := na(up2) ? close * close : math.max(close * close, open * open, up2 - (up2 - close * close) * alpha)
+dn1 := na(dn1) ? close : math.min(close, open, dn1 + (close - dn1) * alpha)
+dn2 := na(dn2) ? close * close : math.min(close * close, open * open, dn2 + (close * close - dn2) * alpha)
+bull = math.sqrt(math.max(dn2 - dn1 * dn1, 0.0))
+bear = math.sqrt(math.max(up2 - up1 * up1, 0.0))
+sigL = ta.ema(math.max(bull, bear), aSig)
+
+// ~~ Prior-day ATR (the crater ruler)
+ref = request.security(syminfo.tickerid, memTf, ta.atr(14)[1], gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_on)
+validTf = timeframe.in_seconds(memTf) > timeframe.in_seconds()
+newDay = timeframe.change(memTf)
+
+// ~~ Crater engine (Zeiierman's rules)
+type Row
+    bool seen = false
+    int away = 0
+    float above = 0.0
+    float below = 0.0
+    int visits = 0
+    float gap = 0.0
+    int dir = 0
+    float vol = 0.0
+    float mass = 0.0
+    float bMass = 0.0
+    float sMass = 0.0
+    float maxGap = 0.0
+
+type Sample
+    float h
+    float l
+    float v
+
+type Crater
+    float price
+    bool sup
+    int bar
+    int cx
+    int rx
+    float ry
+    bool active = true
+    int mitBar = -1
+    bool moved = false
+    bool done = false
+    line lvl
+
+var array<Row> rows = array.new<Row>()
+var array<Sample> buf = array.new<Sample>()
+var array<float> issued = array.new<float>()
+var array<Crater> hist = array.new<Crater>()
+var float base = na
+var float step = na
+var float pRef = na
+var float anchor = na
+var float loSeen = na
+var float hiSeen = na
+type Prof
+    int first = 0
+var Prof pr = Prof.new()
+var int nCr = 0
+var bool live = false
+
+addSample(Sample s) =>
+    span = s.h - s.l
+    lo = int(math.floor((s.l - base) / step))
+    hi = s.h > s.l ? math.max(lo, int(math.ceil((s.h - base) / step)) - 1) : lo
+    n = rows.size()
+    fst = n == 0 ? lo : math.min(pr.first, lo)
+    lst = n == 0 ? hi : math.max(pr.first + n - 1, hi)
+    if n == 0
+        pr.first := fst
+    while pr.first > fst
+        rows.unshift(Row.new())
+        pr.first -= 1
+    while pr.first + rows.size() - 1 < lst
+        rows.push(Row.new())
+    for i = 0 to rows.size() - 1
+        bot = base + (pr.first + i) * step
+        top = bot + step
+        ov = math.max(0.0, math.min(s.h, top) - math.max(s.l, bot))
+        hit = span > 0 ? ov > 0 : pr.first + i == lo
+        amt = hit ? (span > 0 ? s.v * ov / span : s.v) : 0.0
+        r = rows.get(i)
+        if hit
+            if not r.seen
+                r.seen := amt > 0
+            else
+                dist = math.max(r.above, r.below)
+                if r.away >= 1 and dist > 0 and dist >= 0.25 * step
+                    r.visits += 1
+                    r.gap := dist
+                    r.dir := r.above > 0 and r.below > 0 ? 0 : r.above > 0 ? -1 : 1
+                if r.gap > 0 and amt > 0
+                    w = amt * r.gap / pRef
+                    r.vol += amt
+                    r.mass += w
+                    r.bMass += r.dir == 1 ? w : 0.0
+                    r.sMass += r.dir == -1 ? w : 0.0
+                    r.maxGap := math.max(r.maxGap, r.gap)
+            r.away := 0
+            r.above := 0.0
+            r.below := 0.0
+        else if r.seen
+            r.away += 1
+            if s.l >= top
+                r.above := math.max(r.above, s.h - top)
+            else if s.h <= bot
+                r.below := math.max(r.below, bot - s.l)
+    0
+
+rowPrice(int i) => math.round_to_mintick(base + (pr.first + i + 0.5) * step)
+
+clearOf(int x, float y, int rx, float ry, Crater c) =>
+    sx = float(rx + c.rx)
+    sy = ry + c.ry
+    dx = float(x - c.cx) / sx
+    dy = sy > 0 ? (y - c.price) / sy : 1e9
+    pad = 1.1
+    clr = math.abs(dx) > pad or math.abs(dy) > pad
+    if not clr
+        ax = float(rx) / sx
+        ay = ry / sy
+        bx = float(c.rx) / sx
+        bY = c.ry / sy
+        for j = 1 to 15
+            if j != 8
+                a = math.pi * j / 16.0
+                ra = math.sqrt(math.pow(ax * math.cos(a), 2) + math.pow(ay * math.sin(a), 2))
+                rb = math.sqrt(math.pow(bx * math.cos(a), 2) + math.pow(bY * math.sin(a), 2))
+                if math.abs(dx * math.cos(a) + dy * math.sin(a)) > pad * (ra + rb)
+                    clr := true
+                    break
+    clr
+
+drawRing(int x, float y, int rx, float ry, color ink) =>
+    array<chart.point> pts = array.new<chart.point>()
+    for i = 0 to 2 * rx
+        off = i - rx
+        nx = float(off) / rx
+        pts.push(chart.point.from_index(x + off, y + ry * math.sqrt(math.max(0.0, 1.0 - nx * nx))))
+    for i = 1 to 2 * rx - 1
+        off = rx - i
+        nx = float(off) / rx
+        pts.push(chart.point.from_index(x + off, y - ry * math.sqrt(math.max(0.0, 1.0 - nx * nx))))
+    polyline.new(pts, closed = true, line_color = color.new(ink, 30), fill_color = color.new(ink, 85))
+
+newCr = false
+pbShort = false
+pbLong = false
+float pbEntry = na
+float pbStopPx = na
+float pbTgt = na
+
+if barstate.isconfirmed and validTf
+    // a close through an active level ends it
+    for c in hist
+        if c.active and bar_index > c.bar and (c.sup ? close < c.price : close > c.price)
+            c.active := false
+            c.mitBar := bar_index
+            if not na(c.lvl)
+                line.set_extend(c.lvl, extend.none)
+                line.set_x2(c.lvl, bar_index)
+                line.set_style(c.lvl, line.style_dotted)
+    // pullback: first return to a broken level after a move away (in the break's direction)
+    if usePb and not na(ref)
+        for c in hist
+            if not c.active and not c.done and c.mitBar >= 0 and bar_index > c.mitBar
+                if bar_index - c.mitBar > pbWin
+                    c.done := true
+                else if not c.moved
+                    c.moved := c.sup ? low <= c.price - pbAway * ref : high >= c.price + pbAway * ref
+                else if c.sup and high >= c.price
+                    c.done := true
+                    pbShort := true
+                    pbEntry := c.price
+                    pbStopPx := c.price + pbStop * ref
+                    pbTgt := c.price - 2 * pbStop * ref
+                else if not c.sup and low <= c.price
+                    c.done := true
+                    pbLong := true
+                    pbEntry := c.price
+                    pbStopPx := c.price - pbStop * ref
+                    pbTgt := c.price + 2 * pbStop * ref
+    if newDay or not live
+        live := true
+        nCr := 0
+        rows.clear()
+        buf.clear()
+        issued.clear()
+        pr.first := 0
+        pRef := ref
+        if not na(ref) and ref > 0
+            step := math.max(syminfo.mintick, math.round(ref / rowsAtr / syminfo.mintick) * syminfo.mintick)
+            base := open - step * 0.5
+            anchor := open
+            loSeen := open
+            hiSeen := open
+    if not na(pRef) and pRef > 0
+        v = math.max(nz(volume), 0.0)
+        loSeen := math.min(loSeen, low)
+        hiSeen := math.max(hiSeen, high)
+        s = Sample.new(high, low, v)
+        if buf.size() >= 240
+            buf.shift()
+        buf.push(s)
+        lo = int(math.floor((loSeen - base) / step))
+        hi = int(math.floor((hiSeen - base) / step))
+        if hi - lo + 1 > 240
+            need = (hiSeen - loSeen) / 238
+            step := math.ceil(math.max(step * 2.0, need) / syminfo.mintick) * syminfo.mintick
+            base := anchor - step * 0.5
+            rows.clear()
+            pr.first := 0
+            for old in buf
+                addSample(old)
+        else
+            addSample(s)
+        while nCr < maxPer
+            vMax = 0.0
+            mMax = 0.0
+            array<float> sc = array.new<float>()
+            for r in rows
+                ok = r.visits >= minRet and r.vol > 0 and r.mass > 0 and r.mass / math.max(r.vol, 1e-10) >= minMean
+                sc.push(ok ? r.mass : 0.0)
+                if ok
+                    vMax := math.max(vMax, r.vol)
+                    mMax := math.max(mMax, r.mass)
+            pick = -1
+            int px = na
+            int prx = na
+            float pry = na
+            if sc.size() > 0 and vMax > 0
+                floorV = mMax * minStr / 100.0
+                for i in array.sort_indices(sc, order.descending)
+                    st = sc.get(i)
+                    if st <= 0 or st < floorV
+                        break
+                    y = rowPrice(i)
+                    fresh = true
+                    for old in issued
+                        if math.abs(y - old) < math.max(step, sep * pRef)
+                            fresh := false
+                            break
+                    if fresh and low <= y and high >= y
+                        r = rows.get(i)
+                        ry = math.min(r.maxGap, pRef * cap)
+                        rx = math.max(1, int(math.round(halfW * (0.35 + 0.65 * math.min(1.0, ry / (pRef * cap))))))
+                        x = math.max(rx, bar_index)
+                        clr = x == bar_index
+                        for c in hist
+                            gapOk = minGap == 0 or math.abs(x - c.cx) >= rx + c.rx + minGap
+                            if not gapOk or not clearOf(x, y, rx, ry, c)
+                                clr := false
+                                break
+                        if clr
+                            pick := i
+                            px := x
+                            prx := rx
+                            pry := ry
+                            break
+            if pick < 0
+                break
+            r = rows.get(pick)
+            y = rowPrice(pick)
+            while hist.size() >= 33
+                old = hist.shift()
+                line.delete(old.lvl)
+            bias = (r.bMass - r.sMass) / r.mass
+            ink = math.abs(bias) <= 0.2 ? mCol : bias > 0 ? bCol : sCol
+            if showCr
+                drawRing(px, y, prx, pry, ink)
+            sup = close >= y
+            line lv = showLvl ? line.new(bar_index, y, bar_index + 1, y, extend = extend.right, color = sup ? bCol : sCol, style = line.style_dashed) : na
+            hist.push(Crater.new(y, sup, bar_index, px, prx, pry, true, -1, false, false, lv))
+            issued.push(y)
+            nCr += 1
+            newCr := true
+
+// ~~ Breakout: crater inside a flat rectangle, first close outside, Andean line above its signal
+boxHi = ta.highest(high, boxLen)[1]
+boxLo = ta.lowest(low, boxLen)[1]
+boxH = boxHi - boxLo
+countEdges() =>
+    int nh = 0
+    int nl = 0
+    for k = 2 to boxLen - 1
+        if high[k] >= high[k - 1] and high[k] >= high[k + 1] and high[k] >= boxHi - edge * boxH
+            nh += 1
+        if low[k] <= low[k - 1] and low[k] <= low[k + 1] and low[k] <= boxLo + edge * boxH
+            nl += 1
+    [nh, nl]
+[nHigh, nLow] = countEdges()
+crInBox() =>
+    bool f = false
+    for c in hist
+        if c.bar + c.rx >= bar_index - boxLen and c.bar < bar_index and c.price >= boxLo and c.price <= boxHi
+            f := true
+            break
+    f
+hasCr = crInBox()
+// video 4:16: the orange signal line above both lines = flat market; it must have been flat inside the rectangle
+wasFlat = math.sum(sigL >= math.max(bull, bear) ? 1 : 0, boxLen)[1] > 0
+firstOut = close[1] >= boxLo and close[1] <= boxHi
+isRect = not na(ref) and boxH > 0 and boxH <= flat * ref and nHigh >= 2 and nLow >= 2 and (hasCr or not needCr)
+// video 3:34: the breakout is the first close outside the rectangle; 4:30-4:56: enter after the close where the
+// Andean line is above the signal line (same candle or a few candles later, while price is still outside)
+var float pHi = na
+var float pLo = na
+var int pDir = 0
+var int pBar = na
+if barstate.isconfirmed
+    if isRect and wasFlat and firstOut and close < boxLo
+        pDir := -1, pHi := boxHi, pLo := boxLo, pBar := bar_index
+    else if isRect and wasFlat and firstOut and close > boxHi
+        pDir := 1, pHi := boxHi, pLo := boxLo, pBar := bar_index
+    else if pDir != 0 and (bar_index - pBar > confWin or (pDir < 0 and close >= pLo) or (pDir > 0 and close <= pHi))
+        pDir := 0
+// one trade at a time: wait until the last signal's stop, target or 120-bar limit (OURS) is reached
+var int tDir = 0
+var float tStop = na
+var float tTgt = na
+var int tBar = na
+if tDir != 0 and barstate.isconfirmed and bar_index > tBar
+    if (tDir < 0 and (high >= tStop or low <= tTgt)) or (tDir > 0 and (low <= tStop or high >= tTgt)) or bar_index - tBar >= 120
+        tDir := 0
+boShort = useBo and barstate.isconfirmed and tDir == 0 and pDir < 0 and bear > sigL
+boLong  = useBo and barstate.isconfirmed and tDir == 0 and pDir > 0 and bull > sigL
+
+var int lastBo = -1000
+if boShort or boLong
+    lastBo := bar_index
+    pDir := 0
+    bh = pHi - pLo
+    tgt = boShort ? pLo - bh : pHi + bh
+    stp = boShort ? pHi : pLo
+    tDir := boShort ? -1 : 1
+    tStop := stp
+    tTgt := tgt
+    tBar := bar_index
+    if showBox
+        box.new(pBar - boxLen, pHi, bar_index, pLo, border_color = color.new(#5aa9ff, 30), bgcolor = color.new(#5aa9ff, 90))
+        line.new(bar_index, tgt, bar_index + boxLen, tgt, color = #2ecf7a, width = 2)
+        line.new(bar_index, stp, bar_index + boxLen, stp, color = #e0505a, width = 2)
+    label.new(bar_index, boShort ? high : low, boShort ? "Crater break\nshort next open" : "Crater break\nlong next open",
+              style = boShort ? label.style_label_down : label.style_label_up, color = boShort ? #e0505a : #2ecf7a, textcolor = color.white, size = size.small)
+    if alBo
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (boShort ? "crater_break_short" : "crater_break_long") + '","price":' + str.tostring(close) + ',"stop":' + str.tostring(stp) + ',"target":' + str.tostring(tgt) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+if pbShort or pbLong
+    label.new(bar_index, pbShort ? high : low, pbShort ? "Pullback short" : "Pullback long", style = pbShort ? label.style_label_down : label.style_label_up,
+              color = pbShort ? #b23a48 : #1f8f5a, textcolor = color.white, size = size.tiny)
+    if alPb
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (pbShort ? "crater_pullback_short" : "crater_pullback_long") + '","price":' + str.tostring(pbEntry) + ',"stop":' + str.tostring(pbStopPx) + ',"target":' + str.tostring(pbTgt) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+alertcondition(boShort, "Crater breakout short", "Crater breakout short on {{ticker}} @ {{close}}")
+alertcondition(boLong, "Crater breakout long", "Crater breakout long on {{ticker}} @ {{close}}")
+alertcondition(pbShort, "Crater pullback short", "Crater pullback short on {{ticker}}")
+alertcondition(pbLong, "Crater pullback long", "Crater pullback long on {{ticker}}")
+alertcondition(newCr, "New crater", "New volume crater on {{ticker}} @ {{close}}")
+
+// Andean state, for the Data Window
+plot(bull, "Andean bullish", color = #089981, display = display.data_window)
+plot(bear, "Andean bearish", color = #f23645, display = display.data_window)
+plot(sigL, "Andean signal", color = #ff9800, display = display.data_window)
