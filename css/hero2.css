@@ -52,6 +52,8 @@
 .c2.on::after { opacity:1; }
 .c2 .copy > * { visibility:hidden; }
 .c2.on .copy > * { visibility:visible; }
+/* keep the h1 in the accessibility tree during the intro; its spans stay transparent until .on */
+.c2 .copy > h1 { visibility:visible; }
 .c2 .clock { position:absolute; inset:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; pointer-events:none; transition:opacity .5s, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s; }
 .c2 .cl-k { font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:#86868b; }
 .c2 .cl-t { font-family:var(--mono-font); font-size:clamp(56px,11vw,140px); font-weight:500; color:#f5f5f7; letter-spacing:-.04em; text-shadow:0 0 40px rgba(41,151,255,.45); }

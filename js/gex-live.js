@@ -25,7 +25,7 @@
 
   var OPT = { zoneMult: 0.25, cool: 6, win: [570, 960], volLen: 20, touchBars: 5, dryBars: 3, dryMult: 0.8, revMult: 1.3, brkMult: 1.5, brkBody: 0.5 };
   var POLL_MS = 60000, RTH_OPEN = 570, RTH_CLOSE = 960;
-  var COL = { CW: "#ff5252", CW2: "#ef9a9a", GF: "#ffd600", PW: "#00e676", PW2: "#a5d6a7", CW0: "#ff8a80", PW0: "#69f0ae" };
+  var COL = { CW: "#ff6961", CW2: "#ef9a9a", GF: "#ffd600", PW: "#00e676", PW2: "#a5d6a7", CW0: "#ff8a80", PW0: "#69f0ae" };
   var NAMES = { CW: "CALL WALL", CW2: "CALL WALL 2", GF: "GAMMA FLIP", PW: "PUT WALL", PW2: "PUT WALL 2", CW0: "0DTE CW", PW0: "0DTE PW" };
   var STYLE = { CW: 0, CW2: 1, GF: 2, PW: 0, PW2: 1, CW0: 2, PW0: 2 };          // solid · dotted · dashed
   var ORDER = ["CW", "CW2", "GF", "PW", "PW2", "CW0", "PW0"];
