@@ -8,7 +8,7 @@
    Scenes are listed in SCENES below. Each one has:
      init(st)       optional, once
      story(st)      returns the next chapter: [[count, fn(st, k)], …]; fn returns bar(st, {...})
-     ind            indicators to compute: st (SuperTrend), ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, ma16, sma9, qqe, vavg, avwap
+     ind            indicators to compute: st (SuperTrend), ema9, ema21, vwap, bb, atr, zl, chand, sar, macd, ma, ma16, sma9, qqe, vavg, avwap, ema3 (20/50/200)
                     (avwap: anchored from the bar a story marks with st.anchorNext = true, source low)
      lines, bands   series drawn through the chart
      floor          "vol" (default), "macd", "qqe" or "rvol"
@@ -1276,6 +1276,28 @@
       }
     },
 
+    /* 20/50/200 EMA Good Deal (Urban Forex): the three EMAs rising, a fast rise, the anchor where it stops,
+       the pullback to a 30% discount, the buy, and the sale back at the anchor */
+    "ema-20-50-200": {
+      ind: ["ema3"],
+      lines: [{ k: "e20", col: "255,214,10", w: 1.6, label: "20 EMA" }, { k: "e50", col: ORANGE, w: 2, glow: true, label: "50 EMA" }, { k: "e200", col: PURPLE, w: 2, label: "200 EMA" }],
+      story: function (st) {
+        var base, top, lim;
+        return [
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: 0.5, n: 0.6, v: 0.45 }); }),
+          rep(8, function (st) { return bar(st, { d: rnd(-0.1, 0.5), n: 0.9, v: rnd(0.35, 0.55) }); }),
+          rep(1, function (st) { base = recentLow(st, 4); return bar(st, { d: 1.4, n: 0.3, v: 0.8, mk: { t: "Fast rise \u00b7 people want it", col: GREEN } }); }),
+          rep(6, function (st) { return bar(st, { d: 1.5, n: 0.45, v: rnd(0.65, 0.95) }); }),
+          rep(1, function (st) { top = recentHigh(st, 2) + 0.4; lim = top - 0.3 * (top - base); level(st, top, "Anchor = target", GREEN, true); level(st, lim, "Buy limit \u00b7 30% off the move", BLUE, true); level(st, base, "Base = stop (ours)", RED, false); return bar(st, { d: -0.3, n: 0.4, cap: top, v: 0.5, mk: { t: "The rise stops: anchor", col: SILK } }); }),
+          rep(4, function (st) { return bar(st, { to: lim + 0.6, pull: 0.35, n: 0.4, cap: top, v: 0.4 }); }),
+          rep(1, function (st) { return bar(st, { to: lim - 0.4, pull: 0.9, n: 0.15, lo: lim - 0.7, cap: top, v: 0.55, flash: BLUE, mk: { t: "Discount reached \u00b7 bought", col: BLUE, below: true } }); }),
+          rep(5, function (st) { return bar(st, { d: 0.75, n: 0.5, cap: top + 0.2, v: 0.5 }); }),
+          rep(1, function (st) { return bar(st, { open: st.price, to: top + 0.4, pull: 1, n: 0.1, hi: top + 0.5, v: 0.7, flash: GREEN, mk: { t: "Sold back at the anchor", col: GREEN } }); }),
+          rep(5, function (st) { closeLevels(st); return bar(st, { d: rnd(-0.3, 0.5), n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Volman Block Break & First Break: a strong leg along the 21 EMA, the first pullback and the break of the
        prior candle, then a tight block near the EMA with shrinking candles and the break of its edge */
     "volman-block-first-break": {
@@ -1948,6 +1970,7 @@
     I.atr = I.atr == null ? tr : I.atr + (tr - I.atr) / 14;
     if (IND.indexOf("ema9") >= 0) { I.e9 = ema(I.e9, q.c, 9); q.ema = I.e9; }
     if (IND.indexOf("ema21") >= 0) { I.e21 = ema(I.e21, q.c, 21); q.e21 = I.e21; }
+    if (IND.indexOf("ema3") >= 0) { if (I.e20 == null) { I.e20 = q.c - 1.5; I.e50 = q.c - 3.5; I.e200 = q.c - 6; } /* start stacked and rising, as if a long uptrend came before */ I.e20 = ema(I.e20, q.c, 20); I.e50 = ema(I.e50, q.c, 50); I.e200 = ema(I.e200, q.c, 200); q.e20 = I.e20; q.e50 = I.e50; q.e200 = I.e200; }
     if (IND.indexOf("vwap") >= 0) {
       if (I.sess !== st.sess) { I.sess = st.sess; I.sv = 0; I.spv = 0; I.sp2v = 0; }
       var tp = (q.h + q.l + q.c) / 3, v = Math.max(0.05, q.v);

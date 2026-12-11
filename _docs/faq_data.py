@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/ema-20-50-200.html": {
+ "q": "What is the 20/50/200 EMA good deal strategy?",
+ "a": "It is Navin Prithyani's (Urban Forex) way to use three exponential moving averages, 20, 50 and 200 periods on the close. Find something that rose fast, anchor where the rise stopped, buy at a discount of at least 30% of the move under that anchor and sell it back at the anchor, only while all three EMAs point up.",
+ "faq": [
+  ("What EMA settings does it use?", "Three exponential moving averages of the close: 20, 50 and 200 periods. He reads their angles: all three rising means strong demand. When they point down he doesn't buy, even if price jumps, and he only trades once price is back above them."),
+  ("How big a discount does he wait for?", "\"At least 30%\", said right after measuring the move (CAD/JPY from about 90 to about 105). The video doesn't say 30% of what; we read it as 30% of the move, so the buy limit sits 30% of the way from the anchor back down to the base. He also names a 61.8 Fibonacci as one way to time the entry."),
+  ("Where does the stop go?", "The video gives no stop and argues against stopping out of a good deal: a lower price is \"more discount\". His weekly CAD/JPY chart shows a long position with a stop at 101.938 under a 103.560 entry, but he never explains it. Our test and indicator put the stop at the base of the rise."),
+  ("Does the 20/50/200 EMA good deal strategy work?", "Not on US stocks in our test. Daily bars from Sep 2022 to Nov 2026, with the video's rules and our numbers, gave 15,983 trades at +0.03R a trade after costs, while random entries with the same stop and target sizes made +0.08R; all 100 random runs did better. 28 forex pairs gave only 42 trades."),
+ ],
+},
 "/setups/volman-block-first-break.html": {
  "q": "What are Bob Volman's Block Break and First Break?",
  "a": "Block Break and First Break are two of Bob Volman's scalping setups. In a trend along the 21 EMA, a Block Break buys the break of a tight block near the EMA, and a First Break buys the break of the previous candle's high after the first pullback from a strong move. The stop goes just past the last candle.",
