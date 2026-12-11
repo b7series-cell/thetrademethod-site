@@ -103,6 +103,16 @@ a { color:inherit; text-decoration:none; }
 .gfoot .cols a { display:block; padding:5px 0; }
 .gfoot .cols a:hover { color:var(--silk); text-decoration:underline; }
 .gfoot .base { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid var(--graphite); padding-top:16px; }
+/* Compact footer (site.js renderFooter): blurb + disclaimer, then Learn / Results / Tools. */
+.gfoot .fcols { display:grid; grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)); gap:24px; margin-bottom:22px; }
+.gfoot .fcols a { display:block; padding:4px 0; }
+.gfoot .fcols a:hover { color:var(--silk); text-decoration:underline; }
+.gfoot .fabout p { margin:0 0 8px; max-width:62ch; }
+@media (max-width:760px) {
+  .gfoot .fcols { grid-template-columns:1fr 1fr; gap:20px 24px; }
+  .gfoot .fcols .fabout { grid-column:1 / -1; }
+  .gfoot .fcols a { padding:12px 0; }
+}
 
 /* =====================================================================
    HOMEPAGE
