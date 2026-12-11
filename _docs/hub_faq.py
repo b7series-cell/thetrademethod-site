@@ -56,7 +56,7 @@ HUBS = {
  ]},
 "blog/index.html": {
  "q": "What does The Trade Method blog cover?",
- "a": "The Trade Method blog covers backtest results and market structure in plain language with the numbers shown: whether TradingView indicators beat random entries, whether the Hitchhiker scalp works, and how 23-hour stock trading works. Each post is written to be cited, with its data and sources.",
+ "a": "The Trade Method blog covers backtest results and market structure in plain language with the numbers shown: whether TradingView indicators beat random entries, whether the Hitchhiker scalp and the Qullamaggie breakout work, and how 23-hour stock trading works. Each post is written to be cited, with its data and sources.",
  "faq": [
   ("How are the backtests in the blog run?", "On years of price data with costs, against random entries that use the same exits. Each post says which data, which rules and what we assumed."),
   ("How often are new posts added?", "When a test or a market change is worth writing up. The setup and strategy pages are updated more often than the blog."),

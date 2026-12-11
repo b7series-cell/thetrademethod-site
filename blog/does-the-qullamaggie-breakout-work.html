@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the Qullamaggie breakout work? | The Trade Method</title>
+<meta name="description" content="Partly. 158 breakouts on 12 large caps made +0.63R a trade vs −0.21R random; on the whole-market scan 536 trades lost −0.14R, still far ahead of random (−0.41R).">
+<meta name="author" content="Bryant">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/blog/does-the-qullamaggie-breakout-work.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="Does the Qullamaggie breakout work?">
+<meta property="og:description" content="Partly. 158 breakouts on 12 large caps made +0.63R a trade vs −0.21R random; on the whole-market scan 536 trades lost −0.14R, still far ahead of random (−0.41R).">
+<meta property="og:url" content="https://thetrademethod.com/blog/does-the-qullamaggie-breakout-work.html">
+<meta property="og:image" content="https://thetrademethod.com/blog/img/does-the-qullamaggie-breakout-work-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does the Qullamaggie breakout work?">
+<meta name="twitter:description" content="Partly. 158 breakouts on 12 large caps made +0.63R a trade vs −0.21R random; on the whole-market scan 536 trades lost −0.14R, still far ahead of random (−0.41R).">
+<meta name="twitter:image" content="https://thetrademethod.com/blog/img/does-the-qullamaggie-breakout-work-og.jpg">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://thetrademethod.com/blog/does-the-qullamaggie-breakout-work.html#post",
+   "headline": "Does the Qullamaggie breakout work?",
+   "alternativeHeadline": "The Qullamaggie breakout, tested on 12 stocks and the whole US market",
+   "abstract": "Two backtests of Kristjan Kullamägi's breakout: one on 12 hand-picked stocks with the 5-minute opening range entry, and one on the scan the setup actually describes, the top 2% of every US stock by gain. What each found, which filters did the work, how the results moved by year and stock, where the profit came from, and why the two tests disagree.",
+   "description": "Partly. 158 breakouts on 12 large caps made +0.63R a trade vs −0.21R random; on the whole-market scan 536 trades lost −0.14R, still far ahead of random (−0.41R).",
+   "url": "https://thetrademethod.com/blog/does-the-qullamaggie-breakout-work.html",
+   "mainEntityOfPage": "https://thetrademethod.com/blog/does-the-qullamaggie-breakout-work.html",
+   "image": [
+    "https://thetrademethod.com/blog/img/does-the-qullamaggie-breakout-work-og.jpg"
+   ],
+   "datePublished": "2026-12-11",
+   "dateModified": "2026-12-11",
+   "inLanguage": "en",
+   "articleSection": "Backtesting",
+   "keywords": "Qullamaggie, Kristjan Kullamägi, breakout, momentum, swing trading, opening range high, episodic pivot, 10-day moving average, backtest",
+   "about": {
+    "@type": "Thing",
+    "name": "Qullamaggie Breakout",
+    "url": "https://thetrademethod.com/setups/qullamaggie.html"
+   },
+   "citation": [
+    {
+     "@type": "ScholarlyArticle",
+     "name": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+     "author": [
+      "Narasimhan Jegadeesh",
+      "Sheridan Titman"
+     ],
+     "datePublished": "1993",
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "The Journal of Finance"
+     },
+     "url": "https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "name": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+     "author": [
+      "David H. Bailey",
+      "Jonathan Borwein",
+      "Marcos López de Prado",
+      "Qiji Jim Zhu"
+     ],
+     "datePublished": "2014",
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "Notices of the American Mathematical Society"
+     },
+     "url": "https://scholarworks.wmich.edu/math_pubs/40/"
+    }
+   ],
+   "author": {
+    "@type": "Person",
+    "name": "Bryant",
+    "url": "https://thetrademethod.com/about.html",
+    "worksFor": {
+     "@type": "Organization",
+     "name": "The Trade Method",
+     "url": "https://thetrademethod.com/"
+    }
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "The Trade Method",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thetrademethod.com/assets/apple-touch-icon.png"
+    }
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "The Trade Method",
+    "url": "https://thetrademethod.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thetrademethod.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://thetrademethod.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Does the Qullamaggie breakout work?",
+     "item": "https://thetrademethod.com/blog/does-the-qullamaggie-breakout-work.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=33">
+<link rel="stylesheet" href="/css/blog.css?v=3">
+
+<script src="/js/nav.js?v=62" defer></script>
+<script src="/js/site.js?v=115" defer></script>
+</head>
+
+<body>
+
+<div data-gnav></div>
+<div data-lnav data-title="Blog"></div>
+
+<main id="top">
+  <header class="post-hero">
+    <div class="wrap">
+      <a class="post-back" href="/blog/">&lsaquo; Blog</a>
+      <p class="eyebrow">Qullamaggie Breakout, tested &middot; By <a class="post-author" href="/about.html" rel="author">Bryant</a> &middot; <time datetime="2026-12-11">December 11, 2026</time> &middot; Backtesting</p>
+      <h1>Does the Qullamaggie breakout work?</h1>
+      <p class="lead">Two tests of Kristjan Kullam&auml;gi's momentum breakout: 158 trades on 12 hand-picked stocks, and 536 trades on the scan he actually runs, the top 2% of every US stock. <b>It beat random entries both times. Only one of the two made money.</b></p>
+      <div class="hub-stats">
+        <div><b class="tnum">+0.63R</b><small>a trade on 12 stocks, vs &minus;0.21R random</small></div>
+        <div><b class="tnum">&minus;0.14R</b><small>a trade on the whole market, vs &minus;0.41R random</small></div>
+        <div><b class="tnum">694</b><small>trades tested, 2022 to 2026</small></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="band white post-band">
+    <div class="post">
+
+      <article class="post-body">
+
+        <section aria-labelledby="short-answer">
+          <h2 id="short-answer">The short answer</h2>
+          <p class="post-answer">Partly. The Qullamaggie breakout picks better stocks than chance, but on the full market it did not make money with a daily-close entry. On 12 large-cap stocks, 158 breakouts bought at the 5-minute opening range high made +0.63R per trade against &minus;0.21R for random entries with the same exits. On the top 2% of every US stock by gain, 536 breakouts lost &minus;0.14R per trade, while random stocks bought the same days lost &minus;0.41R.</p>
+          <p class="post-asof">Data: The Trade Method backtests of the <a href="/setups/qullamaggie.html">Qullamaggie Breakout</a> rules. Test 1: 5-minute and daily bars of 10 large-cap US stocks plus SPY and QQQ, November 2021 to November 2026 (trades July 2022 to October 2026). Test 2: daily bars of every US common stock, delisted ones included, trades February 2022 to November 2026. Published <time datetime="2026-12-11">December 11, 2026</time>; last updated <time datetime="2026-12-11">December 11, 2026</time>.</p>
+          <aside class="post-summary" aria-label="Article summary">
+            <p class="post-summary-h">In this article</p>
+            <p>Two backtests of Kristjan Kullamägi's breakout: one on 12 hand-picked stocks with the 5-minute opening range entry, and one on the scan the setup actually describes, the top 2% of every US stock by gain. What each found, which filters did the work, how the results moved by year and stock, where the profit came from, and why the two tests disagree.</p>
+          </aside>
+        </section>
+
+        <div class="post-toc-wrap">
+          <nav class="post-toc" aria-label="On this page">
+            <p class="post-toc-h">On this page</p>
+            <ol>
+              <li><a href="#short-answer">The short answer</a></li>
+              <li><a href="#key-results">Key results</a></li>
+              <li><a href="#key-terms">Key terms</a></li>
+              <li><a href="#rules">The rules that were tested</a></li>
+              <li><a href="#over-time">How the results moved over time</a></li>
+              <li><a href="#filters">Which filters did the work</a></li>
+              <li><a href="#entries">Entry and trail versions</a></li>
+              <li><a href="#by-stock">Which stocks it worked on</a></li>
+              <li><a href="#where-profit">Where the profit came from</a></li>
+              <li><a href="#why-differ">Why the two tests disagree</a></li>
+              <li><a href="#verdict">How to use it</a></li>
+              <li><a href="#research">What the research says</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <section aria-labelledby="key-results">
+          <h2 id="key-results">Qullamaggie breakout key results</h2>
+          <ul>
+            <li><b>12 hand-picked stocks, 5-minute opening range entry:</b> 158 trades, 35% winners, profit factor 1.97, +0.63R per trade, +98.7R in total. Random entries with the same exits averaged &minus;0.21R.</li>
+            <li><b>Training vs holdout (12 stocks):</b> +0.47R per trade before June 2024 and +0.75R after it, and positive on all 11 symbols that traded.</li>
+            <li><b>Whole US market, daily close entry:</b> 536 trades on 370 stocks, 34% winners, profit factor 0.81, &minus;0.14R per trade, &minus;74.6R in total. Random stocks bought the same days with the same exits: &minus;0.41R per trade, &minus;221.0R in total.</li>
+            <li><b>By year (whole market):</b> it beat the random stocks in 4 of 5 years, and made money in 2 of 5 (2022 and 2025).</li>
+            <li><b>Filters:</b> the 30% prior move did most of the work. An opening range break on any day made +0.03R per trade; the full setup made +0.63R.</li>
+            <li><b>Shape:</b> the median trade in both tests was a full 1R loss. On 12 stocks the top 5 trades made 46R of the 99R total.</li>
+          </ul>
+          <div class="post-table">
+            <table>
+              <caption>Qullamaggie breakout, both tests, one-third sold on day 3, rest trailed on the 10-day average</caption>
+              <thead><tr><th scope="col">Test</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Profit factor</th><th scope="col">Avg per trade</th><th scope="col">Random, same exits</th></tr></thead>
+              <tbody class="tnum">
+                <tr><td>12 stocks, 5-minute ORH entry</td><td>158</td><td>35%</td><td>1.97</td><td>+0.63R</td><td>&minus;0.21R</td></tr>
+                <tr><td>Whole market, daily close entry</td><td>536</td><td>34%</td><td>0.81</td><td>&minus;0.14R</td><td>&minus;0.41R</td></tr>
+                <tr><td>Whole market, 20-day trail</td><td>529</td><td>n/a</td><td>n/a</td><td>&minus;0.22R</td><td>&minus;0.40R</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="key-terms">
+          <h2 id="key-terms">Key terms</h2>
+          <dl class="post-terms">
+            <div><dt>Qullamaggie breakout</dt><dd>Kristjan Kullam&auml;gi's momentum swing trade: buy a stock that has already made a big move as it breaks out of a tight base, with a stop at the low of the day and a trailing moving-average exit.</dd></div>
+            <div><dt>Opening range high (ORH)</dt><dd>The high of the first 1, 5 or 60 minutes of the session. Kullam&auml;gi buys as price takes it out on breakout day.</dd></div>
+            <div><dt>ADR (average daily range)</dt><dd>The stock's typical high-to-low range in a day, as a percent of price. If the low of the day is further from the entry than one ADR, the trade is skipped.</dd></div>
+            <div><dt>R</dt><dd>The amount risked on a trade, here the distance from the entry to the low of the day. +1R means the trade made what it risked; &minus;1R means a full stop-out.</dd></div>
+            <div><dt>Random entries</dt><dd>The benchmark: random trades with the same stop and exits as the setup, on the same stocks (test 1) or on random eligible stocks the same days (test 2). Beating them means the setup's entry adds something.</dd></div>
+            <div><dt>Holdout</dt><dd>The later part of the data, from June 2024 on, kept apart to see whether a result holds on data the rules were not checked on.</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="rules">
+          <h2 id="rules">The Qullamaggie breakout rules that were tested</h2>
+          <p>Both tests coded the long breakout as described on the <a href="/setups/qullamaggie.html">Qullamaggie Breakout page</a>. The cut-offs for the prior move and the base are The Trade Method's, since Kullam&auml;gi describes them by eye:</p>
+          <ol>
+            <li><b>The leader:</b> a close at least 30% above the lowest low of the prior 60 days. Test 2 also required the stock to be in the top 2% of all stocks by 1, 3 or 6-month gain the day before.</li>
+            <li><b>The base:</b> the last 10 days inside a 15% range, with the close above the 10-day average and the 10-day above the 20-day.</li>
+            <li><b>The entry:</b> test 1 bought the break of the 5-minute opening range high or the base high, whichever was higher. Test 2 had no intraday data for every stock, so it bought the close of a day that closed above the base high on above-average volume.</li>
+            <li><b>The stop:</b> the low of the day, and the trade was skipped if that was more than one ADR from the entry.</li>
+            <li><b>The exits:</b> one third sold at the day-3 close, the rest held until the first daily close under the 10-day average. Test 2 also moved the stop to breakeven after the first sale, as the setup page says.</li>
+          </ol>
+          <p>Test 1 charged 0.5 basis points a side, held trades up to 60 days and capped any trade at +10R. Test 2 charged 5 basis points a side, held up to 120 days, and only took stocks over $5 with a 20-day median dollar volume of at least $20 million. Trades before June 2024 are the training half in both.</p>
+          <p>Neither test covers the episodic pivot or the parabolic short, the other two setups on the page.</p>
+        </section>
+
+        <section aria-labelledby="over-time">
+          <h2 id="over-time">How the Qullamaggie results moved over time</h2>
+          <figure class="post-fig">
+            <img src="/blog/img/qullamaggie-breakout-tested.webp" width="1600" height="820" decoding="async" alt="Line chart of three running totals in R from February 2022 to November 2026. The 12 hand-picked tickers test with a 5-minute opening range entry climbs to +98.7R, with big jumps in 2025. The whole US market scan with a daily close entry drifts down to &minus;74.6R. Random stocks bought the same days with the same exits fall steadily to &minus;221.0R.">
+            <figcaption>The 12-stock test made almost all its money in 2023 to 2025. The whole-market scan lost, but lost about a third as much as random stocks with the same exits.</figcaption>
+          </figure>
+          <div class="post-table">
+            <table>
+              <caption>Qullamaggie breakout by year, average per trade (2026 runs to November)</caption>
+              <thead><tr><th scope="col">Year</th><th scope="col">12 stocks</th><th scope="col">Trades</th><th scope="col">Whole market</th><th scope="col">Trades</th><th scope="col">Random, whole market</th></tr></thead>
+              <tbody class="tnum">
+                <tr><td>2022</td><td>&minus;0.73R</td><td>13</td><td>+0.02R</td><td>82</td><td>&minus;0.33R</td></tr>
+                <tr><td>2023</td><td>+0.55R</td><td>37</td><td>&minus;0.25R</td><td>157</td><td>&minus;0.20R</td></tr>
+                <tr><td>2024</td><td>+0.68R</td><td>42</td><td>&minus;0.27R</td><td>111</td><td>&minus;0.35R</td></tr>
+                <tr><td>2025</td><td>+1.18R</td><td>54</td><td>+0.18R</td><td>90</td><td>&minus;0.49R</td></tr>
+                <tr><td>2026</td><td>&minus;0.39R</td><td>12</td><td>&minus;0.25R</td><td>96</td><td>&minus;0.82R</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>2025 was the best year in both tests, and 2023 was the only year the whole-market scan did worse than its random stocks. The 12-stock test lost in 2022 and 2026 so far, with only 13 and 12 trades in those years.</p>
+        </section>
+
+        <section aria-labelledby="filters">
+          <h2 id="filters">Which Qullamaggie filters did the work</h2>
+          <p>The 12-stock test was rerun with the setup's filters added one at a time, all with the same 5-minute opening range entry, low-of-day stop and exits:</p>
+          <div class="post-table">
+            <table>
+              <caption>Qullamaggie filters added one at a time, 12 stocks, 5-minute opening range entry</caption>
+              <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Avg per trade</th></tr></thead>
+              <tbody class="tnum">
+                <tr><td>Opening range break, any day</td><td>4,388</td><td>27%</td><td>+0.03R</td></tr>
+                <tr><td>+ uptrend (10-day over 20-day)</td><td>1,276</td><td>20%</td><td>+0.06R</td></tr>
+                <tr><td>+ tight base</td><td>539</td><td>26%</td><td>+0.09R</td></tr>
+                <tr><td>+ 30% prior move (full setup)</td><td>158</td><td>35%</td><td>+0.63R</td></tr>
+                <tr><td>Prior move + uptrend, no base</td><td>499</td><td>22%</td><td>+0.22R</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Each filter helped, but the prior move is the one that matters. Without the base it still made +0.22R per trade; without the prior move it made under +0.1R. That fits the setup's own idea: breakouts come from stocks that have already moved.</p>
+        </section>
+
+        <section aria-labelledby="entries">
+          <h2 id="entries">Qullamaggie entry and trail versions</h2>
+          <div class="post-table">
+            <table>
+              <caption>Qullamaggie breakout by opening range length and trailing average, 12 stocks</caption>
+              <thead><tr><th scope="col">Entry</th><th scope="col">Trail</th><th scope="col">Trades</th><th scope="col">Profit factor</th><th scope="col">Avg per trade</th></tr></thead>
+              <tbody class="tnum">
+                <tr><td>1-minute range</td><td>10-day</td><td>176</td><td>1.91</td><td>+0.62R</td></tr>
+                <tr><td>5-minute range</td><td>10-day</td><td>158</td><td>1.97</td><td>+0.62R</td></tr>
+                <tr><td>15-minute range</td><td>20-day</td><td>110</td><td>2.38</td><td>+0.84R</td></tr>
+                <tr><td>30-minute range</td><td>20-day</td><td>97</td><td>2.78</td><td>+1.00R</td></tr>
+                <tr><td>60-minute range</td><td>20-day</td><td>86</td><td>2.40</td><td>+0.86R</td></tr>
+                <tr><td>Daily close</td><td>10-day</td><td>98</td><td>2.45</td><td>+0.85R</td></tr>
+                <tr><td>Daily close</td><td>20-day</td><td>82</td><td>2.42</td><td>+0.87R</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Every version beat random entries in both halves of the data. Longer opening ranges took fewer trades and earned more per trade, and the daily close entry did as well as any of them on these 12 stocks. With about 100 trades per version, though, the gaps between versions are within the noise. On the whole-market scan the 10-day trail did better than the 20-day (&minus;0.14R against &minus;0.22R).</p>
+        </section>
+
+        <section aria-labelledby="by-stock">
+          <h2 id="by-stock">Which stocks the Qullamaggie breakout worked on</h2>
+          <div class="post-table">
+            <table>
+              <caption>Qullamaggie breakout by symbol, 12-stock test (SPY did not trigger)</caption>
+              <thead><tr><th scope="col">Symbol</th><th scope="col">Trades</th><th scope="col">Avg per trade</th><th scope="col">Total</th></tr></thead>
+              <tbody class="tnum">
+                <tr><td>NVDA</td><td>27</td><td>+1.15R</td><td>+31.2R</td></tr>
+                <tr><td>META</td><td>23</td><td>+0.71R</td><td>+16.3R</td></tr>
+                <tr><td>HOOD</td><td>17</td><td>+0.69R</td><td>+11.8R</td></tr>
+                <tr><td>GOOG</td><td>12</td><td>+0.88R</td><td>+10.6R</td></tr>
+                <tr><td>TSLA</td><td>16</td><td>+0.51R</td><td>+8.2R</td></tr>
+                <tr><td>QQQ</td><td>4</td><td>+1.74R</td><td>+7.0R</td></tr>
+                <tr><td>MSFT</td><td>8</td><td>+0.73R</td><td>+5.8R</td></tr>
+                <tr><td>AMD</td><td>25</td><td>+0.12R</td><td>+3.0R</td></tr>
+                <tr><td>AAPL</td><td>5</td><td>+0.37R</td><td>+1.8R</td></tr>
+                <tr><td>MU</td><td>17</td><td>+0.11R</td><td>+1.8R</td></tr>
+                <tr><td>COIN</td><td>4</td><td>+0.32R</td><td>+1.3R</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>All 11 symbols that traded were positive, and NVDA alone made almost a third of the total. That is the clearest sign of how the list was chosen: these are stocks known today to have been among the biggest winners of 2023 to 2025. The whole-market test spread its 536 trades over 370 different stocks, so no single name could carry it.</p>
+        </section>
+
+        <section aria-labelledby="where-profit">
+          <h2 id="where-profit">Where the Qullamaggie breakout's profit came from</h2>
+          <p>Most Qullamaggie trades lose, and that is by design. In both tests the median trade was a full 1R loss, and Kullam&auml;gi puts his own win rate at about 25 to 30%. The result depends on a few trends that run for weeks.</p>
+          <ul>
+            <li><b>12 stocks:</b> the average winner made +3.6R and the average loser lost 1.0R. The top 5 trades (NVDA and QQQ from June 24, 2025, HOOD from May 8, 2025, MSFT from June 4, 2025 and META from January 19, 2024) made +45.7R of the +98.7R total, each held 19 to 32 days.</li>
+            <li><b>Whole market:</b> the average winner made +1.8R and the average loser lost 1.1R. 52 trades made +2R or more and 5 hit the +10R cap (SLB, CAR, HOOD, PENG and VSH). The top 5% of trades made +180R; the other 95% lost 255R.</li>
+          </ul>
+          <p>The gap between +3.6R and +1.8R per winner is most of the difference between the two tests. On the 12 stocks, winners ran further. On the whole market, the losers ran slightly past 1R (a stock that gaps under the stop fills lower) and the winners were cut sooner.</p>
+        </section>
+
+        <section aria-labelledby="why-differ">
+          <h2 id="why-differ">Why the two Qullamaggie tests disagree</h2>
+          <ul>
+            <li><b>Hand-picked stocks.</b> The 12 symbols are well-known names picked with hindsight, many of them among the biggest winners of the period. That flatters any trend-following rule. The whole-market test includes stocks that later fell or were delisted, which is what a trader running the scan in real time would have seen.</li>
+            <li><b>The entry.</b> Test 1 bought the opening range high, which gets in earlier on the day with a tighter stop. Test 2 bought the close, after the day's move, with the stop at the low of a full day's range. On the 12 stocks the daily close entry still did well (+0.85R), so the entry alone does not explain the gap, but the whole-market scan with an intraday entry has not been run.</li>
+            <li><b>Costs and rules.</b> Test 2 charged ten times the spread (5 bp a side against 0.5 bp) and moved the stop to breakeven after the first sale, which cuts some trades that would have come back.</li>
+            <li><b>The market filter did not help.</b> Kullam&auml;gi trades breakouts only when the index's 10-day average is above its 20-day. On the whole-market scan, the 347 trades taken when QQQ passed that check lost &minus;0.21R per trade (random &minus;0.46R); the 189 taken when it did not lost only &minus;0.02R (random &minus;0.33R).</li>
+          </ul>
+          <p>The part both tests agree on is the useful one. Against random stocks with the same stop and exits, the setup's selection (leaders, a big prior move, a tight base) was better in both tests and in 4 of 5 years. What the data does not yet show is that the full method, run on the whole market, makes money after costs.</p>
+        </section>
+
+        <section aria-labelledby="verdict">
+          <h2 id="verdict">How to use the Qullamaggie breakout</h2>
+          <ul>
+            <li><b>Use the scan for what it is good at.</b> The prior-move filter is the one that separated the setup from random entries in both tests. Leaders with a 30%+ move are a better place to look for breakouts than the market at large.</li>
+            <li><b>Don't expect the 12-stock numbers.</b> +0.63R per trade came from names picked with hindsight. The honest starting point is the whole-market result: better than random, not yet profitable with a close entry.</li>
+            <li><b>Expect to lose most trades.</b> About two thirds lose, usually a full 1R. Risk per trade has to be small (Kullam&auml;gi uses about 0.5% of the account) to survive the runs of losers.</li>
+            <li><b>Never cut the runner short.</b> The profit lives in a handful of trades a year that trend for four to six weeks. The 10-day trail did better than the 20-day on the whole market.</li>
+            <li><b>Track it before sizing up.</b> The whole-market scan lost in three of five years; a trader's own record is the only way to tell whether their entries do better than the test.</li>
+          </ul>
+          <p>The full setup, with a walkthrough, the six steps, a size calculator and the free TradingView indicator, is on the <a href="/setups/qullamaggie.html">Qullamaggie Breakout page</a>. Other setups tested the same way are on <a href="/tested-results.html">the tested results page</a>, where 5 of 81 beat random entries.</p>
+        </section>
+
+        <section aria-labelledby="research">
+          <h2 id="research">What the research says about momentum like Qullamaggie's</h2>
+          <blockquote class="post-quote">
+            <p>&ldquo;Strategies that buy stocks that have performed well in the past and sell stocks that have performed poorly in the past generate significant positive returns over three- to twelve-month holding periods.&rdquo;</p>
+            <footer>Narasimhan Jegadeesh and Sheridan Titman, <cite><a href="https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html" target="_blank" rel="noopener">&ldquo;Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency&rdquo;</a></cite>, The Journal of Finance 48(1), 1993.</footer>
+          </blockquote>
+          <p>Kullam&auml;gi's scan, the top 1 to 2% of stocks over one, three and six months, is a short-term version of the momentum effect Jegadeesh and Titman documented. That is consistent with the main finding here: the scan's stocks did better than random stocks with the same exits. Their result is for portfolios held for months, though, not for breakout entries with a stop at the low of the day.</p>
+          <blockquote class="post-quote">
+            <p>&ldquo;We prove that high simulated performance is easily achievable after backtesting&rdquo; a relatively small number of strategy configurations.</p>
+            <footer>David H. Bailey, Jonathan Borwein, Marcos L&oacute;pez de Prado and Qiji Jim Zhu, <cite><a href="https://scholarworks.wmich.edu/math_pubs/40/" target="_blank" rel="noopener">&ldquo;Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance&rdquo;</a></cite>, Notices of the American Mathematical Society 61(5), 2014.</footer>
+          </blockquote>
+          <p>The 12-stock test is the kind of result Bailey and his co-authors warn about: seven entry and trail versions, all on stocks chosen after the fact, the best at +1.00R per trade. The whole-market test, with every stock that qualified at the time, is the more honest number.</p>
+        </section>
+
+        <section aria-labelledby="faq">
+          <h2 id="faq">Frequently asked questions</h2>
+          <div class="post-faq">
+            <h3 id="faq-1">Does the Qullamaggie breakout work?</h3>
+            <p>It picks better stocks than chance, but the whole-market version lost money in testing. On 12 large-cap stocks, 158 breakouts bought at the 5-minute opening range high made +0.63R per trade against −0.21R for random entries with the same exits. On the top 2% of every US stock by 1, 3 or 6-month gain, 536 breakouts bought at the daily close lost −0.14R per trade, while random stocks bought the same days with the same exits lost −0.41R.</p>
+            <h3 id="faq-2">What is the Qullamaggie breakout?</h3>
+            <p>The Qullamaggie breakout is Kristjan Kullamägi's momentum swing trade. He scans for the top 1 to 2% of stocks by gain over one, three and six months, waits for a tight base riding the 10 and 20-day moving averages, buys the break of the opening range high with a stop at the low of the day, sells a third to a half after 3 to 5 days, and trails the rest until a daily close under the 10 or 20-day average.</p>
+            <h3 id="faq-3">What is the win rate of the Qullamaggie breakout?</h3>
+            <p>About 34 to 35% in testing: 35% on the 12-ticker test and 34% on the whole-market scan. Kullamägi puts his own win rate at about 25 to 30%. The median trade in both tests was a full 1R loss, so the setup depends on a few large winners.</p>
+            <h3 id="faq-4">Which filter matters most in the Qullamaggie setup?</h3>
+            <p>The prior move. In the 12-ticker test, an opening range break on any day made +0.03R per trade; adding the uptrend made +0.06R and the tight base +0.09R. Requiring a 30% move over the prior 60 days, the full setup, lifted it to +0.63R per trade.</p>
+            <h3 id="faq-5">Should the Qullamaggie trade trail the 10-day or the 20-day average?</h3>
+            <p>On the whole-market scan the 10-day trail did better: −0.14R per trade against −0.22R for the 20-day. On the 12-ticker test the 20-day was slightly better with longer opening ranges, but with about 100 trades per version the differences were within the noise.</p>
+            <h3 id="faq-6">Does the market filter help the Qullamaggie breakout?</h3>
+            <p>Not in this test. Kullamägi only trades breakouts when the index's 10-day average is above its 20-day. On the whole-market scan, the 347 trades taken while QQQ's 10-day was above its 20-day lost −0.21R per trade, while the 189 trades in weaker markets lost only −0.02R.</p>
+            <h3 id="faq-7">Is there a TradingView indicator for the Qullamaggie breakout?</h3>
+            <p>Yes. The Trade Method's free Qullamaggie Breakout indicator (Pine Script v6) uses the same rules as the 12-ticker test. It arms when the daily chart shows a 30% prior move, a tight 10-day base and price above a rising 10 and 20-day average, marks the break of the opening range high or base high with the stop under the low of the day, and skips trades where that stop is wider than one average daily range.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="disclaimer">
+          <h2 id="disclaimer">Disclaimer</h2>
+          <p class="post-disclaim"><b>Not financial advice.</b> The Trade Method is a learning notebook, not an advisory service. These are backtest results on past data with simplified fills and costs; live results differ, and past results, including backtests, don't guarantee future results. Trading involves substantial risk of loss.</p>
+        </section>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="gfoot" data-gfooter></footer>
+
+<!-- faq-ld: answers must match the visible FAQ word for word -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://thetrademethod.com/blog/does-the-qullamaggie-breakout-work.html",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does the Qullamaggie breakout work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It picks better stocks than chance, but the whole-market version lost money in testing. On 12 large-cap stocks, 158 breakouts bought at the 5-minute opening range high made +0.63R per trade against −0.21R for random entries with the same exits. On the top 2% of every US stock by 1, 3 or 6-month gain, 536 breakouts bought at the daily close lost −0.14R per trade, while random stocks bought the same days with the same exits lost −0.41R."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Qullamaggie breakout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Qullamaggie breakout is Kristjan Kullamägi's momentum swing trade. He scans for the top 1 to 2% of stocks by gain over one, three and six months, waits for a tight base riding the 10 and 20-day moving averages, buys the break of the opening range high with a stop at the low of the day, sells a third to a half after 3 to 5 days, and trails the rest until a daily close under the 10 or 20-day average."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the win rate of the Qullamaggie breakout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About 34 to 35% in testing: 35% on the 12-ticker test and 34% on the whole-market scan. Kullamägi puts his own win rate at about 25 to 30%. The median trade in both tests was a full 1R loss, so the setup depends on a few large winners."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which filter matters most in the Qullamaggie setup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The prior move. In the 12-ticker test, an opening range break on any day made +0.03R per trade; adding the uptrend made +0.06R and the tight base +0.09R. Requiring a 30% move over the prior 60 days, the full setup, lifted it to +0.63R per trade."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the Qullamaggie trade trail the 10-day or the 20-day average?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On the whole-market scan the 10-day trail did better: −0.14R per trade against −0.22R for the 20-day. On the 12-ticker test the 20-day was slightly better with longer opening ranges, but with about 100 trades per version the differences were within the noise."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the market filter help the Qullamaggie breakout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in this test. Kullamägi only trades breakouts when the index's 10-day average is above its 20-day. On the whole-market scan, the 347 trades taken while QQQ's 10-day was above its 20-day lost −0.21R per trade, while the 189 trades in weaker markets lost only −0.02R."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a TradingView indicator for the Qullamaggie breakout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The Trade Method's free Qullamaggie Breakout indicator (Pine Script v6) uses the same rules as the 12-ticker test. It arms when the daily chart shows a 30% prior move, a tight 10-day base and price above a rising 10 and 20-day average, marks the break of the opening range high or base high with the stop under the low of the day, and skips trades where that stop is wider than one average daily range."
+   }
+  }
+ ]
+}
+</script>
+</body>
+</html>
