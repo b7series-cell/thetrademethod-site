@@ -549,7 +549,7 @@ const SETUPS = [
   ,{
     slug:    "ema-20-50-200",
     href:    "/setups/ema-20-50-200.html",
-    added:   "2026-12-11",
+    added:   "2026-12-11 09:00",
     nav:     "20/50/200 EMA Good Deal",
     title:   "20/50/200 EMA Good Deal — tested on 5 years of stocks",
     thesis:  "Navin Prithyani's three EMAs: find something that rose fast, buy it at a discount under where the rise stopped and sell it back there, only while the 20, 50 and 200 EMAs point up. On US stocks it did worse than random entries.",
