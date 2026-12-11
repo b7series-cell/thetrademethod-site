@@ -36,6 +36,14 @@ Options -Indexes
 # change so any layer that ignores this still serves the new copy.
 # ---------------------------------------------------------------
 <IfModule mod_headers.c>
+  # Security headers (2026-12-11, from the SEO plugin audit).
+  # HSTS: browsers always use https for a year. Not includeSubDomains,
+  # so other subdomains are unaffected. nosniff: browsers trust the
+  # Content-Type we send (checked: js, css, manifest, .pine, api json).
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>

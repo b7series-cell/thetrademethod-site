@@ -73,7 +73,9 @@ def build(spec):
     head = open(os.path.join(ROOT, "_docs", "fs-head-template.html")).read()
     rep = dict(V)
     rep.update({"DESC": esc(S["desc"]), "TITLE": esc(S["seo_title"]), "SLUG": S["slug"], "NAME": esc(S["name"]),
-                "JDESC": jesc(S["desc"]), "JTITLE": jesc(S["seo_title"]), "JNAME": jesc(S["name"])})
+                "JDESC": jesc(S["desc"]), "JTITLE": jesc(S["seo_title"]), "JNAME": jesc(S["name"]),
+                # <title>: add the site name only when the whole title stays <= 60 characters
+                "PTITLE": esc(S["seo_title"] + " | The Trade Method" if len(S["seo_title"]) + 19 <= 60 else S["seo_title"])})
     for k, v in rep.items():
         head = head.replace("{{%s}}" % k, v)
     b = []

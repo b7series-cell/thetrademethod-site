@@ -97,8 +97,8 @@ def main():
         title = html.unescape(m.group(1)).strip() if m else ""
         if not title:
             errors.append(f"{rel}: no <title>")
-        elif len(title) > 70:
-            warnings.append(f"{rel}: title is {len(title)} characters (search shows about 60)")
+        elif len(title) > 60:
+            warnings.append(f"{rel}: title is {len(title)} characters (search shows about 60; drop ' | The Trade Method' first)")
 
         desc = meta(src, "name", "description")
         if not desc:

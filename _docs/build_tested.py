@@ -138,6 +138,22 @@ def patch_site_js():
     open(path, "w", encoding="utf-8").write(src)
 
 
+def dataset_ld(url):
+    """Dataset JSON-LD for the overview, so search and AI tools can see the
+    backtest results as data (added 2026-12-11)."""
+    n = {k: sum(1 for p in D.PAGES if p["verdict"] == k) for k in LABEL}
+    desc = ("Backtest results for %d day trading setups and strategies, each compared with random entries that use "
+            "the same stop and target, with trading costs. %d beat random entries, %d were mixed and %d showed no edge "
+            "after costs. Losing results included." % (len(D.PAGES), n.get("edge", 0), n.get("mixed", 0), n.get("none", 0)))
+    return ('<script type="application/ld+json">\n{\n "@context": "https://schema.org",\n "@type": "Dataset",\n'
+            ' "name": "The Trade Method backtest results",\n "description": "%s",\n "url": "%s",\n'
+            ' "keywords": ["day trading", "backtest", "trading setups", "random entry benchmark"],\n'
+            ' "isAccessibleForFree": true,\n "dateModified": "%s",\n'
+            ' "creator": {"@type": "Person", "name": "Bryant", "url": "https://thetrademethod.com/about.html"},\n'
+            ' "publisher": {"@type": "Organization", "name": "The Trade Method", "url": "https://thetrademethod.com/"}\n'
+            '}\n</script>\n') % (desc, url, TODAY)
+
+
 def overview():
     base = open(os.path.join(ROOT, "seven-trading-traps.html"), encoding="utf-8").read()
     head = base[:base.find('<script type="application/ld+json">')]
@@ -157,6 +173,7 @@ def overview():
           ' "author": {"@type": "Organization", "name": "The Trade Method", "url": "https://thetrademethod.com/"},\n'
           ' "publisher": {"@type": "Organization", "name": "The Trade Method", "logo": {"@type": "ImageObject", "url": "https://thetrademethod.com/assets/apple-touch-icon.png"}}\n'
           '}\n</script>\n') % (title, desc, url, url, TODAY)
+    ld += dataset_ld(url)
     apple = re.search(r'<link rel="stylesheet" href="/css/apple\.css\?v=\d+">', base).group(0)
     navjs = re.search(r'<script src="/js/nav\.js\?v=\d+" defer></script>', base).group(0)
     sitejs = re.search(r'<script src="/js/site\.js\?v=\d+" defer></script>', base).group(0)
