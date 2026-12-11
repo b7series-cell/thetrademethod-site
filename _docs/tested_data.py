@@ -228,6 +228,33 @@ PAGES = [
          "VWAP from (high + low + close) / 3, one contract, 1 tick + $2 a side per fill. Random: the same flips per day at random minutes, random side, 100 runs."),
 },
 {
+ "path": "setups/ema-20-50-200.html", "name": "20/50/200 EMA Good Deal", "group": "Setups",
+ "verdict": "none", "chip": "Worse than random entries",
+ "headline": "Small wins, big losses: random entries did better on stocks",
+ "lead": "With the video's rules (a fast rise, a buy limit 30% of the move under where it stopped, sell back there, only while the 20, 50 and 200 EMAs point up), our numbers for fast and our stop at the base, US stocks on daily bars from Sep 2022 to Nov 2026 gave 15,983 trades that made +0.03R each after costs. "
+         "Random entries in the same stocks with the same stop and target sizes made +0.08R, and all 100 random runs did better. "
+         "A deeper discount (50% or 61.8%) and dropping the EMA filter changed little; only the setups he says to skip, EMAs pointing down, lost money.",
+ "stats": [["15,983", "trades in US stocks, daily bars, Sep 2022 to Nov 2026"], ["59%", "win rate: the target is close, the stop is far"], ["+0.03R", "average per trade, after 0.05% a side"],
+           ["+0.08R", "random entries, same stocks, same stop and target sizes (median of 100 runs)"]],
+ "table": {"head": ["Version", "Trades", "Avg R / random"],
+           "rows": [["Video rules: 30% discount, EMAs pointing up", "15,983", "+0.03R / +0.08R"],
+                    ["50% discount instead", "11,651", "+0.04R / +0.11R"],
+                    ["61.8% discount (the Fibonacci he mentions)", "9,505", "+0.03R / +0.12R"],
+                    ["30% discount, no EMA filter", "31,151", "+0.03R / +0.05R"],
+                    ["30% discount, EMAs pointing down (he skips these)", "1,194", "&minus;0.04R / &minus;0.02R"],
+                    ["Video rules by year: 2022 (Sep-Dec) / 2023 / 2024 / 2025 / 2026", "421 / 2,885 / 5,171 / 3,573 / 3,933", "&minus;0.03 / &minus;0.02 / +0.07 / +0.07 / 0.00R"],
+                    ["28 forex pairs, daily, Oct 2025 to Dec 2026 (too few trades)", "42", "+0.06R / &minus;0.03R"]]},
+ "notes": ["The target is the old high, close by; the stop is the bottom of the run, far away. The median trade risked 8.6% to make 5.5%, so it wins often and loses big.",
+           "Random entries did better because stocks mostly rose from 2022 to 2026: the same stop and target sizes placed on random days did fine too. Buying the discount added nothing on top.",
+           "The EMA filter barely mattered (+0.03R with or without it). Setups with all three EMAs pointing down, which he skips, were the only version that lost money.",
+           "The video gives no stop, no timeframe and no number for fast; it argues against stops. Our stop at the base, the 4 x ATR rise and the 60-day time exit are ours. Massive only has forex back to Dec 2024, so the video's own market got just 42 trades."],
+ "how": ("US common stocks, daily bars from Massive, Nov 2021 to Nov 2026, trades from Sep 2022 (after the 200 EMA warms up); price at least $5 and 20-day average dollar volume at least $10M when the high forms. "
+         "Anchor (ours): a high above the 5 bars before it and not exceeded by the 3 bars after; base: the lowest low of the 10 bars up to it; fast: the rise is at least 4 x ATR(14). "
+         "EMAs (video): 20, 50 and 200 of the close, each higher than 5 bars ago (ours), stacked, the anchor bar closing above all three. Buy limit 30% of the move under the anchor (video: at least 30%), placed when the high is confirmed, live 20 days, cancelled by a new high over the anchor or a close under the base; a gap under the limit fills at the open. "
+         "Target the anchor (video), stop the base (ours), out after 60 days; stop first if both hit in one day; one trade at a time per stock. Costs 0.05% a side (forex 0.01%). "
+         "Random: a random day in the same stock, entry at the open, the same percent stop and target, 100 runs."),
+},
+{
  "path": "setups/volman-block-first-break.html", "name": "Volman Block Break & First Break", "group": "Setups",
  "verdict": "none", "chip": "Worse than random entries",
  "headline": "Both breaks lost on NQ, and first breaks did worse than random",

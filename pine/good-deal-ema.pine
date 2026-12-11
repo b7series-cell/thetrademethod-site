@@ -1,0 +1,166 @@
+//@version=6
+// =====================================================================
+// Good Deal + 20/50/200 EMA — thetrademethod.com
+//
+// Navin Prithyani's (Urban Forex) way of trading with three EMAs, from
+// "I Tested 1000 Indicators, Only THIS One Worked" (YouTube w7SWum0cy9w):
+//   1. find a fast rise ("the shorter the time span, people must be
+//      crazy for this")
+//   2. anchor where the rise stops, measure the move
+//   3. buy at a discount under the anchor ("at least 30%")
+//   4. sell it back at the anchor
+//   5. only when the 20, 50 and 200 EMAs of the close all point up and
+//      price is above them ("whenever I see my EMAs downwards ... I
+//      don't buy those")
+//
+// Ours (the video gives no numbers or stop):
+//   - anchor = a pivot high, 5 bars left and 3 bars right
+//   - base = the lowest low of the 10 bars up to the anchor; "fast" =
+//     the rise from base to anchor is at least 4 x ATR(14)
+//   - EMAs pointing up = each higher than 5 bars ago, stacked 20 > 50 >
+//     200, the anchor bar closing above all three
+//   - the buy limit sits 30% of the move under the anchor; it lives 20
+//     bars and is cancelled by a new high over the anchor or a close
+//     under the base
+//   - stop = the base (the whole run erased), out after 60 bars
+//   - one trade at a time; a newer signal replaces an unfilled order
+// Same rules as our test (scripts ufx_backtest.py). Works on any chart;
+// the video's examples are monthly and weekly. It marks trades. It does
+// not place them.
+// =====================================================================
+indicator("Good Deal + 20/50/200 EMA [TTM]", shorttitle = "Good Deal EMA", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+// ---------------------------------------------------------------- inputs
+gV = "Rules (video)"
+len1     = input.int(20, "EMA 1", minval = 1, group = gV)
+len2     = input.int(50, "EMA 2", minval = 1, group = gV)
+len3     = input.int(200, "EMA 3", minval = 1, group = gV)
+discPct  = input.float(30, "Discount: % of the move under the anchor", minval = 1, maxval = 99, group = gV)
+useEma   = input.bool(true, "Only when the EMAs point up", group = gV)
+gO = "Numbers (ours, the video doesn't say)"
+pvL      = input.int(5, "Anchor: bars to the left", minval = 1, group = gO)
+pvR      = input.int(3, "Anchor: bars to the right", minval = 1, group = gO)
+baseN    = input.int(10, "Base: lowest low of N bars up to the anchor", minval = 2, group = gO)
+atrK     = input.float(4.0, "Fast rise: at least N x ATR(14)", minval = 0.5, step = 0.5, group = gO)
+slopeN   = input.int(5, "EMA pointing up: higher than N bars ago", minval = 1, group = gO)
+liveBars = input.int(20, "Buy limit lives (bars)", minval = 1, group = gO)
+maxBars  = input.int(60, "Time exit (bars)", minval = 2, group = gO)
+gS = "Show"
+showEma  = input.bool(true, "EMAs", group = gS)
+showPend = input.bool(true, "Anchor, base and buy limit while waiting", group = gS)
+showTr   = input.bool(true, "Trades (entry, stop, target, exit)", group = gS)
+gA = "Alerts"
+alertArm   = input.bool(true, "Alert: buy limit placed", group = gA)
+alertEntry = input.bool(true, "Alert: filled", group = gA)
+alertExit  = input.bool(true, "Alert: exit", group = gA)
+
+// ---------------------------------------------------------------- series
+e1 = ta.ema(close, len1)
+e2 = ta.ema(close, len2)
+e3 = ta.ema(close, len3)
+atr = ta.sma(ta.tr(true), 14)
+plot(showEma ? e1 : na, "EMA 20", color = #ffd60a, linewidth = 1)
+plot(showEma ? e2 : na, "EMA 50", color = #ff9f0a, linewidth = 2)
+plot(showEma ? e3 : na, "EMA 200", color = #bf5af2, linewidth = 2)
+
+// pivot high pvR bars back: at least every bar to its right, above every bar to its left
+H0 = high[pvR]
+hiRight = ta.highest(high, pvR + 1)
+hiLeft  = ta.highest(high, pvL)[pvR + 1]
+isPivot = bar_index >= len3 + pvR and H0 >= hiRight and H0 > hiLeft
+L0 = ta.lowest(low, baseN)[pvR]
+fast = H0 - L0 >= atrK * atr[pvR]
+emaUp = close[pvR] > e1[pvR] and e1[pvR] > e2[pvR] and e2[pvR] > e3[pvR] and e1[pvR] > e1[pvR + slopeN] and e2[pvR] > e2[pvR + slopeN] and e3[pvR] > e3[pvR + slopeN]
+signal = barstate.isconfirmed and isPivot and fast and (emaUp or not useEma)
+
+// ---------------------------------------------------------------- state
+var int   state = 0          // 0 idle, 1 waiting for the discount, 2 in a trade
+var float aH = na, var float aL = na, var float aE = na
+var int   armBar = na, var int fillBar = na
+var float fillPx = na
+var line  lnE = na, var line lnS = na, var line lnT = na
+
+fmt(v) => str.tostring(v, format.mintick)
+sendAlert(on, sig, px) =>
+    if on
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + sig + '","price":' + str.tostring(px) + ',"anchor":' + str.tostring(aH) + ',"base":' + str.tostring(aL) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+placed = false, filled = false, exited = false
+exitPx = float(na), exitWhy = ""
+
+if barstate.isconfirmed
+    // 1) work an open trade
+    if state == 2
+        int held = bar_index - fillBar
+        if bar_index > fillBar and open <= aL
+            exitPx := open, exitWhy := "stop"
+        else if bar_index > fillBar and open >= aH
+            exitPx := open, exitWhy := "target"
+        else if low <= aL
+            exitPx := aL, exitWhy := "stop"
+        else if high >= aH and not (bar_index == fillBar and fillPx >= aH)
+            exitPx := aH, exitWhy := "target"
+        else if held >= maxBars - 1
+            exitPx := close, exitWhy := "time"
+        if not na(exitPx)
+            exited := true
+            state := 0
+            if showTr
+                line.set_x2(lnE, bar_index), line.set_x2(lnS, bar_index), line.set_x2(lnT, bar_index)
+                float r = (exitPx - fillPx) / (fillPx - aL)
+                label.new(bar_index, exitPx, exitWhy + " " + fmt(exitPx) + "\n" + str.tostring(r, "+0.00;-0.00") + "R", style = exitWhy == "stop" ? label.style_label_up : label.style_label_down, color = exitWhy == "stop" ? #ff453a : exitWhy == "target" ? #30d158 : #8e8e93, textcolor = color.white, size = size.small)
+    // 2) work the buy limit (from the bar after the anchor is confirmed)
+    if state == 1 and bar_index > armBar
+        if open > aH
+            state := 0
+        else if open <= aE and open > aL
+            fillPx := open, filled := true
+        else if open <= aL
+            state := 0
+        else if low <= aE
+            fillPx := aE, filled := true
+        else if high > aH or close < aL
+            state := 0
+        else if bar_index - armBar >= liveBars
+            state := 0
+        if filled
+            state := 2
+            fillBar := bar_index
+            if showTr
+                lnE := line.new(bar_index, fillPx, bar_index + 1, fillPx, color = color.white, style = line.style_dashed)
+                lnS := line.new(bar_index, aL, bar_index + 1, aL, color = #ff453a, width = 2)
+                lnT := line.new(bar_index, aH, bar_index + 1, aH, color = #30d158, width = 2)
+                label.new(bar_index, low, "buy " + fmt(fillPx) + "\nstop " + fmt(aL) + " (base, ours)\ntarget " + fmt(aH) + " (anchor)", style = label.style_label_up, color = #0a84ff, textcolor = color.white, size = size.small)
+            // a fill can stop or hit the target on the same bar
+            if low <= aL
+                exitPx := aL, exitWhy := "stop"
+            else if high >= aH and fillPx < aH
+                exitPx := aH, exitWhy := "target"
+            if not na(exitPx)
+                exited := true
+                state := 0
+                if showTr
+                    label.new(bar_index, exitPx, exitWhy + " " + fmt(exitPx) + " same bar", style = label.style_label_down, color = exitWhy == "stop" ? #ff453a : #30d158, textcolor = color.white, size = size.small)
+    // 3) a new anchor arms a buy limit (not while in a trade)
+    if signal and state != 2
+        aH := H0, aL := L0, aE := H0 - discPct / 100 * (H0 - L0)
+        armBar := bar_index
+        state := 1
+        placed := true
+        if showPend
+            label.new(bar_index - pvR, H0, "anchor " + fmt(H0) + "\nbuy limit " + fmt(aE), style = label.style_label_down, color = #3a3a3c, textcolor = color.white, size = size.small)
+
+if placed
+    sendAlert(alertArm, "buy limit placed", aE)
+if filled
+    sendAlert(alertEntry, "filled", fillPx)
+if exited
+    sendAlert(alertExit, exitWhy, exitPx)
+
+plot(showPend and state == 1 ? aE : na, "Buy limit", color = #0a84ff, style = plot.style_linebr)
+plot(showPend and state == 1 ? aH : na, "Anchor", color = #30d158, style = plot.style_linebr)
+plot(showPend and state == 1 ? aL : na, "Base", color = #ff453a, style = plot.style_linebr)
+
+alertcondition(alertArm and placed, "Good Deal: buy limit placed", "Good Deal buy limit on {{ticker}} {{interval}}")
+alertcondition(alertEntry and filled, "Good Deal: filled", "Good Deal filled on {{ticker}} {{interval}} @ {{close}}")
+alertcondition(alertExit and exited, "Good Deal: exit", "Good Deal exit on {{ticker}} {{interval}} @ {{close}}")

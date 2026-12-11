@@ -547,6 +547,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "ema-20-50-200",
+    href:    "/setups/ema-20-50-200.html",
+    added:   "2026-12-11 09:00",
+    nav:     "20/50/200 EMA Good Deal",
+    title:   "20/50/200 EMA Good Deal — tested on 5 years of stocks",
+    thesis:  "Navin Prithyani's three EMAs: find something that rose fast, buy it at a discount under where the rise stopped and sell it back there, only while the 20, 50 and 200 EMAs point up. On US stocks it did worse than random entries.",
+    session: "Swing · monthly to daily, any market",
+    group:   "swing",
+    side:    "long",
+    stages:  6,
+    filters: 3,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Good Deal + 20/50/200 EMA",
+        blurb: "The 20, 50 and 200 EMAs, each fast rise's anchor and base, the 30% buy limit while it waits, fills, the base stop and the anchor target, and alerts. Same rules as our test; takes the video's CAD/JPY and Emaar examples on monthly charts.",
+        url:   "",
+        file:  "/pine/good-deal-ema.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "volume-reclaim-nodes",
     href:    "/setups/volume-reclaim-nodes.html",
     nav:     "Volume Reclaim Nodes",
