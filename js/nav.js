@@ -523,6 +523,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "volman-block-first-break",
+    href:    "/setups/volman-block-first-break.html",
+    added:   "2026-12-11",
+    nav:     "Volman Block & First Break",
+    title:   "Volman Block Break & First Break — tested on NQ",
+    thesis:  "Bob Volman trades the switch from tight price to a breakout: a block or a first pullback near the 21 EMA, the breakout candle, a stop just past the last candle. Coded on 14 months of NQ, both setups lost after costs.",
+    session: "NQ · 1-minute · 9:30 – 15:50",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 2,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Volman Block Break & First Break",
+        blurb: "The 21 EMA, a box on each block that breaks, Block Break and First Break entries with the stop past the last candle and a 2R target, and alerts. Same rules as our NQ test.",
+        url:   "",
+        file:  "/pine/volman-block-first-break.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "volume-reclaim-nodes",
     href:    "/setups/volume-reclaim-nodes.html",
     nav:     "Volume Reclaim Nodes",
