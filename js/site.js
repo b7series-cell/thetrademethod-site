@@ -6,7 +6,7 @@
 
      [data-gnav]     global nav bar (every page)
      [data-lnav]     sticky local nav with the page name (every page)
-     [data-gfooter]  footer with every setup grouped by session (every page)
+     [data-gfooter]  compact footer: blurb, disclaimer, Learn / Results / Tools (every page)
      [data-promo]    "New: …" banner for the newest page (homepage). Every new
                      page sets added: "YYYY-MM-DD" (nav.js SETUPS or FUNDAMENTALS)
      [data-stat]     live counts — setups, stages, filters, sessions, indicators
@@ -410,33 +410,26 @@
   function renderFooter() {
     var el = document.querySelector("[data-gfooter]");
     if (!el) return;
-    var cols = ["open", "day", "swing"].map(function (g) {
-      var list = live.filter(function (s) { return groupOf(s) === g; });
-      return "<div><h2>" + esc(GROUPS[g].short) + "</h2>" +
-        list.map(function (s) { return '<a href="' + esc(s.href) + '">' + esc(s.nav) + "</a>"; }).join("") + "</div>";
-    }).join("") +
-      '<div><h2>Basics</h2><a href="/basics/">Start here</a>' +
-      '<h2 style="margin-top:18px">Fundamentals</h2>' +
-      FUNDAMENTALS.map(function (f) { return '<a href="' + esc(f.href) + '">' + esc(f.title) + "</a>"; }).join("") +
-      '<h2 style="margin-top:18px">Famous strategies</h2>' +
-      STRAT_LIVE.map(function (x) { return '<a href="' + esc(x.href) + '">' + esc(x.title) + "</a>"; }).join("") +
-      '<a href="/famous-strategies/">All strategies</a>' +
-      '<h2 style="margin-top:18px">Tested</h2><a href="/tested-results.html">Our test results</a>' +
-      '<h2 style="margin-top:18px">Blog</h2>' +
-      POSTS.slice(0, 3).map(function (b) { return '<a href="' + esc(b.href) + '">' + esc(b.title) + "</a>"; }).join("") +
-      '<a href="/blog/">All posts</a>' + "</div>";
+    /* Compact footer (Bryant 2026-12-11, option A): a short blurb with the disclaimer and three
+       link columns. The full page directory lives on the hub pages, not here. */
+    var ext = function (href, label) { return '<a href="' + href + '" target="_blank" rel="noopener">' + label + "</a>"; };
     el.innerHTML =
       '<div class="wrap">' +
-        '<div class="notes">' +
-          "<p>A personal learning notebook: trading ideas from videos, articles, books and other traders, written down and animated.</p>" +
-          "<p>Levels and times are US equities, Eastern time, regular session unless a page says otherwise.</p>" +
-          "<p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and " +
-          "is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves " +
-          "substantial risk of loss. Past results, including backtests, don't guarantee future results. Worked examples " +
-          "are drawn from trading-education material and are not independently verified.</p>" +
+        '<div class="fcols">' +
+          '<div class="fabout"><h2>The Trade Method</h2>' +
+            "<p>A learning notebook of trading setups, written down, animated and tested.</p>" +
+            "<p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and " +
+            "is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves " +
+            "substantial risk of loss. Past results, including backtests, don't guarantee future results. Worked examples " +
+            "are drawn from trading-education material and are not independently verified.</p></div>" +
+          '<div><h2>Learn</h2><a href="/setups/">All setups</a><a href="/basics/">Basics</a>' +
+            '<a href="/fundamentals/">Fundamentals</a><a href="/famous-strategies/">Famous strategies</a></div>' +
+          '<div><h2>Results</h2><a href="/tested-results.html">Test results</a><a href="/blog/">Blog</a>' +
+            '<a href="/about.html">About</a><a href="/contact.html">Contact</a></div>' +
+          "<div><h2>Tools</h2>" + ext(REVIEW_URL, "Trade Review") + ext(VOLENDAR_URL, "Volendar") +
+            ext(BACKTEST_URL, "Backtest Board") + ext(BUTTSKWEET_URL, "Buttskweet") + "</div>" +
         "</div>" +
-        '<div class="cols">' + cols + "</div>" +
-        '<div class="base"><span>&copy; ' + new Date().getFullYear() + " The Trade Method</span><span><a href=\"" + REVIEW_URL + "\" target=\"_blank\" rel=\"noopener\">Trade Review</a> &middot; <a href=\"" + VOLENDAR_URL + "\" target=\"_blank\" rel=\"noopener\">Volendar</a> &middot; <a href=\"" + BACKTEST_URL + "\" target=\"_blank\" rel=\"noopener\">Backtest Board</a> &middot; <a href=\"" + BUTTSKWEET_URL + "\" target=\"_blank\" rel=\"noopener\">Buttskweet</a> &middot; <a href=\"/about.html\">About</a> &middot; <a href=\"/contact.html\">Contact</a> &middot; <a href=\"/privacy.html\">Privacy</a></span></div>" +
+        '<div class="base"><span>&copy; ' + new Date().getFullYear() + ' The Trade Method</span><span><a href="/privacy.html">Privacy</a></span></div>' +
       "</div>";
   }
 
