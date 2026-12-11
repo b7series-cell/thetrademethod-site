@@ -174,7 +174,7 @@ FAQ = {
   ("How much does Qullamaggie risk per trade?", "About 0.5% of the account, and never more than 1%. Skip the trade if the low of the day is further from the entry than the stock's average daily range."),
   ("What makes a good base?", "Two weeks to two months of sideways action after a big move, with higher lows, tighter ranges, drying volume, and price riding on top of the 10 and 20-day averages."),
   ("When do you sell the rest of the position?", "On the first daily close below the trailing average: the 10-day for faster, more extended stocks and the 20-day for slower ones. There are no price targets."),
-  ("Does the Qullamaggie breakout work?", "It beat random entries in both our tests. On 12 tickers, 158 trades with a 5-minute opening range entry averaged +0.63R against -0.21R for random entries, though only 35% won. On the whole-market scan with a daily close entry, 536 trades lost -0.14R a trade, still well ahead of random stocks (-0.41R)."),
+  ("Does the Qullamaggie breakout work?", "It beat random entries in both our tests. On 12 tickers, 158 trades with a 5-minute opening range entry averaged +0.62R against -0.21R for random entries, though only 35% won. On the whole-market scan with a daily close entry, 536 trades lost -0.14R a trade, still well ahead of random stocks (-0.41R)."),
  ],
 },
 "/setups/pmh-break.html": {

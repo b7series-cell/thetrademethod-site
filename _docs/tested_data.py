@@ -43,7 +43,7 @@ PAGES = [
  "headline": "One of five setups that beat random entries",
  "lead": "Of every setup on this site we could code, this is one of five (with Day Three Breakout, Gap Give and Go, Noise Band Trend and Trend Trio) that clearly did better than random entries with the "
          "same exits. It still loses on most trades: the profit comes from a few big trend trades. On the whole-market scan it beat random but lost.",
- "stats": [["158", "trades, daily + 5-minute ORH"], ["35%", "win rate"], ["+0.63R", "average per trade", "pos"],
+ "stats": [["158", "trades, daily + 5-minute ORH"], ["35%", "win rate"], ["+0.62R", "average per trade", "pos"],
            ["&minus;0.21R", "random entries, same exits", "neg"]],
  "table": {"head": ["Entry", "Trail", "Trades", "Avg R"],
            "rows": [["1-minute opening range", "10-day", "176", "+0.62R"],
@@ -54,7 +54,7 @@ PAGES = [
                     ["Whole market, daily close", "10-day", "536", "&minus;0.14R"]]},
  "notes": ["Positive in both halves: +0.47R before June 2024, +0.75R after, and on 11 of the 11 tickers that traded.",
            "Each filter adds to it. A plain opening-range break on any day made +0.03R; add the uptrend, the tight base and the "
-           "30% prior move and it climbs to +0.63R.",
+           "30% prior move and it climbs to +0.62R.",
            "The catch: it lost in 2022 (&minus;0.73R) and so far in 2026 (&minus;0.39R). The median trade is a 1R loss, and the "
            "top 5 trades made 46 of the 99R.",
            "The real setup scans the whole market for the top 1 to 2% of movers, and the 12 hand-picked tickers flattered it. "
