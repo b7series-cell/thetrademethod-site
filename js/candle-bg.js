@@ -1276,6 +1276,28 @@
       }
     },
 
+    /* Volman Block Break & First Break: a strong leg along the 21 EMA, the first pullback and the break of the
+       prior candle, then a tight block near the EMA with shrinking candles and the break of its edge */
+    "volman-block-first-break": {
+      ind: ["ema21"],
+      lines: [{ k: "e21", col: ORANGE, w: 2.2, glow: true, label: "21 EMA" }],
+      story: function (st) {
+        var dir = st.dir = -(st.dir || -1), UPC = dir > 0 ? GREEN : RED, ema = function () { return st.ser.e21 != null ? st.ser.e21 : st.price - dir * 2; }, prev, hi, lo, i0;
+        return [
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: dir * 0.8, n: 0.4, v: 0.5 }); }),
+          rep(7, function (st, k) { return bar(st, { d: dir * 1.35, n: 0.35, v: rnd(0.6, 0.9), mk: k === 5 ? { t: "Strong move \u00b7 trend with the 21 EMA", col: SILK, below: dir < 0 } : null }); }),
+          rep(3, function (st, k) { var b = bar(st, { to: ema() + dir * 1.4, pull: 0.3, n: 0.2, v: 0.3, uw: 0.6, lw: 0.6, mk: k === 1 ? { t: "First pullback \u00b7 small candles", col: ORANGE, below: dir < 0 } : null }); prev = b; return b; }),
+          rep(1, function (st) { var o = { d: dir * 1.8, n: 0.2, v: 1, flash: UPC, mk: { t: "First break \u00b7 " + (dir > 0 ? "buy over the prior candle's high" : "sell under the prior candle's low"), col: UPC, below: dir > 0 } }; if (dir > 0) o.lo = prev.l + 0.1; else o.hi = prev.h - 0.1; return bar(st, o); }),
+          rep(4, function (st) { return bar(st, { d: dir * 1.1, n: 0.4, v: rnd(0.55, 0.8) }); }),
+          rep(1, function (st) { i0 = st.candles.length; var m = st.price; hi = m + (dir > 0 ? 0.9 : 2.1); lo = m - (dir > 0 ? 2.1 : 0.9); return bar(st, { to: m - dir * 0.6, pull: 0.5, n: 0.9, cap: hi, flo: lo, v: 0.45 }); }),
+          rep(7, function (st, k) { var w = Math.max(0.25, 1.1 - k * 0.13); return bar(st, { to: (hi + lo) / 2, pull: 0.3, n: w, cap: hi, flo: lo, uw: w, lw: w, v: 0.35 - k * 0.02, mk: k === 4 ? { t: "Tight block near the EMA \u00b7 candles shrink", col: ORANGE, below: dir < 0 } : null }); }),
+          rep(1, function (st) { st.boxes.push({ i0: i0, i1: st.candles.length - 1, y0: lo, y1: hi, col: BLUE }); var L = level(st, dir > 0 ? hi : lo, dir > 0 ? "Block top" : "Block bottom", UPC, true); L.i0 = i0; return bar(st, { open: st.price, d: dir > 0 ? hi - st.price + 1.8 : lo - st.price - 1.8, n: 0.2, v: 1, flash: UPC, mk: { t: "Block break \u00b7 " + (dir > 0 ? "buy over the top" : "sell under the bottom"), col: UPC, below: dir > 0 } }); }),
+          rep(5, function (st) { return bar(st, { d: dir * 1.2, n: 0.5, v: rnd(0.55, 0.85) }); }),
+          rep(4, function (st) { closeLevels(st); return bar(st, { d: -dir * 0.4, n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Volume Reclaim Nodes: a flat rectangle with a crater in it, the close below support, the Andean
        confirmation, the short to a target one box-height down, then a pullback to the crater level */
     "volume-reclaim-nodes": {

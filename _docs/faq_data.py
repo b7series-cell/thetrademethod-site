@@ -16,6 +16,16 @@ FAQ = {
   ("Does the Hitchhiker Scalp work?", "In our test it was break-even: the indicator took 16,136 trades on the 2-minute chart across 10 large-cap stocks plus SPY and QQQ from Nov 2021 to Nov 2026, with a 46% win rate, a 1.01 profit factor and +0.006R per trade. First-hour entries after a strong-volume move did best, at +0.03R per trade. The test couldn't pick stocks in play the way the setup asks."),
  ],
 },
+"/setups/volman-block-first-break.html": {
+ "q": "What are Bob Volman's Block Break and First Break?",
+ "a": "Block Break and First Break are two of Bob Volman's scalping setups. In a trend along the 21 EMA, a Block Break buys the break of a tight block near the EMA, and a First Break buys the break of the previous candle's high after the first pullback from a strong move. The stop goes just past the last candle.",
+ "faq": [
+  ("What are the three kinds of contraction?", "Short term is a pullback toward the EMA inside a trend (double doji, first break, second break). Medium term is a tight block near the EMA with no real pullback (block break). Long term is a wide sideways range that crosses the EMA, traded as a range break or on smaller structures inside it."),
+  ("Where does the stop go?", "Just below the low of the most recent candle for a long, and just above its high for a short. The video gives no profit target or exit; our test and indicator use a 2R target and are flat by 15:55 New York time."),
+  ("What does the Volman 4U indicator mark?", "NINZA's free Volman 4U indicator marks two setups, Block Break (BB) and First Break (FB). It boxes the block, colors it green when price is fully above it, pink when fully below and gray when price crosses the EMA, and marks the breakout trigger."),
+  ("Does Block Break and First Break work?", "Not as a mechanical entry in our test. With the video's entry and stop, our numbers for tight and strong, and a 2R target, NQ 1-minute bars from Oct 2025 to Nov 2026 gave 840 block breaks at -0.14R a trade after costs (random -0.11R) and 3,108 first breaks at -0.21R (random -0.14R), worse than random entries."),
+ ],
+},
 "/setups/nine-sma-reversal.html": {
  "q": "What is the 9 SMA reversal?",
  "a": "The 9 SMA reversal is Manny Lee's NQ futures entry on the 2-minute chart. After price runs away from the 9-period simple moving average, an attention candle comes back to it with at least 70% of its range still on the far side and within 5 points of the average, and he trades the first break back through it.",

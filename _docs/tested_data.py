@@ -227,6 +227,34 @@ PAGES = [
          "VWAP from (high + low + close) / 3, one contract, 1 tick + $2 a side per fill. Random: the same flips per day at random minutes, random side, 100 runs."),
 },
 {
+ "path": "setups/volman-block-first-break.html", "name": "Volman Block Break & First Break", "group": "Setups",
+ "verdict": "none", "chip": "Worse than random entries",
+ "headline": "Both breaks lost on NQ, and first breaks did worse than random",
+ "lead": "With the video's entry (the breakout of the block or of the pullback candle) and stop (just past the most recent candle), our numbers for tight, near and strong, and a 2R target, NQ futures 1-minute bars from Oct 2025 to Nov 2026 gave 3,632 trades that lost 0.20R each after costs. "
+         "Random sides at the same bars with the same stop and target lost 0.14R, and all 100 random runs did better. "
+         "Block breaks alone (840 trades, &minus;0.14R) were no better than random (&minus;0.11R); first breaks (3,108 trades, &minus;0.21R) were worse (&minus;0.14R).",
+ "stats": [["3,632", "Block Break and First Break trades, NQ 1-minute, Oct 2025 to Nov 2026"], ["29%", "win rate with a 2R target"], ["&minus;0.20R", "average per trade, after a tick of slippage each way and fees", "neg"],
+           ["&minus;0.14R", "random side at the same bars, same stop and target (median of 100 runs)"]],
+ "table": {"head": ["Version", "Trades", "Avg R"],
+           "rows": [["Both setups, one trade at a time (2R target)", "3,632", "&minus;0.20R"],
+                    ["Random side, same bars, stop and target (median of 100)", "3,632", "&minus;0.14R"],
+                    ["Block Break / random median (24 of 100 runs did worse)", "840", "&minus;0.14R / &minus;0.11R"],
+                    ["First Break / random median (all 100 runs did better)", "3,108", "&minus;0.21R / &minus;0.14R"],
+                    ["Block Break with the stop past the whole block (ours)", "765", "&minus;0.06R"],
+                    ["1R target instead: Block Break / First Break", "868 / 3,510", "&minus;0.16R / &minus;0.24R"],
+                    ["Both: longs / shorts", "1,931 / 1,701", "&minus;0.22R / &minus;0.18R"],
+                    ["Both: Oct-Dec 2025 / Jan-Jun 2026 / Jul-Nov 2026", "737 / 1,585 / 1,310", "&minus;0.21R / &minus;0.21R / &minus;0.19R"]]},
+ "notes": ["Every version we tried lost: a strong move of 2 or 4 x ATR instead of 3, blocks of 1 or 2 x ATR instead of 1.5, 4 or 10 bars at least instead of 6, a looser trend check. The best, blocks of at least 10 bars, was &minus;0.06R on 166 trades.",
+           "The stop past one small candle is tight: the median risk was about 13 NQ points, less than one 1-minute ATR (median 16 points), and a stop past the whole block lost much less.",
+           "The video gives no timeframe, target, exit or numbers for tight and strong; the indicator demo is a 100-tick NQ chart. All of those here are ours.",
+           "The video's range break, inside and advanced range break, double doji and second break are not part of the test."],
+ "how": ("Databento NQ front-month 1-minute bars, overnight included, Oct 6, 2025 to Nov 24, 2026; 21-period EMA of the closes (the video's charts). "
+         "Trend (ours): EMA above its value 5 bars ago and at least 15 of the last 20 closes above it (mirror for shorts). First Break (our numbers): a new 10-bar high on a leg of at least 3 x ATR(14), then the first lower high; it ends if a close crosses the EMA, a counter candle's body is over 1 x ATR, or after 8 bars; enter one tick over the previous candle's high. "
+         "Block Break (our numbers): the longest run of 6 to 20 bars with a range of at most 1.5 x ATR, the EMA within 0.5 x ATR of it, last 3 candles smaller than the first 3; enter one tick past the block's edge. "
+         "Stop one tick past the signal candle (the video's rule), target 2R, out at 15:55, entries 9:30 to 15:50 New York, one trade at a time; if a 1-minute bar hits the stop and the target, the stop counts. "
+         "Costs: 1 tick each way plus $4.50 a round trip on NQ. Random: a random side at the same entry bar and price, same risk, stop and target, 100 runs."),
+},
+{
  "path": "setups/nine-sma-reversal.html", "name": "9 SMA Reversal", "group": "Setups",
  "verdict": "none", "chip": "Worse than random entries",
  "headline": "As a mechanical entry it lost, and the 70% rule didn't save it",

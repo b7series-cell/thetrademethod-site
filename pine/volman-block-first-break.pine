@@ -1,0 +1,244 @@
+//@version=6
+// =====================================================================
+// Volman Block Break & First Break — thetrademethod.com
+//
+// Bob Volman's two breakout setups as NINZA explains them in "Bob Volman
+// scalping | FREE Block Break & First Break indicator" (YouTube
+// KrlMEtSbeBQ). Built to the same rules as our NQ test. Put it on a
+// 1-minute NQ1! chart (the video's demo is a 100-tick NQ chart).
+// Times are New York.
+//
+// From the video:
+//   - the EMA 21 sets the trend: sloping up with price holding above it
+//     (down and below for shorts)
+//   - First Break (FB): after a strong move, the first pullback toward
+//     the EMA, with no strong push against the trend; buy as price
+//     breaks the previous candle's high (sell: its low)
+//   - Block Break (BB): a tight block near the EMA, candles getting
+//     smaller; buy the break of the block's top (sell: its bottom)
+//   - stop just past the most recent candle (below its low for a long)
+//
+// Ours (the video gives no numbers):
+//   - trend: EMA higher than 5 bars ago and at least 15 of the last 20
+//     closes on the trend side
+//   - strong move: a new 10-bar high whose leg is at least 3 x ATR(14);
+//     the pullback ends if a close crosses the EMA, a counter candle's
+//     body is over 1 x ATR, or it lasts over 8 bars
+//   - block: 6 to 20 bars whose whole range is at most 1.5 x ATR, the
+//     EMA within 0.5 x ATR of it, last 3 candles smaller than the first 3
+//   - entry 1 tick past the level on the next bar; stop 1 tick past the
+//     signal candle; target 2R; out at the close of the 15:54 bar;
+//     signals 9:29 to 15:49 (entries 9:30 to 15:50); one trade at a time
+// It marks setups and trades. It does not place them.
+// =====================================================================
+indicator("Volman Block Break & First Break [TTM]", shorttitle = "Volman BB/FB", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 300)
+
+// ---------------------------------------------------------------- inputs
+gR = "Trend (video: EMA 21)"
+emaLen   = input.int(21, "EMA length", minval = 2, group = gR)
+slopeN   = input.int(5, "EMA rising vs N bars ago (ours)", minval = 1, group = gR)
+holdN    = input.int(15, "Closes on the trend side, of the last 20 (ours)", minval = 1, maxval = 20, group = gR)
+gF = "First Break (numbers ours)"
+useFB    = input.bool(true, "First Break", group = gF)
+legN     = input.int(10, "New high/low of N bars", minval = 2, group = gF)
+strongX  = input.float(3.0, "Strong move: leg at least x ATR", minval = 0.5, step = 0.5, group = gF)
+pbMax    = input.int(8, "Pullback ends after N bars", minval = 1, group = gF)
+gB = "Block Break (numbers ours)"
+useBB    = input.bool(true, "Block Break", group = gB)
+blkMin   = input.int(6, "Block: fewest bars", minval = 3, group = gB)
+blkMax   = input.int(20, "Block: most bars", minval = 4, maxval = 60, group = gB)
+blkATR   = input.float(1.5, "Block: range at most x ATR", minval = 0.25, step = 0.25, group = gB)
+nearATR  = input.float(0.5, "EMA within x ATR of the block", minval = 0, step = 0.25, group = gB)
+gO = "Trade (ours)"
+tgtR     = input.float(2.0, "Target (R)", minval = 0.5, step = 0.25, group = gO)
+startT   = input.int(930, "First entry bar (start, HHMM)", group = gO)
+endT     = input.int(1550, "Last entry bar (start, HHMM)", group = gO)
+flatT    = input.int(1555, "Flat at the open of the bar starting (HHMM)", group = gO)
+gS = "Show"
+showLong  = input.bool(true, "Long trades", group = gS)
+showShort = input.bool(true, "Short trades", group = gS)
+showEMA   = input.bool(true, "EMA", group = gS)
+showBox   = input.bool(true, "Block boxes", group = gS)
+gA = "Alerts"
+alertSig  = input.bool(true, "Alert: BB or FB entry", group = gA)
+alertExit = input.bool(true, "Alert: exit", group = gA)
+
+TZ = "America/New_York"
+hhmm(t) => hour(t, TZ) * 100 + minute(t, TZ)
+tick = syminfo.mintick
+
+// ---------------------------------------------------------------- series
+ema = ta.ema(close, emaLen)
+atr = ta.atr(14)
+upN = math.sum(close > ema ? 1 : 0, 20)
+dnN = math.sum(close < ema ? 1 : 0, 20)
+upTrend = ema > ema[slopeN] and upN >= holdN
+hhPrev = ta.highest(high, legN)[1]
+llLeg  = ta.lowest(low, legN + 1)
+llPrev = ta.lowest(low, legN)[1]
+hhLeg  = ta.highest(high, legN + 1)
+dnTrend = ema < ema[slopeN] and dnN >= holdN
+plot(showEMA ? ema : na, "EMA", color = #f4b942, linewidth = 2)
+
+nextT   = time_close
+inWin   = hhmm(nextT) >= startT and hhmm(nextT) <= endT and dayofmonth(nextT, TZ) == dayofmonth(time, TZ)
+
+// ---------------------------------------------------------------- state
+var int   fbPeakL = na
+var int   fbPbL = 0
+var int   fbPeakS = na
+var int   fbPbS = 0
+var int   lastBlkL = -1
+var int   lastBlkS = -1
+// pending orders set on the previous bar: 0 FB long, 1 BB long, 2 FB short, 3 BB short
+var float[] pLvl  = array.new_float(4, na)
+var float[] pStop = array.new_float(4, na)
+var float[] pLo   = array.new_float(4, na)
+var float[] pHi   = array.new_float(4, na)
+var int[]   pJ0   = array.from(0, 0, 0, 0)
+
+var int   pos = 0
+var float ent = na
+var float stp = na
+var float tgt = na
+var int   entBar = na
+var int   busy = -1
+var string kindNow = ""
+
+exitTrade(px, why) =>
+    r = pos * (px - ent) / math.abs(ent - stp)
+    label.new(bar_index, pos > 0 ? high : low, why + " " + str.tostring(r, "#.##") + "R", style = pos > 0 ? label.style_label_down : label.style_label_up, color = r > 0 ? #2ecf7a : #e0505a, textcolor = color.white, size = size.tiny)
+    r
+
+if barstate.isconfirmed
+    exited = false
+    // 1) manage an open trade (bars after the entry bar)
+    if pos != 0 and bar_index > entBar
+        if hhmm(time) >= flatT or dayofmonth(time, TZ) != dayofmonth(time[1], TZ)
+            exitTrade(close[1], "flat")
+            exited := true
+        else if (pos > 0 and low <= stp) or (pos < 0 and high >= stp)
+            exitTrade(stp, "stop")
+            exited := true
+        else if (pos > 0 and high >= tgt) or (pos < 0 and low <= tgt)
+            exitTrade(tgt, "target")
+            exited := true
+        if exited
+            if alertExit
+                alert('{"ticker":"' + syminfo.ticker + '","signal":"exit","price":' + str.tostring(close) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+            pos := 0
+            busy := bar_index
+
+    // 2) fills of orders placed on the previous bar
+    for k = 0 to 3
+        lvl = array.get(pLvl, k)
+        if not na(lvl)
+            s = k < 2 ? 1 : -1
+            hit = s > 0 ? high >= lvl : low <= lvl
+            if hit
+                fill = s > 0 ? math.max(lvl, open) : math.min(lvl, open)
+                isBB = k == 1 or k == 3
+                if isBB
+                    if s > 0
+                        lastBlkL := bar_index - 1
+                    else
+                        lastBlkS := bar_index - 1
+                    if showBox and ((s > 0 and showLong) or (s < 0 and showShort))
+                        box.new(array.get(pJ0, k), array.get(pHi, k), bar_index - 1, array.get(pLo, k), border_color = s > 0 ? #2ecf7a : #e0505a, bgcolor = color.new(s > 0 ? #2ecf7a : #e0505a, 88))
+                else
+                    if s > 0
+                        fbPeakL := na
+                    else
+                        fbPeakS := na
+                show = (s > 0 and showLong) or (s < 0 and showShort)
+                if pos == 0 and bar_index > busy and show
+                    pos := s
+                    ent := fill
+                    stp := array.get(pStop, k)
+                    tgt := ent + s * tgtR * math.abs(ent - stp)
+                    entBar := bar_index
+                    kindNow := isBB ? "BB" : "FB"
+                    label.new(bar_index, s > 0 ? low : high, kindNow + (s > 0 ? " buy " : " sell ") + str.tostring(ent, format.mintick), style = s > 0 ? label.style_label_up : label.style_label_down, color = s > 0 ? #5aa9ff : #f4b942, textcolor = color.black, size = size.tiny)
+                    line.new(bar_index, stp, bar_index + 8, stp, color = #e0505a, width = 1)
+                    line.new(bar_index, tgt, bar_index + 8, tgt, color = #2ecf7a, width = 1)
+                    if alertSig
+                        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + kindNow + (s > 0 ? ' buy' : ' sell') + '","price":' + str.tostring(ent) + ',"stop":' + str.tostring(stp) + ',"target":' + str.tostring(tgt) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+                    // entry bar: stop first, target only if the bar closed past it
+                    if (s > 0 and low <= stp) or (s < 0 and high >= stp)
+                        exitTrade(stp, "stop")
+                        pos := 0
+                        busy := bar_index
+                    else if (s > 0 and close >= tgt) or (s < 0 and close <= tgt)
+                        exitTrade(tgt, "target")
+                        pos := 0
+                        busy := bar_index
+        array.set(pLvl, k, na)
+
+    // 3) First Break state, then new orders for the next bar
+    if useFB
+        // long
+        if high >= hhPrev and high - llLeg >= strongX * atr and upTrend
+            fbPeakL := bar_index
+            fbPbL := 0
+        if not na(fbPeakL) and bar_index > fbPeakL
+            if high < high[1]
+                fbPbL += 1
+            bad = close < ema or (close < open and open - close > atr)
+            if bad or bar_index - fbPeakL > pbMax
+                fbPeakL := na
+            else if fbPbL >= 1 and inWin
+                array.set(pLvl, 0, high + tick)
+                array.set(pStop, 0, low - tick)
+        // short
+        if low <= llPrev and hhLeg - low >= strongX * atr and dnTrend
+            fbPeakS := bar_index
+            fbPbS := 0
+        if not na(fbPeakS) and bar_index > fbPeakS
+            if low > low[1]
+                fbPbS += 1
+            bad = close > ema or (close > open and close - open > atr)
+            if bad or bar_index - fbPeakS > pbMax
+                fbPeakS := na
+            else if fbPbS >= 1 and inWin
+                array.set(pLvl, 2, low - tick)
+                array.set(pStop, 2, high + tick)
+
+    // 4) Block Break: the longest tight block ending on this bar
+    if useBB and inWin
+        int   bestN = na
+        float bLo = na
+        float bHi = na
+        float lo = low
+        float hi = high
+        for i = 1 to blkMax - 1
+            lo := math.min(lo, low[i])
+            hi := math.max(hi, high[i])
+            n = i + 1
+            if n >= blkMin
+                if hi - lo > blkATR * atr[n]
+                    break
+                bestN := n
+                bLo := lo
+                bHi := hi
+        if not na(bestN)
+            j0 = bar_index - bestN + 1
+            near = ema >= bLo - nearATR * atr and ema <= bHi + nearATR * atr
+            first3 = ((high[bestN - 1] - low[bestN - 1]) + (high[bestN - 2] - low[bestN - 2]) + (high[bestN - 3] - low[bestN - 3])) / 3
+            last3  = ((high - low) + (high[1] - low[1]) + (high[2] - low[2])) / 3
+            if near and last3 < first3
+                if upTrend and j0 > lastBlkL
+                    array.set(pLvl, 1, bHi + tick)
+                    array.set(pStop, 1, low - tick)
+                    array.set(pLo, 1, bLo)
+                    array.set(pHi, 1, bHi)
+                    array.set(pJ0, 1, j0)
+                if dnTrend and j0 > lastBlkS
+                    array.set(pLvl, 3, bLo - tick)
+                    array.set(pStop, 3, high + tick)
+                    array.set(pLo, 3, bLo)
+                    array.set(pHi, 3, bHi)
+                    array.set(pJ0, 3, j0)
+
+plot(pos != 0 ? stp : na, "Stop", color = #e0505a, style = plot.style_linebr)
+plot(pos != 0 ? tgt : na, "Target", color = #2ecf7a, style = plot.style_linebr)
+alertcondition(false, "Volman BB/FB (use Any alert() function call)", "Use 'Any alert() function call' for entries and exits")
