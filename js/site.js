@@ -8,7 +8,8 @@
      [data-lnav]     sticky local nav with the page name (every page)
      [data-gfooter]  compact footer: blurb, disclaimer, Learn / Results / Tools (every page)
      [data-promo]    "New: …" banner for the newest page (homepage). Every new
-                     page sets added: "YYYY-MM-DD" (nav.js SETUPS or FUNDAMENTALS)
+                     page sets added: "YYYY-MM-DD" (nav.js SETUPS or FUNDAMENTALS);
+                     a blog post's POSTS date counts too (same day: the post wins)
      [data-stat]     live counts — setups, stages, filters, sessions, indicators
      #sw-*           "Choose your session" swatch picker (homepage)
      #day-*          trading-day timeline (homepage)
@@ -103,6 +104,7 @@
 
   /* Blog posts, newest first. Feeds site search and the footer. */
   var POSTS = [
+    { href: "/blog/does-the-qullamaggie-breakout-work.html", title: "Does the Qullamaggie breakout work?", date: "2026-12-11", tag: "Backtesting", blurb: "Partly. 158 breakouts on 12 hand-picked tickers made +0.62R a trade vs -0.21R random; on the whole-market scan 536 trades lost -0.14R, still far ahead of random (-0.41R)." },
     { href: "/blog/does-the-hitchhiker-scalp-work.html", title: "Does the hitchhiker scalp work?", date: "2026-11-25", tag: "Backtesting", blurb: "Not on its own. 16,136 trades of SMB's first pullback to the 9 EMA on 2-minute bars made +0.006R per trade at 0.5 bp costs and lost money at 1 bp or more." },
     { href: "/blog/how-23-hour-stock-trading-works.html", title: "How does 23-hour stock trading work?", date: "2026-11-24", tag: "Market hours", blurb: "From Dec 6, 2026, US stocks trade Sunday 9 PM to Friday 8 PM ET. The 23-hour day, brokers with overnight trading, overnight volume and liquidity rules." },
     { href: "/blog/introducing-backtest-board.html", title: "Do TradingView indicators beat random entries?", date: "2026-10-31", tag: "Backtesting", blurb: "No. Introducing Backtest Board: 45 TradingView indicators, 28 markets, 10 timeframes and 23,608 backtests; after costs, none clearly beats random entries." }
@@ -443,7 +445,17 @@
     var fNew = FUNDAMENTALS.filter(function (f) { return f.added; })
       .sort(function (a, b) { return a.added < b.added ? -1 : a.added > b.added ? 1 : 0; }).pop();
     if (fNew && fNew.added >= (newest.added || "")) {
-      el.innerHTML = "New: " + esc(fNew.title) + '. <a href="' + esc(fNew.href) + '">Read the page &rsaquo;</a>';
+      /* a blog post dated the same day or later than the newest page wins */
+      if (!(POSTS[0] && POSTS[0].date >= fNew.added)) {
+        el.innerHTML = "New: " + esc(fNew.title) + '. <a href="' + esc(fNew.href) + '">Read the page &rsaquo;</a>';
+        return;
+      }
+    }
+    /* Blog posts count as new pages too: POSTS[0].date on or after the newest
+       setup / fundamentals date takes the bar (same day: the post wins). */
+    var newestPage = (fNew && fNew.added > (newest.added || "")) ? fNew.added : (newest.added || "");
+    if (POSTS[0] && POSTS[0].date >= newestPage) {
+      el.innerHTML = "New on the blog: " + esc(POSTS[0].title) + ' <a href="' + esc(POSTS[0].href) + '">Read the post &rsaquo;</a>';
       return;
     }
     var withInd = fileIndicators(newest) > 0 ? ", with its own TradingView indicator" : "";
@@ -763,7 +775,7 @@
      each page's description and section headings, so a hit on a heading
      links straight to that section. Bump SEARCH_INDEX_URL's ?v= after
      rebuilding the index. */
-  var SEARCH_INDEX_URL = "/js/search-index.js?v=65";
+  var SEARCH_INDEX_URL = "/js/search-index.js?v=67";
   var searchDocs = null, searchIndexState = "";
 
   function searchBase() {

@@ -92,6 +92,7 @@ const EXTRA_PAGES = [
   { loc: "/break-curl-turn.html", priority: "0.7" },
   { loc: "/expected-move.html", priority: "0.7" },
   { loc: "/blog/", priority: "0.8" },
+  { loc: "/blog/does-the-qullamaggie-breakout-work.html", priority: "0.7" },
   { loc: "/blog/does-the-hitchhiker-scalp-work.html", priority: "0.7" },
   { loc: "/blog/how-23-hour-stock-trading-works.html", priority: "0.7" },
   { loc: "/blog/introducing-backtest-board.html", priority: "0.7" },
