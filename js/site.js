@@ -118,6 +118,7 @@
     "/setups/gap-give-and-go.html": ["edge", "Beat random entries"],
     "/setups/technical-catalyst-breakout.html": ["mixed", "Beat random, broke even"],
     "/setups/vwap-holy-grail.html": ["none", "No edge after costs"],
+    "/setups/volman-block-first-break.html": ["none", "Worse than random entries"],
     "/setups/nine-sma-reversal.html": ["none", "Worse than random entries"],
     "/setups/volume-reclaim-nodes.html": ["none", "No better than random"],
     "/setups/noise-band-trend.html": ["edge", "Beat random entries"],
@@ -769,7 +770,7 @@
      each page's description and section headings, so a hit on a heading
      links straight to that section. Bump SEARCH_INDEX_URL's ?v= after
      rebuilding the index. */
-  var SEARCH_INDEX_URL = "/js/search-index.js?v=64";
+  var SEARCH_INDEX_URL = "/js/search-index.js?v=65";
   var searchDocs = null, searchIndexState = "";
 
   function searchBase() {
