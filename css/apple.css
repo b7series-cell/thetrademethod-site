@@ -124,6 +124,11 @@ a { color:inherit; text-decoration:none; }
 .glassbar .pill { padding:9px 18px; font-size:14px; }
 
 section.band { padding:104px 0; }
+/* A band set tight under the one before (padding-top:0) already has that band's bottom padding above it,
+   so its opening section-head drops its own 72px top margin. After a light band the seam is a colour change:
+   no rule line there, and the heading gets room of its own. */
+section.band[style*="padding-top:0"] > .wrap > .section-head:first-child { margin-top:0; }
+section.band.light + section.band[style*="padding-top:0"] > .wrap > .section-head:first-child { border-top:0; padding-top:40px; }
 .light { background:var(--silk); color:#1d1d1f; }
 .white { background:var(--white); color:#1d1d1f; }
 .sec-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:44px; }
