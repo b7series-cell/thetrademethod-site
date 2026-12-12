@@ -1120,6 +1120,19 @@
     });
   }
 
+  /* compact cookie notice: one click, remembered 12 months (js/cookie-consent.js) */
+  function renderCookieBanner() {
+    if (document.getElementById("cc-script")) return;
+    var s = document.createElement("script");
+    s.id = "cc-script";
+    s.src = "/js/cookie-consent.js?v=1";
+    s.defer = true;
+    s.setAttribute("data-theme", "dark");
+    s.setAttribute("data-accent", "#0071e3");
+    s.setAttribute("data-privacy", "/privacy.html");
+    document.body.appendChild(s);
+  }
+
   function boot() {
     renderGnav();
     renderMenu();
@@ -1140,6 +1153,7 @@
     renderHeroChart();
     renderDisclaimer();
     registerServiceWorker();
+    renderCookieBanner();
     fixLandmarks();
     window.addEventListener("load", function () { setTimeout(fixLandmarks, 300); });
   }
