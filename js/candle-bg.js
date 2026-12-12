@@ -1298,6 +1298,31 @@
       }
     },
 
+    /* Supply & Demand Zone Entry: a trend leg, a counter candle, the break of structure that makes it the most
+       recent zone (boxed wick to wick), a slow pullback that taps the zone, then a close in the trend's direction */
+    "supply-demand-zone-entry": {
+      story: function (st) {
+        var dir = st.dir = -(st.dir || 1), TC = dir > 0 ? GREEN : RED, sw, L, zb, zi, zlo, zhi;
+        return [
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: dir * 0.6, n: 0.5, v: 0.45 }); }),
+          rep(6, function (st, k) { return bar(st, { d: dir * 1.25, n: 0.5, v: rnd(0.5, 0.8), mk: k === 3 ? { t: dir > 0 ? "Uptrend \u00b7 buys only" : "Downtrend \u00b7 sells only", col: SILK, below: dir < 0 } : null }); }),
+          rep(1, function (st) { sw = dir > 0 ? recentHigh(st, 4) : recentLow(st, 4); L = level(st, sw, dir > 0 ? "Swing high" : "Swing low", SILK); return bar(st, { d: -dir * 0.9, n: 0.4, v: 0.4 }); }),
+          rep(2, function (st, k) { var b = bar(st, { d: -dir * 1.0, n: 0.3, v: 0.4, uw: 0.7, lw: 0.7 }); if (k === 1) { zb = b; zi = st.candles.length; } return b; }),
+          rep(1, function (st) { return bar(st, { d: dir * 0.9, n: 0.3, v: 0.6 }); }),
+          rep(2, function (st, k) {
+            if (k === 1) { L.col = TC; L.label = "Break of structure"; closeLevels(st); zlo = Math.min(zb.l, zb.h); zhi = Math.max(zb.l, zb.h); st.boxes.push({ i0: zi, i1: zi + 16, y0: zlo, y1: zhi, col: TC }); }
+            return bar(st, { d: dir * 2.4, n: 0.4, v: 1, flash: k === 1 ? TC : null, mk: k === 1 ? { t: "Break \u00b7 most recent zone boxed wick to wick", col: TC, below: dir > 0 } : null });
+          }),
+          rep(3, function (st) { return bar(st, { d: dir * 0.7, n: 0.5, v: 0.55 }); }),
+          rep(4, function (st, k) { var edge = dir > 0 ? zhi : zlo; return bar(st, { to: edge, pull: 0.45, n: 0.3, v: 0.35, mk: k === 3 ? { t: "Back to the zone \u00b7 it has to tap", col: SILK, below: dir < 0 } : null }); }),
+          rep(1, function (st) { var o = { open: st.price, d: -dir * 0.5, n: 0.2, v: 0.5 }; if (dir > 0) o.lo = zhi - 0.35 * (zhi - zlo); else o.hi = zlo + 0.35 * (zhi - zlo); var b = bar(st, o); b.mk = { t: "Tap \u00b7 wait for the close", col: ORANGE, below: dir > 0 }; return b; }),
+          rep(1, function (st) { var o = { open: st.price, d: dir * 1.6, n: 0.2, v: 0.8, flash: TC, mk: { t: dir > 0 ? "Green close off the zone \u00b7 buy" : "Red close off the zone \u00b7 sell", col: TC, below: dir > 0 } }; if (dir > 0) o.lo = zhi - 0.5 * (zhi - zlo); else o.hi = zlo + 0.5 * (zhi - zlo); return bar(st, o); }),
+          rep(6, function (st) { return bar(st, { d: dir * 1.3, n: 0.5, v: rnd(0.55, 0.85) }); }),
+          rep(3, function (st) { closeLevels(st); return bar(st, { d: -dir * 0.4, n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Volman Block Break & First Break: a strong leg along the 21 EMA, the first pullback and the break of the
        prior candle, then a tight block near the EMA with shrinking candles and the break of its edge */
     "volman-block-first-break": {

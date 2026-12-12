@@ -1,0 +1,219 @@
+//@version=6
+// =====================================================================
+// Supply & Demand Zone Entry — thetrademethod.com
+//
+// When to take a supply or demand zone, as Her Trading Journal teaches it
+// in "How to know when to take a supply and demand zone" (YouTube
+// GtxZnVr5mtA). Built to the same rules as our NQ test. Put it on a
+// 5-minute chart (the video trades NAS100 on the 5-minute). Times are
+// New York.
+//
+// From the video:
+//   - find the trend, then wait for price to break structure in the
+//     direction of the trend
+//   - only the most recent zone, marked from the top of the wick to the
+//     bottom; only supply zones when selling, demand zones when buying
+//   - price has to tap the zone ("it can't get close")
+//   - after the tap, wait: enter when a candle closes in your direction
+//     (a red close for a sell, a green close for a buy) while the zone holds
+//   - if price goes through the far side of the zone first, the zone is
+//     dead: no trade, wait for a completely new setup
+//   - stop past the zone; target "your highs" (lows for a sell)
+//
+// Ours (the video draws these by eye and gives no numbers):
+//   - swing = a candle whose high (low) beats the one before and is not
+//     beaten by the one after; a break = price trading past the last swing
+//   - trend = direction of the last break of a bigger swing (3 candles
+//     each side)
+//   - the zone = the last candle of the opposite colour before the break
+//     (candles with a body under 10% of their range are skipped, 12 back)
+//   - a zone waits 36 candles at most; entries 8:00 to 11:55; out at the
+//     15:55 bar; target = the nearest earlier swing beyond the entry,
+//     2R if there is none; one trade at a time
+// It marks zones and trades. It does not place them.
+// =====================================================================
+indicator("Supply & Demand Zone Entry [TTM]", shorttitle = "S&D Zone Entry", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500)
+
+// ---------------------------------------------------------------- inputs
+gT = "Trend and structure (ours)"
+majK     = input.int(3, "Bigger swing: candles each side", minval = 1, maxval = 10, group = gT)
+gZ = "Zone (ours)"
+dojiPct  = input.float(10.0, "Skip candles with a body under % of range", minval = 0, maxval = 50, group = gZ)
+lookN    = input.int(12, "Look back for the zone candle (bars)", minval = 1, maxval = 50, group = gZ)
+waitN    = input.int(36, "Zone waits at most (bars)", minval = 1, maxval = 200, group = gZ)
+gO = "Trade (ours)"
+startT   = input.int(800, "First entry bar (start, HHMM)", group = gO)
+endT     = input.int(1155, "Last entry bar (start, HHMM)", group = gO)
+flatT    = input.int(1555, "Flat at the open of the bar starting (HHMM)", group = gO)
+fallR    = input.float(2.0, "Target when no swing is found (R)", minval = 0.5, step = 0.25, group = gO)
+gS = "Show"
+showLong  = input.bool(true, "Long trades", group = gS)
+showShort = input.bool(true, "Short trades", group = gS)
+showZone  = input.bool(true, "Zones", group = gS)
+showDead  = input.bool(true, "Mark zones that were traded through", group = gS)
+gA = "Alerts"
+alertSig  = input.bool(true, "Alert: entry", group = gA)
+alertExit = input.bool(true, "Alert: exit", group = gA)
+
+// ---------------------------------------------------------------- time
+TZ = "America/New_York"
+hhmm   = hour(time, TZ) * 100 + minute(time, TZ)
+newDay = dayofmonth(time, TZ) != dayofmonth(time[1], TZ)
+tick   = syminfo.mintick
+hiAll  = ta.highest(high, 2 * majK + 1)
+hiPre  = ta.highest(high, majK)[majK + 1]
+loAll  = ta.lowest(low, 2 * majK + 1)
+loPre  = ta.lowest(low, majK)[majK + 1]
+isMajH = high[majK] == hiAll and high[majK] > hiPre
+isMajL = low[majK] == loAll and low[majK] < loPre
+
+// ---------------------------------------------------------------- state
+var int   trend  = 0
+var float lastH  = na
+var float lastL  = na
+var float majH   = na
+var float majL   = na
+var array<float> phP = array.new<float>()
+var array<int>   phI = array.new<int>()
+var array<float> plP = array.new<float>()
+var array<int>   plI = array.new<int>()
+
+var int   zS = 0
+var float zTop = na
+var float zBot = na
+var bool  zTap = false
+var int   zBorn = na
+var box   zBox = na
+
+var int   pos = 0
+var float ent = na
+var float stp = na
+var float tgt = na
+var line  lE = na
+var line  lS = na
+var line  lT = na
+var int   exitBar = -1
+
+exitNow(string why, float px) =>
+    r = pos * (px - ent) / math.abs(ent - stp)
+    label.new(bar_index, pos > 0 ? high : low, why + " " + str.tostring(r, "+0.00;-0.00") + "R", style = pos > 0 ? label.style_label_down : label.style_label_up, color = r > 0 ? color.new(#26a69a, 20) : color.new(#ef5350, 20), textcolor = color.white, size = size.small)
+    if alertExit
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"exit","price":' + str.tostring(px) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+if barstate.isconfirmed and bar_index > 2 * majK + 2
+    // ---- open trade: stop first, then target; out at the flat bar / new day (at the last close)
+    if pos != 0
+        if newDay or hhmm >= flatT
+            exitNow("Out", close[1])
+            pos := 0
+        else if (pos > 0 and low <= stp) or (pos < 0 and high >= stp)
+            exitNow("Stop", stp)
+            pos := 0
+        else if (pos > 0 and high >= tgt) or (pos < 0 and low <= tgt)
+            exitNow("Target", tgt)
+            pos := 0
+        if pos == 0
+            exitBar := bar_index
+            line.set_x2(lE, bar_index), line.set_x2(lS, bar_index), line.set_x2(lT, bar_index)
+
+    // ---- swings (confirmed one bar later)
+    if high[1] > high[2] and high[1] >= high
+        lastH := high[1]
+        phP.push(high[1]), phI.push(bar_index - 1)
+        if phP.size() > 400
+            phP.shift(), phI.shift()
+    if low[1] < low[2] and low[1] <= low
+        lastL := low[1]
+        plP.push(low[1]), plI.push(bar_index - 1)
+        if plP.size() > 400
+            plP.shift(), plI.shift()
+    // ---- bigger swings set the trend
+    if isMajH
+        majH := high[majK]
+    if isMajL
+        majL := low[majK]
+    if not na(majH) and high > majH
+        trend := 1
+        majH := na
+    if not na(majL) and low < majL
+        trend := -1
+        majL := na
+
+    // ---- the live zone: dead, tapped, or entry
+    if zS != 0
+        through = zS > 0 ? low < zBot : high > zTop
+        if bar_index - zBorn > waitN or hhmm > endT or newDay
+            zS := 0
+        else if through
+            if showDead and not na(zBox)
+                box.set_bgcolor(zBox, color.new(color.gray, 85)), box.set_border_color(zBox, color.new(color.gray, 40))
+                box.set_right(zBox, bar_index)
+            zS := 0
+        else
+            if zS > 0 ? low <= zTop : high >= zBot
+                zTap := true
+            if not na(zBox)
+                box.set_right(zBox, bar_index)
+            dirClose = zS > 0 ? close > open : close < open
+            if zTap and dirClose and hhmm >= startT and hhmm <= endT
+                s = zS
+                e = close
+                st = s > 0 ? zBot - tick : zTop + tick
+                risk = math.abs(e - st)
+                zS := 0
+                if pos == 0 and exitBar != bar_index and risk >= tick and (s > 0 ? showLong : showShort)
+                    // target: nearest earlier swing beyond the entry ("target your highs")
+                    float t = na
+                    if s > 0 and phP.size() > 0
+                        for k = phP.size() - 1 to 0
+                            if bar_index - phI.get(k) > 156
+                                break
+                            if phI.get(k) < bar_index and phP.get(k) > e
+                                t := phP.get(k)
+                                break
+                    else if s < 0 and plP.size() > 0
+                        for k = plP.size() - 1 to 0
+                            if bar_index - plI.get(k) > 156
+                                break
+                            if plI.get(k) < bar_index and plP.get(k) < e
+                                t := plP.get(k)
+                                break
+                    if na(t)
+                        t := e + s * fallR * risk
+                    pos := s, ent := e, stp := st, tgt := t
+                    lE := line.new(bar_index, e, bar_index + 1, e, color = color.new(color.blue, 0), width = 2)
+                    lS := line.new(bar_index, st, bar_index + 1, st, color = color.new(#ef5350, 0), width = 2)
+                    lT := line.new(bar_index, t, bar_index + 1, t, color = color.new(#26a69a, 0), width = 2)
+                    label.new(bar_index, s > 0 ? low : high, (s > 0 ? "Buy " : "Sell ") + str.tostring(e, format.mintick), style = s > 0 ? label.style_label_up : label.style_label_down, color = s > 0 ? color.new(#26a69a, 0) : color.new(#ef5350, 0), textcolor = color.white, size = size.small)
+                    if alertSig
+                        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (s > 0 ? "zone buy" : "zone sell") + '","price":' + str.tostring(e) + ',"stop":' + str.tostring(st) + ',"target":' + str.tostring(t) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+    // ---- break of structure with the trend: new most recent zone
+    upBrk = not na(lastH) and high > lastH
+    dnBrk = not na(lastL) and low < lastL
+    if upBrk
+        if trend == 1
+            for j = 1 to lookN
+                rng = high[j] - low[j]
+                if rng > 0 and math.abs(close[j] - open[j]) >= dojiPct / 100 * rng and close[j] < open[j]
+                    zS := 1, zTop := high[j], zBot := low[j], zTap := false, zBorn := bar_index
+                    if showZone
+                        zBox := box.new(bar_index - j, zTop, bar_index, zBot, border_color = color.new(#26a69a, 30), bgcolor = color.new(#26a69a, 85))
+                    break
+        lastH := na
+    if dnBrk
+        if trend == -1
+            for j = 1 to lookN
+                rng = high[j] - low[j]
+                if rng > 0 and math.abs(close[j] - open[j]) >= dojiPct / 100 * rng and close[j] > open[j]
+                    zS := -1, zTop := high[j], zBot := low[j], zTap := false, zBorn := bar_index
+                    if showZone
+                        zBox := box.new(bar_index - j, zTop, bar_index, zBot, border_color = color.new(#ef5350, 30), bgcolor = color.new(#ef5350, 85))
+                    break
+        lastL := na
+
+// keep the open trade's lines running
+if pos != 0
+    line.set_x2(lE, bar_index + 1), line.set_x2(lS, bar_index + 1), line.set_x2(lT, bar_index + 1)
+
+alertcondition(false, "S&D Zone Entry (use Any alert() function call)", "Use 'Any alert() function call' for entries and exits")

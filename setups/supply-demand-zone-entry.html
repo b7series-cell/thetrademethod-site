@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply and Demand Zone Entry: When to Take It, Tested</title>
+<meta name="description" content="When to take a supply and demand zone: the trend, a break of structure, the most recent zone, a tap, then a close your way. Her rules and our NQ test.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/setups/supply-demand-zone-entry.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="When to take a supply and demand zone: tested on NQ">
+<meta property="og:description" content="When to take a supply and demand zone: the trend, a break of structure, the most recent zone, a tap, then a close your way. Her rules and our NQ test.">
+<meta property="og:url" content="https://thetrademethod.com/setups/supply-demand-zone-entry.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When to take a supply and demand zone: tested on NQ">
+<meta name="twitter:description" content="When to take a supply and demand zone: the trend, a break of structure, the most recent zone, a tap, then a close your way. Her rules and our NQ test.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "When to take a supply and demand zone: tested on NQ",
+ "name": "Supply and Demand Zone Entry",
+ "description": "When to take a supply and demand zone: the trend, a break of structure, the most recent zone, a tap, then a close your way. Her rules and our NQ test.",
+ "url": "https://thetrademethod.com/setups/supply-demand-zone-entry.html",
+ "mainEntityOfPage": "https://thetrademethod.com/setups/supply-demand-zone-entry.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-12",
+ "inLanguage": "en",
+ "author": {"@type": "Person", "name": "Bryant", "url": "https://thetrademethod.com/about.html"},
+ "publisher": {"@type": "Organization", "name": "The Trade Method", "logo": {"@type": "ImageObject", "url": "https://thetrademethod.com/assets/apple-touch-icon.png"}},
+ "isPartOf": {"@type": "WebSite", "name": "The Trade Method", "url": "https://thetrademethod.com/"}
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(42px,6.2vw,78px); line-height:0.92; letter-spacing:-0.035em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--blue); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--blue); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--blue); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--blue); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- risk ---------- */
+  .risk { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+  .calc { font-family:var(--mono); font-size:14px; line-height:2.0; }
+  .calc .row { display:flex; justify-content:space-between; border-bottom:1px dotted #24384f; }
+  .calc .row b { font-weight:700; }
+  .calc .row.tot { border-bottom:none; border-top:2px solid var(--blue); color:var(--blue); font-weight:700; }
+  .warn { background:#1a1013; border:1px solid #5e2a30; border-radius:11px; padding:16px 18px; }
+  .warn h4 { margin:0 0 8px; color:var(--down); font-size:17px; }
+  .warn p { margin:0 0 10px; font-size:14px; }
+  .warn .big { font-family:var(--mono); font-size:15px; color:var(--down); font-weight:700; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #2a5f8f; background:#0b1826; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.risk,.rule { grid-template-columns:1fr; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+</style>
+<style>
+  .ribbon { grid-template-columns:repeat(6,1fr); }
+  .anim + .anim { margin-top:0; }
+  .sheet .tsm-main { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tsm-main > *, .panelrow > * { min-width:0; }
+  .stagegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sheet .stagegrid .stage { background:var(--charcoal); }
+  .panelrow { display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px; }
+  .stagegrid .sbs { border-radius:22px; }
+  .tsm-main + .anim { margin-top:44px; }
+  .stagegrid .sbs .timing { grid-template-columns:1fr; }
+  .panelrow .panel + .panel { margin-top:0; }
+  .panelrow .timing { grid-template-columns:1fr; }
+  @media (max-width:1100px) { .stagegrid, .panelrow { grid-template-columns:minmax(0,1fr); } .stagegrid { gap:0; } .sheet .stagegrid .stage { background:none; } .sheet .stagegrid .stage:nth-child(odd) { background:var(--charcoal); } }
+  .modelcards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modelcards .filter { border-top-color:var(--blue); }
+  .modelcards .filter.m2 { border-top-color:var(--gold); }
+  .modelcards .filter.m3 { border-top-color:var(--up); }
+  .ours { font-size:11px; font-family:var(--mono); color:var(--gold); border:1px solid #4a3a12; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  .svg-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .notstated { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .notstated li { margin-bottom:6px; }
+  @media (max-width:1100px) { .modelcards { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .svg-scroll svg { min-width:760px; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:1fr; }
+    .section-head { margin-top:36px; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=33">
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<script src="/js/nav.js?v=64" defer></script>
+<script src="/js/site.js?v=118" defer></script>
+<script src="/js/anim-kit.js?v=2" defer></script>
+<script src="/js/sdz-anim.js?v=1" defer></script>
+<style>
+  /* video (same as relative-volume.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+</style>
+<style>
+  .panelrow.two { grid-template-columns:1fr 1fr; }
+  .sbs.four .timing { grid-template-columns:1fr 1fr; }
+  .top10 { margin:0; padding-left:22px; font-size:14px; color:var(--dim); }
+  .top10 li { margin-bottom:5px; }
+  .top10 b { color:var(--ink); }
+  .used { font-size:11px; font-family:var(--mono); color:var(--up); border:1px solid #1f5a3a; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  a.clip { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap; }
+  a.clip:hover { text-decoration:underline; }
+  .section-head p a { color:var(--blue); }
+  .calc .row small { font-weight:400; color:var(--dim); }
+  .calc .row small.neg { color:var(--down); }
+  .tblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tblwrap + .panelrow { margin-top:22px; }
+  .tlist td { white-space:nowrap; }
+  @media (max-width:1100px) { .panelrow.two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:680px) { .sbs.four .timing { grid-template-columns:1fr; } .tblwrap table { min-width:640px; } .tblwrap table.tlist { min-width:760px; } }
+</style>
+<style>
+  .sheet .anim { margin:0 0 56px; }
+  .ribbon + .anim { margin-top:8px; }
+  .tsm-main + .anim { margin-top:44px; }
+  @media (max-width:680px) {
+    /* breathing room around each walkthrough on small screens (project rule: not packed tight on phones) */
+    .sheet .anim { margin:44px 0 60px; padding:22px 14px 20px; }
+    .ribbon + .anim { margin-top:44px; }
+    .anim-head { margin-bottom:18px; }
+    .anim-chips { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; scrollbar-width:none; }
+    .anim-chips::-webkit-scrollbar { display:none; }
+    .anim-chips button { flex:0 0 auto; }
+    .counts { flex-wrap:wrap; gap:16px 22px; }
+  }
+</style>
+<link rel="stylesheet" href="/css/candle-bg.css?v=3">
+<script src="/js/candle-bg.js?v=65" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "When should you take a supply and demand zone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take a supply or demand zone only on the trend's side, and only the most recent zone made by a break of structure. Price has to tap it; then wait while it stays inside and enter when a candle closes your way. If price goes through the zone first, skip it and wait for a new setup."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you mark a supply or demand zone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From the top of the wick to the bottom of the candle where the move started, and only the most recent one after a break of structure in the trend's direction. In the video she draws it by eye; on NQ her zones lined up with the last opposite-colored candle before the break, which is the rule our test uses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the conservative entry at a zone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "After price taps the zone, wait for a candle to close in your direction: a red close off a supply zone to sell, a green close off a demand zone to buy. The aggressive entry is on the tap itself, and only if price wicks straight off the zone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is a supply or demand zone invalid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When price trades past its far side before you get in: above a supply zone or below a demand zone. She doesn't wait to see if it holds anyway. She keeps the same bias and waits for a completely new break of structure and a new zone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the supply and demand zone entry work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not as a mechanical entry in our test. On NQ 5-minute bars from Oct 2025 to Nov 2026, the video's rules (trend, break, most recent zone, tap, close your way, stop past the zone, target the last swing) took 807 trades, won 61% and lost 0.02R a trade after costs, the same as random sides at the same moments."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Setups",
+   "item": "https://thetrademethod.com/setups/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Supply and Demand Zone Entry: When to Take It, Tested",
+   "item": "https://thetrademethod.com/setups/supply-demand-zone-entry.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav></div>
+<main class="sheet">
+
+  <a class="back" href="/setups/">&lsaquo; All setups</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-12">Dec 12, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="supply-demand-zone-entry">
+    <div>
+      <p class="kicker">Her Trading Journal&rsquo;s supply and demand entry &middot; NAS100 &middot; 5-minute &middot; patience at the zone</p>
+      <h1>When to take <span>the zone</span></h1>
+    </div>
+    <div>
+      <p class="thesis">Finding a supply or demand zone is the easy part. <em>Knowing when to get in is the trade</em>: find the trend, wait for a break of structure, take only the most recent zone, let price tap it, then wait for a candle to close your way. If price goes through the zone first, there&rsquo;s no trade. We coded her rules and ran them on 14 months of NQ.</p>
+      <div class="counts">
+        <div><b>4</b><small>steps: trend, break, tap, entry</small></div>
+        <div><b>5</b><small>minute candles; she trades NAS100 as a scalper</small></div>
+        <div><b>1</b><small>zone at a time: only the most recent one</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">When should you take a supply and demand zone?</h2><p>Take a supply or demand zone only on the trend's side, and only the most recent zone made by a break of structure. Price has to tap it; then wait while it stays inside and enter when a candle closes your way. If price goes through the zone first, skip it and wait for a new setup.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="The rules at a glance">
+    <div><div class="t">trend</div><div class="n">Sells in a downtrend, buys in an uptrend</div></div>
+    <div><div class="t">break</div><div class="n">Price breaks structure with the trend</div></div>
+    <div><div class="t">zone</div><div class="n">The most recent one, wick to wick</div></div>
+    <div><div class="t">tap</div><div class="n">It has to touch the zone, not get close</div></div>
+    <div><div class="t">entry</div><div class="n">A candle closes your way at the zone</div></div>
+    <div><div class="t">dead</div><div class="n">Price goes through the zone: no trade</div></div>
+  </nav>
+
+  <section class="anim" data-tm-anim="sdz1" aria-label="Animated walkthrough of the video's first trade on real NQ 5-minute bars, Oct 1, 2026: in a downtrend the 08:50 candle breaks the 08:25 swing low at 30,830.00; the most recent supply zone is the 08:35 candle, 30,851.00 to 30,878.50; price taps it at 09:05 and closes green, so she waits; the 09:10 candle closes red at the zone, sell 30,832.25 with the stop at 30,878.75; the test target, the 09:00 swing low 30,808.00, is hit at 09:15.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The video&rsquo;s first trade on real bars: a short, Oct 1</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 5-minute bars, Oct 1, 2026, 08:00 to 09:45, with the broken 30,830.00 swing low, the supply zone 30,851.00 to 30,878.50, the sell at 30,832.25, the stop 30,878.75, the test target 30,808.00 and the video's target near 30,792."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="main tsm-main">
+    <div class="stagegrid">
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>Find the trend</h3>
+          <ul>
+            <li>First ask what the market is doing. Selling? Then only supply zones matter. Buying? Only demand zones.</li>
+            <li>&ldquo;If I&rsquo;m looking for sales, I don&rsquo;t care how many demand zones I can find.&rdquo; The other side can always play out too; your job is to pick the higher-probability side, the trend.</li>
+            <li>She trades the 5-minute chart: &ldquo;I&rsquo;m not a swinger, I&rsquo;m a scalper. All I need to do is be right for a few candles.&rdquo;</li>
+          </ul>
+          <p class="why">The video reads the trend by eye. To code it we call the trend the direction of the last break of a bigger swing, one with three candles on each side. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Wait for a break of structure with the trend</h3>
+          <ul>
+            <li>In a downtrend, wait for price to break a swing low. In an uptrend, a swing high.</li>
+            <li>A minor break of structure counts too. After a zone fails, a minor break gives a brand new zone with the same bias.</li>
+          </ul>
+          <p class="why">Ours: a swing is a candle whose high (or low) beats the candle before it and isn&rsquo;t beaten by the one after; a break is price trading past it. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Take only the most recent zone</h3>
+          <ul>
+            <li>&ldquo;I&rsquo;m only going to take the most recent zone.&rdquo; There are always zones all over the screen; old ones don&rsquo;t count.</li>
+            <li>Mark it &ldquo;from the top of the wick to the bottom.&rdquo;</li>
+            <li>The zone gives you both the entry area and the place you&rsquo;re wrong. Same idea as an order block in <a href="/setups/ict-made-simple.html">ICT Made Simple</a>, or the seller&rsquo;s line in <a href="/setups/market-memory.html">Market Memory</a>.</li>
+          </ul>
+          <p class="why">She draws the zone by eye. On NQ, each of her zones lined up with the last candle of the opposite color before the break, so that&rsquo;s our rule (tiny-bodied candles skipped, 12 candles back at most). <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>It has to tap</h3>
+          <ul>
+            <li>&ldquo;It can&rsquo;t get close. It has to tap the zone.&rdquo; Close isn&rsquo;t a tap. No tap, no trade, and you have to be fine with the market leaving without you.</li>
+            <li>A tap is only &ldquo;the first half&rdquo; of the process. It doesn&rsquo;t mean get in.</li>
+          </ul>
+          <p class="why">How long to wait for the tap isn&rsquo;t said. Ours: 36 candles (3 hours), entries 8:00 to 11:55 New York. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Wait inside the zone, then enter</h3>
+          <ul>
+            <li>Watch the candle timer. Four minutes left? Sit back and wait. &ldquo;As long as price is inside of that zone, you know that you can continue to wait.&rdquo; How deep it goes doesn&rsquo;t matter.</li>
+            <li><b>Aggressive:</b> in on the tap, only if price immediately wicks off the zone.</li>
+            <li><b>Conservative:</b> a red candle closing off the zone for a sell, a green one for a buy. With about 30 seconds left and a clear wick off the zone, she may go a little early.</li>
+            <li>She also names a third entry, &ldquo;break of the candle,&rdquo; but doesn&rsquo;t explain it.</li>
+          </ul>
+          <p class="why">Our test uses the conservative entry: the first candle after the tap that closes in the trade&rsquo;s direction, filled at that close. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>Dead zones, stop and target</h3>
+          <ul>
+            <li>If price goes past the far side of the zone first, &ldquo;wash your hands with it.&rdquo; Don&rsquo;t wait to see if it holds anyway; wait for a completely new setup.</li>
+            <li>Stop past the zone: above it for a sell, under it for a buy. (Her stops are drawn at the zone&rsquo;s edge; see <a href="/stop-placement.html">where your stop belongs</a>.)</li>
+            <li>Target: &ldquo;you&rsquo;re going to target your highs,&rdquo; and if it keeps going, trail for 1:3 or 1:4. She adds on a close her way and on a break of that candle&rsquo;s high or low.</li>
+          </ul>
+          <p class="why">Ours: stop one tick past the zone; target the nearest earlier swing past the entry (2R if there isn&rsquo;t one); no adds or trail; out at 15:55; one trade at a time. <span class="ours">ours</span></p>
+        </div>
+      </section>
+      <div class="panel sbs four">
+        <h4>The checklist in four lines</h4>
+        <div class="timing">
+          <div><b>1 &middot; Trend</b><p>Only zones on the trend&rsquo;s side.</p></div>
+          <div><b>2 &middot; Break</b><p>A break of structure with the trend makes the most recent zone.</p></div>
+          <div><b>3 &middot; Tap</b><p>Price touches the zone. Then wait while it stays inside.</p></div>
+          <div><b>4 &middot; Close</b><p>A candle closes your way: in. Through the zone: out of the idea.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="anim" data-tm-anim="sdz2" aria-label="Animated walkthrough of the video's second and third examples on real NQ 5-minute bars, Oct 2, 2026: after the 08:30 spike the 08:55 candle breaks the 08:35 high; the demand zone is the 08:40 candle, 31,091.00 to 31,133.25; 09:30 taps it and goes straight through to 31,056.25, so the zone is dead; 09:45 breaks the 09:20 minor high at 31,182.50; the new zone is the 09:35 candle, 31,093.50 to 31,153.00; 09:50 misses it; 09:55 taps it, wicks off and closes green, buy 31,185.00, stop 31,093.25; the 10:00 candle hits the test target 31,201.50 and the video's target 31,222.25.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A dead zone, then a minor break that works: Oct 2</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 5-minute bars, Oct 2, 2026, 08:35 to 10:25, with the demand zone 31,091.00 to 31,133.25 traded through at 09:30, the minor high 31,182.50 broken at 09:45, the new zone 31,093.50 to 31,153.00, the buy at 31,185.00, the stop 31,093.25 and the targets 31,201.50 and 31,222.25."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head" id="video-trades">
+    <h2>The video&rsquo;s trades</h2>
+    <p>All four are bar replays of NAS100 on a 5-minute chart, New York time (the Oct 2 spike is the 8:30 jobs report). NAS100 prices sit about 225 to 250 points under NQ futures; the candles match NQ bar for bar.</p>
+  </div>
+  <div class="tblwrap"><table class="tlist">
+    <caption>Prices are the NAS100 numbers on her screen.</caption>
+    <thead><tr><th scope="col">Day</th><th scope="col">Side</th><th scope="col">Zone</th><th scope="col">What happened</th><th scope="col">Entry / stop / target</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Oct 1</th><td class="txt">Short</td><td>30,604 to 30,631.75</td><td class="txt">Tap, two candles of waiting, then a red close at the zone</td><td>30,609.82 / 30,631.75 / 30,544.52 (R:R 2.98)</td><td class="pos">Target</td></tr>
+      <tr><th scope="row">Oct 2</th><td class="txt">Long</td><td>about 30,866 to 30,907</td><td class="txt">Tapped and sank straight through, never wicked off</td><td>none</td><td class="txt">No trade</td></tr>
+      <tr><th scope="row">Oct 2</th><td class="txt">Long</td><td>30,868.82 to 30,932.80</td><td class="txt">Minor break; one candle missed the zone, the next tapped and wicked off with about 30 seconds left</td><td>30,932.6 / 30,868.82 / 30,997.91 (the high, R:R 1.03)</td><td class="pos">Target</td></tr>
+      <tr><th scope="row">Oct 2</th><td class="txt">Long</td><td>about 30,880 to 30,980</td><td class="txt">New zone after the break over 31,000; tap and wick off; &ldquo;I&rsquo;m going to risk 50 points&rdquo;</td><td>30,980 / 30,929.3 / 31,049.08</td><td class="pos">Target</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="section-head">
+    <h2>What the video doesn&rsquo;t say</h2>
+    <p>The video is about judgment at the zone, and she reads most of it by eye. Where the test and the indicator needed a rule, we picked one and marked it <span class="ours">ours</span>.</p>
+  </div>
+  <div class="panel">
+    <ul class="notstated">
+      <li>How the trend and a swing are defined, and whether a break means a wick or a close. <span class="ours">ours</span></li>
+      <li>Which candle makes the zone. She draws it by eye, wick to wick. <span class="ours">ours</span></li>
+      <li>The &ldquo;break of the candle&rdquo; entry, named but never shown.</li>
+      <li>A fixed target. Her drawn targets were about 3R, 1R (the prior high) and 1.4R, with adds and a trail. <span class="ours">ours</span></li>
+      <li>A time window, and how long a zone stays good while you wait for the tap. <span class="ours">ours</span></li>
+      <li>Position size, beyond &ldquo;risk 50 points&rdquo; on one NAS100 trade.</li>
+    </ul>
+  </div>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/GtxZnVr5mtA" title="How to know when to take a supply and demand zone (Her Trading Journal)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Her Trading Journal replays two NAS100 mornings candle by candle on the 1-second chart to show what she waits for once price reaches a supply or demand zone, and when she walks away (34 minutes).</p>
+      <a class="more" href="https://www.youtube.com/watch?v=GtxZnVr5mtA" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">A high win rate, but break-even after costs and no better than random</h2>
+    <p class="tested-lead">With the video's rules (the trend, a break of structure with it, the most recent zone, a tap, then the first candle that closes your way, stop past the zone, target the last swing), NQ futures 5-minute bars from Oct 2025 to Nov 2026 gave 807 trades that won 61% of the time and lost 0.02R each after costs. Random sides at the same moments with the same stop and target distance also lost 0.02R, and the real trades beat only half of the 100 random runs. Fixed 3R targets made +0.03R a trade, still close to random.</p>
+    <ul class="tested-stats">
+      <li><b>807</b><span>zone entries, NQ 5-minute, Oct 2025 to Nov 2026</span></li>
+      <li><b>61%</b><span>win rate with the last-swing target</span></li>
+      <li><b class="neg">&minus;0.02R</b><span>average per trade, after a tick of slippage each way and fees</span></li>
+      <li><b>&minus;0.02R</b><span>random side at the same moments, same stop and target (median of 100 runs)</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R</th></tr></thead>
+      <tbody>
+        <tr><td>Video rules, target the last swing</td><td>807</td><td>&minus;0.02R</td></tr>
+        <tr><td>Random side, same moments, stop and target (median of 100; real beat 50)</td><td>807</td><td>&minus;0.02R</td></tr>
+        <tr><td>Fixed 1R / 2R / 3R target</td><td>701 / 624 / 596</td><td>&minus;0.03R / &minus;0.02R / +0.03R</td></tr>
+        <tr><td>3R target vs random median (real beat 72 of 100)</td><td>596</td><td>+0.03R / +0.00R</td></tr>
+        <tr><td>Longs / shorts</td><td>402 / 405</td><td>&minus;0.03R / &minus;0.01R</td></tr>
+        <tr><td>Entries before 9:30 / 9:30 to 11:55</td><td>318 / 489</td><td>&minus;0.05R / 0.00R</td></tr>
+        <tr><td>Oct-Dec 2025 / Jan-Jun 2026 / Jul-Nov 2026</td><td>183 / 352 / 272</td><td>+0.01R / +0.02R / &minus;0.10R</td></tr>
+        <tr><td>Break on a close instead of a wick</td><td>566</td><td>&minus;0.04R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The median stop was about 50 NQ points (past the whole zone) and the median target only 0.6 times that, so a 61% win rate only broke even.</li>
+      <li>Every other setting we tried was a little worse: bigger or smaller trend swings (2 or 5 candles a side), no doji skip, a shorter zone lookback, a 1-hour wait for the tap.</li>
+      <li>She draws zones, trend and targets by eye, adds to winners and trails; the test uses fixed rules for all of those (marked ours on the page) and no adds.</li>
+      <li>Our rules reproduce her Oct 1 short and both Oct 2 examples on NQ: the same zones, the dead zone, the missed tap and the long that hit her target.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> Databento NQ front-month 1-minute bars rolled up to 5-minute bars, overnight included, Oct 6, 2025 to Nov 24, 2026. Trend (ours): the direction of the last break of a swing with 3 candles on each side. Break of structure: price trades past the last 1-candle swing high or low in the trend's direction. Zone (ours): the last opposite-colored candle before the break (bodies under 10% of the range skipped, 12 candles back), high to low. It must be tapped; if price trades past its far side first it is dead; it waits 36 candles at most. Entry: the close of the first candle after the tap that closes in the trade's direction, 8:00 to 11:55 New York. Stop one tick past the zone. Target: the nearest earlier swing past the entry (2R if none). Out at 15:55, one trade at a time; if a bar hits the stop and the target, the stop counts. Costs: 1 tick each way plus $4.50 a round trip on NQ. Random: a random side at the same entry bar and price, same risk and target distance, 100 runs. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the same rules as our test. Put it on a 5-minute chart (NQ1!, MNQ1! or NAS100). It boxes each new zone after a break of structure with the trend, greys out zones that get traded through, labels the entry on the first close your way after a tap, and draws the stop past the zone and the target. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Supply &amp; Demand Zone Entry</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Most recent zone only, tap required, entry on the close, dead zones greyed; every number the video leaves open is a setting (swing size, zone candle, wait, entry window, fallback target); alerts for each entry and exit.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/supply-demand-zone-entry.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>How do you mark a supply or demand zone?</h3><p>From the top of the wick to the bottom of the candle where the move started, and only the most recent one after a break of structure in the trend's direction. In the video she draws it by eye; on NQ her zones lined up with the last opposite-colored candle before the break, which is the rule our test uses.</p></div>
+    <div class="qa"><h3>What is the conservative entry at a zone?</h3><p>After price taps the zone, wait for a candle to close in your direction: a red close off a supply zone to sell, a green close off a demand zone to buy. The aggressive entry is on the tap itself, and only if price wicks straight off the zone.</p></div>
+    <div class="qa"><h3>When is a supply or demand zone invalid?</h3><p>When price trades past its far side before you get in: above a supply zone or below a demand zone. She doesn't wait to see if it holds anyway. She keeps the same bias and waits for a completely new break of structure and a new zone.</p></div>
+    <div class="qa"><h3>Does the supply and demand zone entry work?</h3><p>Not as a mechanical entry in our test. On NQ 5-minute bars from Oct 2025 to Nov 2026, the video's rules (trend, break, most recent zone, tap, close your way, stop past the zone, target the last swing) took 807 trades, won 61% and lost 0.02R a trade after costs, the same as random sides at the same moments.</p></div>
+  </div><!-- /faq -->
+  <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that wait for price to come back to a level.</p></div>
+  <div class="relgrid">
+    <a href="/setups/ict-made-simple.html"><span class="k">Morning</span><h3>ICT Made Simple</h3><p>A liquidity sweep, a break of structure, then the order block or gap.</p></a>
+    <a href="/setups/market-memory.html"><span class="k">All session</span><h3>Market Memory</h3><p>The level where sellers stepped in yesterday, traded on the retest.</p></a>
+    <a href="/setups/volman-block-first-break.html"><span class="k">All session</span><h3>Volman Block &amp; First Break</h3><p>Tight price near the 21 EMA, then the breakout candle.</p></a>
+  </div><!-- /related -->
+  <div class="rule">
+    <div>
+      <h2>Patience at the zone is real. As a mechanical entry, it broke even.</h2>
+      <p>Waiting for the tap and a close your way kept the win rate high, about 61%, but the targets were close and the stops sat past the whole zone. Coded on 14 months of NQ, the trades came out a hair under zero after costs, the same as random sides at the same moments.</p>
+    </div>
+    <div>
+      <ul>
+        <li>The skill she teaches, reading how candles behave at the zone, is the part our rules can only approximate.</li>
+        <li>Her adds and trail are not in the test. Fixed 3R targets did a little better (+0.03R), still close to random.</li>
+        <li>Most of her edge in the video came from entering near the zone&rsquo;s edge, which made her stop smaller than a close-based entry.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">From &ldquo;How to know when to take a supply and demand zone&rdquo; on the Her Trading Journal YouTube channel, published Oct 4, 2026. Example bars are real NQ futures 5-minute bars (Databento 1-minute bars rolled up). Not financial advice.</p>
+</main>
+
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>

@@ -255,6 +255,34 @@ PAGES = [
          "Random: a random day in the same stock, entry at the open, the same percent stop and target, 100 runs."),
 },
 {
+ "path": "setups/supply-demand-zone-entry.html", "name": "Supply & Demand Zone Entry", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "A high win rate, but break-even after costs and no better than random",
+ "lead": "With the video's rules (the trend, a break of structure with it, the most recent zone, a tap, then the first candle that closes your way, stop past the zone, target the last swing), NQ futures 5-minute bars from Oct 2025 to Nov 2026 gave 807 trades that won 61% of the time and lost 0.02R each after costs. "
+         "Random sides at the same moments with the same stop and target distance also lost 0.02R, and the real trades beat only half of the 100 random runs. "
+         "Fixed 3R targets made +0.03R a trade, still close to random.",
+ "stats": [["807", "zone entries, NQ 5-minute, Oct 2025 to Nov 2026"], ["61%", "win rate with the last-swing target"], ["&minus;0.02R", "average per trade, after a tick of slippage each way and fees", "neg"],
+           ["&minus;0.02R", "random side at the same moments, same stop and target (median of 100 runs)"]],
+ "table": {"head": ["Version", "Trades", "Avg R"],
+           "rows": [["Video rules, target the last swing", "807", "&minus;0.02R"],
+                    ["Random side, same moments, stop and target (median of 100; real beat 50)", "807", "&minus;0.02R"],
+                    ["Fixed 1R / 2R / 3R target", "701 / 624 / 596", "&minus;0.03R / &minus;0.02R / +0.03R"],
+                    ["3R target vs random median (real beat 72 of 100)", "596", "+0.03R / +0.00R"],
+                    ["Longs / shorts", "402 / 405", "&minus;0.03R / &minus;0.01R"],
+                    ["Entries before 9:30 / 9:30 to 11:55", "318 / 489", "&minus;0.05R / 0.00R"],
+                    ["Oct-Dec 2025 / Jan-Jun 2026 / Jul-Nov 2026", "183 / 352 / 272", "+0.01R / +0.02R / &minus;0.10R"],
+                    ["Break on a close instead of a wick", "566", "&minus;0.04R"]]},
+ "notes": ["The median stop was about 50 NQ points (past the whole zone) and the median target only 0.6 times that, so a 61% win rate only broke even.",
+           "Every other setting we tried was a little worse: bigger or smaller trend swings (2 or 5 candles a side), no doji skip, a shorter zone lookback, a 1-hour wait for the tap.",
+           "She draws zones, trend and targets by eye, adds to winners and trails; the test uses fixed rules for all of those (marked ours on the page) and no adds.",
+           "Our rules reproduce her Oct 1 short and both Oct 2 examples on NQ: the same zones, the dead zone, the missed tap and the long that hit her target."],
+ "how": ("Databento NQ front-month 1-minute bars rolled up to 5-minute bars, overnight included, Oct 6, 2025 to Nov 24, 2026. "
+         "Trend (ours): the direction of the last break of a swing with 3 candles on each side. Break of structure: price trades past the last 1-candle swing high or low in the trend's direction. "
+         "Zone (ours): the last opposite-colored candle before the break (bodies under 10% of the range skipped, 12 candles back), high to low. It must be tapped; if price trades past its far side first it is dead; it waits 36 candles at most. "
+         "Entry: the close of the first candle after the tap that closes in the trade's direction, 8:00 to 11:55 New York. Stop one tick past the zone. Target: the nearest earlier swing past the entry (2R if none). Out at 15:55, one trade at a time; if a bar hits the stop and the target, the stop counts. "
+         "Costs: 1 tick each way plus $4.50 a round trip on NQ. Random: a random side at the same entry bar and price, same risk and target distance, 100 runs."),
+},
+{
  "path": "setups/volman-block-first-break.html", "name": "Volman Block Break & First Break", "group": "Setups",
  "verdict": "none", "chip": "Worse than random entries",
  "headline": "Both breaks lost on NQ, and first breaks did worse than random",
