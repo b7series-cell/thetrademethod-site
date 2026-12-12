@@ -547,6 +547,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "supply-demand-zone-entry",
+    href:    "/setups/supply-demand-zone-entry.html",
+    added:   "2026-12-12",
+    nav:     "Supply & Demand Zone Entry",
+    title:   "When to take a supply and demand zone — tested on NQ",
+    thesis:  "Her Trading Journal's patience rules at the zone: trend, a break of structure, the most recent zone only, a tap, then a candle that closes your way. Through the zone means no trade. On 14 months of NQ it broke even, no better than random.",
+    session: "NAS100 / NQ · 5-minute · 8:00 – 11:55",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 3,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Supply & Demand Zone Entry",
+        blurb: "Boxes the most recent zone after each break of structure with the trend, greys out zones that get traded through, marks the first close your way after a tap with the stop past the zone and the last-swing target, and alerts. Same rules as our NQ test.",
+        url:   "",
+        file:  "/pine/supply-demand-zone-entry.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "ema-20-50-200",
     href:    "/setups/ema-20-50-200.html",
     added:   "2026-12-11 09:00",

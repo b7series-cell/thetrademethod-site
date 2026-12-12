@@ -26,6 +26,16 @@ FAQ = {
   ("Does the 20/50/200 EMA good deal strategy work?", "Not on US stocks in our test. Daily bars from Sep 2022 to Nov 2026, with the video's rules and our numbers, gave 15,983 trades at +0.03R a trade after costs, while random entries with the same stop and target sizes made +0.08R; all 100 random runs did better. 28 forex pairs gave only 42 trades."),
  ],
 },
+"/setups/supply-demand-zone-entry.html": {
+ "q": "When should you take a supply and demand zone?",
+ "a": "Take a supply or demand zone only on the trend's side, and only the most recent zone made by a break of structure. Price has to tap it; then wait while it stays inside and enter when a candle closes your way. If price goes through the zone first, skip it and wait for a new setup.",
+ "faq": [
+  ("How do you mark a supply or demand zone?", "From the top of the wick to the bottom of the candle where the move started, and only the most recent one after a break of structure in the trend's direction. In the video she draws it by eye; on NQ her zones lined up with the last opposite-colored candle before the break, which is the rule our test uses."),
+  ("What is the conservative entry at a zone?", "After price taps the zone, wait for a candle to close in your direction: a red close off a supply zone to sell, a green close off a demand zone to buy. The aggressive entry is on the tap itself, and only if price wicks straight off the zone."),
+  ("When is a supply or demand zone invalid?", "When price trades past its far side before you get in: above a supply zone or below a demand zone. She doesn't wait to see if it holds anyway. She keeps the same bias and waits for a completely new break of structure and a new zone."),
+  ("Does the supply and demand zone entry work?", "Not as a mechanical entry in our test. On NQ 5-minute bars from Oct 2025 to Nov 2026, the video's rules (trend, break, most recent zone, tap, close your way, stop past the zone, target the last swing) took 807 trades, won 61% and lost 0.02R a trade after costs, the same as random sides at the same moments."),
+ ],
+},
 "/setups/volman-block-first-break.html": {
  "q": "What are Bob Volman's Block Break and First Break?",
  "a": "Block Break and First Break are two of Bob Volman's scalping setups. In a trend along the 21 EMA, a Block Break buys the break of a tight block near the EMA, and a First Break buys the break of the previous candle's high after the first pullback from a strong move. The stop goes just past the last candle.",
