@@ -1,0 +1,179 @@
+//@version=6
+// =====================================================================
+// Wyckoff Spring & Upthrust — thetrademethod.com
+//
+// The two Wyckoff trades from Mind Math Money's "All Wyckoff Trading
+// Secrets in 73 Minutes" (YouTube bUk2essMH2A), built to the same rules as
+// our daily US stock test. The video says the method works on any market
+// and time frame, but is stronger on higher time frames and liquid markets.
+//
+// From the video:
+//   - a spring is a false break below the support of a trading range
+//     (accumulation, which comes after a downtrend): price dips under the
+//     low and comes straight back
+//   - buy when price returns above support, at the close of the candle
+//     that closes back above it; stop just below the spring low; target
+//     the top of the range, or a fixed 2R
+//   - an upthrust is the mirror at the top of a range (distribution, after
+//     an uptrend): short the close back under resistance, stop just above
+//     the upthrust high, target the bottom of the range
+//   - wait for confirmation; don't buy while price is still falling
+//
+// Ours (the video gives no numbers):
+//   - the range = the last 40 candles; its width 3 to 12 x ATR(14)
+//   - support (resistance) touched in at least 2 separate swings
+//     (within 0.25 ATR, 5+ candles apart): the selling climax and the test
+//   - a prior trend = a 15%+ move into the range over the 60 candles before it
+//   - the spring may go at most 2 ATR past the range and must come back
+//     within 3 candles, on a green candle (red for an upthrust)
+//   - stop 0.05 ATR past the spring low (upthrust high); out after 60
+//     candles; stop first if one candle hits both; one trade at a time
+//     on each side
+// It marks setups and trades. It does not place them.
+// =====================================================================
+indicator("Wyckoff Spring & Upthrust [TTM]", shorttitle = "Wyckoff Spring/UT", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500)
+
+// ---------------------------------------------------------------- inputs
+gR = "Trading range (ours)"
+lenR    = input.int(40, "Range length (candles)", minval = 10, maxval = 200, group = gR)
+wMin    = input.float(3.0, "Range width at least (x ATR)", minval = 0, step = 0.5, group = gR)
+wMax    = input.float(12.0, "Range width at most (x ATR)", minval = 1, step = 0.5, group = gR)
+nTouch  = input.int(2, "Separate touches of the edge", minval = 1, maxval = 5, group = gR)
+useTr   = input.bool(true, "Need a prior trend into the range (video)", group = gR)
+preN    = input.int(60, "Prior trend: look back (candles)", minval = 10, maxval = 300, group = gR)
+prePct  = input.float(15.0, "Prior trend: move at least (%)", minval = 1, step = 1, group = gR)
+gT = "Trade"
+maxDep  = input.float(2.0, "Spring depth at most (x ATR, ours)", minval = 0.25, step = 0.25, group = gT)
+backN   = input.int(3, "Must close back within (candles, ours)", minval = 0, maxval = 10, group = gT)
+engulf  = input.bool(false, "Only an engulfing candle (the video's example)", group = gT)
+tgtMode = input.string("Range edge", "Target", options = ["Range edge", "Fixed R"], group = gT)
+tgtR    = input.float(2.0, "Fixed R target", minval = 0.5, step = 0.25, group = gT)
+tmax    = input.int(60, "Time exit (candles, ours)", minval = 1, maxval = 500, group = gT)
+gS = "Show"
+showLong  = input.bool(true, "Springs (long)", group = gS)
+showShort = input.bool(true, "Upthrusts (short)", group = gS)
+showBox   = input.bool(true, "Trading range box at the signal", group = gS)
+gA = "Alerts"
+alertSig  = input.bool(true, "Alert: entry", group = gA)
+alertExit = input.bool(true, "Alert: exit", group = gA)
+
+// ---------------------------------------------------------------- series
+atrv  = ta.sma(ta.tr(true), 14)[1]
+supp  = ta.lowest(low, lenR)[1]
+resi  = ta.highest(high, lenR)[1]
+width = resi - supp
+rangeOK = atrv > 0 and width >= wMin * atrv and width <= wMax * atrv
+preHi = ta.highest(close, preN + 1)[lenR]
+preLo = ta.lowest(close, preN + 1)[lenR]
+downIn = not useTr or preHi >= (1 + prePct / 100) * close[lenR]
+upIn   = not useTr or preLo <= close[lenR] / (1 + prePct / 100)
+
+// separate touches of the edge inside the range (groups of hits 5+ candles apart)
+touches(bool lowSide, float lvl, float tol) =>
+    int n = 0
+    int last = -100
+    for i = lenR to 1
+        bool hit = lowSide ? low[i] <= lvl + tol : high[i] >= lvl - tol
+        if hit
+            if n == 0 or (lenR - i) - last >= 5
+                n += 1
+            last := lenR - i
+    n
+
+type Side
+    int   dir
+    bool  pend = false
+    int   pStart = na
+    float pS = na
+    float pR = na
+    float pExt = na
+    float pAtr = na
+    bool  inTr = false
+    int   eBar = na
+    float ePx = na
+    float sPx = na
+    float tPx = na
+    line  lnS = na
+    line  lnT = na
+
+var Side L = Side.new(1)
+var Side S = Side.new(-1)
+
+exitTrade(Side s, float px, string why) =>
+    s.inTr := false
+    s.lnS.set_x2(bar_index)
+    s.lnT.set_x2(bar_index)
+    bool win = why == "target"
+    label.new(bar_index, s.dir > 0 ? (win ? high : low) : (win ? low : high), why, style = s.dir > 0 ? (win ? label.style_label_down : label.style_label_up) : (win ? label.style_label_up : label.style_label_down), color = win ? #30d158 : #ff6961, textcolor = color.black, size = size.tiny)
+    if alertExit
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (s.dir > 0 ? "spring" : "upthrust") + ' exit ' + why + '","price":' + str.tostring(px) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+step(Side s, bool show) =>
+    int d = s.dir
+    // manage an open trade (from the candle after entry)
+    if s.inTr and bar_index > s.eBar
+        float st = s.sPx
+        float tg = s.tPx
+        if (open - st) * d <= 0
+            exitTrade(s, open, "stop")
+        else if (open - tg) * d >= 0
+            exitTrade(s, open, "target")
+        else if ((d > 0 ? low : high) - st) * d <= 0
+            exitTrade(s, st, "stop")
+        else if ((d > 0 ? high : low) - tg) * d >= 0
+            exitTrade(s, tg, "target")
+        else if bar_index - s.eBar >= tmax
+            exitTrade(s, close, "time")
+    // a new dip past the range edge
+    if not s.pend
+        bool dip = d > 0 ? low < supp : high > resi
+        bool ctx = d > 0 ? downIn : upIn
+        if rangeOK and ctx and dip and touches(d > 0, d > 0 ? supp : resi, 0.25 * atrv) >= nTouch
+            s.pend := true
+            s.pStart := bar_index
+            s.pS := supp
+            s.pR := resi
+            s.pExt := d > 0 ? low : high
+            s.pAtr := atrv
+    // waiting for the close back inside
+    if s.pend
+        s.pExt := d > 0 ? math.min(s.pExt, low) : math.max(s.pExt, high)
+        float edge = d > 0 ? s.pS : s.pR
+        if (d > 0 ? edge - s.pExt : s.pExt - edge) > maxDep * s.pAtr
+            s.pend := false
+        else
+            bool back = d > 0 ? close > edge and close > open : close < edge and close < open
+            if back and engulf
+                back := d > 0 ? close[1] < open[1] and close >= open[1] and open <= close[1] : close[1] > open[1] and close <= open[1] and open >= close[1]
+            if back
+                s.pend := false
+                float stp = s.pExt - d * 0.05 * s.pAtr
+                float risk = (close - stp) * d
+                float tg = tgtMode == "Fixed R" ? close + d * tgtR * risk : (d > 0 ? s.pR : s.pS)
+                if not s.inTr and risk > 0 and (tg - close) * d > 0 and show
+                    s.inTr := true
+                    s.eBar := bar_index
+                    s.ePx := close
+                    s.sPx := stp
+                    s.tPx := tg
+                    s.lnS := line.new(bar_index, stp, bar_index + 1, stp, color = #ff6961, width = 1)
+                    s.lnT := line.new(bar_index, tg, bar_index + 1, tg, color = #30d158, width = 1)
+                    if showBox
+                        box.new(s.pStart - lenR, s.pR, s.pStart - 1, s.pS, border_color = #2997ff, bgcolor = color.new(#2997ff, 90))
+                    label.new(bar_index, d > 0 ? low : high, (d > 0 ? "Spring buy " : "Upthrust sell ") + str.tostring(close, format.mintick) + "\nstop " + str.tostring(stp, format.mintick) + "\ntarget " + str.tostring(tg, format.mintick), style = d > 0 ? label.style_label_up : label.style_label_down, color = d > 0 ? #30d158 : #ff6961, textcolor = color.black, size = size.small)
+                    if alertSig
+                        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + (d > 0 ? "spring buy" : "upthrust sell") + '","price":' + str.tostring(close) + ',"stop":' + str.tostring(stp) + ',"target":' + str.tostring(tg) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+            else if bar_index - s.pStart >= backN
+                s.pend := false
+    if s.inTr
+        s.lnS.set_x2(bar_index + 1)
+        s.lnT.set_x2(bar_index + 1)
+
+if barstate.isconfirmed
+    step(L, showLong)
+    step(S, showShort)
+
+plot(showBox ? supp : na, "Range support", color = color.new(#2997ff, 60), style = plot.style_stepline)
+plot(showBox ? resi : na, "Range resistance", color = color.new(#2997ff, 60), style = plot.style_stepline)
+
+alertcondition(false, "Wyckoff Spring/UT (use Any alert() function call)", "Use 'Any alert() function call' for entries and exits")

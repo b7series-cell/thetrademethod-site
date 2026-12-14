@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/auction-market-theory.html",
  "mainEntityOfPage": "https://thetrademethod.com/auction-market-theory.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-12-09",
+ "dateModified": "2026-12-14",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -325,8 +325,8 @@
     .sheet .section-head + .amt-steps { margin-top:24px; }
   }
 </style>
-<script src="/js/nav.js?v=64" defer></script>
-<script src="/js/site.js?v=119" defer></script>
+<script src="/js/nav.js?v=65" defer></script>
+<script src="/js/site.js?v=120" defer></script>
 <script src="/js/amt-anim.js?v=2" defer></script>
 <link rel="stylesheet" href="/css/candle-bg.css?v=3">
 <script src="/js/candle-bg.js?v=54" defer></script>
@@ -398,7 +398,7 @@
   {
    "@type": "ListItem",
    "position": 3,
-   "name": "Auction Market Theory",
+   "name": "Auction Market Theory Explained for Beginners",
    "item": "https://thetrademethod.com/auction-market-theory.html"
   }
  ]
@@ -412,7 +412,7 @@
 <main class="sheet">
 
   <a class="back" href="/fundamentals/">&lsaquo; Fundamentals</a>
-  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-22">Nov 22, 2026</time></p><!-- /byline -->
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-14">Dec 14, 2026</time></p><!-- /byline -->
 
   <header class="top" data-candle-bg="auction-market-theory">
     <div>
@@ -430,7 +430,7 @@
       <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Loses</b></a><!--/tested-chip-->
     </div>
   </header>
-  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is auction market theory?</h2><p>Auction market theory treats the market as an auction with three phases: balance, where price rotates between two walls; transition, where big orders accept value outside the range; and imbalance, a trend toward the next area of value. Fabio Valentini's first step is naming the phase, then reading it with <a href="/order-flow.html">order flow</a> and the <a href="/setups/volume-profile-system.html">volume profile</a>.</p></section><!-- /define -->
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is auction market theory?</h2><p>Auction market theory treats the market as an auction with three phases: balance, where price rotates between two walls; transition, where big orders accept value outside the range; and imbalance, a trend toward the next area of value. Fabio Valentini's first step is naming the phase, then reading it with order flow and the volume profile.</p></section><!-- /define -->
 
   <nav class="ribbon seven" aria-label="Where to start">
     <div><div class="t">step 1</div><div class="n">Read the regime</div></div>
@@ -938,6 +938,38 @@
   </section>
   <!--tested:end-->
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Loses</span></div>
+    <h2 id="tested-h">Small targets did beat big ones inside balance, but wall to wall still lost</h2>
+    <p class="tested-lead">We coded a balanced market and its walls on 16 years of Nasdaq futures 5-minute bars: the last 10 sessions' value area, with most closes inside it. Fading a poke past a wall lost money with every target. The video's 1.5R and 2R targets lost least and the far wall lost most. Trading the transition out of balance lost more, and random entries did better.</p>
+    <ul class="tested-stats">
+      <li><b>979</b><span>wall trades in balance, NQ 5-minute, 2011-2026</span></li>
+      <li><b class="neg">&minus;0.07R</b><span>with a 2R target</span></li>
+      <li><b class="neg">&minus;0.13R</b><span>target at the far wall</span></li>
+      <li><b class="neg">&minus;0.15R</b><span>transition trades, 2R target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Trade and target</th><th scope="col">Trades</th><th scope="col">Win %</th><th scope="col">Avg R</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Wall trade, 1.5R</td><td>979</td><td>41%</td><td>&minus;0.08R</td><td>&minus;0.08R</td></tr>
+        <tr><td>Wall trade, 2R</td><td>979</td><td>35%</td><td>&minus;0.07R</td><td>&minus;0.09R</td></tr>
+        <tr><td>Wall trade, 5R</td><td>979</td><td>23%</td><td>&minus;0.09R</td><td>&minus;0.02R</td></tr>
+        <tr><td>Wall trade, to the far wall</td><td>979</td><td>21%</td><td>&minus;0.13R</td><td>&minus;0.08R</td></tr>
+        <tr><td>Transition, 2R</td><td>1,254</td><td>34%</td><td>&minus;0.15R</td><td>+0.02R</td></tr>
+        <tr><td>Transition, 5R</td><td>1,254</td><td>28%</td><td>&minus;0.12R</td><td>+0.15R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The video's point about targets held: inside balance, 1.5R to 2R did better than 5R or the far wall. None of them paid.</li>
+      <li>Wall trades lost far more from 2011 to 2018 (&minus;0.10R to &minus;0.22R) than from 2019 on (&minus;0.05R to +0.01R), so recent years were close to break-even.</li>
+      <li>The video reads order flow (trapped buyers, absorption, delta) at the wall before trading it. This test only had price and volume bars, so it trades every poke and close back inside, which is a looser version.</li>
+      <li>The data is the continuous front-month contract, not adjusted for rolls, so four times a year the 10-day value area spans a roll gap.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> NQ futures 5-minute regular-hours bars, 2011 to Nov 2026, 0.5 points of costs a round trip, R capped at +10. Ours, because the video gives no numbers: the composite is the last 10 sessions' value area (70% of the volume around the point of control, 5-point bins, each bar's volume at its typical price); the market is in balance when at least 7 of those 10 closes are inside it. Wall trade: in balance, a bar pokes past a wall and closes back inside; enter at the close, stop a tick past the bar. Transition: six 5-minute closes in a row outside the area; enter with it, stop a tick back inside the wall. Signals 9:45 to 3:30, first per side a day, out at 3:55, stop first. Random entries: 5 per trade, a random bar the same day, same side, the same stop and target in points. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
     <h2 class="ind-heading">The indicator</h2>
     <p class="ind-note">A TradingView script (Pine Script v6) for the first question in the video: is the market in balance? Use a 5-minute chart. It marks and alerts. It does not place trades or read order flow.</p>
@@ -956,6 +988,8 @@
     </ul>
   </section>
 
+  <!--tested:start-->
+
   <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
   <div class="faq">
     <div class="qa"><h3>Can a trending market be in balance?</h3><p>Yes. Through one summer the Nasdaq rotated inside a three-month range on the composite profile, running to one extreme, getting rejected and running to the other.</p></div>
@@ -963,8 +997,6 @@
     <div class="qa"><h3>How do you trade inside balance?</h3><p>Wall to wall. Trade the rejection at one wall toward the other, then expect the opposite at the other boundary. The realistic target is about 1:1.5 to 1:2, not 1:5.</p></div>
     <div class="qa"><h3>Does trading wall to wall work?</h3><p>Not on its own in our test. On NQ futures 5-minute bars from 2011 to 2026, 979 wall rejections in a balanced market lost 0.07R to 0.08R a trade with 1.5R or 2R targets, a bit better than a 5R target (-0.09R) or the far wall (-0.13R), as the video says. Trading the transition out of balance lost more (-0.15R) and did worse than random entries.</p></div>
   </div><!-- /faq -->
-  <!--tested:start-->
-
   <div class="rule">
     <div>
       <h2>Learn the auction first. Strategies come and go.</h2>

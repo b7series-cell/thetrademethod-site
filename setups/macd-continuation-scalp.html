@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/macd-continuation-scalp.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/macd-continuation-scalp.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-11-28",
+ "dateModified": "2026-12-14",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -226,8 +226,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/apple.css?v=33">
 <link rel="stylesheet" href="/css/tested.css?v=4">
-<script src="/js/nav.js?v=64" defer></script>
-<script src="/js/site.js?v=119" defer></script>
+<script src="/js/nav.js?v=65" defer></script>
+<script src="/js/site.js?v=120" defer></script>
 <script src="/js/anim-kit.js?v=2" defer></script>
 <script src="/js/macd-anim.js?v=1" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
@@ -337,7 +337,7 @@
 <main class="sheet">
 
   <a class="back" href="/setups/">&lsaquo; All setups</a>
-  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-28">Nov 28, 2026</time></p><!-- /byline -->
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-14">Dec 14, 2026</time></p><!-- /byline -->
 
   <header class="top" data-candle-bg="macd-continuation-scalp">
     <div>
@@ -653,6 +653,32 @@
     <aside class="live-side" aria-live="polite"></aside>
   </section>
 
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">With the video's rules on 1-minute bars, no better than random entries</h2>
+    <p class="tested-lead">We coded the video's 3/9/5 MACD rules on five years of 1-minute bars and on 10,255 stocks in play. Before costs it came out flat; after costs it lost about a fifth of its risk per trade, the same as random entries with the same stops and exits.</p>
+    <ul class="tested-stats">
+      <li><b>47,524</b><span>trades, 12 large caps, 1-minute, 5 years</span></li>
+      <li><b>27%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.18R</b><span>average per trade</span></li>
+      <li><b>&minus;0.17R</b><span>random entries, same days, stop and exit</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Universe</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Before costs</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>12 large caps and SPY/QQQ, 2021 to 2026</td><td>47,524</td><td>&minus;0.18R</td><td>&minus;0.01R</td><td>&minus;0.17R</td></tr>
+        <tr><td>Gap-up stocks in play (Gap Give and Go days), 2022 to 2026</td><td>27,531</td><td>&minus;0.27R</td><td>&minus;0.03R</td><td>&minus;0.24R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The stop under the dip is tight (about 0.16% of price on the large caps), so a cent or two of costs is a big share of the risk. Longs and shorts did the same.</li>
+      <li>The video's charts are marked hypothetical, with no ticker, date or prices, so its examples couldn't be checked against real data.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 1-minute regular-hours bars: AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, QQQ, SPY and TSLA from Nov 2021 to Nov 2026 (1 bp a side), and 10,255 gap-up days from the Gap Give and Go test (5 bp a side). MACD 3/9/5 restarted each day (the video). Flat around zero: the MACD line within 0.15 &times; the 1-minute ATR(14) of zero for 3 to 15 bars (ours). Expansion past that band, a dip under the signal with both lines still above zero, entry at the close of the bar that crosses back over, stop a cent under the dip's low, exit at the close of the bar that crosses back under (the video). Shorts are the mirror. One trade per setup. Results in R capped at +10R. Random entries: 10 per trade, a random bar the same day, same side, stop size and MACD exit. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
     <h2 class="ind-heading">The indicator</h2>
     <p class="ind-note">One TradingView script for the setup (Pine Script v6), for 1-minute charts. It draws the 3/9/5 MACD, its signal line and the flat band
@@ -696,32 +722,6 @@
     <div class="qa"><h3>When should you not take it?</h3><p>On a choppy ticker with no consolidation or context, or on a second cross of a move that already ran through the full sequence.</p></div>
     <div class="qa"><h3>Does the MACD continuation scalp work?</h3><p>Not in our test. With the video's rules on five years of 1-minute bars, 47,524 trades on 12 large caps lost 0.18R each, the same as random entries (-0.17R). Before costs it was flat; the tight stop makes costs a big share of the risk.</p></div>
   </div><!-- /faq -->
-  <!--tested:start-->
-  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
-    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
-    <h2 id="tested-h">With the video's rules on 1-minute bars, no better than random entries</h2>
-    <p class="tested-lead">We coded the video's 3/9/5 MACD rules on five years of 1-minute bars and on 10,255 stocks in play. Before costs it came out flat; after costs it lost about a fifth of its risk per trade, the same as random entries with the same stops and exits.</p>
-    <ul class="tested-stats">
-      <li><b>47,524</b><span>trades, 12 large caps, 1-minute, 5 years</span></li>
-      <li><b>27%</b><span>win rate</span></li>
-      <li><b class="neg">&minus;0.18R</b><span>average per trade</span></li>
-      <li><b>&minus;0.17R</b><span>random entries, same days, stop and exit</span></li>
-    </ul>
-    <div class="tested-table-wrap"><table>
-      <thead><tr><th scope="col">Universe</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Before costs</th><th scope="col">Random entries</th></tr></thead>
-      <tbody>
-        <tr><td>12 large caps and SPY/QQQ, 2021 to 2026</td><td>47,524</td><td>&minus;0.18R</td><td>&minus;0.01R</td><td>&minus;0.17R</td></tr>
-        <tr><td>Gap-up stocks in play (Gap Give and Go days), 2022 to 2026</td><td>27,531</td><td>&minus;0.27R</td><td>&minus;0.03R</td><td>&minus;0.24R</td></tr>
-      </tbody>
-    </table></div>
-    <ul class="tested-notes">
-      <li>The stop under the dip is tight (about 0.16% of price on the large caps), so a cent or two of costs is a big share of the risk. Longs and shorts did the same.</li>
-      <li>The video's charts are marked hypothetical, with no ticker, date or prices, so its examples couldn't be checked against real data.</li>
-    </ul>
-    <p class="tested-how"><b>How we tested.</b> 1-minute regular-hours bars: AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, QQQ, SPY and TSLA from Nov 2021 to Nov 2026 (1 bp a side), and 10,255 gap-up days from the Gap Give and Go test (5 bp a side). MACD 3/9/5 restarted each day (the video). Flat around zero: the MACD line within 0.15 &times; the 1-minute ATR(14) of zero for 3 to 15 bars (ours). Expansion past that band, a dip under the signal with both lines still above zero, entry at the close of the bar that crosses back over, stop a cent under the dip's low, exit at the close of the bar that crosses back under (the video). Shorts are the mirror. One trade per setup. Results in R capped at +10R. Random entries: 10 per trade, a random bar the same day, same side, stop size and MACD exit. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
-  </section>
-  <!--tested:end-->
-
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
     <a href="/setups/vwap-reversal.html"><span class="k">All session</span><h3>VWAP Reversal</h3><p>Stack a VWAP band touch, an old horizontal level, and a failure-test reversal candle at the same price — one signal is a guess, three is a trade.</p></a>
