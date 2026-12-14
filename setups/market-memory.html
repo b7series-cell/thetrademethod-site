@@ -62,7 +62,7 @@
  "url": "https://thetrademethod.com/setups/market-memory.html",
  "mainEntityOfPage": "https://thetrademethod.com/setups/market-memory.html",
  "image": "https://thetrademethod.com/assets/og-image.png",
- "dateModified": "2026-12-14",
+ "dateModified": "2026-11-28",
  "inLanguage": "en",
  "author": {
   "@type": "Person",
@@ -335,7 +335,7 @@
 <main class="sheet">
 
   <a class="back" href="/setups/">&lsaquo; All setups</a>
-  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-14">Dec 14, 2026</time></p><!-- /byline -->
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-11-28">Nov 28, 2026</time></p><!-- /byline -->
 
   <header class="top" data-candle-bg="market-memory">
     <div>
@@ -753,33 +753,6 @@
     <aside class="live-side" aria-live="polite"></aside>
   </section>
 
-  <!--tested:start-->
-  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
-    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Loses</span></div>
-    <h2 id="tested-h">With the video's rules on 1-minute bars, lost a fifth of its risk per trade</h2>
-    <p class="tested-lead">We coded the video's day two rules on five years of 1-minute bars: John Wick candles at yesterday's high, low and battle lines, traded to the other side of the box. Only 8% of trades won; 39% were stopped at break even. Random entries did a little worse.</p>
-    <ul class="tested-stats">
-      <li><b>1,923</b><span>day-two trades, 1-minute, 5 years</span></li>
-      <li><b>8%</b><span>win rate</span></li>
-      <li><b class="neg">&minus;0.20R</b><span>average per trade</span></li>
-      <li><b>&minus;0.24R</b><span>random entries, same days, stop and target</span></li>
-    </ul>
-    <div class="tested-table-wrap"><table>
-      <thead><tr><th scope="col">Days traded</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Before costs</th><th scope="col">Random entries</th></tr></thead>
-      <tbody>
-        <tr><td>Day two only (the video)</td><td>1,923</td><td>&minus;0.20R</td><td>&minus;0.06R</td><td>&minus;0.24R</td></tr>
-        <tr><td>Every day</td><td>6,542</td><td>&minus;0.14R</td><td>+0.01R</td><td>&minus;0.20R</td></tr>
-      </tbody>
-    </table></div>
-    <ul class="tested-notes">
-      <li>The test takes the video's AMD trade (Dec 23, 2025): short 215.60 on the break of the John Wick candle at the 216 line, stop 216.27, out at yesterday's low 213.31 for +3.35R.</li>
-      <li>Trades at the inner battle lines broke even (343 trades, +0.00R) while trades at yesterday's high and low lost (1,580 trades, &minus;0.24R). The sample at the inner lines is small.</li>
-      <li>The stop past the John Wick candle is tight (about 0.19% of price), so a cent or two of costs is a big share of the risk.</li>
-    </ul>
-    <p class="tested-how"><b>How we tested.</b> 1-minute regular-hours bars: AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, QQQ, SPY and TSLA from Nov 2021 to Nov 2026, 1 bp a side. Day two: day one's candle at least 0.75 &times; the 20-day ATR open to close, or a gap of 0.5 ATR (ours; the video says a big candle, ideally with a catalyst). Lines: yesterday's high and low, and the battle lines where price never got back above (below) after yesterday's high (low), used when at least a fifth of the range inside the box (ours). John Wick candle: a wick into the line of at least half the bar and a close back in the far half (ours, from the video's 'clear close at the lows'). Entry on the break of that candle within 3 bars, stop a cent past it, break even after +1R, target the other side of the box (the video). Each line once a day, entries until 3:30. The breakout-hold and after-noon backside cases weren't tested. Results in R capped at +10R. Random entries: 10 per trade, a random bar the same day, same side, stop and target sizes. Before June 2024 &minus;0.20R, after it &minus;0.20R. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
-  </section>
-  <!--tested:end-->
-
   <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
     <h2 class="ind-heading">The indicator</h2>
     <p class="ind-note">One TradingView script for the setup (Pine Script v6), for intraday charts; the video&#x27;s AMD chart is 1-minute. It draws
@@ -825,6 +798,33 @@
     <div class="qa"><h3>Where do the stop and target go?</h3><p>Enter on the break of the John Wick candle, stop on its far side, and target the other side of the box. Move the stop to break even once price clears the level with a real hold.</p></div>
     <div class="qa"><h3>Does market memory work?</h3><p>Not in our test. With the video's rules on five years of 1-minute bars, 1,923 day-two trades on 12 large caps lost 0.20R each, a little better than random entries (-0.24R). Only 8% won; 39% were stopped at break even.</p></div>
   </div><!-- /faq -->
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Loses</span></div>
+    <h2 id="tested-h">With the video's rules on 1-minute bars, lost a fifth of its risk per trade</h2>
+    <p class="tested-lead">We coded the video's day two rules on five years of 1-minute bars: John Wick candles at yesterday's high, low and battle lines, traded to the other side of the box. Only 8% of trades won; 39% were stopped at break even. Random entries did a little worse.</p>
+    <ul class="tested-stats">
+      <li><b>1,923</b><span>day-two trades, 1-minute, 5 years</span></li>
+      <li><b>8%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.20R</b><span>average per trade</span></li>
+      <li><b>&minus;0.24R</b><span>random entries, same days, stop and target</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Days traded</th><th scope="col">Trades</th><th scope="col">Avg R</th><th scope="col">Before costs</th><th scope="col">Random entries</th></tr></thead>
+      <tbody>
+        <tr><td>Day two only (the video)</td><td>1,923</td><td>&minus;0.20R</td><td>&minus;0.06R</td><td>&minus;0.24R</td></tr>
+        <tr><td>Every day</td><td>6,542</td><td>&minus;0.14R</td><td>+0.01R</td><td>&minus;0.20R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The test takes the video's AMD trade (Dec 23, 2025): short 215.60 on the break of the John Wick candle at the 216 line, stop 216.27, out at yesterday's low 213.31 for +3.35R.</li>
+      <li>Trades at the inner battle lines broke even (343 trades, +0.00R) while trades at yesterday's high and low lost (1,580 trades, &minus;0.24R). The sample at the inner lines is small.</li>
+      <li>The stop past the John Wick candle is tight (about 0.19% of price), so a cent or two of costs is a big share of the risk.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 1-minute regular-hours bars: AAPL, AMD, COIN, GOOG, HOOD, META, MSFT, MU, NVDA, QQQ, SPY and TSLA from Nov 2021 to Nov 2026, 1 bp a side. Day two: day one's candle at least 0.75 &times; the 20-day ATR open to close, or a gap of 0.5 ATR (ours; the video says a big candle, ideally with a catalyst). Lines: yesterday's high and low, and the battle lines where price never got back above (below) after yesterday's high (low), used when at least a fifth of the range inside the box (ours). John Wick candle: a wick into the line of at least half the bar and a close back in the far half (ours, from the video's 'clear close at the lows'). Entry on the break of that candle within 3 bars, stop a cent past it, break even after +1R, target the other side of the box (the video). Each line once a day, entries until 3:30. The breakout-hold and after-noon backside cases weren't tested. Results in R capped at +10R. Random entries: 10 per trade, a random bar the same day, same side, stop and target sizes. Before June 2024 &minus;0.20R, after it &minus;0.20R. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">
     <a href="/setups/fashionably-late.html"><span class="k">All session</span><h3>Fashionably Late</h3><p>Let the low print, let momentum build back to VWAP, and buy the moment the 9 EMA crosses it — proof the turn already happened, not a guess that it will.</p></a>
