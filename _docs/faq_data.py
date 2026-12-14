@@ -26,6 +26,16 @@ FAQ = {
   ("Does the 20/50/200 EMA good deal strategy work?", "Not on US stocks in our test. Daily bars from Sep 2022 to Nov 2026, with the video's rules and our numbers, gave 15,983 trades at +0.03R a trade after costs, while random entries with the same stop and target sizes made +0.08R; all 100 random runs did better. 28 forex pairs gave only 42 trades."),
  ],
 },
+"/setups/wyckoff-spring-upthrust.html": {
+ "q": "What is a Wyckoff spring?",
+ "a": "A Wyckoff spring is a false breakdown at the end of an accumulation range: price dips briefly under the range's support, then large buyers push it straight back above. The trade is to buy the close back above support, put the stop just under the spring low and target the top of the range, or twice the risk.",
+ "faq": [
+  ("What is a Wyckoff upthrust?", "The mirror of a spring, at the top of a distribution range: price pushes briefly over resistance and sellers drive it back under. The trade is to short the close back under resistance, usually on a red candle, with the stop just above the upthrust high and the target at the bottom of the range."),
+  ("What are Wyckoff's three laws?", "Supply and demand (prices rise when demand exceeds supply and fall when supply exceeds demand), cause and effect (a long trading range is the cause of the trend that follows) and effort versus result (volume is the effort, the price move the result; when they disagree, look for a turn)."),
+  ("What are the four Wyckoff market phases?", "Accumulation (a sideways range after a downtrend where large players buy quietly), markup (the uptrend), distribution (a sideways range after an uptrend where they sell) and markdown (the downtrend, which starts when price breaks under the range)."),
+  ("Does the Wyckoff spring work?", "On US stocks, a little. Daily bars from Mar 2022 to Nov 2026, with the video's rules and our range numbers, gave 6,041 springs that made +0.08R a trade after costs against +0.02R for random entries; only 23% won. Upthrusts lost 0.12R a trade, and springs were flat in 2025 and 2026."),
+ ],
+},
 "/setups/supply-demand-zone-entry.html": {
  "q": "When should you take a supply and demand zone?",
  "a": "Take a supply or demand zone only on the trend's side, and only the most recent zone made by a break of structure. Price has to tap it; then wait while it stays inside and enter when a candle closes your way. If price goes through the zone first, skip it and wait for a new setup.",

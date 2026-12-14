@@ -1298,6 +1298,37 @@
       }
     },
 
+    /* Wyckoff Spring & Upthrust: a trend, the climax and automatic reaction that set the range, a test, a sideways
+       range, then a false break past the edge (spring or upthrust), the close back inside and the move to the far side */
+    "wyckoff-spring-upthrust": {
+      story: function (st) {
+        var dir = st.dir = -(st.dir || 1), TC = dir > 0 ? GREEN : RED, S, R, Ls, Lr, edge, far;
+        return [
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: -dir * 0.8, n: 0.4, v: 0.45 }); }),
+          rep(7, function (st, k) { return bar(st, { d: -dir * 1.2, n: 0.5, v: rnd(0.45, 0.7), mk: k === 3 ? { t: dir > 0 ? "Markdown" : "Markup", col: SILK, below: dir < 0 } : null }); }),
+          rep(1, function (st) { return bar(st, { d: -dir * 3.2, n: 0.3, v: 1, uw: dir > 0 ? 0.4 : 1.4, lw: dir > 0 ? 1.4 : 0.4, mk: { t: dir > 0 ? "SC \u00b7 selling climax" : "BC \u00b7 buying climax", col: ORANGE, below: dir > 0 } }); }),
+          rep(3, function (st, k) { return bar(st, { d: dir * 1.5, n: 0.4, v: 0.6, mk: k === 2 ? { t: "AR \u00b7 automatic " + (dir > 0 ? "rally" : "reaction"), col: SILK, below: dir < 0 } : null }); }),
+          rep(1, function (st) {
+            S = recentLow(st, 5); R = recentHigh(st, 5); edge = dir > 0 ? S : R; far = dir > 0 ? R : S;
+            Ls = level(st, S, dir > 0 ? "Support" : "Range low", BLUE); Lr = level(st, R, dir > 0 ? "Range high" : "Resistance", BLUE);
+            return bar(st, { d: -dir * 1.1, n: 0.3, v: 0.45, cap: R, flo: S });
+          }),
+          rep(3, function (st, k) { return bar(st, { to: edge, pull: 0.55, n: 0.3, v: 0.4, cap: R, flo: S, mk: k === 2 ? { t: "ST \u00b7 secondary test", col: SILK, below: dir > 0 } : null }); }),
+          rep(8, function (st, k) { return bar(st, { to: (S + R) / 2 + rnd(-0.35, 0.35) * (R - S), pull: 0.5, n: 0.6, v: rnd(0.25, 0.45), cap: R, flo: S }); }),
+          rep(2, function (st) { return bar(st, { to: edge, pull: 0.5, n: 0.3, v: 0.35, cap: R, flo: S }); }),
+          rep(1, function (st) {
+            var o = { open: st.price, d: dir * 0.3, n: 0.2, v: 0.7, pierce: true, flash: ORANGE, mk: { t: dir > 0 ? "Spring \u00b7 false break under support" : "Upthrust \u00b7 false break over resistance", col: ORANGE, below: dir > 0 } };
+            if (dir > 0) { o.lo = S - 0.12 * (R - S); o.flo = S - 0.12 * (R - S); } else { o.hi = R + 0.12 * (R - S); o.cap = R + 0.12 * (R - S); }
+            return bar(st, o);
+          }),
+          rep(1, function (st) { var o = { open: st.price, d: dir * 1.6, n: 0.2, v: 0.75, flash: TC, mk: { t: dir > 0 ? "Close back above \u00b7 buy" : "Close back under \u00b7 sell", col: TC, below: dir < 0 } }; return bar(st, o); }),
+          rep(5, function (st) { return bar(st, { d: dir * 1.1, n: 0.5, v: rnd(0.45, 0.7) }); }),
+          rep(2, function (st, k) { if (k === 1) { (dir > 0 ? Lr : Ls).col = TC; (dir > 0 ? Lr : Ls).label = "Target \u00b7 other side of the range"; } return bar(st, { d: dir * 1.4, n: 0.4, v: 0.8, flash: k === 1 ? TC : null }); }),
+          rep(4, function (st) { closeLevels(st); return bar(st, { d: dir * 0.6, n: 0.7, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Supply & Demand Zone Entry: a trend leg, a counter candle, the break of structure that makes it the most
        recent zone (boxed wick to wick), a slow pullback that taps the zone, then a close in the trend's direction */
     "supply-demand-zone-entry": {

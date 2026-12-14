@@ -255,6 +255,34 @@ PAGES = [
          "Random: a random day in the same stock, entry at the open, the same percent stop and target, 100 runs."),
 },
 {
+ "path": "setups/wyckoff-spring-upthrust.html", "name": "Wyckoff Spring & Upthrust", "group": "Setups",
+ "verdict": "mixed", "chip": "Springs beat random, upthrusts lost",
+ "headline": "Springs made a small profit and beat random entries; upthrusts lost",
+ "lead": "With the video's rules (a false break of a trading range that closes back inside, entry on that close, stop just past the false break, target the other side of the range) and our numbers for the range, daily bars of about 5,000 US stocks from Mar 2022 to Nov 2026 gave 6,041 springs that made +0.08R a trade after costs, against +0.02R for random entries with the same stop and target sizes. "
+         "Only 23% of springs won; a few big runs to the top of the range carried the rest. With a 2R target, springs made +0.07R and beat all 100 random runs. "
+         "Upthrusts (shorts) lost 0.12R a trade, less than random shorts (&minus;0.26R) in rising markets, but still a loss.",
+ "stats": [["6,041", "springs, US stocks daily, Mar 2022 to Nov 2026"], ["+0.08R", "average per spring after costs, range-top target", "pos"],
+           ["+0.02R", "random entries, same stop and target sizes (median of 100 runs; springs beat 94)"], ["&minus;0.12R", "average per upthrust (8,477 shorts)", "neg"]],
+ "table": {"head": ["Version", "Trades", "Avg R (random median)"],
+           "rows": [["Spring, target the top of the range (video)", "6,041", "+0.08R (+0.02R, beat 94 of 100)"],
+                    ["Spring, 2R target (video's other target)", "6,159", "+0.07R (&minus;0.01R, beat 100)"],
+                    ["Upthrust, target the bottom of the range (video)", "8,477", "&minus;0.12R (&minus;0.26R)"],
+                    ["Upthrust, 2R target", "8,620", "&minus;0.08R (&minus;0.16R)"],
+                    ["Spring on an engulfing candle only (the video's example)", "1,132", "&minus;0.05R (0.00R, beat 20)"],
+                    ["Spring, no downtrend before the range", "17,763", "+0.09R (+0.04R)"],
+                    ["Spring, range of 20 / 60 days instead of 40", "7,565 / 4,198", "+0.12R / +0.05R"],
+                    ["Spring by year: 2022 / 2023 / 2024 / 2025 / 2026", "6,041", "+0.11R / +0.35R / +0.05R / &minus;0.03R / 0.00R"]]},
+ "notes": ["The median spring risked 4.4% (to just under the spring low) for a median 23% to the top of the range: wins averaged +4.2R, losses &minus;1.1R.",
+           "Most of the spring's profit came in 2022 and 2023. 2025 and 2026 were about flat.",
+           "The video reads phases and ranges by eye; the range length, height, tests of the edge, prior trend, spring depth and time to come back are our numbers (marked on the page).",
+           "The video's example chart has no ticker or prices, so the test could not reproduce its trade; the CRM and ADBE walkthroughs are trades our rules took."],
+ "how": ("Daily bars of US common stocks, Nov 2021 to Nov 2026 (trades from Mar 2022), price at least $5 and 20-day dollar volume at least $10M on the entry day; series cut at 3x one-day jumps (unadjusted splits). "
+         "Range (ours): the last 40 days, 3 to 12 ATR(14) tall, its low (high) touched in at least 2 swings 5+ days apart within 0.25 ATR; a 15%+ fall (rise) in the 60 days before it. "
+         "Spring: a day trades under the range low, at most 2 ATR, and within 3 days a green day closes back above it; buy that close. Stop 0.05 ATR under the spring low; target the range high (or 2R). Upthrust: the mirror, short on a red close back under the range high. "
+         "Out after 60 days; stop first if one day hits both; one trade at a time per stock and side; costs 0.05% a side. "
+         "Random: the same stock, a random day, entry at the close, the same percent stop and target, 100 runs."),
+},
+{
  "path": "setups/supply-demand-zone-entry.html", "name": "Supply & Demand Zone Entry", "group": "Setups",
  "verdict": "none", "chip": "No better than random",
  "headline": "A high win rate, but break-even after costs and no better than random",

@@ -571,6 +571,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "wyckoff-spring-upthrust",
+    href:    "/setups/wyckoff-spring-upthrust.html",
+    added:   "2026-12-14",
+    nav:     "Wyckoff Spring & Upthrust",
+    title:   "Wyckoff spring and upthrust — tested on 5 years of stocks",
+    thesis:  "Mind Math Money's Wyckoff course: read the range, then trade the false break at its edge. Buy the close back above support after a spring, short the close back under resistance after an upthrust, stop past the false break. On US stocks the spring beat random entries; the upthrust lost.",
+    session: "Swing · any market and time frame, daily in our test",
+    group:   "swing",
+    side:    "both",
+    stages:  6,
+    filters: 4,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Wyckoff Spring & Upthrust",
+        blurb: "Finds trading ranges after a trend, marks springs and upthrusts that close back inside, with the stop past the false break and the range-edge or 2R target, and alerts. Same rules as our stock test.",
+        url:   "",
+        file:  "/pine/wyckoff-spring-upthrust.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "ema-20-50-200",
     href:    "/setups/ema-20-50-200.html",
     added:   "2026-12-11 09:00",
