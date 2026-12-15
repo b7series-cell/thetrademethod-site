@@ -1,0 +1,111 @@
+//@version=6
+// Hurst + Autocorrelation Breakout (The Trade Method)
+// From IQCapital's video "This Guy QUIT His Job for PROP TRADING. So I STOLE His Strategy" (O4ASr0fh7O8):
+// a funded trader's MNQ 15-minute entry. Long when
+//   1) the adapted Hurst is over 50,
+//   2) the adapted autocorrelation is -0.1 or lower,
+//   3) the bar closes over the highest high of the previous 5 bars.
+// Objective exit from the video: target 5 x ATR(20) fixed, stop 4 x ATR(20) trailing.
+// The video says the stop trails the highest high, but its own Jul 21, 2026 chart trade only
+// reaches its target if the stop trails the highest CLOSE, so Close is the default (setting below).
+// The video's two indicators have hidden code. These formulas are OURS, fitted to the video's chart:
+//   Hurst = 100 * ln((highest high 20 - lowest low 20) / SMA(true range, 20)) / ln(20)
+//   Autocorrelation = average over 20 bars of sign(close - open) * sign(close - open, 5 bars back)
+// ATR = simple 20-bar average of true range (matches both video targets), fixed at the entry bar. Longs only (the video shows no shorts).
+// Marks and alerts only. It does not place trades. Educational, not financial advice.
+indicator("Hurst + Autocorrelation Breakout", shorttitle = "Hurst+AC", overlay = false, max_labels_count = 500, max_lines_count = 500)
+
+// ---------------------------------------------------------------- inputs
+grpI = "Indicators"
+hLen    = input.int(20, "Hurst length", minval = 5, group = grpI)
+hMin    = input.float(50.0, "Hurst must be over", group = grpI)
+acLen   = input.int(20, "Autocorrelation bars", minval = 5, group = grpI)
+acLag   = input.int(5, "Autocorrelation lag", minval = 1, group = grpI)
+acMax   = input.float(-0.1, "Autocorrelation at or below", step = 0.05, group = grpI)
+grpT = "Trigger and exit"
+brkLen  = input.int(5, "Break the high of the previous N bars", minval = 1, group = grpT)
+atrLen  = input.int(20, "ATR length", minval = 1, group = grpT)
+tgtMult = input.float(5.0, "Target (x ATR)", step = 0.5, group = grpT)
+stpMult = input.float(4.0, "Trailing stop (x ATR)", step = 0.5, group = grpT)
+trailSrc = input.string("Close", "Stop trails the highest", options = ["Close", "High"], group = grpT, tooltip = "Close reproduces both of the video's chart trades; High is what the video says.")
+grpS = "Show"
+showBrk   = input.bool(true, "Previous N-bar high on price", group = grpS)
+showTrade = input.bool(true, "Entry, target and trailing stop on price", group = grpS)
+showLbl   = input.bool(true, "Entry and exit labels", group = grpS)
+grpA = "Alerts"
+alEntry = input.bool(true, "Alert on entry", group = grpA)
+alExit  = input.bool(true, "Alert on exit", group = grpA)
+
+// ---------------------------------------------------------------- measures
+tr = ta.tr(true)
+hurst = 100 * math.log((ta.highest(high, hLen) - ta.lowest(low, hLen)) / ta.sma(tr, hLen)) / math.log(hLen)
+dir = math.sign(close - open)
+ac = math.sum(dir * dir[acLag], acLen) / acLen
+atr = ta.sma(ta.tr(true), atrLen)
+prevHigh = ta.highest(high, brkLen)[1]
+
+// ---------------------------------------------------------------- trade state
+var bool  inTrade = false
+var float entry = na
+var float tgt = na
+var float stp = na
+var float hiSince = na
+var float atrE = na
+entered = false
+exited = false
+exitPx = float(na)
+
+if barstate.isconfirmed
+    if inTrade
+        hitStp = low <= stp
+        hitTgt = high >= tgt
+        // Both touched in one bar: TradingView's own order (open nearer the high -> high first).
+        tgtFirst = hitTgt and (not hitStp or open >= tgt or (open > stp and high - open <= open - low))
+        if tgtFirst
+            exited := true
+            exitPx := math.max(open, tgt)
+        else if hitStp
+            exited := true
+            exitPx := math.min(open, stp)
+        else
+            hiSince := math.max(hiSince, trailSrc == "High" ? high : close)
+            stp := math.max(stp, hiSince - stpMult * atrE)
+        if exited
+            inTrade := false
+    if not inTrade
+        sig = hurst > hMin and ac <= acMax + 1e-9 and close > prevHigh
+        if sig
+            inTrade := true
+            entered := true
+            entry := close
+            atrE := atr
+            tgt := close + tgtMult * atr
+            hiSince := trailSrc == "High" ? high : close
+            stp := hiSince - stpMult * atr
+
+// ---------------------------------------------------------------- pane
+plot(hurst, "Adapted Hurst (0-100)", color = #ff6961, linewidth = 2)
+hline(50, "Hurst 50", color = #f4b942, linestyle = hline.style_dashed)
+plot(ac * 100, "Autocorrelation x100", color = #30d158, linewidth = 2)
+hline(-10, "Autocorrelation -0.1 (x100)", color = #f4b942, linestyle = hline.style_dotted)
+hline(0, "Zero", color = color.gray)
+bgcolor(hurst > hMin and ac <= acMax + 1e-9 ? color.new(#2997ff, 88) : na, title = "Both conditions true")
+
+// ---------------------------------------------------------------- price pane
+plot(showBrk ? prevHigh : na, "Previous N-bar high", color = #2997ff, linewidth = 1, force_overlay = true)
+plot(showTrade and (inTrade or exited) ? tgt : na, "Target", color = #30d158, style = plot.style_linebr, linewidth = 2, force_overlay = true)
+plot(showTrade and (inTrade or exited) ? stp : na, "Trailing stop", color = #ff453a, style = plot.style_linebr, linewidth = 2, force_overlay = true)
+plot(showTrade and (inTrade or exited) ? entry : na, "Entry", color = color.white, style = plot.style_linebr, linewidth = 1, force_overlay = true)
+plotshape(showLbl and entered, "Entry mark", shape.triangleup, location.belowbar, #30d158, size = size.small, force_overlay = true)
+plotshape(showLbl and exited and exitPx >= entry, "Exit at a gain", shape.xcross, location.abovebar, #30d158, size = size.small, force_overlay = true)
+plotshape(showLbl and exited and exitPx < entry, "Exit at a loss", shape.xcross, location.abovebar, #ff453a, size = size.small, force_overlay = true)
+if showLbl and entered
+    label.new(bar_index, low, "Buy " + str.tostring(entry, format.mintick) + "\nH " + str.tostring(hurst, "#.0") + " AC " + str.tostring(ac, "#.00"), style = label.style_label_up, color = color.new(#30d158, 20), textcolor = color.white, size = size.small, force_overlay = true)
+
+// ---------------------------------------------------------------- alerts
+if alEntry and entered
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"long","price":' + str.tostring(entry) + ',"target":' + str.tostring(tgt) + ',"stop":' + str.tostring(stp) + ',"hurst":' + str.tostring(hurst, "#.0") + ',"autocorr":' + str.tostring(ac, "#.00") + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+if alExit and exited
+    alert('{"ticker":"' + syminfo.ticker + '","signal":"exit","price":' + str.tostring(exitPx) + ',"timeframe":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+alertcondition(entered, "Hurst + AC long", "Hurst + AC long on {{ticker}} at {{close}}")
+alertcondition(exited, "Hurst + AC exit", "Hurst + AC exit on {{ticker}}")

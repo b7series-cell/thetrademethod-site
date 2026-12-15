@@ -26,6 +26,16 @@ FAQ = {
   ("Does the 20/50/200 EMA good deal strategy work?", "Not on US stocks in our test. Daily bars from Sep 2022 to Nov 2026, with the video's rules and our numbers, gave 15,983 trades at +0.03R a trade after costs, while random entries with the same stop and target sizes made +0.08R; all 100 random runs did better. 28 forex pairs gave only 42 trades."),
  ],
 },
+"/setups/hurst-exponent-strategy.html": {
+ "q": "What is the Hurst exponent trading strategy?",
+ "a": "A funded IQ Capital trader's long entry on 15-minute Nasdaq futures (MNQ). Buy when three things are true on one closed bar: an adapted Hurst exponent over 50 (the market is trending), autocorrelation at -0.1 or lower (a short rotation against it), and a close over the previous five bars' high. Target 5 ATR, trailing stop 4 ATR.",
+ "faq": [
+  ("What does the Hurst exponent measure?", "How price behaves rather than where it is. Around 0.5 is random-walk behavior, toward 1 is persistent (moves keep going), toward 0 is anti-persistent (moves reverse). The trader's version compares the price range to volatility and is scaled 0 to 100, so the line to beat is 50."),
+  ("What does autocorrelation mean in trading?", "Whether price direction repeats its own past. The trader compares direction now with direction five bars earlier over the last 20 bars: +1 means directions repeat, 0 no link, -1 they oppose. He wants -0.1 or lower, a slight pullback or pause inside the trend."),
+  ("Where are the stop and the target?", "The trader exits by judgment. The objective version he gave for testing: a target 5 times ATR(20) above the entry, fixed, and a stop 4 times ATR(20) under the highest price since the entry, which only moves up. With an ATR of 30, that is 150 points up and 120 down."),
+  ("Does the Hurst exponent strategy work?", "Only on the video's dates in our test. On NQ futures from Feb 2019 to Nov 2026 it made +0.038R a trade over 1,856 longs, against +0.033R for random entries with the same exits. From Apr 2025 to Sep 2026 it made +0.085R and beat 95 of 100 random runs; the six years before, it did worse than random."),
+ ],
+},
 "/setups/wyckoff-spring-upthrust.html": {
  "q": "What is a Wyckoff spring?",
  "a": "A Wyckoff spring is a false breakdown at the end of an accumulation range: price dips briefly under the range's support, then large buyers push it straight back above. The trade is to buy the close back above support, put the stop just under the spring low and target the top of the range, or twice the risk.",

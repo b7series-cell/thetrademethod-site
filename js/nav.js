@@ -571,6 +571,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "hurst-exponent-strategy",
+    href:    "/setups/hurst-exponent-strategy.html",
+    added:   "2026-12-15",
+    nav:     "Hurst + Autocorrelation",
+    title:   "Hurst + Autocorrelation — a funded trader's MNQ entry, tested",
+    thesis:  "A funded IQ Capital trader's 15-minute MNQ long: adapted Hurst over 50 says the market is trending, autocorrelation at -0.1 or lower says it just rotated against the trend, and a close over the previous 5-bar high is the trigger. Target 5 ATR, trailing stop 4 ATR. It beat random entries on the video's 17 months, not over seven and a half years.",
+    session: "MNQ / NQ futures · 15-minute · all hours",
+    group:   "swing",
+    side:    "long",
+    stages:  6,
+    filters: 3,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Hurst + Autocorrelation Breakout",
+        blurb: "Our versions of the video's two hidden indicators (adapted Hurst over 50, autocorrelation at -0.1 or lower; the Hurst reads the video's exact 59.40 on its example bar), the close over the previous 5-bar high, the 5 x ATR(20) target and 4 x ATR(20) trailing stop, and alerts. Same rules as our NQ test.",
+        url:   "",
+        file:  "/pine/hurst-autocorrelation-breakout.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "wyckoff-spring-upthrust",
     href:    "/setups/wyckoff-spring-upthrust.html",
     added:   "2026-12-14",

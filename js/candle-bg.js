@@ -1329,6 +1329,27 @@
       }
     },
 
+    /* Hurst + autocorrelation (Trader MATH, IQCapital): a persistent climb (Hurst over 50), a short rotation that
+       pulls autocorrelation under -0.1, the close over the previous 5-bar high, a fixed 5 ATR target and a 4 ATR trail */
+    "hurst-exponent-strategy": {
+      story: function (st) {
+        var hh, L, T, tgt;
+        return [
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: 0.3, n: 0.6, v: 0.4 }); }),
+          rep(4, function (st) { return bar(st, { d: rnd(-0.4, 0.5), n: 1, v: 0.4 }); }),
+          rep(7, function (st, k) { return bar(st, { d: 1.15, n: 0.5, v: rnd(0.5, 0.8), mk: k === 4 ? { t: "Hurst over 50 \u00b7 persistent", col: SILK, below: true } : null }); }),
+          rep(1, function (st) { hh = recentHigh(st, 5); L = level(st, hh, "Previous 5-bar high", BLUE); return bar(st, { d: -0.5, n: 0.4, v: 0.4 }); }),
+          rep(4, function (st, k) { return bar(st, { d: k % 2 ? 0.35 : -0.45, n: 0.4, v: 0.35, cap: hh - 0.05, mk: k === 2 ? { t: "Rotation \u00b7 autocorrelation \u22120.1 or less", col: ORANGE, below: true } : null }); }),
+          rep(1, function (st) { var q = bar(st, { open: st.price, to: hh + 0.9, pull: 1, n: 0.2, v: 0.9, flash: GREEN, mk: { t: "Close over the 5-bar high \u00b7 buy", col: GREEN } }); tgt = q.c + 5 * (st.ind.atr || 1) * 0.6; L.col = GREEN; L.label = "Entry"; T = level(st, tgt, "Target +5 ATR", GREEN); return q; }),
+          rep(6, function (st) { return bar(st, { d: 0.7, n: 0.7, v: rnd(0.4, 0.6) }); }),
+          rep(1, function (st) { return bar(st, { d: -0.4, n: 0.5, v: 0.4, mk: { t: "Trail 4 ATR under the high", col: RED, below: true } }); }),
+          rep(5, function (st) { return bar(st, { d: 0.8, n: 0.6, v: rnd(0.4, 0.6) }); }),
+          rep(1, function (st) { return bar(st, { open: st.price, to: tgt + 0.2, pull: 1, n: 0.2, hi: tgt + 0.25, v: 0.8, flash: GREEN, mk: { t: "Target hit", col: GREEN } }); }),
+          rep(5, function (st) { closeLevels(st); return bar(st, { d: rnd(-0.5, 0.4), n: 0.9, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Supply & Demand Zone Entry: a trend leg, a counter candle, the break of structure that makes it the most
        recent zone (boxed wick to wick), a slow pullback that taps the zone, then a close in the trend's direction */
     "supply-demand-zone-entry": {
