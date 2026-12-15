@@ -242,7 +242,7 @@
 <script src="/js/nav.js?v=66" defer></script>
 <script src="/js/site.js?v=121" defer></script>
 <script src="/js/anim-kit.js?v=2" defer></script>
-<script src="/js/hurst-anim.js?v=1" defer></script>
+<script src="/js/hurst-anim.js?v=2" defer></script>
 <style>
   /* video (same as relative-volume.html) */
   .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
@@ -314,7 +314,7 @@
    "name": "Where are the stop and the target?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The trader exits by judgment. The objective version he gave for testing: a target 5 times ATR(20) above the entry, fixed, and a stop 4 times ATR(20) under the highest high since the entry, which only moves up. With an ATR of 30, that is 150 points up and 120 down."
+    "text": "The trader exits by judgment. The objective version he gave for testing: a target 5 times ATR(20) above the entry, fixed, and a stop 4 times ATR(20) under the highest price since the entry, which only moves up. With an ATR of 30, that is 150 points up and 120 down."
    }
   },
   {
@@ -322,7 +322,7 @@
    "name": "Does the Hurst exponent strategy work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Only on the video's dates in our test. On NQ futures from Feb 2019 to Nov 2026 it made +0.025R a trade over 1,984 longs, against +0.020R for random entries with the same exits. From Apr 2025 to Sep 2026 it made +0.07R and beat 97 of 100 random runs; the six years before, it did worse than random."
+    "text": "Only on the video's dates in our test. On NQ futures from Feb 2019 to Nov 2026 it made +0.038R a trade over 1,856 longs, against +0.033R for random entries with the same exits. From Apr 2025 to Sep 2026 it made +0.085R and beat 95 of 100 random runs; the six years before, it did worse than random."
    }
   }
  ]
@@ -375,7 +375,7 @@
       <div class="counts">
         <div><b>3</b><small>conditions on one closed bar</small></div>
         <div><b>+1.25R</b><small>the video&rsquo;s Jul 21 trade, rebuilt on real bars</small></div>
-        <div><b>1,984</b><small>trades in our test, 2019 to 2026</small></div>
+        <div><b>1,856</b><small>trades in our test, 2019 to 2026</small></div>
       </div>
       <!--tested-chip--><a class="tested-chip v-mixed" href="#tested"><i aria-hidden="true"></i>Tested: <b>Beat random only on the video's dates</b></a><!--/tested-chip-->
     </div>
@@ -391,7 +391,7 @@
     <div><div class="t">stop</div><div class="n">4 &times; ATR(20), trailing</div></div>
   </nav>
 
-  <section class="anim" data-tm-anim="hurst1" aria-label="Animated walkthrough of the video's example trade on real NQ futures 15-minute bars, Jul 20 to 21, 2026: the adapted Hurst rises to 69.7 as price climbs; price rotates for five bars and the autocorrelation drops to minus 0.2; the 00:30 bar closes at 29,086.50 over the previous five-bar high of 29,077.25 with Hurst 59.6; buy 29,086.75; target 5 ATR higher at 29,337.68; the trailing stop 4 ATR under the high climbs to 29,137 and is never hit; the 11:15 bar fills the target, plus 250.9 points, plus 1.25R.">
+  <section class="anim" data-tm-anim="hurst1" aria-label="Animated walkthrough of the video's example trade on real NQ futures 15-minute bars, Jul 20 to 21, 2026: the adapted Hurst rises to 69.7 as price climbs; price rotates for five bars and the autocorrelation drops to minus 0.2; the 00:30 bar closes at 29,086.50 over the previous five-bar high of 29,077.25 with Hurst 59.6; buy 29,086.75; target 5 ATR higher at 29,301.69; the trailing stop 4 ATR under the highest close climbs to 29,119.80 and is never hit; the 10:15 bar fills the target, as on the video's chart, plus 214.9 points, plus 1.25R.">
     <div class="anim-head">
       <div>
         <p class="anim-n"></p>
@@ -403,7 +403,7 @@
         <button type="button" class="pill anim-replay">Replay</button>
       </div>
     </div>
-    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 15-minute bars with the previous five-bar high, the adapted Hurst pane and the autocorrelation pane: buy 29,086.75 on Jul 21, 2026 at 00:30 chart time, target 29,337.68 hit at 11:15, plus 1.25R."></svg></div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NQ 15-minute bars with the previous five-bar high, the adapted Hurst pane and the autocorrelation pane: buy 29,086.75 on Jul 21, 2026 at 00:30 chart time, target 29,301.69 hit at 10:15, plus 1.25R."></svg></div>
     <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
   </section>
 
@@ -465,10 +465,11 @@
           <h3>The exit: his judgment, or 5 ATR and 4 ATR</h3>
           <ul>
             <li>His real exits are discretionary. For testing he gave an objective version: a target 5 &times; ATR(20) above the entry, fixed, and a stop 4 &times; ATR(20) that trails the highest high since the entry.</li>
+            <li>His own chart doesn&rsquo;t quite match that stop. On the Jul 21 trade a stop 4 ATR under the highest high would have been hit at 09:00 (low 29,063 against a stop near 29,072), yet the trade ran to its target at 10:15. A stop that trails the highest <em>close</em> takes both of his chart trades, so that is what our test and indicator use. <span class="ours">our reading</span></li>
             <li>The whiteboard: ATR 30, so the target is 150 points up and the stop 120 points down.</li>
             <li>Both are set when the trade opens. The target never moves; the stop only moves up.</li>
           </ul>
-          <p class="why">ATR type isn&rsquo;t stated; we use TradingView&rsquo;s standard ATR (Wilder) and keep the entry bar&rsquo;s value for the whole trade. Related: the <a href="/setups/atr-band-hybrid.html">ATR Band Scalping strategy</a>, another IQCapital MNQ system sized in ATR. <span class="ours">ours</span></p>
+          <p class="why">ATR type isn&rsquo;t stated. A simple 20-bar average of the true range puts both of his targets exactly where his chart fills them (Wilder&rsquo;s smoothed ATR doesn&rsquo;t), so we use that, fixed at the entry bar. Related: the <a href="/setups/atr-band-hybrid.html">ATR Band Scalping strategy</a>, another IQCapital MNQ system sized in ATR. <span class="ours">ours</span></p>
         </div>
       </section>
 
@@ -493,12 +494,12 @@
   <div class="tblwrap"><table>
     <thead><tr><th scope="col">Apr 9, 2025 to Sep 7, 2026</th><th scope="col">The video (TradingView, MNQ)</th><th scope="col">Our rebuild (NQ bars)</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Trades <a class="clip" href="https://www.youtube.com/watch?v=O4ASr0fh7O8&amp;t=1331s" target="_blank" rel="noopener">&#9654; 22:11</a></th><td>486</td><td>340</td></tr>
-      <tr><th scope="row">Win rate</th><td>44.65%</td><td>39%</td></tr>
+      <tr><th scope="row">Trades <a class="clip" href="https://www.youtube.com/watch?v=O4ASr0fh7O8&amp;t=1331s" target="_blank" rel="noopener">&#9654; 22:11</a></th><td>486</td><td>318</td></tr>
+      <tr><th scope="row">Win rate</th><td>44.65%</td><td>41%</td></tr>
       <tr><th scope="row">Profit factor</th><td>1.381</td><td>1.32</td></tr>
-      <tr><th scope="row">Result</th><td>+$19,706.50 on $100K (size not shown)</td><td>+6,193 points, about +$12,390 on one MNQ</td></tr>
-      <tr><th scope="row">Worst drawdown</th><td>$4,172</td><td>2,426 points, about $4,850 on one MNQ</td></tr>
-      <tr><th scope="row">The Jul 21, 2026 example <a class="clip" href="https://www.youtube.com/watch?v=O4ASr0fh7O8&amp;t=1046s" target="_blank" rel="noopener">&#9654; 17:26</a></th><td class="txt">Hurst 59.40, autocorrelation &minus;0.2, 5-bar high broken, long at the close; the 5 ATR target was hit.</td><td class="txt">Hurst 59.6, autocorrelation &minus;0.20, buy 29,086.75, target 29,337.68 hit: +1.25R.</td></tr>
+      <tr><th scope="row">Result</th><td>+$19,706.50 on $100K, one MNQ, no costs shown</td><td>+6,924 points, about +$13,850 on one MNQ</td></tr>
+      <tr><th scope="row">Worst drawdown</th><td>$4,172</td><td>2,722 points, about $5,440 on one MNQ</td></tr>
+      <tr><th scope="row">The Jul 21, 2026 example <a class="clip" href="https://www.youtube.com/watch?v=O4ASr0fh7O8&amp;t=1046s" target="_blank" rel="noopener">&#9654; 17:26</a></th><td class="txt">Hurst 59.40, autocorrelation &minus;0.2, 5-bar high broken, long at the close; the 5 ATR target was hit.</td><td class="txt">Hurst 59.6, autocorrelation &minus;0.20, buy 29,086.75, target 29,301.69 hit at 10:15, as on his chart: +1.25R.</td></tr>
     </tbody>
   </table></div>
   <p class="lead" style="margin:12px 0 0;color:var(--dim)">We take fewer trades because the two indicators are rebuilt from the chart, not copied; the published scripts hide their code. The shape matches on his dates. The trader&rsquo;s own claim, about $33,000 in 22 days with a 4.03 profit factor on 126 trades, uses his discretionary exits and adds, which nobody can test.</p>
@@ -511,9 +512,9 @@
     </div>
     <div class="warn">
       <h4>The catch</h4>
-      <p>The good results are in the 17 months the video tested. From Feb 2019 to Apr 2025 the same rules averaged +0.014R a trade, less than random entries with the same exits (+0.026R).</p>
-      <p>Most trades lose: 38% win, and the median trade is &minus;0.30R. 2022 lost money.</p>
-      <p class="big">Buying and holding NQ made twice as many points.</p>
+      <p>The good results are in the 17 months the video tested. From Feb 2019 to Apr 2025 the same rules averaged +0.029R a trade, less than random entries with the same exits (+0.040R).</p>
+      <p>Most trades lose: 38% win, and the median trade is &minus;0.32R. 2022 lost money.</p>
+      <p class="big">Buying and holding NQ made 1.5 times as many points.</p>
       <p>A long-only system on a rising index looks good partly because the index rose. Compare it with random entries, not with zero.</p>
     </div>
   </div>
@@ -526,10 +527,12 @@
     <ul class="notstated">
       <li><b>The two formulas.</b> Both TradingView scripts are protected. We fitted ours to his chart: on TradingView they give his exact readings on the example bar (59.40 and &minus;0.2) and the shape of both panes that night. <span class="ours">ours</span></li>
       <li><b>The Hurst length.</b> Not stated. 20 bars fits his chart best. <span class="ours">ours</span></li>
-      <li><b>ATR type.</b> &ldquo;A 20 period ATR,&rdquo; no smoothing given. We use Wilder&rsquo;s, fixed at the entry bar. <span class="ours">ours</span></li>
+      <li><b>ATR type.</b> &ldquo;A 20 period ATR,&rdquo; no smoothing given. A simple average matches both of his chart targets, so we use that, fixed at the entry bar. <span class="ours">ours</span></li>
+      <li><b>How the stop trails.</b> He says the highest high; his chart behaves like the highest close (see stage 5). <span class="ours">our reading</span></li>
       <li><b>Shorts.</b> Never mentioned. We test longs only.</li>
-      <li><b>Size, costs, and the hours.</b> His test&rsquo;s contracts, commission and slippage aren&rsquo;t shown. We use one tick of slippage on every fill plus $4.50 a round turn per NQ, all hours. <span class="ours">ours</span></li>
+      <li><b>Size, costs, and the hours.</b> His test trades one MNQ; commission and slippage aren&rsquo;t shown. We use one tick of slippage on every fill plus $4.50 a round turn per NQ, all hours. <span class="ours">ours</span></li>
       <li><b>His real exits and adds.</b> &ldquo;Completely discretionary.&rdquo; Not testable.</li>
+      <li><b>His real account.</b> The account he shows at 0:40 has 126 trades and $33,095; every trade row you can read is a crypto contract (BTC, ETH, SOL and others), not MNQ. So that account isn&rsquo;t proof of this MNQ version.</li>
     </ul>
   </div>
 
@@ -549,31 +552,31 @@
   <section class="tested v-mixed" id="tested" aria-labelledby="tested-h">
     <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Beat random only on the video's dates</span></div>
     <h2 id="tested-h">Beat random entries on the video's 17 months, not over seven and a half years</h2>
-    <p class="tested-lead">With the video's rules (adapted Hurst over 50, autocorrelation &minus;0.1 or lower, a 15-minute close over the previous 5-bar high, a 5 ATR target and a 4 ATR trailing stop) and our versions of the two hidden indicators, NQ futures from Feb 2019 to Nov 2026 gave 1,984 long trades that made +0.025R a trade after costs. Random entries with the same exits made +0.020R, and the strategy beat only 66 of 100 random runs. On the video's own dates, Apr 2025 to Sep 2026, it made +0.07R a trade and beat 97 of 100; in the six years before them it made +0.014R, less than random (+0.026R).</p>
+    <p class="tested-lead">With the video's rules (adapted Hurst over 50, autocorrelation &minus;0.1 or lower, a 15-minute close over the previous 5-bar high, a 5 ATR target and a 4 ATR trailing stop) and our versions of the two hidden indicators, NQ futures from Feb 2019 to Nov 2026 gave 1,856 long trades that made +0.038R a trade after costs. Random entries with the same exits made +0.033R, and the strategy beat only 61 of 100 random runs. On the video's own dates, Apr 2025 to Sep 2026, it made +0.085R a trade and beat 95 of 100; in the six years before them it made +0.029R, less than random (+0.040R).</p>
     <ul class="tested-stats">
-      <li><b>1,984</b><span>long trades, NQ futures, 15-minute, Feb 2019 to Nov 2026</span></li>
+      <li><b>1,856</b><span>long trades, NQ futures, 15-minute, Feb 2019 to Nov 2026</span></li>
       <li><b>38%</b><span>win rate</span></li>
-      <li><b class="pos">+0.025R</b><span>average per trade, after costs</span></li>
-      <li><b>+0.020R</b><span>random entries, same exits (median of 100 runs; it beat 66)</span></li>
+      <li><b class="pos">+0.038R</b><span>average per trade, after costs</span></li>
+      <li><b>+0.033R</b><span>random entries, same exits (median of 100 runs; it beat 61)</span></li>
     </ul>
     <div class="tested-table-wrap"><table>
       <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R (random median)</th></tr></thead>
       <tbody>
-        <tr><td>Whole test, Feb 2019 to Nov 2026 (+49.7R, +7,629 points)</td><td>1,984</td><td>+0.025R (+0.020R, beat 66 of 100)</td></tr>
-        <tr><td>The video's dates, Apr 9, 2025 to Sep 7, 2026 (+6,193 points)</td><td>340</td><td>+0.07R (+0.006R, beat 97)</td></tr>
-        <tr><td>Before the video's dates, Feb 2019 to Apr 8, 2025</td><td>1,597</td><td>+0.014R (+0.026R, beat 14)</td></tr>
-        <tr><td>After the video, Sep 8 to Nov 24, 2026</td><td>47</td><td>+0.06R</td></tr>
-        <tr><td>By year: 2019 / 2020 / 2021 / 2022</td><td>271 / 254 / 267 / 249</td><td>+0.08R / +0.06R / +0.07R / &minus;0.05R</td></tr>
-        <tr><td>By year: 2023 / 2024 / 2025 / 2026</td><td>261 / 250 / 245 / 209</td><td>+0.01R / &minus;0.02R / +0.02R / +0.04R</td></tr>
+        <tr><td>Whole test, Feb 2019 to Nov 2026 (+70.0R, +10,529 points)</td><td>1,856</td><td>+0.038R (+0.033R, beat 61 of 100)</td></tr>
+        <tr><td>The video's dates, Apr 9, 2025 to Sep 7, 2026 (+6,924 points)</td><td>318</td><td>+0.085R (+0.028R, beat 95)</td></tr>
+        <tr><td>Before the video's dates, Feb 2019 to Apr 8, 2025</td><td>1,495</td><td>+0.029R (+0.040R, beat 24)</td></tr>
+        <tr><td>After the video, Sep 8 to Nov 24, 2026</td><td>43</td><td>&minus;0.02R</td></tr>
+        <tr><td>By year: 2019 / 2020 / 2021 / 2022</td><td>247 / 244 / 240 / 249</td><td>+0.12R / +0.03R / +0.07R / &minus;0.05R</td></tr>
+        <tr><td>By year: 2023 / 2024 / 2025 / 2026</td><td>250 / 227 / 223 / 195</td><td>+0.01R / +0.04R / +0.08R / +0.02R</td></tr>
       </tbody>
     </table></div>
     <ul class="tested-notes">
-      <li>On the video's dates the video's TradingView test had 486 trades, 44.65% winners and a 1.381 profit factor; ours had 340, 39% and 1.32. The video's two indicators hide their code, so ours are rebuilt from its chart; on TradingView our Hurst reads exactly 59.40 on the video's example bar.</li>
-      <li>Buying and holding NQ made +15,702 points over the whole test, about twice the strategy's +7,629. Random long entries are the fairer bar for a long-only system on a rising index.</li>
-      <li>Most trades lose: the median trade is &minus;0.30R. The trader's discretionary exits and adds on pullbacks, which the video calls his most important piece, can't be tested.</li>
-      <li>It takes the video's Jul 21, 2026 trade: buy 29,086.75 (chart price), target 5 ATR higher, hit the same morning, +1.25R.</li>
+      <li>On the video's dates the video's TradingView test had 486 trades, 44.65% winners and a 1.381 profit factor; ours had 318, 41% and 1.32. The video's two indicators hide their code, so ours are rebuilt from its chart; on TradingView our Hurst reads exactly 59.40 on the video's example bar.</li>
+      <li>Buying and holding NQ made +15,702 points over the whole test, about 1.5 times the strategy's +10,529. Random long entries are the fairer bar for a long-only system on a rising index.</li>
+      <li>Most trades lose: the median trade is &minus;0.32R. The trader's discretionary exits and adds on pullbacks, which the video calls his most important piece, can't be tested.</li>
+      <li>It takes the video's Jul 21, 2026 trade: buy 29,086.75 (chart price), target 5 ATR higher (29,301.69), hit at 10:15 the same morning as on the video's chart, +1.25R. It also takes the video's second trade, Jul 20 at 04:45 (buy 28,952), and exits it at the target on the 08:45 bar as his chart does.</li>
     </ul>
-    <p class="tested-how"><b>How we tested.</b> Databento NQ futures 1-minute bars built into 15-minute bars, all hours, Feb 2019 to Nov 24, 2026, back-adjusted at the quarterly rolls (MNQ trades at the same prices). Rules coded from the video: adapted Hurst over 50 (ours: 100 x ln(20-bar high-low range / 20-bar average true range) / ln(20)), autocorrelation at or below &minus;0.1 (ours: average over 20 bars of candle color times the color 5 bars earlier), close over the highest high of the previous 5 bars, long at that close. Target 5 x ATR(20) fixed, stop 4 x ATR(20) trailing the highest high, both from the entry bar's Wilder ATR; stop first if one bar touches both; one trade at a time. One tick of slippage on every fill plus $4.50 a round turn. R is the first stop distance, 4 ATR. Random: entries on random bars at the same rate, the same exits, 100 runs. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+    <p class="tested-how"><b>How we tested.</b> Databento NQ futures 1-minute bars built into 15-minute bars, all hours, Feb 2019 to Nov 24, 2026, back-adjusted at the quarterly rolls (MNQ trades at the same prices). Rules coded from the video: adapted Hurst over 50 (ours: 100 x ln(20-bar high-low range / 20-bar average true range) / ln(20)), autocorrelation at or below &minus;0.1 (ours: average over 20 bars of candle color times the color 5 bars earlier), close over the highest high of the previous 5 bars, long at that close. Target 5 x ATR(20) fixed, stop 4 x ATR(20) trailing the highest close since entry, ATR = simple 20-bar average of true range, fixed at the entry bar (this is what reproduces both of the video's chart trades; the video says the stop trails the highest high, which would have stopped its Jul 21 trade before the target); if one bar touches both, TradingView's order decides (open nearer the high: target first); one trade at a time. One tick of slippage on every fill plus $4.50 a round turn. R is the first stop distance, 4 ATR. Random: entries on random bars at the same rate, the same exits, 100 runs. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
   </section>
   <!--tested:end-->
 
@@ -587,7 +590,7 @@
           <span class="ind-alerts">alerts</span>
         </div>
         <p class="ind-blurb">Our versions of both measures (fitted to the video&rsquo;s chart), the three entry conditions, the 5 &times; ATR(20) target and the 4 &times; ATR(20) trailing stop, longs only. Every number is an input.</p>
-        <p class="ind-blurb" style="color:var(--dim)">The formulas are ours. On TradingView&rsquo;s MNQ1! 15-minute chart our Hurst reads 59.40 on the video&rsquo;s Jul 21, 2026 trade bar, the exact number in the video, and the autocorrelation &minus;0.20. It buys at 29,086.75; its target, 29,340.03, fills at 11:45 (chart time).</p>
+        <p class="ind-blurb" style="color:var(--dim)">The formulas are ours. On TradingView&rsquo;s MNQ1! 15-minute chart our Hurst reads 59.40 on the video&rsquo;s Jul 21, 2026 trade bar, the exact number in the video, and the autocorrelation &minus;0.20. It buys at 29,086.75 and its target, 29,303.75, fills on the 10:15 bar (chart time), the same bar and about the same price as on the video&rsquo;s chart. It also takes his second trade: buy 28,952 on Jul 20 at 04:45, target 29,183.69 filled on the 08:45 bar, again as on his chart.</p>
         <div class="ind-links">
           <a class="ind-link ind-link--quiet" href="/pine/hurst-autocorrelation-breakout.pine" download>Download source (.pine)</a>
         </div>
@@ -599,8 +602,8 @@
   <div class="faq">
     <div class="qa"><h3>What does the Hurst exponent measure?</h3><p>How price behaves rather than where it is. Around 0.5 is random-walk behavior, toward 1 is persistent (moves keep going), toward 0 is anti-persistent (moves reverse). The trader's version compares the price range to volatility and is scaled 0 to 100, so the line to beat is 50.</p></div>
     <div class="qa"><h3>What does autocorrelation mean in trading?</h3><p>Whether price direction repeats its own past. The trader compares direction now with direction five bars earlier over the last 20 bars: +1 means directions repeat, 0 no link, -1 they oppose. He wants -0.1 or lower, a slight pullback or pause inside the trend.</p></div>
-    <div class="qa"><h3>Where are the stop and the target?</h3><p>The trader exits by judgment. The objective version he gave for testing: a target 5 times ATR(20) above the entry, fixed, and a stop 4 times ATR(20) under the highest high since the entry, which only moves up. With an ATR of 30, that is 150 points up and 120 down.</p></div>
-    <div class="qa"><h3>Does the Hurst exponent strategy work?</h3><p>Only on the video's dates in our test. On NQ futures from Feb 2019 to Nov 2026 it made +0.025R a trade over 1,984 longs, against +0.020R for random entries with the same exits. From Apr 2025 to Sep 2026 it made +0.07R and beat 97 of 100 random runs; the six years before, it did worse than random.</p></div>
+    <div class="qa"><h3>Where are the stop and the target?</h3><p>The trader exits by judgment. The objective version he gave for testing: a target 5 times ATR(20) above the entry, fixed, and a stop 4 times ATR(20) under the highest price since the entry, which only moves up. With an ATR of 30, that is 150 points up and 120 down.</p></div>
+    <div class="qa"><h3>Does the Hurst exponent strategy work?</h3><p>Only on the video's dates in our test. On NQ futures from Feb 2019 to Nov 2026 it made +0.038R a trade over 1,856 longs, against +0.033R for random entries with the same exits. From Apr 2025 to Sep 2026 it made +0.085R and beat 95 of 100 random runs; the six years before, it did worse than random.</p></div>
   </div><!-- /faq -->
   <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
   <div class="relgrid">

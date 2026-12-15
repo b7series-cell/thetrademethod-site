@@ -5,11 +5,13 @@
 //   1) the adapted Hurst is over 50,
 //   2) the adapted autocorrelation is -0.1 or lower,
 //   3) the bar closes over the highest high of the previous 5 bars.
-// Objective exit from the video: target 5 x ATR(20) fixed, stop 4 x ATR(20) trailing the highest high.
+// Objective exit from the video: target 5 x ATR(20) fixed, stop 4 x ATR(20) trailing.
+// The video says the stop trails the highest high, but its own Jul 21, 2026 chart trade only
+// reaches its target if the stop trails the highest CLOSE, so Close is the default (setting below).
 // The video's two indicators have hidden code. These formulas are OURS, fitted to the video's chart:
 //   Hurst = 100 * ln((highest high 20 - lowest low 20) / SMA(true range, 20)) / ln(20)
 //   Autocorrelation = average over 20 bars of sign(close - open) * sign(close - open, 5 bars back)
-// ATR is Wilder's (ta.atr), fixed at the entry bar. Longs only (the video shows no shorts).
+// ATR = simple 20-bar average of true range (matches both video targets), fixed at the entry bar. Longs only (the video shows no shorts).
 // Marks and alerts only. It does not place trades. Educational, not financial advice.
 indicator("Hurst + Autocorrelation Breakout", shorttitle = "Hurst+AC", overlay = false, max_labels_count = 500, max_lines_count = 500)
 
@@ -25,6 +27,7 @@ brkLen  = input.int(5, "Break the high of the previous N bars", minval = 1, grou
 atrLen  = input.int(20, "ATR length", minval = 1, group = grpT)
 tgtMult = input.float(5.0, "Target (x ATR)", step = 0.5, group = grpT)
 stpMult = input.float(4.0, "Trailing stop (x ATR)", step = 0.5, group = grpT)
+trailSrc = input.string("Close", "Stop trails the highest", options = ["Close", "High"], group = grpT, tooltip = "Close reproduces both of the video's chart trades; High is what the video says.")
 grpS = "Show"
 showBrk   = input.bool(true, "Previous N-bar high on price", group = grpS)
 showTrade = input.bool(true, "Entry, target and trailing stop on price", group = grpS)
@@ -38,7 +41,7 @@ tr = ta.tr(true)
 hurst = 100 * math.log((ta.highest(high, hLen) - ta.lowest(low, hLen)) / ta.sma(tr, hLen)) / math.log(hLen)
 dir = math.sign(close - open)
 ac = math.sum(dir * dir[acLag], acLen) / acLen
-atr = ta.atr(atrLen)
+atr = ta.sma(ta.tr(true), atrLen)
 prevHigh = ta.highest(high, brkLen)[1]
 
 // ---------------------------------------------------------------- trade state
@@ -54,14 +57,18 @@ exitPx = float(na)
 
 if barstate.isconfirmed
     if inTrade
-        if low <= stp
-            exited := true
-            exitPx := math.min(open, stp)
-        else if high >= tgt
+        hitStp = low <= stp
+        hitTgt = high >= tgt
+        // Both touched in one bar: TradingView's own order (open nearer the high -> high first).
+        tgtFirst = hitTgt and (not hitStp or open >= tgt or (open > stp and high - open <= open - low))
+        if tgtFirst
             exited := true
             exitPx := math.max(open, tgt)
+        else if hitStp
+            exited := true
+            exitPx := math.min(open, stp)
         else
-            hiSince := math.max(hiSince, high)
+            hiSince := math.max(hiSince, trailSrc == "High" ? high : close)
             stp := math.max(stp, hiSince - stpMult * atrE)
         if exited
             inTrade := false
@@ -73,8 +80,8 @@ if barstate.isconfirmed
             entry := close
             atrE := atr
             tgt := close + tgtMult * atr
-            hiSince := high
-            stp := math.max(close - stpMult * atr, high - stpMult * atr)
+            hiSince := trailSrc == "High" ? high : close
+            stp := hiSince - stpMult * atr
 
 // ---------------------------------------------------------------- pane
 plot(hurst, "Adapted Hurst (0-100)", color = #ff6961, linewidth = 2)

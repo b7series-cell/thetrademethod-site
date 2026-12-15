@@ -32,8 +32,8 @@ FAQ = {
  "faq": [
   ("What does the Hurst exponent measure?", "How price behaves rather than where it is. Around 0.5 is random-walk behavior, toward 1 is persistent (moves keep going), toward 0 is anti-persistent (moves reverse). The trader's version compares the price range to volatility and is scaled 0 to 100, so the line to beat is 50."),
   ("What does autocorrelation mean in trading?", "Whether price direction repeats its own past. The trader compares direction now with direction five bars earlier over the last 20 bars: +1 means directions repeat, 0 no link, -1 they oppose. He wants -0.1 or lower, a slight pullback or pause inside the trend."),
-  ("Where are the stop and the target?", "The trader exits by judgment. The objective version he gave for testing: a target 5 times ATR(20) above the entry, fixed, and a stop 4 times ATR(20) under the highest high since the entry, which only moves up. With an ATR of 30, that is 150 points up and 120 down."),
-  ("Does the Hurst exponent strategy work?", "Only on the video's dates in our test. On NQ futures from Feb 2019 to Nov 2026 it made +0.025R a trade over 1,984 longs, against +0.020R for random entries with the same exits. From Apr 2025 to Sep 2026 it made +0.07R and beat 97 of 100 random runs; the six years before, it did worse than random."),
+  ("Where are the stop and the target?", "The trader exits by judgment. The objective version he gave for testing: a target 5 times ATR(20) above the entry, fixed, and a stop 4 times ATR(20) under the highest price since the entry, which only moves up. With an ATR of 30, that is 150 points up and 120 down."),
+  ("Does the Hurst exponent strategy work?", "Only on the video's dates in our test. On NQ futures from Feb 2019 to Nov 2026 it made +0.038R a trade over 1,856 longs, against +0.033R for random entries with the same exits. From Apr 2025 to Sep 2026 it made +0.085R and beat 95 of 100 random runs; the six years before, it did worse than random."),
  ],
 },
 "/setups/wyckoff-spring-upthrust.html": {
