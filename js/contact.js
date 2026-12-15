@@ -1,5 +1,5 @@
 /* =====================================================================
-   contact.js — sends the contact form (/contact.html) to
+   contact.js — sends the contact form (/contact.html and the About page) to
    /api/contact.php without leaving the page, checks the fields first,
    and shows the result. Without JavaScript the form still posts
    normally and the server sends the visitor back to the page.
@@ -18,7 +18,7 @@
   $("cf-t").value = String(Date.now());
   try {
     var ref = document.referrer ? new URL(document.referrer) : null;
-    if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) $("cf-page").value = ref.pathname;
+    if (!$("cf-page").value && ref && ref.origin === location.origin && ref.pathname !== location.pathname) $("cf-page").value = ref.pathname;
   } catch (e) {}
 
   /* ?topic=correction&page=/setups/x.html pre-fills the form, for "report a problem" links */
