@@ -283,6 +283,31 @@ PAGES = [
          "Random: the same stock, a random day, entry at the close, the same percent stop and target, 100 runs."),
 },
 {
+ "path": "setups/hurst-exponent-strategy.html", "name": "Hurst + Autocorrelation Breakout", "group": "Setups",
+ "verdict": "mixed", "chip": "Beat random only on the video's dates",
+ "headline": "Beat random entries on the video's 17 months, not over seven and a half years",
+ "lead": "With the video's rules (adapted Hurst over 50, autocorrelation &minus;0.1 or lower, a 15-minute close over the previous 5-bar high, a 5 ATR target and a 4 ATR trailing stop) and our versions of the two hidden indicators, NQ futures from Feb 2019 to Nov 2026 gave 1,984 long trades that made +0.025R a trade after costs. "
+         "Random entries with the same exits made +0.020R, and the strategy beat only 66 of 100 random runs. On the video's own dates, Apr 2025 to Sep 2026, it made +0.07R a trade and beat 97 of 100; in the six years before them it made +0.014R, less than random (+0.026R).",
+ "stats": [["1,984", "long trades, NQ futures, 15-minute, Feb 2019 to Nov 2026"], ["38%", "win rate"], ["+0.025R", "average per trade, after costs", "pos"],
+           ["+0.020R", "random entries, same exits (median of 100 runs; it beat 66)"]],
+ "table": {"head": ["Version", "Trades", "Avg R (random median)"],
+           "rows": [["Whole test, Feb 2019 to Nov 2026 (+49.7R, +7,629 points)", "1,984", "+0.025R (+0.020R, beat 66 of 100)"],
+                    ["The video's dates, Apr 9, 2025 to Sep 7, 2026 (+6,193 points)", "340", "+0.07R (+0.006R, beat 97)"],
+                    ["Before the video's dates, Feb 2019 to Apr 8, 2025", "1,597", "+0.014R (+0.026R, beat 14)"],
+                    ["After the video, Sep 8 to Nov 24, 2026", "47", "+0.06R"],
+                    ["By year: 2019 / 2020 / 2021 / 2022", "271 / 254 / 267 / 249", "+0.08R / +0.06R / +0.07R / &minus;0.05R"],
+                    ["By year: 2023 / 2024 / 2025 / 2026", "261 / 250 / 245 / 209", "+0.01R / &minus;0.02R / +0.02R / +0.04R"]]},
+ "notes": ["On the video's dates the video's TradingView test had 486 trades, 44.65% winners and a 1.381 profit factor; ours had 340, 39% and 1.32. The video's two indicators hide their code, so ours are rebuilt from its chart; on TradingView our Hurst reads exactly 59.40 on the video's example bar.",
+           "Buying and holding NQ made +15,702 points over the whole test, about twice the strategy's +7,629. Random long entries are the fairer bar for a long-only system on a rising index.",
+           "Most trades lose: the median trade is &minus;0.30R. The trader's discretionary exits and adds on pullbacks, which the video calls his most important piece, can't be tested.",
+           "It takes the video's Jul 21, 2026 trade: buy 29,086.75 (chart price), target 5 ATR higher, hit the same morning, +1.25R."],
+ "how": ("Databento NQ futures 1-minute bars built into 15-minute bars, all hours, Feb 2019 to Nov 24, 2026, back-adjusted at the quarterly rolls (MNQ trades at the same prices). "
+         "Rules coded from the video: adapted Hurst over 50 (ours: 100 x ln(20-bar high-low range / 20-bar average true range) / ln(20)), autocorrelation at or below &minus;0.1 (ours: average over 20 bars of candle color times the color 5 bars earlier), close over the highest high of the previous 5 bars, long at that close. "
+         "Target 5 x ATR(20) fixed, stop 4 x ATR(20) trailing the highest high, both from the entry bar's Wilder ATR; stop first if one bar touches both; one trade at a time. "
+         "One tick of slippage on every fill plus $4.50 a round turn. R is the first stop distance, 4 ATR. "
+         "Random: entries on random bars at the same rate, the same exits, 100 runs."),
+},
+{
  "path": "setups/supply-demand-zone-entry.html", "name": "Supply & Demand Zone Entry", "group": "Setups",
  "verdict": "none", "chip": "No better than random",
  "headline": "A high win rate, but break-even after costs and no better than random",
