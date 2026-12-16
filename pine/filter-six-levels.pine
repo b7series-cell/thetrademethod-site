@@ -1,0 +1,316 @@
+//@version=6
+// =====================================================================
+// FILTER Six Levels — thetrademethod.com
+//
+// The six levels and three setups Kenna Miles teaches in "QUANT Finally
+// Reveals Her Most Effective Day Trading Strategy" (YouTube TL8F4SCxZ6E).
+// Same rules as our NQ test. Use a 1-minute MNQ1! or NQ1! chart with
+// extended hours on. Times are New York.
+//
+// From the video:
+//   - six levels: value area high and low, point of control, VWAP, and the
+//     overnight (Asia and London) highs and lows; nothing between them
+//   - trigger: a 1-minute candle close over or under the level
+//   - reversal (rejected, then a lower low or higher high), breakout (a
+//     close beyond an outer level), continuation (a pullback that holds)
+//   - stop past the level or the swing; target the next level; skip any
+//     trade under 2 to 1
+//
+// Ours (she gives no numbers for these):
+//   - the profile spreads each bar's volume evenly over its range, in rows
+//     of 5 ticks; it builds from 18:00
+//   - swing = 15 bars; swing stop buffer 5 points; level stop buffer 0.11%
+//   - reversal: a close past the 30-bar extreme, 5 to 90 bars after the test
+//   - point of control trades only on the trend side of VWAP
+//   - an overnight level already broken is not a target; a breakout with
+//     no level left aims at 2R
+//   - entries 9:30 to 12:00, out at 15:55, one trade at a time
+// Not included: framing the day, order flow, high volume node management.
+// It marks and alerts. It does not place trades.
+// =====================================================================
+indicator("FILTER Six Levels [TTM]", shorttitle = "FILTER Levels", overlay = true, max_labels_count = 500, max_lines_count = 500, max_bars_back = 500)
+
+gP = "Levels"
+rowTicks = input.int(5, "Profile row size (ticks)", minval = 1, maxval = 100, group = gP)
+vaPct    = input.float(70, "Value area %", minval = 10, maxval = 95, group = gP)
+showVA   = input.bool(true, "Value area and point of control", group = gP)
+showVW   = input.bool(true, "VWAP", group = gP)
+showON   = input.bool(true, "Overnight, Asia and London highs and lows", group = gP)
+gT = "Trades"
+startT = input.int(930, "First entry (HHMM)", group = gT)
+endT   = input.int(1200, "No entries from (HHMM)", group = gT)
+flatT  = input.int(1555, "Out at (HHMM)", group = gT)
+minRR  = input.float(2.0, "Skip under this reward to risk", minval = 0, step = 0.25, group = gT)
+swingN = input.int(15, "Swing (bars)", minval = 3, maxval = 100, group = gT)
+bufPts = input.float(5, "Swing stop buffer (points)", minval = 0, group = gT)
+bufPct = input.float(0.11, "Level stop buffer (%)", minval = 0, step = 0.01, group = gT)
+chN    = input.int(30, "Reversal: close past the extreme of (bars)", minval = 5, maxval = 100, group = gT)
+waitN  = input.int(90, "Reversal: wait after the test (bars)", minval = 6, maxval = 300, group = gT)
+trendF = input.bool(true, "Point of control trades on the trend side of VWAP only", group = gT)
+gS = "Show"
+showR = input.bool(true, "Reversals", group = gS)
+showB = input.bool(true, "Breakouts", group = gS)
+showC = input.bool(true, "Continuations", group = gS)
+gA = "Alerts"
+alertIn  = input.bool(true, "Alert: entry", group = gA)
+alertOut = input.bool(true, "Alert: exit", group = gA)
+
+TZ   = "America/New_York"
+hm   = hour(time, TZ) * 100 + minute(time, TZ)
+m18  = (hour(time, TZ) * 60 + minute(time, TZ) + 360) % 1440     // minutes since 18:00
+newS = na(m18[1]) or m18 < m18[1]
+
+// ---- session VWAP
+var float pv = 0.0
+var float vv = 0.0
+if newS
+    pv := 0.0
+    vv := 0.0
+pv += hlc3 * volume
+vv += volume
+vw = vv > 0 ? pv / vv : hlc3
+
+// ---- developing profile: row number -> volume
+rowSz = rowTicks * syminfo.mintick
+var map<int, float> prof = map.new<int, float>()
+var float total = 0.0
+var int   pocR = na
+var float pocV = 0.0
+var int   minR = na
+var int   maxR = na
+if newS
+    prof.clear()
+    total := 0.0
+    pocR := na
+    pocV := 0.0
+    minR := na
+    maxR := na
+r0 = int(math.floor(low / rowSz))
+r1 = math.min(int(math.floor(high / rowSz)), r0 + 2000)
+part = nz(volume) / (r1 - r0 + 1)
+for r = r0 to r1
+    v = nz(prof.get(r)) + part
+    prof.put(r, v)
+    if v > pocV or (v == pocV and r < nz(pocR, r + 1))
+        pocV := v
+        pocR := r
+total += nz(volume)
+minR := na(minR) ? r0 : math.min(minR, r0)
+maxR := na(maxR) ? r1 : math.max(maxR, r1)
+
+rowV(int r) => nz(prof.get(r))
+
+inCalc = hm >= 925 and hm < 1600
+float vah = na
+float val = na
+float poc = na
+if inCalc and total > 0 and not na(pocR)
+    int u = pocR
+    int d = pocR
+    float tot = pocV
+    need = total * vaPct / 100
+    for n = 0 to 6000
+        if tot >= need or (u >= maxR and d <= minR)
+            break
+        upV = u < maxR ? rowV(u + 1) + rowV(u + 2) : -1.0
+        dnV = d > minR ? rowV(d - 1) + rowV(d - 2) : -1.0
+        if upV >= dnV
+            tot += upV
+            u := math.min(u + 2, maxR)
+        else
+            tot += dnV
+            d := math.max(d - 2, minR)
+    vah := (u + 1) * rowSz
+    val := d * rowSz
+    poc := (pocR + 0.5) * rowSz
+
+// ---- session highs and lows: overnight 18:00-9:30, Asia 19:00-1:00, London 3:30-9:30
+var float onH = na
+var float onL = na
+var float asH = na
+var float asL = na
+var float lnH = na
+var float lnL = na
+var float dayH = na
+var float dayL = na
+if newS
+    onH := na
+    onL := na
+    asH := na
+    asL := na
+    lnH := na
+    lnL := na
+    dayH := na
+    dayL := na
+// highest and lowest price after 9:30, before this bar: an overnight level already broken is not a target
+hiBefore = dayH
+loBefore = dayL
+if m18 < 930
+    onH := na(onH) ? high : math.max(onH, high)
+    onL := na(onL) ? low : math.min(onL, low)
+    if m18 >= 60 and m18 < 420
+        asH := na(asH) ? high : math.max(asH, high)
+        asL := na(asL) ? low : math.min(asL, low)
+    if m18 >= 570
+        lnH := na(lnH) ? high : math.max(lnH, high)
+        lnL := na(lnL) ? low : math.min(lnL, low)
+else
+    dayH := na(dayH) ? high : math.max(dayH, high)
+    dayL := na(dayL) ? low : math.min(dayL, low)
+// Asia levels can be broken before 9:30 too
+var float postAsH = na
+var float postAsL = na
+asHB = postAsH
+asLB = postAsL
+if newS or m18 < 420
+    postAsH := na
+    postAsL := na
+else
+    postAsH := na(postAsH) ? high : math.max(postAsH, high)
+    postAsL := na(postAsL) ? low : math.min(postAsL, low)
+
+rth = m18 >= 930 and hm < 1600
+plot(showVA and rth ? vah : na, "Value area high", color = color.white, style = plot.style_linebr)
+plot(showVA and rth ? val : na, "Value area low", color = color.white, style = plot.style_linebr)
+plot(showVA and rth ? poc : na, "Point of control", color = #f4b942, linewidth = 2, style = plot.style_linebr)
+plot(showVW ? vw : na, "VWAP", color = #2962ff, linewidth = 2)
+plot(showON and rth ? onH : na, "Overnight high", color = #26a69a, style = plot.style_linebr)
+plot(showON and rth ? onL : na, "Overnight low", color = #ef5350, style = plot.style_linebr)
+plot(showON and rth ? asH : na, "Asia high", color = color.new(#26a69a, 60), style = plot.style_linebr)
+plot(showON and rth ? asL : na, "Asia low", color = color.new(#ef5350, 60), style = plot.style_linebr)
+plot(showON and rth ? lnH : na, "London high", color = color.new(#26a69a, 30), style = plot.style_linebr)
+plot(showON and rth ? lnL : na, "London low", color = color.new(#ef5350, 30), style = plot.style_linebr)
+
+// ---- series used by the setups (computed on every bar)
+hiSw  = ta.highest(high, swingN)
+loSw  = ta.lowest(low, swingN)
+refC  = ta.sma(close, 8)[3]          // average close, 3 to 10 bars ago
+exHi  = ta.highest(high, chN)[1]
+exLo  = ta.lowest(low, chN)[1]
+far   = bufPct / 100 * close
+
+var int   pos = 0
+var float ent = na
+var float stp = na
+var float tgt = na
+var line  lE = na
+var line  lS = na
+var line  lT = na
+var int   pBar = na
+var int   pDir = 0
+
+// nearest level beyond price in direction s; overnight levels already broken are skipped
+nextLevel(int s, float e) =>
+    float best = na
+    a = array.from(vah, val, poc, vw, nz(hiBefore, 0) <= onH ? onH : na, nz(loBefore, 1e12) >= onL ? onL : na, nz(asHB, 0) <= asH ? asH : na, nz(asLB, 1e12) >= asL ? asL : na, nz(hiBefore, 0) <= lnH ? lnH : na, nz(loBefore, 1e12) >= lnL ? lnL : na)
+    for x in a
+        if not na(x) and s * (x - e) > 0 and (na(best) or math.abs(x - e) < math.abs(best - e))
+            best := x
+    best
+
+// nearest level behind the entry, for the reversal stop
+behind(int s, float e) =>
+    float best = na
+    a = array.from(vah, val, poc, vw, onH, onL, asH, asL, lnH, lnL)
+    for x in a
+        if not na(x) and s * (e - x) > 0 and (na(best) or math.abs(x - e) < math.abs(best - e))
+            best := x
+    best
+
+closeOut(string why, float px) =>
+    r = pos * (px - ent) / math.abs(ent - stp)
+    label.new(bar_index, pos > 0 ? high : low, why + " " + str.tostring(r, "+0.00;-0.00") + "R", style = pos > 0 ? label.style_label_down : label.style_label_up, color = r > 0 ? color.new(#26a69a, 20) : color.new(#ef5350, 20), textcolor = color.white, size = size.small)
+    if alertOut
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"exit","price":' + str.tostring(px) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+bool sigLong  = false
+bool sigShort = false
+
+if barstate.isconfirmed
+    bool justOut = false
+    if pos != 0
+        if hm >= flatT or newS
+            closeOut("Out", open)
+            pos := 0
+        else if pos > 0 ? low <= stp : high >= stp
+            closeOut("Stop", pos > 0 ? math.min(stp, open) : math.max(stp, open))
+            pos := 0
+        else if pos > 0 ? high >= tgt : low <= tgt
+            closeOut("Target", tgt)
+            pos := 0
+        line.set_x2(lE, bar_index)
+        line.set_x2(lS, bar_index)
+        line.set_x2(lT, bar_index)
+        justOut := pos == 0
+
+    if newS
+        pBar := na
+    ok = hm >= startT and hm < endT and not na(poc) and not na(onH)
+    if ok
+        int    sD = 0
+        float  sS = na
+        string sK = ""
+        outer = array.from(vah, val, onH, onL, asH, asL, lnH, lnL)
+        // continuation: pullback to VWAP or the point of control that closes back on its side
+        for [i, x] in array.from(poc, vw)
+            s = close > x ? 1 : -1
+            trendOk = i == 1 or not trendF or s * (close - vw) >= 0
+            touched = s > 0 ? math.min(low, low[1]) <= x : math.max(high, high[1]) >= x
+            if sD == 0 and showC and trendOk and touched and s * (refC - x) > 0 and s * (close - open) > 0
+                st = s > 0 ? loSw - bufPts : hiSw + bufPts
+                t = nextLevel(s, close)
+                rk = s * (close - st)
+                if rk > 1 and not na(t) and math.abs(t - close) >= minRR * rk
+                    sD := s
+                    sS := st
+                    sK := "Continuation"
+        // breakout: a close past an outer level from inside. Rejection of one arms the reversal.
+        for [i, x] in outer
+            if not na(x)
+                s = i % 2 == 0 ? 1 : -1
+                fromIn = s * (refC - x) < 0
+                if sD == 0 and showB and fromIn and s * (close - x) > 0 and s * (close[1] - x) <= 0
+                    st = x - s * far
+                    t = nextLevel(s, close)
+                    rk = s * (close - st)
+                    if rk > 1 and (na(t) or math.abs(t - close) >= minRR * rk)
+                        sD := s
+                        sS := st
+                        sK := "Breakout"
+                if (s > 0 ? high >= x : low <= x) and s * (close - x) < 0
+                    pBar := bar_index
+                    pDir := -s
+        // reversal: after the rejection, a close past the recent extreme (lower low or higher high)
+        if not na(pBar)
+            if bar_index - pBar > waitN
+                pBar := na
+            else if bar_index - pBar >= 5 and (pDir < 0 ? close < exLo : close > exHi)
+                b = behind(pDir, close)
+                if sD == 0 and showR and not na(b)
+                    st = b - pDir * far
+                    t = nextLevel(pDir, close)
+                    rk = pDir * (close - st)
+                    if rk > 1 and not na(t) and math.abs(t - close) >= minRR * rk
+                        sD := pDir
+                        sS := st
+                        sK := "Reversal"
+                pBar := na
+        if sD != 0 and pos == 0 and not justOut
+            e = close
+            rk = math.abs(e - sS)
+            t = nextLevel(sD, e)
+            pos := sD
+            ent := e
+            stp := sS
+            tgt := na(t) ? e + sD * 2 * rk : t
+            sigLong := sD > 0
+            sigShort := sD < 0
+            lE := line.new(bar_index, ent, bar_index + 1, ent, color = color.blue, width = 2)
+            lS := line.new(bar_index, stp, bar_index + 1, stp, color = #ef5350, width = 2)
+            lT := line.new(bar_index, tgt, bar_index + 1, tgt, color = #26a69a, width = 2)
+            label.new(bar_index, sD > 0 ? low : high, sK + (sD > 0 ? " buy " : " sell ") + str.tostring(e, format.mintick), style = sD > 0 ? label.style_label_up : label.style_label_down, color = sD > 0 ? #26a69a : #ef5350, textcolor = color.white, size = size.small)
+            if alertIn
+                alert('{"ticker":"' + syminfo.ticker + '","signal":"' + str.lower(sK) + (sD > 0 ? " buy" : " sell") + '","price":' + str.tostring(e) + ',"stop":' + str.tostring(stp) + ',"target":' + str.tostring(tgt) + ',"tf":"' + timeframe.period + '"}', alert.freq_once_per_bar_close)
+
+alertcondition(sigLong, "FILTER buy", "FILTER buy on {{ticker}} at {{close}}")
+alertcondition(sigShort, "FILTER sell", "FILTER sell on {{ticker}} at {{close}}")

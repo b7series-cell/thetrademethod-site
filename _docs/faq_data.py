@@ -26,6 +26,16 @@ FAQ = {
   ("Does the 20/50/200 EMA good deal strategy work?", "Not on US stocks in our test. Daily bars from Sep 2022 to Nov 2026, with the video's rules and our numbers, gave 15,983 trades at +0.03R a trade after costs, while random entries with the same stop and target sizes made +0.08R; all 100 random runs did better. 28 forex pairs gave only 42 trades."),
  ],
 },
+"/setups/vwap-volume-profile-strategy.html": {
+ "q": "What is the FILTER trading framework?",
+ "a": "FILTER is Kenna Miles' six-step day trading routine for 1-minute Nasdaq futures: frame the day, identify your levels, lay out a plan both ways, wait for the trigger, enter, refine. Trades happen only at the value area edges, point of control, VWAP and overnight high or low, after a 1-minute close, for at least 2 to 1.",
+ "faq": [
+  ("What are the six levels?", "The value area high, the value area low, the point of control, VWAP, the overnight high and the overnight low. The value area holds about 70% of the session's volume, the point of control is the price with the most, and VWAP is the average price weighted by volume. Between the levels, she doesn't trade."),
+  ("Why wait for a 1-minute close instead of buying the touch?", "A touch only says price got there. In the video's Nov 3, 2026 example, buying as price neared VWAP was stopped at 04:33. The next candle closed back over VWAP, and buying that close at almost the same price reached the target at 05:00."),
+  ("How many MNQ contracts should I trade?", "Divide the dollars you are willing to lose by the stop distance times $2, and round down. With $200 of risk, a 20-point stop allows 5 contracts, a 10-point stop allows 10 and a 33-point stop allows 3. The chart sets the stop first."),
+  ("Does the FILTER strategy work?", "Not as fixed rules in our test. On NQ 1-minute bars from Jan 2019 to Nov 2026 it lost 0.065R a trade over 6,288 trades after costs, and a random side at the same moments lost 0.046R. It beat 12 of 100 random runs. Her daily read, order flow and trade management couldn't be tested."),
+ ],
+},
 "/setups/hurst-exponent-strategy.html": {
  "q": "What is the Hurst exponent trading strategy?",
  "a": "A funded IQ Capital trader's long entry on 15-minute Nasdaq futures (MNQ). Buy when three things are true on one closed bar: an adapted Hurst exponent over 50 (the market is trending), autocorrelation at -0.1 or lower (a short rotation against it), and a close over the previous five bars' high. Target 5 ATR, trailing stop 4 ATR.",

@@ -1329,6 +1329,25 @@
       }
     },
 
+    /* FILTER framework (Kenna Miles): an uptrend, a pullback that dips through VWAP, the 1-minute close back over it,
+       then the run to the next level, the point of control */
+    "vwap-volume-profile-strategy": {
+      story: function (st) {
+        var V, T, v;
+        return [
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: 0.3, n: 0.5, v: 0.4 }); }),
+          rep(6, function (st) { return bar(st, { d: 1.1, n: 0.5, v: rnd(0.5, 0.75) }); }),
+          rep(1, function (st) { v = st.price - 3.4; V = level(st, v, "VWAP", BLUE); T = level(st, st.price + 3.6, "Point of control", ORANGE); return bar(st, { d: -0.4, n: 0.4, v: 0.4, cap: T.y - 0.4 }); }),
+          rep(5, function (st, k) { return bar(st, { to: v + 0.5, pull: 0.45, n: 0.3, v: 0.4, flo: v + 0.1, mk: k === 4 ? { t: "At the level \u00b7 wait", col: SILK } : null }); }),
+          rep(1, function (st) { return bar(st, { open: st.price, to: v - 0.5, pull: 1, n: 0.1, lo: v - 1.1, v: 0.7, mk: { t: "The touch isn't the trade", col: ORANGE, below: true } }); }),
+          rep(1, function (st) { V.col = GREEN; return bar(st, { open: st.price, to: v + 1.2, pull: 1, n: 0.1, v: 0.9, flash: GREEN, mk: { t: "1-minute close back over \u00b7 buy", col: GREEN, below: true } }); }),
+          rep(6, function (st) { return bar(st, { to: T.y, pull: 0.3, n: 0.4, cap: T.y - 0.2, v: rnd(0.5, 0.75) }); }),
+          rep(1, function (st) { T.col = GREEN; return bar(st, { open: st.price, to: T.y + 0.2, pull: 1, n: 0.1, hi: T.y + 0.4, v: 0.9, flash: GREEN, mk: { t: "Next level \u00b7 target", col: GREEN } }); }),
+          rep(5, function (st) { closeLevels(st); return bar(st, { d: rnd(-0.5, 0.4), n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* Hurst + autocorrelation (Trader MATH, IQCapital): a persistent climb (Hurst over 50), a short rotation that
        pulls autocorrelation under -0.1, the close over the previous 5-bar high, a fixed 5 ATR target and a 4 ATR trail */
     "hurst-exponent-strategy": {
