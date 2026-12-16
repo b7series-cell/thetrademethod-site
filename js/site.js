@@ -122,6 +122,7 @@
     "/setups/vwap-holy-grail.html": ["none", "No edge after costs"],
     "/setups/ema-20-50-200.html": ["none", "Worse than random entries"],
     "/setups/wyckoff-spring-upthrust.html": ["mixed", "Springs beat random, upthrusts lost"],
+    "/setups/vwap-volume-profile-strategy.html": ["none", "No better than random"],
     "/setups/hurst-exponent-strategy.html": ["mixed", "Beat random only on the video's dates"],
     "/setups/supply-demand-zone-entry.html": ["none", "No better than random"],
     "/setups/volman-block-first-break.html": ["none", "Worse than random entries"],
@@ -779,7 +780,7 @@
      each page's description and section headings, so a hit on a heading
      links straight to that section. Bump SEARCH_INDEX_URL's ?v= after
      rebuilding the index. */
-  var SEARCH_INDEX_URL = "/js/search-index.js?v=71";
+  var SEARCH_INDEX_URL = "/js/search-index.js?v=72";
   var searchDocs = null, searchIndexState = "";
 
   function searchBase() {

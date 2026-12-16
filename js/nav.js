@@ -571,6 +571,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "vwap-volume-profile-strategy",
+    href:    "/setups/vwap-volume-profile-strategy.html",
+    added:   "2026-12-16",
+    nav:     "FILTER Framework",
+    title:   "FILTER Framework — six levels and a 1-minute close, tested on NQ",
+    thesis:  "Kenna Miles' day trading framework for 1-minute MNQ: trade only at the value area high and low, the point of control, VWAP and the overnight high and low. Wait for a 1-minute close back over the level, put the stop past it, target the next level and skip anything under 2 to 1. In our NQ test it did no better than random entries.",
+    session: "MNQ / NQ futures · 1-minute · around the New York open",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 3,
+    status:  "live",
+    indicators: [
+      {
+        name:  "FILTER Six Levels",
+        blurb: "Draws the developing value area and point of control, VWAP and the overnight, Asia and London highs and lows, and marks reversals, breakouts and continuations that close past a level with at least 2 to 1, with the stop, the target and alerts. Same rules as our NQ test.",
+        url:   "",
+        file:  "/pine/filter-six-levels.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "hurst-exponent-strategy",
     href:    "/setups/hurst-exponent-strategy.html",
     added:   "2026-12-15",
