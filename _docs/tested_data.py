@@ -300,7 +300,7 @@ PAGES = [
                     ["Stop buffers twice as wide", "3,810", "&minus;0.039R"],
                     ["By year: 2019 / 2020 / 2021 / 2022", "508 / 911 / 744 / 1,070", "+0.04R / &minus;0.12R / &minus;0.03R / &minus;0.10R"],
                     ["By year: 2023 / 2024 / 2025 / 2026", "739 / 726 / 819 / 771", "&minus;0.06R / &minus;0.10R / &minus;0.07R / &minus;0.04R"]]},
- "notes": ["It takes the video's own trades: the Nov 3, 2026 buy off VWAP at 04:34 (checked outside the test hours), and on Nov 4 the reversal at 07:00 (also outside them), the breakout at 09:40 and the continuation at 11:40. Stops land within about 4 points of hers.",
+ "notes": ["In the NQ data it takes the video's three Nov 4, 2026 trades: the reversal at 07:00 (checked outside the test hours), the breakout at 09:40 and the continuation at 11:40. It skips her Nov 3 buy off VWAP. The candle and the stop match hers, but our target is the nearest level, the London high so far, and that is only 1.71 to 1. She aimed past it at the point of control, about 3.4 to 1 from our entry, and price got there. That trade was also at 04:34, before our test hours. Stops land within about 4 points of hers.",
            "Costs aren't the whole story: before them the average trade still lost 0.028R.",
            "Our first version of the rules missed her trades, so we corrected it against her chart, not against the results. That version was also no better than random.",
            "Not tested, because the video gives no fixed rules for them: reading the day and the news, order flow and absorption, high volume nodes, partials and trailing. She trades with all of them."],
