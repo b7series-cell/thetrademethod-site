@@ -1786,6 +1786,27 @@
 
     /* Sector breadth: a green index on a red market, then the breakout tech didn't join */
     /* Break, curl or turn: the same chart, three trade types, three stops */
+    /* SMB "six reasons to exit": a short in the money, a stall, then the checklist instead of a panic cover */
+    "when-to-exit-a-trade": {
+      story: function (st) {
+        var BL, ST;
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); return bar(st, { d: -2.4, n: 0.4, v: 0.9 }); }),
+          rep(3, function (st) { return bar(st, { d: -1.0, n: 0.6 }); }),
+          rep(1, function (st) { BL = level(st, recentLow(st, 3) - 0.2, "30-minute base", BLUE, true); return bar(st, { n: 0.5, flo: BL.y }); }),
+          rep(6, function (st) { return bar(st, { n: 0.9, flo: BL.y }); }),
+          rep(1, function (st) { ST = level(st, recentHigh(st, 3) + 0.4, "Stop", RED); return bar(st, { d: -1.8, n: 0.3, v: 1, flash: RED, cap: ST.y, mk: { t: "Short the base break", col: RED } }); }),
+          rep(4, function (st) { return bar(st, { d: -1.1, n: 0.6, cap: ST.y }); }),
+          rep(1, function (st) { closeLevels(st); return bar(st, { d: -0.2, n: 0.4, mk: { t: "Midday chop \u00b7 any reason to cover?", col: ORANGE, below: true } }); }),
+          rep(5, function (st) { return bar(st, { d: rnd(-0.4, 0.4), n: 0.7 }); }),
+          rep(1, function (st) { return bar(st, { d: -0.6, n: 0.4, mk: { t: "0 of 6 \u00b7 hold", col: SILK, below: true } }); }),
+          rep(4, function (st) { return bar(st, { d: -1.0, n: 0.6 }); }),
+          rep(1, function (st) { return bar(st, { d: -2.6, n: 0.3, v: 1, flash: GREEN, mk: { t: "Capitulation \u00b7 pay yourself", col: GREEN, below: true } }); }),
+          rep(4, function (st) { return bar(st, { d: rnd(-0.3, 0.6), n: 0.9 }); })
+        ];
+      }
+    },
+
     "break-curl-turn": {
       story: function (st) {
         var LV, SB, RH, RL;

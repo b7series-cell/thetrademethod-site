@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to Exit a Trade: SMB's 6 Reasons to Exit</title>
+<meta name="description" content="When to exit a trade: SMB Capital's six reasons to exit a winner, from capitulation to a shot clock, with a real Reddit short and a 40,079-trade test.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/when-to-exit-a-trade.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="When to Exit a Trade: SMB's 6 Reasons to Exit">
+<meta property="og:description" content="When to exit a trade: SMB Capital's six reasons to exit a winner, from capitulation to a shot clock, with a real Reddit short and a 40,079-trade test.">
+<meta property="og:url" content="https://thetrademethod.com/when-to-exit-a-trade.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When to Exit a Trade: SMB's 6 Reasons to Exit">
+<meta name="twitter:description" content="When to exit a trade: SMB Capital's six reasons to exit a winner, from capitulation to a shot clock, with a real Reddit short and a 40,079-trade test.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "When to Exit a Trade: SMB's 6 Reasons to Exit",
+ "name": "When to Exit a Trade",
+ "description": "When to exit a trade, from SMB Capital (Mike Bellafiore): a stop hit means out, no checklist; a winning trade gets six planned reasons to exit (capitulation, tape absorption, a 30-minute base break, breaking news, a layered trail and a shot clock). Six desk playbook reviews, the Reddit short covered at 91 before it fell to 89.28, rebuilt on real bars, and our test of the codable exits on 40,079 opening range breaks.",
+ "url": "https://thetrademethod.com/when-to-exit-a-trade.html",
+ "mainEntityOfPage": "https://thetrademethod.com/when-to-exit-a-trade.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-21",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Bryant",
+  "url": "https://thetrademethod.com/about.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "The Trade Method",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://thetrademethod.com/assets/apple-touch-icon.png"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "The Trade Method",
+  "url": "https://thetrademethod.com/"
+ }
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(38px,5.6vw,66px); line-height:0.98; letter-spacing:-0.03em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--up); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--up); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--up); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--up); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters (reused as gut-check cards) ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #22855a; background:#0b1c17; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.rule { grid-template-columns:1fr; }
+    .ribbon, .ribbon.eight { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=33">
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<style>
+  /* ---------- page-only rules (after apple.css so they win) ---------- */
+  .calc .row { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0; font-size:15px; }
+  .calc .row span { color:var(--mute); }
+  .calc .row b { font-family:var(--mono-font); font-weight:600; text-align:right; }
+  .calc .row.tot b { color:var(--up); }
+  .panel ul.plain { margin:0; padding-left:18px; color:var(--silk); font-size:14.5px; }
+  .panel ul.plain li { margin-bottom:6px; }
+  .panel a.more { font-size:15px; }
+
+  /* video */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video ol { margin:0 0 16px; padding-left:20px; color:var(--mute); font-size:15px; }
+  .video ol li { margin-bottom:4px; }
+  .video ol b { font-family:var(--mono-font); font-weight:500; color:var(--ash); font-size:13px; margin-right:6px; }
+  .video a.more { font-size:15px; }
+
+  /* two- and three-way comparisons */
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .pair div { background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pair .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pair b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pair p { margin:0; color:var(--mute); font-size:14px; }
+  .pair .yes { background:rgba(48,209,88,0.12); } .pair .yes b { color:var(--up); }
+  .pair .care { background:rgba(255,159,10,0.12); } .pair .care b { color:var(--orange); }
+
+  /* card grids */
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .four.six { grid-template-columns:repeat(3,1fr); }
+  .four > div, .four > a { background:var(--charcoal); border-radius:22px; padding:18px 18px 20px; border-top:3px solid var(--tc, var(--up)); color:inherit; text-decoration:none; display:block; }
+  .four > a:hover h3 { text-decoration:underline; }
+  .four .k { font-family:var(--mono-font); font-size:12px; color:var(--tc, var(--up)); }
+  .four h3 { margin:6px 0 8px; font-size:20px; }
+  .four p { margin:0 0 6px; color:var(--silk); font-size:15px; }
+  .four small { display:block; color:var(--ash); font-size:13.5px; }
+
+  /* a pulled quote from the video */
+  .qb { margin:0; padding:18px 20px; background:var(--raised); border-radius:18px; color:var(--silk); font-size:16px; line-height:1.5; }
+  .qb b { color:var(--up); }
+
+  /* the animations redraw for a phone, so no sideways scrolling */
+  .sheet .anim svg { min-width:0; }
+  .sheet .anim { margin:0 0 56px; }
+  .section-head + .anim { margin-top:8px; }
+
+  /* the way back: five cards, or a stepper once js/sp-anim.js runs */
+  .sp-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .sheet .sp-steps .stage, .sheet .sp-steps .stage:first-child { padding:22px 20px; background:var(--charcoal); border-radius:22px; align-content:start; }
+  .sp-steps.is-stepper { display:block; background:var(--charcoal); border-radius:28px; padding:28px 28px 30px; --gs:#2997ff; }
+  .gs-bar { display:grid; grid-template-columns:repeat(5,1fr); position:relative; margin:0 0 28px; }
+  .gs-line { position:absolute; left:10%; right:10%; top:21px; height:2px; background:#3a3a3c; }
+  .gs-line i { display:block; height:100%; width:0; background:var(--up); transition:width .35s ease; }
+  .gs-step { position:relative; background:none; border:0; padding:0; color:var(--ash,#86868b); font:inherit; font-size:14px; cursor:pointer; text-align:center; }
+  .gs-step b { display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin:0 auto 8px; border-radius:50%;
+               background:#2c2c2e; border:2px solid #2c2c2e; color:#f5f5f7; font-size:17px; position:relative; z-index:1; transition:all .25s ease; }
+  .gs-step.is-done b { background:#123d22; border-color:var(--up); color:var(--up); }
+  .gs-step.is-on b { background:var(--gs); border-color:var(--gs); color:#000; box-shadow:0 0 0 6px color-mix(in srgb, var(--gs) 22%, transparent); }
+  .gs-step.is-on { color:#f5f5f7; font-weight:600; }
+  .gs-step:focus-visible b { outline:2px solid #2997ff; outline-offset:3px; }
+  .gs-body { display:grid; grid-template-columns:1fr 1.1fr; gap:30px; align-items:center; }
+  .gs-tag { margin:0 0 4px; font-family:var(--mono); font-size:12px; color:var(--gs); letter-spacing:0.04em; text-transform:uppercase; }
+  .sheet .sp-steps.is-stepper .stage, .sheet .sp-steps.is-stepper .stage:first-child { background:none; padding:0; border:0; margin:0; border-radius:0; }
+  .sheet .sp-steps.is-stepper .stage .num { display:none; }
+  .sheet .sp-steps.is-stepper .stage[hidden] { display:none; }
+  .sheet .sp-steps.is-stepper .stage .why { border-left-color:var(--gs); }
+  .gs-nav { display:flex; gap:10px; margin-top:20px; }
+  .gs-prev { background:#2c2c2e; color:#f5f5f7; }
+  .gs-prev:hover { background:#3a3a3c; }
+  .gs-nav button:disabled { opacity:0.35; cursor:default; }
+  .gs-chart { background:#141416; border-radius:18px; padding:10px; }
+  .sp-steps + .four { margin-top:28px; }
+  .sp-steps + .section-head { margin-top:56px; }
+
+  @media (max-width:1100px) {
+    .video { grid-template-columns:1fr; }
+    .four, .four.six { grid-template-columns:repeat(2,1fr); }
+    .sp-steps { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:900px) {
+    .gs-body { grid-template-columns:1fr; gap:20px; }
+    .gs-chart { order:-1; }
+  }
+  @media (max-width:680px) {
+    /* breathing room around each walkthrough on small screens */
+    .sheet .anim { margin:44px 0 60px; padding:22px 14px 20px; }
+    .section-head + .anim { margin-top:24px; }
+    .sheet .anim + .main, .sheet .anim + .four { margin-top:8px; }
+    .sheet .main + .anim, .sheet .four + .anim { margin-top:56px; }
+    .sheet .anim + .section-head { margin-top:8px; }
+    .anim-head { margin-bottom:18px; }
+    .anim-chips { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; scrollbar-width:none; }
+    .anim-chips::-webkit-scrollbar { display:none; }
+    .anim-chips button { flex:0 0 auto; }
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .four, .four.six, .pair, .sp-steps { grid-template-columns:1fr; }
+    .calc .row { flex-direction:column; gap:2px; }
+    .calc .row b { text-align:left; }
+    .sp-steps.is-stepper { padding:20px 14px 22px; border-radius:22px; }
+    .gs-step span { display:none; }
+    .gs-step b { width:36px; height:36px; font-size:15px; }
+    .gs-line { top:17px; }
+    .gs-bar { margin-bottom:20px; }
+    .sheet .section-head + .sp-steps { margin-top:24px; }
+  }
+
+  @media (min-width:1101px) { .ribbon.eight { grid-template-columns:repeat(8,1fr); } }
+
+  /* calculator */
+  .calc-in { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+  .calc-in label { font-size:12px; color:var(--ash); display:block; }
+  .calc-in input { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                   padding:9px 11px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .calc-in input:focus { outline:2px solid #2997ff; outline-offset:1px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .presets .pill { font-size:13px; padding:6px 14px; }
+
+  /* the one-line invalidation */
+  .plan { margin:0; padding:16px 18px; background:var(--raised); border-radius:18px; font-family:var(--mono-font); font-size:13.5px; color:var(--silk); white-space:pre-wrap; line-height:1.6; }
+
+  /* pick your stop */
+  .pick { text-align:left; font:inherit; color:inherit; border:2px solid transparent; cursor:pointer; background:var(--raised); border-radius:18px; padding:14px 16px; }
+  .pick:hover { border-color:#3a3a3c; }
+  .pick.is-on { border-color:#2997ff; }
+  .pick .k { font-size:12px; color:var(--ash); font-family:var(--mono-font); }
+  .pick b { display:block; margin:6px 0 4px; font-size:16px; }
+  .pick p { margin:0; color:var(--mute); font-size:14px; }
+  .pick-out { margin-top:14px; color:var(--silk); font-size:15px; }
+  .pick-out:empty { display:none; }
+  .pick-out p { margin:0 0 6px; }
+  [data-sp-pick] { margin:0 0 28px; }
+
+  /* calculators */
+  .calc-out { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .calc-out div { background:var(--raised); border-radius:14px; padding:10px 12px; }
+  .calc-out span { display:block; font-size:12px; color:var(--ash); }
+  .calc-out b { font-family:var(--mono-font); font-weight:600; font-size:18px; }
+  .meter { position:relative; height:12px; background:#2c2c2e; border-radius:6px; margin:14px 0 6px; overflow:hidden; }
+  .meter i { position:absolute; left:0; top:0; bottom:0; background:#ff9f0a; border-radius:6px; transition:width .3s ease; }
+  .calc-note { margin:8px 0 0; color:var(--mute); font-size:14px; }
+  .ev-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .ev-grid fieldset { border:0; margin:0; padding:12px; background:var(--raised); border-radius:16px; display:grid; gap:8px; }
+  .ev-grid legend { float:left; width:100%; font-weight:600; font-size:15px; margin-bottom:2px; }
+  .ev-grid label { font-size:12px; color:var(--ash); display:block; }
+  .ev-grid input { width:100%; margin-top:4px; background:#1d1d1f; color:var(--silk); border:1px solid #3a3a3c; border-radius:10px; padding:8px 10px; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+  .ev-res { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ev-res div { background:var(--raised); border-radius:14px; padding:10px 12px; border-left:3px solid #3a3a3c; }
+  .ev-res div.best { border-left-color:#30d158; }
+  .ev-res span { display:block; font-size:12px; color:var(--ash); }
+  .ev-res b { font-family:var(--mono-font); font-size:18px; font-weight:600; }
+  .table-wrap { overflow-x:auto; }
+  @media (max-width:680px) {
+    .calc-out { grid-template-columns:1fr 1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr 1fr !important; }
+    .ev-grid, .ev-res { grid-template-columns:1fr; }
+    .pick-out { font-size:14.5px; }
+    table { font-size:13px; } th, td { padding:8px 8px; }
+    .table-wrap table { min-width:640px; }
+    .table-wrap caption { max-width:340px; }
+  }
+</style>
+<style>
+  /* ---------- shared with futures-basics ---------- */
+  .filters.six { grid-template-columns:repeat(3,1fr); }
+  .calc-in select { width:100%; margin-top:4px; background:var(--raised); color:var(--silk); border:1px solid #3a3a3c; border-radius:10px;
+                    padding:9px 11px; font:inherit; font-size:15px; }
+  .presets .pill.is-on { background:#2997ff; color:#000; }
+  .calc-out.three { grid-template-columns:repeat(3,1fr); }
+  .sp-steps + .video { margin-top:72px; }
+  @media (max-width:1100px) { .filters.six { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) {
+    .filters.six { grid-template-columns:1fr; }
+    .calc-in[style] { grid-template-columns:1fr 1fr !important; }
+    .calc-out.three { grid-template-columns:1fr 1fr; }
+    .sp-steps + .video { margin-top:56px; }
+  }
+</style>
+<script src="/js/nav.js?v=67" defer></script>
+<script src="/js/site.js?v=123" defer></script>
+<style>
+  /* ---------- when to exit a trade page ---------- */
+  .sheet .qb { margin:-30px 0 26px; }
+  .ex-cases { margin-top:8px; }
+  .ex-cases td { font-family:var(--sans, inherit); font-size:14px; }
+  .ex-check { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  .ex-check fieldset { border:0; margin:0; padding:14px; background:var(--raised); border-radius:16px; display:grid; gap:10px; }
+  .ex-check legend { float:left; width:100%; font-weight:600; font-size:15px; margin-bottom:4px; }
+  .ex-check label { display:flex; gap:10px; align-items:center; font-size:15px; color:var(--silk); min-height:28px; cursor:pointer; }
+  .ex-check input { width:20px; height:20px; flex:0 0 auto; accent-color:#2997ff; }
+  .ex-out { background:var(--raised); border-radius:16px; padding:16px 18px; border-left:4px solid #64d2ff; }
+  .ex-out b { display:block; font-size:20px; margin-bottom:6px; }
+  .ex-out span { color:var(--silk); font-size:15px; }
+  .ex-out.is-out { border-left-color:#ff6961; } .ex-out.is-out b { color:#ff6961; }
+  .ex-out.is-cover { border-left-color:#30d158; } .ex-out.is-cover b { color:#30d158; }
+  .ex-out.is-hold b { color:#64d2ff; }
+  .ex-why { margin:0; padding-left:20px; color:var(--silk); font-size:15px; }
+  .ex-why li { margin-bottom:8px; }
+  .ex-why b { color:var(--ink, #f5f5f7); }
+  @media (max-width:1100px) { .sheet .ribbon > div:last-child:nth-child(odd) { grid-column:span 2; } }
+  @media (max-width:760px) { .ex-check { grid-template-columns:1fr; } .sheet .qb { margin-top:-20px; } }
+</style>
+<script src="/js/exit-anim.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/candle-bg.css?v=3">
+<script src="/js/candle-bg.js?v=69" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "When should you exit a winning trade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When the trade gives you a planned reason, not when you feel like it. SMB Capital's list has six: capitulation, unusual tape absorption, a break of a 30-minute base against you, breaking news, a break of your trail, and a shot clock that runs out. If price hits your stop, you just exit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a shot clock in trading?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A time limit you set before the trade: if the stock hasn't paid what you expected by then, you get out, even without a loss. In the video, a momentum breakout that should give about 2 points within 90 seconds gets a 90-second clock, and a trend trade that should give about 5 points gets around 60 minutes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is capitulation in trading?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A sudden, outsized move in your favour on extreme volume, as the last traders on the other side give up. Mike Bellafiore lists it first among reasons to exit a winner: pay yourself into extreme moves that can't last at those prices. The video gives no number for how big; our test used 3 times the recent range and volume."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a 30-minute base break?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "After a move, price goes sideways for about 30 minutes. If it then breaks out of that base against your trade, the move has likely run its course, so you take profits. On the video's Reddit short, our code covers on this reason at 90.59 at 2:38 PM, 4.4 times the risk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should you exit a trade because you want a green day?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. In the video's case, Thomas covered his Reddit short at 91 with none of his six reasons showing, because he wanted to lock in a green day. The stock kept falling to 89.28. A planned reason is a reason to exit; needing a win is not."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do more reasons to exit work better?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in our test. On 40,079 opening range trades over five years of 1-minute bars, the coded reasons (capitulation, a 30-minute base break, a 15-minute trail and a 15-minute shot clock) won 45% of trades against 41% for holding to the close, but averaged -0.012R a trade against +0.020R. No exit set beat holding."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Fundamentals",
+   "item": "https://thetrademethod.com/fundamentals/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "When to Exit a Trade",
+   "item": "https://thetrademethod.com/when-to-exit-a-trade.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav data-title="When to Exit a Trade"></div>
+<main class="sheet">
+
+  <a class="back" href="/fundamentals/">&lsaquo; Fundamentals</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-21">Dec 21, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="when-to-exit-a-trade">
+    <div>
+      <p class="kicker">Fundamentals &middot; from SMB Capital's "How to exit trades SO good your results change overnight"</p>
+      <h1>When to Exit <span>a Trade</span></h1>
+    </div>
+    <div>
+      <p class="thesis">Mike Bellafiore of SMB Capital says one exit rule, a single trail or a fixed target, keeps good entries from paying. When price hits your stop, you just get out. When a trade is working, you hold it
+      <em>until it gives you a reason to exit, from a list of six you wrote before the trade.</em></p>
+      <div class="counts">
+        <div><b>6</b><small>reasons to exit a winner</small></div>
+        <div><b>90 s</b><small>the video's shot clock on a breakout</small></div>
+        <div><b>0 of 6</b><small>reasons at the 91 cover</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>Holding did best</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">When should you exit a winning trade?</h2><p>When the trade gives you a planned reason, not when you feel like it. SMB Capital's list has six: capitulation, unusual tape absorption, a break of a 30-minute base against you, breaking news, a break of your trail, and a shot clock that runs out. If price hits your stop, you just exit.</p></section><!-- /define -->
+
+  <nav class="ribbon eight" aria-label="When to exit a trade, in eight ideas">
+    <div><div class="t">stop hit</div><div class="n">Get out, no checklist</div></div>
+    <div><div class="t">1</div><div class="n">Capitulation</div></div>
+    <div><div class="t">2</div><div class="n">Tape absorption</div></div>
+    <div><div class="t">3</div><div class="n">30-minute base break</div></div>
+    <div><div class="t">4</div><div class="n">Breaking news</div></div>
+    <div><div class="t">5</div><div class="n">Time frame and EMA trails</div></div>
+    <div><div class="t">6</div><div class="n">The shot clock</div></div>
+    <div><div class="t">never</div><div class="n">"I need a green day"</div></div>
+  </nav>
+
+  <div class="section-head" id="one-rule">
+    <h2>One exit rule isn't enough</h2>
+    <p>Bellafiore watched the same mistake across his desk's playbook reviews: hungry, hardworking developing traders who nailed the prep, the stock, the setup and the entry, and still finished barely green or got shaken out before the real move. "Their trailing stops and profit exits just aren't professional." A rigid one-rule exit, like a single trend-line break, keeps good entries from paying (1:40).</p>
+  </div>
+  <div class="pair">
+    <div class="care"><span class="k">the mistake &middot; 3:01</span><b>A simple trail isn't sufficient</b><p>"If you learn one thing from this video, it should be a simple trailing stop exit is not sufficient." Bradley S. scored 89 on an IPO breakdown short in Anthropic, one point under the desk's 90 standard, because he leaned on one mechanical trail.</p></div>
+    <div class="yes"><span class="k">the mindset &middot; 3:13</span><b>Hold until it gives you a reason</b><p>"Your mindset should be, I'm shorting the stock until it gives me a reason to cover." Not "where do I grab a quick point?"</p></div>
+  </div>
+  <div class="pair">
+    <div class="care"><span class="k">first, the stop &middot; 3:24</span><b>A stop hit is not a checklist moment</b><p>"If a stock hits your stop loss, you don't run through a six-part checklist. You simply exit." Don't hope, don't move the stop, don't turn a day trade into an investment: "when a stock hits your exit price, get out."</p></div>
+    <div class="yes"><span class="k">then, the six &middot; 3:44</span><b>The list is for trades in the money</b><p>The six reasons are for a trade that's working. News and the shot clock can also take you out sooner, on a trade that stalls flat before it ever reaches the stop.</p></div>
+  </div>
+
+  <div class="section-head" id="six">
+    <h2>The six reasons to exit a winning trade</h2>
+    <p>He teaches the first four from the short side (4:10 to 5:27). For a long, flip them. None of them comes with a number in the video: how big, how many times or how far is yours to decide and write in your playbook.</p>
+  </div>
+  <div class="four six">
+    <div style="--tc:#30d158"><span class="k">1 &middot; 4:10</span><h3>Capitulation</h3><p>Volume explodes and the move goes outsized: a big, deep red candle on elevated volume if you're short. "Pay yourself into extreme moves that are unsustainable at current prices."</p><small>Cover into it, don't wait for the bounce.</small></div>
+    <div style="--tc:#64d2ff"><span class="k">2 &middot; 4:47</span><h3>Unusual tape absorption</h3><p>Sellers hammer a price over and over and can't push through an unusual bid. On screen the bid holds at 30.11 while the size sold there keeps climbing.</p><small>The supply is being soaked up.</small></div>
+    <div style="--tc:#2997ff"><span class="k">3 &middot; 5:04</span><h3>Consolidation breakout</h3><p>The stock stops trending, builds a 30-minute intraday base and breaks out of it against you (up, on a short).</p><small>The trend you were riding has paused and turned.</small></div>
+    <div style="--tc:#ff9f0a"><span class="k">4 &middot; 5:19</span><h3>Breaking news</h3><p>An unexpected headline hits the wire and changes the fundamental picture on the spot. React right away: never sit waiting for a 5-minute EMA cross while you give back 20% or more of your open profit (12:36).</p><small>The reason for the trade changed.</small></div>
+    <div style="--tc:#bf5af2"><span class="k">5 &middot; 5:27</span><h3>Time frame and EMA trails</h3><p>A break-of-trend-line exit: a 2-minute bar, a 9 EMA, VWAP, a moving average cross. "Knock yourself out for whatever works best for you." It carries the core of the position when nothing else shows up.</p><small>One reason of six, not the whole plan.</small></div>
+    <div style="--tc:#ff6961"><span class="k">6 &middot; 5:44</span><h3>Time: the shot clock</h3><p>Before you enter, decide where the stock should be by when. If the clock runs out and it isn't there, get flat, even though the stop was never touched.</p><small>"A trade can prove you wrong through time."</small></div>
+  </div>
+
+  <div class="section-head" id="shot-clock">
+    <h2>The shot clock</h2>
+    <p>The surprise on the list, and the one he spends the most time on. His basketball picture: a team that passes the ball around the perimeter, never attacks the paint and loses it to the shot clock horn. "Developing traders don't realize their trades are committing shot clock violations all day long" (6:36). Set the clock to match the setup: on an explosive momentum breakout, about 2 points in 90 seconds; on an intraday trend leg, about 5 points in 60 minutes. Both are his examples, not fixed rules.</p>
+  </div>
+  <section class="anim" data-ex-anim="clock" aria-label="Made-up 15-second bars of a momentum breakout. Entry at 100.00 with a 90-second shot clock and a goal 2 points higher at 102.00. Price pops a little, then stalls; the clock runs out with the stock near flat and the trade is scratched. Later the price drifts down to the price stop at 99.00, which would have been a full loss.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A 90-second shot clock</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="A breakout chart with a 90-second shot clock, a +2 point goal line, a price stop line and a scratch near flat when time runs out."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="panel">
+    <h3>Six reasons the shot clock works</h3>
+    <ol class="ex-why">
+      <li><b>"The best trades work right away"</b> (8:11). His 7- and 8-figure traders repeat it in every monthly review. A stall on the tape isn't neutral; it says the odds just moved against you.</li>
+      <li><b>It frees all three kinds of capital</b>: emotional, intellectual and monetary. No buying power or attention spent babysitting a dead position.</li>
+      <li><b>It lifts your win rate.</b> A scratch near flat, long before the trade rolls over and hits the stop, keeps points on the board and you calm.</li>
+      <li><b>It saves your ammo for the A+ trades</b> that make your month.</li>
+      <li><b>It keeps you open-minded</b> instead of wedded to being right, and clear enough to re-enter five minutes later if real order flow steps in.</li>
+      <li><b>It lowers your stress.</b> Hold a stalling stock with no clock and you start needing it to pay you. With a clock, no single trade has to work.</li>
+    </ol>
+  </div>
+
+  <div class="section-head" id="reviews">
+    <h2>Six desk reviews, one flaw</h2>
+    <p>SMB grades every playbook presentation, and 90 is the standard new traders push for. In all six reviews the prep and the entry scored well; the exit plan cost the points. The scores are from the video's on-screen cards.</p>
+  </div>
+  <div class="table-wrap" tabindex="0"><table class="ex-cases">
+    <caption>The six playbook reviews in the video, with what each exit plan got wrong.</caption>
+    <thead><tr><th scope="col">Trader</th><th scope="col">Trade</th><th scope="col">The exit flaw</th><th scope="col">Score</th></tr></thead>
+    <tbody>
+      <tr><td>Bradley S.</td><td>IPO breakdown short, Anthropic</td><td>One mechanical trail (a 2- or 5-minute bar or a 9 EMA alone) on a 10 out of 10 breakdown</td><td>89, with 7 on trade strategy</td></tr>
+      <tr><td>Korey S.</td><td>QQQ trend day, short basket</td><td>Static profit targets about one full ATR down: "leaving substantial P&amp;L on the table compared to a trailing trend stop"</td><td>not shown</td></tr>
+      <tr><td>Matthew and Vince</td><td>Semiconductor panic rubber band, SOXL</td><td>A basic 9 EMA trail only, then sold 50% out of fear when a candle wicked under a prior low near 133.79, without breaking the trail</td><td>8 on trade management</td></tr>
+      <tr><td>Asher</td><td>Momentum playbook</td><td>One primary exit mechanism</td><td>93.5, lost 2 points each on management and strategy</td></tr>
+      <tr><td>Marcelo</td><td>Low float dilution short</td><td>Only a hard VWAP violation as the exit, which gave back too much open profit</td><td>not shown</td></tr>
+      <tr><td>Thomas H.</td><td>Earnings breakdown short, Reddit</td><td>A 5- and 15-minute bar trail plus some front-side covers, then a panic cover at 91 after three red days</td><td>88.5, with 7 on trade management</td></tr>
+    </tbody>
+  </table></div>
+  <p class="qb" style="margin-top:22px">"When you only bring one blunt exit rule to a fast trade, fear fills the gap." <b>13:49</b></p>
+
+  <div class="section-head" id="reddit">
+    <h2>Thomas's Reddit short, on the real bars</h2>
+    <p>Case six "is going to hit a nerve." The video's charts are marked hypothetical, so we pulled the real 5-minute bars for Reddit (RDDT) on Oct 30, 2026. They match the story to the cent: the 95.00 base, the 11:02 break, the failed retest, and a low of exactly $89.28, the number on his chart. Entry and stop are the video's (a 95 break, a tight $1 stop); the exact fills are our reading of the bars.</p>
+  </div>
+  <section class="anim" data-ex-anim="rddt" aria-label="Real 5-minute bars of Reddit, October 30, 2026. After an earnings gap from 129.60 to 100.25, price builds a 30-minute base from 10:30 to 11:00 with lows at 95.00. The short at 94.99 comes on the 11:02 break with a 1 dollar stop at 95.99. A retest to 94.97 at 11:10 fails, where Thomas added 50 percent. Price first trades at 91 at 1:00 PM, where he covered the whole position for about 4R. It falls to 89.28 at 2:05 PM, about 5.7R. At 91, none of the six reasons to exit was present. Our coded exits on the same bars: a 5-minute bar trail at 93.29, plus 1.7R; the 15-minute trail at 91.04, plus 4.0R; all the codable reasons together at 90.59, plus 4.4R. The stock closed near 91.70.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">RDDT, Oct 30, 2026</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 560" role="img" aria-label="Reddit 5-minute candles on October 30, 2026 with VWAP, the 30-minute base, the short, the stop, the 91 cover, the 89.28 low and our coded exits."></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+  <div class="pair">
+    <div class="care"><span class="k">what happened &middot; 18:11</span><b>He exited because he'd been losing</b><p>Three red days in a row, worn down, he protected his profit tick by tick through normal midday chop and dumped the entire short at 91. Reddit trended to 89 without him: in the video's words, a 5R winner turned into a 2.5R trade. "Never, never, ever, ever a reason to exit a trade."</p></div>
+    <div class="yes"><span class="k">with the list &middot; 19:47</span><b>0 of 6, so he holds</b><p>Capitulation? Bid absorption? A 30-minute base breakout? Breaking news? A shot clock violation? A core trail break? None of them was there at 91. "He would have just held."</p></div>
+  </div>
+  <p class="calc-note">The R numbers are worth a footnote. On the real bars, from a 94.99 short with a 95.99 stop, the cover at 91 was about 4R on the first shares and the 89.28 low about 5.7R. The video says 5R and 2.5R without showing how it counted them, so we quote them as the video's. On these bars our coded version of the six reasons got out at 90.59 (+4.4R), only a little better than his panic cover, because Reddit bounced back to about 91.70 by the close.</p>
+
+  <div class="section-head" id="checker">
+    <h2>Check your reasons before you exit</h2>
+    <p>The video's order, in a form you can tap through mid-trade. Stop first, then the six reasons. A losing streak isn't on the list.</p>
+  </div>
+  <div class="panel" data-ex-check>
+    <h3>Should I exit this trade?</h3>
+    <div class="ex-check">
+      <div>
+        <fieldset>
+          <legend>First</legend>
+          <label><input type="checkbox" name="stopHit"> Price hit my stop</label>
+        </fieldset>
+        <fieldset style="margin-top:12px">
+          <legend>Reasons to exit a winner</legend>
+          <label><input type="checkbox" name="r1" data-label="Capitulation"> Capitulation: extreme volume, outsized move my way</label>
+          <label><input type="checkbox" name="r2" data-label="Tape absorption"> Tape absorption: they keep hitting a level that won't give</label>
+          <label><input type="checkbox" name="r3" data-label="Base break against me"> A 30-minute base breaks against me</label>
+          <label><input type="checkbox" name="r4" data-label="Breaking news"> Breaking news changes the story</label>
+          <label><input type="checkbox" name="r5" data-label="Core trail break"> My core trail broke</label>
+          <label><input type="checkbox" name="r6" data-label="Shot clock ran out"> My shot clock ran out and it isn't there</label>
+        </fieldset>
+        <fieldset style="margin-top:12px">
+          <legend>Be honest</legend>
+          <label><input type="checkbox" name="needWin"> I want out because I need a green day</label>
+        </fieldset>
+      </div>
+      <div class="ex-out" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="section-head" id="homework">
+    <h2>Tonight's homework</h2>
+    <p>"Pull up your last three best setups. Check your exits honestly" (21:29). Then write the exit plan into the playbook before the next trade, not during it.</p>
+  </div>
+  <div class="four">
+    <div style="--tc:#ff9f0a"><span class="k">ask</span><h3>One static target?</h3><p>Did a fixed target cap a trade that kept going?</p></div>
+    <div style="--tc:#bf5af2"><span class="k">ask</span><h3>One moving average?</h3><p>Did a single trail decide everything, or shake you out of the best part?</p></div>
+    <div style="--tc:#64d2ff"><span class="k">write</span><h3>Your six, with numbers</h3><p>What counts as capitulation, absorption, a base break and news in the stocks you trade. Which trail carries the core.</p></div>
+    <div style="--tc:#30d158"><span class="k">write</span><h3>A clock per setup</h3><p>Where it should be by when, for each setup in your playbook. Fast for breakouts, wider for trend legs.</p></div>
+  </div>
+  <p class="calc-note">Related: the trail styles in reason five are on <a href="/trailing-stops.html">Trailing Stops</a>, letting the move decide instead of a target is <a href="/let-winners-run.html">Let Winners Run</a>, and the stop that comes before all of this is <a href="/break-curl-turn.html">Break, Curl or Turn</a>.</p>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/yPujI390lB4" title="How to exit trades SO good your results change overnight (video)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Mike Bellafiore, co-founder of SMB Capital and author of One Good Trade and The Playbook, 23 minutes.</p>
+      <ol>
+        <li><b>0:00</b>One exit reason isn't enough</li>
+        <li><b>2:17</b>Bradley's IPO breakdown</li>
+        <li><b>3:19</b>Stop hit: just exit</li>
+        <li><b>4:10</b>The six exits</li>
+        <li><b>5:44</b>Number six: the shot clock</li>
+        <li><b>8:01</b>Six reasons the clock works</li>
+        <li><b>11:20</b>Four more playbook reviews</li>
+        <li><b>15:57</b>Thomas and the Reddit short</li>
+        <li><b>21:24</b>Homework</li>
+      </ol>
+      <a class="more" href="https://www.youtube.com/watch?v=yPujI390lB4" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>What is a shot clock in trading?</h3><p>A time limit you set before the trade: if the stock hasn't paid what you expected by then, you get out, even without a loss. In the video, a momentum breakout that should give about 2 points within 90 seconds gets a 90-second clock, and a trend trade that should give about 5 points gets around 60 minutes.</p></div>
+    <div class="qa"><h3>What is capitulation in trading?</h3><p>A sudden, outsized move in your favour on extreme volume, as the last traders on the other side give up. Mike Bellafiore lists it first among reasons to exit a winner: pay yourself into extreme moves that can't last at those prices. The video gives no number for how big; our test used 3 times the recent range and volume.</p></div>
+    <div class="qa"><h3>What is a 30-minute base break?</h3><p>After a move, price goes sideways for about 30 minutes. If it then breaks out of that base against your trade, the move has likely run its course, so you take profits. On the video's Reddit short, our code covers on this reason at 90.59 at 2:38 PM, 4.4 times the risk.</p></div>
+    <div class="qa"><h3>Should you exit a trade because you want a green day?</h3><p>No. In the video's case, Thomas covered his Reddit short at 91 with none of his six reasons showing, because he wanted to lock in a green day. The stock kept falling to 89.28. A planned reason is a reason to exit; needing a win is not.</p></div>
+    <div class="qa"><h3>Do more reasons to exit work better?</h3><p>Not in our test. On 40,079 opening range trades over five years of 1-minute bars, the coded reasons (capitulation, a 30-minute base break, a 15-minute trail and a 15-minute shot clock) won 45% of trades against 41% for holding to the close, but averaged -0.012R a trade against +0.020R. No exit set beat holding.</p></div>
+  </div><!-- /faq -->
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>Holding did best</span></div>
+    <h2 id="tested-h">The coded reasons to exit raised the win rate but cut the average, and holding to the close did best</h2>
+    <p class="tested-lead">We put the video's codable reasons to exit (capitulation, a 30-minute base break, a 15-minute trail and a shot clock) on 40,079 opening range trades over five years of 1-minute bars, and compared them with one trail, a fixed target and simply holding to the close. The reasons won more often, 45% of trades against 41%, but gave back the few big winners. Holding made +0.020R a trade; the six reasons lost 0.012R. The differences are hundredths of R.</p>
+    <ul class="tested-stats">
+      <li><b>40,079</b><span>opening range trades, 35 stocks and ETFs, 1-minute</span></li>
+      <li><b>+0.020R</b><span>a trade, held to the close</span></li>
+      <li><b class="neg">&minus;0.012R</b><span>a trade, out on the first coded reason</span></li>
+      <li><b>45%</b><span>won with the reasons, 41% held</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Exit rule</th><th scope="col">Average a trade</th><th scope="col">Won</th><th scope="col">Random side (median of 100)</th></tr></thead>
+      <tbody>
+        <tr><td>Hold to 3:55, stop only</td><td>+0.020R</td><td>41%</td><td>+0.002R</td></tr>
+        <tr><td>Fixed target, one day's average range</td><td>+0.020R</td><td>41%</td><td>+0.002R</td></tr>
+        <tr><td>One trail: 5-minute bars</td><td>&minus;0.012R</td><td>37%</td><td>&minus;0.009R</td></tr>
+        <tr><td>One trail: 15-minute bars</td><td>0.000R</td><td>38%</td><td>&minus;0.004R</td></tr>
+        <tr><td>The reasons: 15-minute trail, capitulation, 30-minute base, shot clock</td><td>&minus;0.012R</td><td>45%</td><td>&minus;0.008R</td></tr>
+        <tr><td>The same with a 5-minute trail</td><td>&minus;0.014R</td><td>43%</td><td>&minus;0.010R</td></tr>
+        <tr><td>The reasons without the shot clock</td><td>&minus;0.004R</td><td>39%</td><td>&minus;0.005R</td></tr>
+        <tr><td>15-minute trail, on only after the trade is +1R</td><td>+0.006R</td><td>46%</td><td>&minus;0.005R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>The test takes the video's Reddit short: RDDT on Oct 30, 2026, short 94.99 as the 1-minute bar closed under the 95.00 base at 11:02, stop 95.99 (the video's $1 stop). Our code covers on the base-break reason at 90.59 at 2:38 PM, +4.4R; the 15-minute trail covers at 91.04 at 3:14 PM (+4.0R) and the 5-minute trail at 93.29 at 11:44 (+1.7R). Thomas covered at 91 (the video). The real low, 89.28 at 2:06 PM, matches the video.</li>
+      <li>The shot clock did the most damage: out if the trade isn't +0.5R after 15 minutes. It banks small wins early and cuts the few trades that would have run. A 60-minute clock lost less (&minus;0.004R), a 5-minute one more (&minus;0.008R with a 0.25R bar).</li>
+      <li>Trails that exit when price touches the level, not on a bar close, did worse: every set lost 0.011R to 0.013R a trade.</li>
+      <li>Not tested: tape absorption and breaking news (bars can't show the tape or the news), and the coaching rules, like the 20% give-back on news. Our entries are plain opening range breaks, not the hand-picked trades the video reviews, so this tests the exits, not the traders.</li>
+      <li>Holding lost money in 2021 (five weeks of data, &minus;0.075R) and 2023 (&minus;0.012R) and made +0.02R to +0.04R in the other years.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 1-minute bars, regular hours, Nov 22, 2021 to Nov 16, 2026, 35 stocks and ETFs. Entry (ours, the video gives no entry rule): the 9:30 to 9:35 range, the first 1-minute close past it before 11:00, both directions, stop at the other side of the range, ranges under 0.15% of price skipped, one trade a ticker a day. The video's reasons as we coded them, with our numbers because the video gives none: capitulation = a 1-minute bar in the trade's favour with 3 times the range and volume of the prior 20 bars, while in profit; 30-minute base = no new best price for 30 minutes, then a close past those 30 bars against the trade; trail = a 15-minute (or 5-minute) bar closing past the prior bar's low for a long, high for a short; shot clock = out if the close isn't +0.5R 15 minutes after entry (the video shows 90 seconds on a breakout and 60 minutes on a trend trade). Fixed target = the prior 14 days' average daily range. Stop first when a bar touches both; out at 3:55; 0.005% a side, the same for every exit rule; R capped at +10. Random side: the same moments, stop distance and exit rule, the side picked at random, 100 runs. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <div class="section-head" id="indicator">
+    <h2 class="ind-heading">Indicator for this page</h2>
+    <p class="ind-note">Add it to a 1-minute chart in TradingView, regular hours. Give it your entry time, side, price and stop, and it marks the codable reasons to exit as they show up: capitulation bars, a 30-minute base break against you, the 15-minute trail and the shot clock. It does not place trades.</p>
+  </div>
+  <ul class="ind-list">
+    <li class="ind-card">
+      <div class="ind-card-top">
+        <h3 class="ind-name">Reasons to Exit</h3>
+        <span class="ind-alerts">alerts</span>
+      </div>
+      <p class="ind-blurb">Set to the video's Reddit short by default: RDDT, Oct 30, 2026, short 94.99 at 11:02, stop 95.99. On TradingView's 1-minute RDDT chart it covers on the 30-minute base break at 90.59 at 2:38 PM, +4.4R, the same as our Python test. Each reason can be switched off, and the numbers (3 times range and volume, a 30-minute base, the 15-minute trail, a 15-minute clock at 0.5R) are ours, because the video gives none. Alerts fire as JSON for webhooks.</p>
+      <div class="ind-links">
+        <a class="ind-link ind-link--quiet" href="/pine/reasons-to-exit.pine" download>Download source (.pine)</a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="rule">
+    <div>
+      <h2>Hold it until it gives you a reason.</h2>
+      <p>Write the reasons down before the trade, so the trade decides when you exit and your P&amp;L for the week doesn't. Then check them against your own trades: our test says the list is no edge by itself.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Stop hit: get out, no checklist.</li>
+        <li>Capitulation and absorption: pay yourself.</li>
+        <li>Base break or news against you: exit.</li>
+        <li>A trail carries the core, not the whole plan.</li>
+        <li>A clock for every setup.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">Built from SMB Capital's video "How to exit trades SO good your results change overnight" with Mike Bellafiore: the stop rule, the six reasons to exit, the shot clock and its six benefits, and six desk playbook reviews (Bradley S., Korey S., Matthew and Vince, Asher, Marcelo, Thomas H.). The video's charts are labeled hypothetical; the Reddit chart here uses our real 5-minute bars for Oct 30, 2026. The shot clock chart is made up for illustration.</p>
+</main>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>
