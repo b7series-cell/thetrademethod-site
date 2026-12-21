@@ -2013,7 +2013,7 @@ PAGES = [
          "The video's reasons as we coded them, with our numbers because the video gives none: capitulation = a 1-minute bar in the trade's favour with 3 times the range "
          "and volume of the prior 20 bars, while in profit; 30-minute base = no new best price for 30 minutes, then a close past those 30 bars against the trade; trail = a "
          "15-minute (or 5-minute) bar closing past the prior bar's low for a long, high for a short; shot clock = out if the close isn't +0.5R 15 minutes after entry "
-         "(the video shows 90 seconds on a breakout and 60 minutes on a trend trade). Fixed target = the prior 14 days' average daily range. Stop first when a bar touches both; "
+         "(the video shows 90 seconds on a breakout and 60 minutes on a trend trade). The whole trade exits on the first reason, since the video gives no sizes for partial covers; longs use the mirror of the short-side examples the video teaches. Fixed target = the prior 14 days' average daily range. Stop first when a bar touches both; "
          "out at 3:55; 0.005% a side, the same for every exit rule; R capped at +10. Random side: the same moments, stop distance and exit rule, the side picked at random, 100 runs."),
 },
 
