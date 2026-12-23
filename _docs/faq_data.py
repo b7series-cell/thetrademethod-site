@@ -979,8 +979,8 @@ FAQ = {
  ],
 },
 "/famous-strategies/turn-of-the-month.html": {
- "q": "What is the turn of the month effect?",
- "a": "The turn of the month effect is the finding that US stocks earned most of their return on four trading days a month: the last day and the first three of the next. McConnell and Xu (2008) found 0.15% a day in that window, 1926 to 2005, and about nothing on other days. See the Overnight Effect and RSI(2).",
+ "q": "What is the turn-of-the-month effect in stocks?",
+ "a": "The turn-of-the-month effect is the finding that US stocks earned most of their return on four trading days a month: the last day and the first three of the next. Lakonishok and Smidt (1988) found it in 90 years of Dow data, and McConnell and Xu (2008) measured 0.15% a day in that window, 1926 to 2005, against about nothing on other days. In our test of 2021 to 2026 it no longer stood out. See the Overnight Effect and RSI(2).",
  "faq": [
   ("How do you trade the turn of the month?", "Buy a broad index fund at the close of the day before the month's last trading day, and sell at the close of the third trading day of the new month."),
   ("Is it only a US effect?", "No. McConnell and Xu found it in 31 of 35 countries."),

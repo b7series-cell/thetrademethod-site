@@ -41,8 +41,8 @@ def mock():
 SPEC = {
     "slug": "turn-of-the-month",
     "name": "Turn of the Month",
-    "seo_title": "The Turn-of-the-Month Effect in Stocks, Explained",
-    "desc": "US stock returns cluster on four days: the last of each month and the first three of the next. The 1926-2005 study, how to trade it, an indicator.",
+    "seo_title": "What Is the Turn-of-the-Month Effect in Stocks?",
+    "desc": "The turn-of-the-month effect: US stocks earned most of their return on 4 days a month (1926-2005). Who found it, how to trade it, and our 2021-2026 test.",
     "kicker": "Famous strategies &middot; ETFs &middot; Lakonishok &amp; Smidt 1988 &middot; McConnell &amp; Xu 2008",
     "h1": "Turn of the <span>Month</span>",
     "thesis": "For most of the last century, US stocks earned their return in a few days each month. The last trading day of the month and the first three of the next did the work; the days in between, on average, did nothing.",
