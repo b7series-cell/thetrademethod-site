@@ -1984,6 +1984,39 @@ PAGES = [
          "moment within 30 minutes of the real add while the trade was in profit, 20 draws a trade."),
 },
 
+{
+ "path": "when-to-exit-a-trade.html", "name": "When to Exit a Trade", "group": "Fundamentals",
+ "verdict": "none", "chip": "Holding did best",
+ "headline": "The coded reasons to exit raised the win rate but cut the average, and holding to the close did best",
+ "lead": "We put the video's codable reasons to exit (capitulation, a 30-minute base break, a 15-minute trail and a shot clock) on 40,079 "
+         "opening range trades over five years of 1-minute bars, and compared them with one trail, a fixed target and simply holding to the close. "
+         "The reasons won more often, 45% of trades against 41%, but gave back the few big winners. Holding made +0.020R a trade; the six reasons "
+         "lost 0.012R. The differences are hundredths of R.",
+ "stats": [["40,079", "opening range trades, 35 stocks and ETFs, 1-minute"], ["+0.020R", "a trade, held to the close"],
+           ["&minus;0.012R", "a trade, out on the first coded reason", "neg"], ["45%", "won with the reasons, 41% held"]],
+ "table": {"head": ["Exit rule", "Average a trade", "Won", "Random side (median of 100)"],
+           "rows": [["Hold to 3:55, stop only", "+0.020R", "41%", "+0.002R"],
+                    ["Fixed target, one day's average range", "+0.020R", "41%", "+0.002R"],
+                    ["One trail: 5-minute bars", "&minus;0.012R", "37%", "&minus;0.009R"],
+                    ["One trail: 15-minute bars", "0.000R", "38%", "&minus;0.004R"],
+                    ["The reasons: 15-minute trail, capitulation, 30-minute base, shot clock", "&minus;0.012R", "45%", "&minus;0.008R"],
+                    ["The same with a 5-minute trail", "&minus;0.014R", "43%", "&minus;0.010R"],
+                    ["The reasons without the shot clock", "&minus;0.004R", "39%", "&minus;0.005R"],
+                    ["15-minute trail, on only after the trade is +1R", "+0.006R", "46%", "&minus;0.005R"]]},
+ "notes": ["The test takes the video's Reddit short: RDDT on Oct 30, 2026, short 94.99 as the 1-minute bar closed under the 95.00 base at 11:02, stop 95.99 (the video's $1 stop). Our code covers on the base-break reason at 90.59 at 2:38 PM, +4.4R; the 15-minute trail covers at 91.04 at 3:14 PM (+4.0R) and the 5-minute trail at 93.29 at 11:44 (+1.7R). Thomas covered at 91 (the video). The real low, 89.28 at 2:06 PM, matches the video.",
+           "The shot clock did the most damage: out if the trade isn't +0.5R after 15 minutes. It banks small wins early and cuts the few trades that would have run. A 60-minute clock lost less (&minus;0.004R), a 5-minute one more (&minus;0.008R with a 0.25R bar).",
+           "Trails that exit when price touches the level, not on a bar close, did worse: every set lost 0.011R to 0.013R a trade.",
+           "Not tested: tape absorption and breaking news (bars can't show the tape or the news), and the coaching rules, like the 20% give-back on news. Our entries are plain opening range breaks, not the hand-picked trades the video reviews, so this tests the exits, not the traders.",
+           "Holding lost money in 2021 (five weeks of data, &minus;0.075R) and 2023 (&minus;0.012R) and made +0.02R to +0.04R in the other years."],
+ "how": ("1-minute bars, regular hours, Nov 22, 2021 to Nov 16, 2026, 35 stocks and ETFs. Entry (ours, the video gives no entry rule): the 9:30 to 9:35 range, "
+         "the first 1-minute close past it before 11:00, both directions, stop at the other side of the range, ranges under 0.15% of price skipped, one trade a ticker a day. "
+         "The video's reasons as we coded them, with our numbers because the video gives none: capitulation = a 1-minute bar in the trade's favour with 3 times the range "
+         "and volume of the prior 20 bars, while in profit; 30-minute base = no new best price for 30 minutes, then a close past those 30 bars against the trade; trail = a "
+         "15-minute (or 5-minute) bar closing past the prior bar's low for a long, high for a short; shot clock = out if the close isn't +0.5R 15 minutes after entry "
+         "(the video shows 90 seconds on a breakout and 60 minutes on a trend trade). The whole trade exits on the first reason, since the video gives no sizes for partial covers; longs use the mirror of the short-side examples the video teaches. Fixed target = the prior 14 days' average daily range. Stop first when a bar touches both; "
+         "out at 3:55; 0.005% a side, the same for every exit rule; R capped at +10. Random side: the same moments, stop distance and exit rule, the side picked at random, 100 runs."),
+},
+
 # ========================== FAMOUS STRATEGIES ==========================
 {
  "path": "famous-strategies/opening-range-breakout.html", "name": "Opening Range Breakout", "group": "Famous strategies",

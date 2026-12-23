@@ -998,4 +998,15 @@ FAQ = {
   ("Does value and size investing work?", "Value did, size didn't, in our test: cheap stocks beat expensive ones by about 6.2% a year, and small stocks beat big ones by only 1.6%."),
  ],
 },
+"/when-to-exit-a-trade.html": {
+ "q": "When should you exit a winning trade?",
+ "a": "When the trade gives you a planned reason, not when you feel like it. SMB Capital's list has six: capitulation, unusual tape absorption, a break of a 30-minute base against you, breaking news, a break of your trail, and a shot clock that runs out. If price hits your stop, you just exit.",
+ "faq": [
+  ("What is a shot clock in trading?", "A time limit you set before the trade: if the stock hasn't paid what you expected by then, you get out, even without a loss. In the video, a momentum breakout that should give about 2 points within 90 seconds gets a 90-second clock, and a trend trade that should give about 5 points gets around 60 minutes."),
+  ("What is capitulation in trading?", "A sudden, outsized move in your favour on extreme volume, as the last traders on the other side give up. Mike Bellafiore lists it first among reasons to exit a winner: pay yourself into extreme moves that can't last at those prices. The video gives no number for how big; our test used 3 times the recent range and volume."),
+  ("What is a 30-minute base break?", "After a move, price goes sideways for about 30 minutes. If it then breaks out of that base against your trade, the move has likely run its course, so you take profits. On the video's Reddit short, our code covers on this reason at 90.59 at 2:38 PM, 4.4 times the risk."),
+  ("Should you exit a trade because you want a green day?", "No. In the video's case, Thomas covered his Reddit short at 91 with none of his six reasons showing, because he wanted to lock in a green day. The stock kept falling to 89.28. A planned reason is a reason to exit; needing a win is not."),
+  ("Do more reasons to exit work better?", "Not in our test. On 40,079 opening range trades over five years of 1-minute bars, the coded reasons (capitulation, a 30-minute base break, a 15-minute trail and a 15-minute shot clock) won 45% of trades against 41% for holding to the close, but averaged -0.012R a trade against +0.020R. No exit set beat holding."),
+ ],
+},
 }

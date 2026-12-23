@@ -1,0 +1,167 @@
+//@version=6
+// Reasons to Exit — The Trade Method (thetrademethod.com/when-to-exit-a-trade.html)
+// From SMB Capital's video "How to exit trades SO good your results change overnight" (Mike Bellafiore):
+// a stop hit means out, no checklist; a trade in the money is held until it gives a planned reason to exit.
+// This marks the reasons that bar data can show, for ONE trade you enter in the settings:
+//   capitulation, a 30-minute base break against you, a 15-minute bar trail break, and the shot clock.
+// Tape absorption and breaking news can't be read from bars: check those yourself.
+// Every number here is OURS (the video gives none): capitulation = a bar in your favour with range and
+// volume >= 3x the prior 20 bars' average; base = 30 bars with no new best price, broken by a close past it;
+// trail = a 15-minute bar closing past the prior 15-minute bar's high (short) or low (long);
+// shot clock = 15 minutes after entry the close must be at least +0.5R.
+// Use on a 1-minute chart, regular hours. It does not place trades.
+indicator("Reasons to Exit", overlay = true, max_labels_count = 200, max_lines_count = 50)
+
+// ---------------- inputs ----------------
+string G1 = "Your trade"
+string sideIn   = input.string("Short", "Side", options = ["Long", "Short"], group = G1)
+int    entryT   = input.time(timestamp("2026-10-30T11:02:00-04:00"), "Entry bar time", group = G1, confirm = true)
+float  entryIn  = input.float(94.99, "Entry price (0 = that bar's close)", group = G1, step = 0.01)
+float  stopIn   = input.float(95.99, "Stop price", group = G1, step = 0.01)
+
+string G2 = "Reasons (our numbers)"
+bool  useCap    = input.bool(true, "Capitulation", group = G2)
+float capMult   = input.float(3.0, "  Range and volume vs prior 20 bars (x)", minval = 1.0, step = 0.5, group = G2)
+bool  useBase   = input.bool(true, "30-minute base break", group = G2)
+int   baseLen   = input.int(30, "  Base length (bars)", minval = 5, group = G2)
+bool  useTrail  = input.bool(true, "Core trail break", group = G2)
+string trailTf  = input.timeframe("15", "  Trail time frame", group = G2)
+bool  useClock  = input.bool(true, "Shot clock", group = G2)
+int   clockMin  = input.int(15, "  Minutes after entry", minval = 1, group = G2)
+float clockR    = input.float(0.5, "  Must be at least (R)", step = 0.25, group = G2)
+float actR      = input.float(0.0, "Switch reasons on after this many R in profit (0 = from entry)", step = 0.5, group = G2)
+
+string G3 = "Display and alerts"
+bool showLines  = input.bool(true, "Show entry, stop and 1R levels", group = G3)
+bool showTable  = input.bool(true, "Show checklist table", group = G3)
+bool alertsOn   = input.bool(true, "Alerts on each reason", group = G3)
+
+// ---------------- state ----------------
+int   side = sideIn == "Long" ? 1 : -1
+var bool  inTrade = false
+var bool  done    = false
+var float E = na
+var float S = na
+var float R = na
+var float best = na
+var int   bestBar = na
+var int   entryBar = na
+var int   entryTime = na
+var string reason = ""
+var bool  clockChecked = false
+
+// higher time frame bars built from the chart bars
+var float cH = na
+var float cL = na
+var float cC = na
+var float pH = na
+var float pL = na
+
+bool capHit = false
+bool baseHit = false
+bool trailHit = false
+bool clockHit = false
+bool stopHit = false
+
+if not inTrade and not done and time == entryT and barstate.isconfirmed
+    inTrade   := true
+    E         := entryIn > 0 ? entryIn : close
+    S         := stopIn
+    R         := math.abs(E - S)
+    best      := E
+    bestBar   := bar_index
+    entryBar  := bar_index
+    entryTime := time
+
+bool newTf = timeframe.change(trailTf)
+// computed on every bar (Pine needs ta.* calls outside conditional blocks)
+float avgR = ta.sma(high - low, 20)[1]
+float avgV = ta.sma(volume, 20)[1]
+float bH = ta.highest(high, baseLen)[1]
+float bL = ta.lowest(low, baseLen)[1]
+if inTrade and barstate.isconfirmed and bar_index > entryBar and R > 0
+    bool active = side * (best - E) >= actR * R
+    // stop first: no checklist
+    if (side > 0 and low <= S) or (side < 0 and high >= S)
+        stopHit := true
+    // trail: a completed higher-time-frame bar closed past the one before it
+    if not stopHit and useTrail and active and newTf and not na(pH)
+        trailHit := (side < 0 and cC > pH) or (side > 0 and cC < pL)
+    // capitulation: a bar in our favour, outsized range and volume, while in profit
+    if not stopHit and useCap and active
+        bool fav = side * (close - open) > 0 and side * (close - E) > 0
+        capHit := fav and (high - low) >= capMult * avgR and volume >= capMult * avgV
+    // base break: 30+ bars with no new best price, then a close past that base against us
+    if not stopHit and useBase and active and bar_index - entryBar >= baseLen and bar_index - bestBar >= baseLen
+        baseHit := (side < 0 and close > bH) or (side > 0 and close < bL)
+    // shot clock
+    if not stopHit and useClock and not clockChecked and (time - entryTime) >= clockMin * 60000
+        clockChecked := true
+        clockHit := side * (close - E) < clockR * R
+    if (side > 0 and high > best) or (side < 0 and low < best)
+        best    := side > 0 ? high : low
+        bestBar := bar_index
+
+// keep the higher-time-frame bar up to date (after the checks, so the check sees the bar that just closed)
+if newTf
+    pH := cH
+    pL := cL
+    cH := high
+    cL := low
+else
+    cH := math.max(nz(cH, high), high)
+    cL := math.min(nz(cL, low), low)
+cC := close
+
+string hit = switch
+    stopHit  => "Stop hit: exit"
+    trailHit => "Core trail break"
+    baseHit  => "Base break"
+    capHit   => "Capitulation"
+    clockHit => "Shot clock"
+    => ""
+
+if hit != "" and inTrade
+    color col = switch hit
+        "Stop hit: exit" => color.red
+        "Capitulation"   => color.green
+        "Shot clock"     => color.orange
+        => color.aqua
+    float rNow = side * ((hit == "Stop hit: exit" ? S : close) - E) / R
+    label.new(bar_index, side < 0 ? high : low, hit + "\n" + str.tostring(rNow, "#.##") + "R",
+              style = side < 0 ? label.style_label_down : label.style_label_up, color = col, textcolor = color.black, size = size.small)
+    if alertsOn
+        alert('{"ticker":"' + syminfo.ticker + '","signal":"' + hit + '","price":' + str.tostring(close) + ',"timeframe":"' + timeframe.period + '","r":' + str.tostring(rNow, "#.##") + '}', alert.freq_once_per_bar_close)
+    reason := hit
+    inTrade := false
+    done := true
+
+alertcondition(stopHit, "Stop hit", "{{ticker}}: stop hit, exit at {{close}}")
+alertcondition(capHit, "Capitulation", "{{ticker}}: capitulation bar at {{close}}")
+alertcondition(baseHit, "Base break", "{{ticker}}: 30-minute base broke against the trade at {{close}}")
+alertcondition(trailHit, "Core trail break", "{{ticker}}: core trail broke at {{close}}")
+alertcondition(clockHit, "Shot clock", "{{ticker}}: shot clock ran out at {{close}}")
+
+// ---------------- levels ----------------
+bool showLv = showLines and not na(E) and bar_index >= nz(entryBar, bar_index + 1)
+plot(showLv ? E : na, "Entry", color.blue, 1, plot.style_linebr)
+plot(showLv ? S : na, "Stop", color.red, 1, plot.style_linebr)
+plot(showLv ? E - side * R : na, "1R", #30d158, 1, plot.style_linebr)
+
+// ---------------- table ----------------
+var table tb = table.new(position.top_right, 2, 7, bgcolor = #1d1d1f, border_width = 1)
+if showTable and barstate.islast
+    table.cell(tb, 0, 0, "Reasons to exit", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, na(E) ? "no trade" : (inTrade ? "holding" : reason), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 1, "Best R", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 1, na(E) ? "-" : str.tostring(side * (best - E) / R, "#.##"), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 2, "Capitulation", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 2, useCap ? "on" : "off", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 3, "Base break", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 3, useBase ? "on" : "off", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 4, "Core trail (" + trailTf + ")", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 4, useTrail ? "on" : "off", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 5, "Shot clock", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 5, useClock ? str.tostring(clockMin) + " min" : "off", text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 6, "Tape + news", text_color = color.gray, text_size = size.small)
+    table.cell(tb, 1, 6, "check yourself", text_color = color.white, text_size = size.small)
