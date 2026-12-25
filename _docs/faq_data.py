@@ -26,6 +26,16 @@ FAQ = {
   ("Does the 20/50/200 EMA good deal strategy work?", "Not on US stocks in our test. Daily bars from Sep 2022 to Nov 2026, with the video's rules and our numbers, gave 15,983 trades at +0.03R a trade after costs, while random entries with the same stop and target sizes made +0.08R; all 100 random runs did better. 28 forex pairs gave only 42 trades."),
  ],
 },
+"/setups/nine-ema-vwap-strategy.html": {
+ "q": "What is the 9 EMA and VWAP strategy?",
+ "a": "A 5-minute entry with three steps. Trade only the side that VWAP and the daily 9 EMA agree on. Wait for price to pull back to the 9 EMA. Enter when a candle wicks into the line and closes back past it, stop past the wick, half off at twice the risk.",
+ "faq": [
+  ("Is the 9 EMA crossing VWAP a buy signal?", "Not in this strategy. The video says the cross is late: the move has already run and the stop is far away. It uses VWAP to pick the side and the 9 EMA to time a pullback instead. The Fashionably Late setup does trade the cross, and it also lost money after costs in our test."),
+  ("Where do the stop and the target go?", "The stop goes just past the wick of the rejection candle. Take half off at two times the risk. Hold the rest until a 5-minute candle closes back across the 9 EMA, with the original stop still in place."),
+  ("What settings do VWAP and the 9 EMA need?", "Use the normal session VWAP, not the auto anchored one, with its bands turned off, and an exponential moving average with a length of 9. An 8 works about the same. Enter on the 5-minute chart and check the daily chart for its own 9 EMA."),
+  ("Does the 9 EMA and VWAP strategy work?", "Not in our test. On 32 stocks and ETFs from Nov 2021 to Nov 2026 it took 8,982 trades, won 33% of them and lost 0.081R a trade after costs. Picking a random side at the same moments, with the same exits, lost 0.055R."),
+ ],
+},
 "/setups/vwap-volume-profile-strategy.html": {
  "q": "What is the FILTER trading framework?",
  "a": "FILTER is Kenna Miles' six-step day trading routine for 1-minute Nasdaq futures: frame the day, identify your levels, lay out a plan both ways, wait for the trigger, enter, refine. Trades happen only at the value area edges, point of control, VWAP and overnight high or low, after a 1-minute close, for at least 2 to 1.",

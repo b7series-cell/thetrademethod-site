@@ -283,6 +283,31 @@ PAGES = [
          "Random: the same stock, a random day, entry at the close, the same percent stop and target, 100 runs."),
 },
 {
+ "path": "setups/nine-ema-vwap-strategy.html", "name": "9 EMA + VWAP", "group": "Setups",
+ "verdict": "none", "chip": "No better than random",
+ "headline": "The three steps did worse than a coin flip for the side",
+ "lead": "With the video's rules on 32 stocks and ETFs, 5-minute bars, Nov 2021 to Nov 2026, the strategy took 8,982 trades, won 33% of them and lost 0.081R a trade after costs, about $8 for every $100 risked. "
+         "Taking a random side at the same moments, with the same risk and exits, lost 0.055R. The strategy beat only 4 of 100 random runs. Before costs it was &minus;0.021R, close to break-even.",
+ "stats": [["8,982", "trades, 32 stocks and ETFs, 5-minute"], ["33%", "win rate"], ["&minus;0.081R", "average per trade, after costs", "neg"], ["&minus;0.055R", "random side, same moments and exits (median of 100 runs; it beat 4)"]],
+ "table": {"head": ["Version", "Trades", "Avg R (random median, runs beaten)"], "rows": [
+   ["The video's rules", "8,982", "&minus;0.081R (&minus;0.055R, beat 4 of 100)"],
+   ["Without the daily chart check", "17,768", "&minus;0.065R (&minus;0.049R, beat 6)"],
+   ["Without the one-third wick rule", "35,259", "&minus;0.054R (&minus;0.045R, beat 5)"],
+   ["Without the room check", "17,568", "&minus;0.061R (&minus;0.050R, beat 11)"],
+   ["Without the choppy-day limit", "17,330", "&minus;0.081R (&minus;0.063R, beat 6)"],
+   ["Half off at 1x / at 3x the risk", "13,769 / 6,163", "&minus;0.078R / &minus;0.076R"],
+   ["Buys / sells", "5,075 / 3,907", "&minus;0.084R / &minus;0.078R"],
+   ["By year: 2021 (from Nov) / 2022 / 2023", "", "&minus;0.074R / &minus;0.063R / &minus;0.079R"],
+   ["By year: 2024 / 2025 / 2026", "", "&minus;0.094R / &minus;0.077R / &minus;0.093R"],
+   ["Gold (spot), Nov 2024 to Nov 2026", "74", "+0.118R, too few to judge; 963 trades without the choppy-day limit made &minus;0.114R"]]},
+ "notes": ["Every version lost money on stocks, and every year did. The daily check, the wick rule and the room check each cut the number of trades without improving the average.",
+           "31% of trades reached the first target. The average winner made 1.87R and the average loser lost 1.05R, so winning one time in three isn't enough.",
+           "The video's charts show no prices or dates, and no NVIDIA day in our data matches its chart, so the test can't take its exact trades. The two NVIDIA trades on this page are the test's own, and the indicator takes the same two on TradingView.",
+           "Bitcoin isn't tested: we don't have its 5-minute data. Gold is one market over two years, with volume counted in price changes, not contracts."],
+ "how": "5-minute bars, regular hours, Nov 24, 2021 to Nov 27, 2026, on 32 large stocks and ETFs. Rules coded from the video: the 5-minute close against session VWAP and the daily close against the daily 9 EMA must agree; the candle touches the 9 EMA, has a wick of at least a third of its range, and closes back past both lines and past the last candle's low (sells) or high (buys); enter at that close; half off at 2x the risk; the rest out on a 5-minute close back across the 9 EMA with the original stop in place. "
+        "Ours: stop one cent past the wick, yesterday's daily close, no trade after more than four closes across VWAP, the room check used for buys too, signals from 9:40 to 15:30, flat at 15:55, one trade at a time per ticker, the stop wins if a bar touches both, gains capped at 10R. Costs 0.5 basis points a side. Random: the same moments, risk and exits with the side picked by coin flip, 100 runs. We recomputed 400 trades separately from the raw bars and all matched.",
+},
+{
  "path": "setups/vwap-volume-profile-strategy.html", "name": "FILTER Framework", "group": "Setups",
  "verdict": "none", "chip": "No better than random",
  "headline": "The six levels and the 1-minute close did no better than random entries",

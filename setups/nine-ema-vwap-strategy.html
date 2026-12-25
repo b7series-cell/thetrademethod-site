@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 EMA VWAP Strategy: 3 Steps, Tested on 8,982 Trades</title>
+<meta name="description" content="9 EMA VWAP strategy rules: trade the side both charts agree on, wait for the pullback, enter on the rejection candle. Our 8,982-trade test found no edge.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/setups/nine-ema-vwap-strategy.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="9 EMA VWAP Strategy: 3 Steps, Tested on 8,982 Trades">
+<meta property="og:description" content="9 EMA VWAP strategy rules: trade the side both charts agree on, wait for the pullback, enter on the rejection candle. Our 8,982-trade test found no edge.">
+<meta property="og:url" content="https://thetrademethod.com/setups/nine-ema-vwap-strategy.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="9 EMA VWAP Strategy: 3 Steps, Tested on 8,982 Trades">
+<meta name="twitter:description" content="9 EMA VWAP strategy rules: trade the side both charts agree on, wait for the pullback, enter on the rejection candle. Our 8,982-trade test found no edge.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "9 EMA VWAP Strategy: 3 Steps, Tested on 8,982 Trades",
+ "name": "9 EMA + VWAP Strategy",
+ "description": "9 EMA VWAP strategy rules: trade the side both charts agree on, wait for the pullback, enter on the rejection candle. Our 8,982-trade test found no edge.",
+ "url": "https://thetrademethod.com/setups/nine-ema-vwap-strategy.html",
+ "mainEntityOfPage": "https://thetrademethod.com/setups/nine-ema-vwap-strategy.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-25",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Bryant",
+  "url": "https://thetrademethod.com/about.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "The Trade Method",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://thetrademethod.com/assets/apple-touch-icon.png"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "The Trade Method",
+  "url": "https://thetrademethod.com/"
+ }
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(42px,6.2vw,78px); line-height:0.92; letter-spacing:-0.035em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--blue); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--blue); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--blue); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--blue); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- risk ---------- */
+  .risk { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+  .calc { font-family:var(--mono); font-size:14px; line-height:2.0; }
+  .calc .row { display:flex; justify-content:space-between; border-bottom:1px dotted #24384f; }
+  .calc .row b { font-weight:700; }
+  .calc .row.tot { border-bottom:none; border-top:2px solid var(--blue); color:var(--blue); font-weight:700; }
+  .warn { background:#1a1013; border:1px solid #5e2a30; border-radius:11px; padding:16px 18px; }
+  .warn h4 { margin:0 0 8px; color:var(--down); font-size:17px; }
+  .warn p { margin:0 0 10px; font-size:14px; }
+  .warn .big { font-family:var(--mono); font-size:15px; color:var(--down); font-weight:700; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #2a5f8f; background:#0b1826; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.risk,.rule { grid-template-columns:1fr; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+</style>
+<style>
+  .ribbon { grid-template-columns:repeat(6,1fr); }
+  .anim + .anim { margin-top:0; }
+  .sheet .tsm-main { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tsm-main > *, .panelrow > * { min-width:0; }
+  .stagegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sheet .stagegrid .stage { background:var(--charcoal); }
+  .panelrow { display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px; }
+  .stagegrid .sbs { border-radius:22px; }
+  .tsm-main + .anim { margin-top:44px; }
+  .stagegrid .sbs .timing { grid-template-columns:1fr; }
+  .panelrow .panel + .panel { margin-top:0; }
+  .panelrow .timing { grid-template-columns:1fr; }
+  @media (max-width:1100px) { .stagegrid, .panelrow { grid-template-columns:minmax(0,1fr); } .stagegrid { gap:0; } .sheet .stagegrid .stage { background:none; } .sheet .stagegrid .stage:nth-child(odd) { background:var(--charcoal); } }
+  .modelcards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modelcards .filter { border-top-color:var(--blue); }
+  .modelcards .filter.m2 { border-top-color:var(--gold); }
+  .modelcards .filter.m3 { border-top-color:var(--up); }
+  .ours { font-size:11px; font-family:var(--mono); color:var(--gold); border:1px solid #4a3a12; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  .svg-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .calc-in { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:14px; }
+  .calc-in label { font-size:13px; color:var(--dim); display:block; }
+  .calc-in input { width:100%; margin-top:4px; min-height:44px; background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-family:var(--mono); font-size:16px; }
+  .calc-in input:focus { outline:2px solid var(--blue); outline-offset:1px; }
+  @media (max-width:1100px) { .calc-in { grid-template-columns:repeat(2,1fr); } }
+  .filters.six { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:1100px) { .filters.six { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) { .filters.six { grid-template-columns:1fr; } }
+  .filters.six .filter { border-top-color:var(--blue); }
+  .notstated { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .notstated li { margin-bottom:6px; }
+  @media (max-width:1100px) { .modelcards { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .svg-scroll svg { min-width:760px; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:1fr; }
+    .section-head { margin-top:36px; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=33">
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<script src="/js/nav.js?v=68" defer></script>
+<script src="/js/site.js?v=124" defer></script>
+<script src="/js/anim-kit.js?v=2" defer></script>
+<script src="/js/nev-anim.js?v=1" defer></script>
+<style>
+  /* video (same as relative-volume.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+</style>
+<style>
+  .panelrow.two { grid-template-columns:1fr 1fr; }
+  .sbs.four .timing { grid-template-columns:1fr 1fr; }
+  .top10 { margin:0; padding-left:22px; font-size:14px; color:var(--dim); }
+  .top10 li { margin-bottom:5px; }
+  .top10 b { color:var(--ink); }
+  .used { font-size:11px; font-family:var(--mono); color:var(--up); border:1px solid #1f5a3a; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  a.clip { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap; }
+  a.clip:hover { text-decoration:underline; }
+  .section-head p a { color:var(--blue); }
+  .calc .row small { font-weight:400; color:var(--dim); }
+  .calc .row small.neg { color:var(--down); }
+  .tblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tblwrap + .panelrow { margin-top:22px; }
+  .tlist td { white-space:nowrap; }
+  @media (max-width:1100px) { .panelrow.two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:680px) { .sbs.four .timing { grid-template-columns:1fr; } .tblwrap table { min-width:640px; } .tblwrap table.tlist { min-width:760px; } }
+</style>
+<style>
+  .nev-main { display:block; }
+  .nev-main > * { min-width:0; }
+  .gs-body > * { min-width:0; }
+  /* the stepper (js/nev-anim.js builds it from the six steps; same as the-strat.html) */
+  .nev-stages.is-stepper { display:block; background:var(--charcoal); border-radius:28px; padding:28px 28px 30px; --gs:#f5f5f7; }
+  .gs-bar { display:grid; grid-template-columns:repeat(6,1fr); position:relative; margin:0 0 28px; }
+  .gs-line { position:absolute; left:8.333%; right:8.333%; top:21px; height:2px; background:#3a3a3c; }
+  .gs-line i { display:block; height:100%; width:0; background:var(--up); transition:width .35s ease; }
+  .gs-step { position:relative; background:none; border:0; padding:0; color:var(--ash,#86868b); font:inherit; font-size:14px; cursor:pointer; text-align:center; }
+  .gs-step b { display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin:0 auto 8px; border-radius:50%;
+               background:#2c2c2e; border:2px solid #2c2c2e; color:#f5f5f7; font-size:17px; position:relative; z-index:1; transition:all .25s ease; }
+  .gs-step.is-done b { background:#123d22; border-color:var(--up); color:var(--up); }
+  .gs-step.is-on b { background:var(--gs); border-color:var(--gs); color:#000; box-shadow:0 0 0 6px color-mix(in srgb, var(--gs) 22%, transparent); }
+  .gs-step.is-on { color:#f5f5f7; font-weight:600; }
+  .gs-step:focus-visible b { outline:2px solid #2997ff; outline-offset:3px; }
+  .gs-body { display:grid; grid-template-columns:1fr 1.1fr; gap:30px; align-items:center; }
+  .gs-tag { margin:0 0 4px; font-family:var(--mono); font-size:12px; color:var(--gs); letter-spacing:0.04em; text-transform:uppercase; }
+  .sheet .nev-stages.is-stepper .stage, .sheet .nev-stages.is-stepper .stage:first-child { background:none; padding:0; border:0; margin:0; border-radius:0; }
+  .sheet .nev-stages.is-stepper .stage .num { display:none; }
+  .sheet .nev-stages.is-stepper .stage[hidden] { display:none; }
+  .sheet .nev-stages.is-stepper .stage .why { border-left-color:var(--gs); }
+  .gs-nav { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  .gs-prev { background:#2c2c2e; color:#f5f5f7; }
+  .gs-prev:hover { background:#3a3a3c; }
+  .gs-nav button:disabled { opacity:0.35; cursor:default; }
+  .gs-chart { background:#141416; border-radius:18px; padding:10px; }
+  @media (max-width:900px) {
+    .gs-body { grid-template-columns:1fr; gap:20px; }
+    .gs-chart { order:-1; }
+  }
+  @media (max-width:680px) {
+    .nev-stages.is-stepper { padding:20px 12px 22px; border-radius:22px; }
+    .gs-step span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .gs-step b { width:34px; height:34px; font-size:14px; }
+    .gs-line { top:16px; }
+    .gs-bar { margin-bottom:20px; }
+  }
+  /* video (same as the-strat.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+  .watch { display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-size:14px; font-weight:600; color:var(--ink); text-decoration:none;
+           background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:9999px; padding:7px 14px 7px 10px; }
+  .watch:hover { background:rgba(255,255,255,0.14); }
+  .watch i { width:0; height:0; border-left:9px solid #ff453a; border-top:6px solid transparent; border-bottom:6px solid transparent; margin-left:4px; }
+
+  .h1-hh { color:#ff9f0a; }
+  .ribbon .n { font-size:14px; }
+
+  /* chase vs wait */
+  .vs { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .vs div { background:var(--panel); border:1px solid var(--line); border-top:3px solid #ff9f0a; border-radius:11px; padding:16px 17px; }
+  .vs .sc { font-family:var(--mono); font-size:13px; color:#ff9f0a; font-weight:700; display:block; margin-bottom:6px; }
+  .vs h3 { margin:0 0 6px; font-size:16px; }
+  .vs p { margin:0; font-size:14px; color:var(--dim); }
+  .cw { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .cw div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; }
+  .cw .bad { border-top:3px solid var(--down); } .cw .good { border-top:3px solid var(--up); }
+  .cw h3 { margin:0 0 10px; font-size:17px; }
+  .cw .bad h3 { color:var(--down); } .cw .good h3 { color:var(--up); }
+  .cw dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:14px; }
+  .cw dt { color:var(--faint); } .cw dd { margin:0; font-family:var(--mono); text-align:right; }
+  .cw p { margin:12px 0 0; font-size:14px; color:var(--dim); }
+
+  /* the checks and outputs (same look as the-strat.html) */
+  .chk-out { margin-top:14px; border-radius:11px; padding:14px 16px; border:1px solid var(--line); background:var(--panel2); }
+  .chk-out b { display:block; font-size:24px; font-weight:800; letter-spacing:-0.02em; margin-bottom:4px; }
+  .chk-out p { margin:0; font-size:14px; color:var(--dim); }
+  .sheet .nev-stages.is-stepper .gs-step { color:#a1a1a6; }
+  .sheet .nev-stages.is-stepper .gs-step.is-on { color:#f5f5f7; }
+  .nev-check { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:start; }
+  .nev-check form { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .nev-check label { font-size:13px; color:var(--dim); display:block; min-width:0; }
+  .nev-check input, .nev-check select { width:100%; margin-top:4px; min-height:44px; background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-family:var(--mono); font-size:16px; }
+  .nev-check input:focus, .nev-check select:focus { outline:2px solid var(--blue); outline-offset:1px; }
+  .nev-check .calc { line-height:1.5; font-size:13.5px; }
+  .nev-check .calc .row { gap:14px; padding:6px 0; }
+  .nev-check .calc .row b { white-space:nowrap; }
+  .gs-nav .pill { border:0; }
+  .nev-v { margin:0 0 8px; font-family:var(--sans); font-size:20px; font-weight:600; }
+  .nev-v.ok { color:var(--up); } .nev-v.no { color:#ff6961; } .nev-check .neg { color:#ff6961; }
+  @media (max-width:900px) { .nev-check { grid-template-columns:1fr; } }
+  @media (max-width:680px) { .nev-check form { grid-template-columns:1fr 1fr; } .main + .section-head { margin-top:48px; } }
+</style>
+<link rel="stylesheet" href="/css/candle-bg.css?v=3">
+<script src="/js/candle-bg.js?v=70" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the 9 EMA and VWAP strategy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A 5-minute entry with three steps. Trade only the side that VWAP and the daily 9 EMA agree on. Wait for price to pull back to the 9 EMA. Enter when a candle wicks into the line and closes back past it, stop past the wick, half off at twice the risk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the 9 EMA crossing VWAP a buy signal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in this strategy. The video says the cross is late: the move has already run and the stop is far away. It uses VWAP to pick the side and the 9 EMA to time a pullback instead. The Fashionably Late setup does trade the cross, and it also lost money after costs in our test."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do the stop and the target go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The stop goes just past the wick of the rejection candle. Take half off at two times the risk. Hold the rest until a 5-minute candle closes back across the 9 EMA, with the original stop still in place."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What settings do VWAP and the 9 EMA need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the normal session VWAP, not the auto anchored one, with its bands turned off, and an exponential moving average with a length of 9. An 8 works about the same. Enter on the 5-minute chart and check the daily chart for its own 9 EMA."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the 9 EMA and VWAP strategy work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in our test. On 32 stocks and ETFs from Nov 2021 to Nov 2026 it took 8,982 trades, won 33% of them and lost 0.081R a trade after costs. Picking a random side at the same moments, with the same exits, lost 0.055R."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Setups",
+   "item": "https://thetrademethod.com/setups/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "9 EMA VWAP Strategy",
+   "item": "https://thetrademethod.com/setups/nine-ema-vwap-strategy.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav></div>
+<main class="sheet">
+
+  <a class="back" href="/setups/">&lsaquo; All setups</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-25">Dec 25, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="nine-ema-vwap-strategy">
+    <div>
+      <p class="kicker">Stocks, gold, Bitcoin &middot; 5-minute entries, daily trend &middot; buys and sells &middot; from the Trading Data channel</p>
+      <h1>9 EMA + <span>VWAP</span></h1>
+    </div>
+    <div>
+      <p class="thesis">VWAP picks the side. The 9 EMA picks the moment. <em>If the daily chart and the 5-minute chart don&rsquo;t agree, there&rsquo;s no trade.</em>
+      If they do, wait for price to come back to the 9 EMA and enter only when a candle pushes into the line and gets rejected.</p>
+      <div class="counts">
+        <div><b>3</b><small>steps: side, pullback, rejection candle</small></div>
+        <div><b>2x</b><small>the risk: take half off there</small></div>
+        <div><b>8,982</b><small>trades in our test, 2021 to 2026</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the 9 EMA and VWAP strategy?</h2><p>A 5-minute entry with three steps. Trade only the side that VWAP and the daily 9 EMA agree on. Wait for price to pull back to the 9 EMA. Enter when a candle wicks into the line and closes back past it, stop past the wick, half off at twice the risk.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="The rules at a glance">
+    <div><div class="t">chart</div><div class="n">5-minute, VWAP and 9 EMA</div></div>
+    <div><div class="t">1 &middot; side</div><div class="n">Daily and 5-minute agree</div></div>
+    <div><div class="t">2 &middot; pullback</div><div class="n">Back to the 9 EMA</div></div>
+    <div><div class="t">3 &middot; rejection</div><div class="n">Wick in, close back out</div></div>
+    <div><div class="t">stop</div><div class="n">Just past the wick</div></div>
+    <div><div class="t">exits</div><div class="n">Half at 2x, rest on the 9 EMA</div></div>
+  </nav>
+
+  <section class="anim" data-tm-anim="nev1" aria-label="Animated walkthrough on real NVIDIA bars, Nov 10, 2026. The daily close of 178.60 is under the daily 9 EMA of 195.65 and the 5-minute price is under VWAP, so sells only. Price drifts back to the 9 EMA. The 14:20 candle wicks to 168.40 and closes at 167.84, under both lines and under the prior low. Sell 167.84, stop 168.41, half off at 166.69 at 15:00, the rest out at 167.34 at 15:05 when a candle closes back over the 9 EMA: about plus 1.4 times the risk.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The three steps on a real NVIDIA day</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NVIDIA daily and 5-minute bars, Nov 10, 2026: sell 167.84, stop 168.41, half off at 166.69, the rest out at 167.34, about plus 1.4 times the risk"></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="main nev-main">
+    <div class="nev-stages" data-nev-steps>
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>Put two lines on a 5-minute chart</h3>
+          <ul>
+            <li><b>VWAP</b>: the volume weighted average price, the average paid today with bigger trades counting more. Turn the bands and fill off, and don&rsquo;t use the &ldquo;auto anchored&rdquo; version <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=44s" target="_blank" rel="noopener" aria-label="Watch the video at 0:44">&#9654; 0:44</a>.</li>
+            <li><b>9 EMA</b>: an exponential moving average with a length of 9. The video says an 8 is fine too; the two sit close together <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=89s" target="_blank" rel="noopener" aria-label="Watch the video at 1:29">&#9654; 1:29</a>.</li>
+            <li>On the daily chart you only need the 9 EMA.</li>
+          </ul>
+          <p class="why">VWAP starts over each day: at the 9:30 New York open for stocks, at the start of the new daily session for gold and Bitcoin.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Pick the side, or skip the day</h3>
+          <ul>
+            <li>5-minute price above VWAP: buys only. Below: sells only <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=336s" target="_blank" rel="noopener" aria-label="Watch the video at 5:36">&#9654; 5:36</a>.</li>
+            <li>The last daily close against the daily 9 EMA has to say the same thing <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=343s" target="_blank" rel="noopener" aria-label="Watch the video at 5:43">&#9654; 5:43</a>.</li>
+            <li>&ldquo;If they don&rsquo;t agree, there&rsquo;s no trade.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=359s" target="_blank" rel="noopener" aria-label="Watch the video at 5:59">&#9654; 5:59</a></li>
+          </ul>
+          <p class="why">The video doesn&rsquo;t say whether to use yesterday&rsquo;s daily close or today&rsquo;s unfinished one. We use yesterday&rsquo;s, so the answer can&rsquo;t change during the day. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Wait for the pullback</h3>
+          <ul>
+            <li>Don&rsquo;t enter while price is stretched away from the lines. Wait for it to come back to the 9 EMA <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=362s" target="_blank" rel="noopener" aria-label="Watch the video at 6:02">&#9654; 6:02</a>.</li>
+            <li>Sometimes it goes all the way to VWAP. That still counts.</li>
+            <li>VWAP is an area, not an exact price. Price can poke slightly through it <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=190s" target="_blank" rel="noopener" aria-label="Watch the video at 3:10">&#9654; 3:10</a>.</li>
+          </ul>
+          <p class="why">&ldquo;Don&rsquo;t sell just because price touched the line, because it can go straight through.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=390s" target="_blank" rel="noopener" aria-label="Watch the video at 6:30">&#9654; 6:30</a></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>Wait for the rejection candle</h3>
+          <ul>
+            <li>For a sell: the candle pushes up into the line, leaves an upper wick and closes back below both lines <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=394s" target="_blank" rel="noopener" aria-label="Watch the video at 6:34">&#9654; 6:34</a>.</li>
+            <li>It also closes below the low of the candle before it.</li>
+            <li>The wick is a third of the candle or more. That number is only shown on screen <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=403s" target="_blank" rel="noopener" aria-label="Watch the video at 6:43">&#9654; 6:43</a>.</li>
+            <li>A buy is the mirror image: a dip, a lower wick, a close above both lines and above the high before it <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=487s" target="_blank" rel="noopener" aria-label="Watch the video at 8:07">&#9654; 8:07</a>.</li>
+          </ul>
+          <p class="why">We measure the wick against the whole candle, high to low. The video doesn&rsquo;t say how to measure it, but all four of its entries pass that way. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Enter at the close, stop past the wick</h3>
+          <ul>
+            <li>The entry is the close of the rejection candle.</li>
+            <li>The stop goes just past its wick <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=412s" target="_blank" rel="noopener" aria-label="Watch the video at 6:52">&#9654; 6:52</a>. Our test uses one cent past it. <span class="ours">ours</span></li>
+            <li>On stocks, check the low of the day before a sell. There has to be room for twice the risk <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=657s" target="_blank" rel="noopener" aria-label="Watch the video at 10:57">&#9654; 10:57</a>.</li>
+            <li>Risk only a small part of the account on each trade <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=519s" target="_blank" rel="noopener" aria-label="Watch the video at 8:39">&#9654; 8:39</a>.</li>
+          </ul>
+          <p class="why">Small stops need more shares, so costs matter more. In our test the typical stop was only 0.21% of the price away.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>Half off at 2x, the rest on the 9 EMA</h3>
+          <ul>
+            <li>Take half off at two times the risk <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=418s" target="_blank" rel="noopener" aria-label="Watch the video at 6:58">&#9654; 6:58</a>.</li>
+            <li>Hold the rest until a 5-minute candle <b>closes</b> back across the 9 EMA <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=425s" target="_blank" rel="noopener" aria-label="Watch the video at 7:05">&#9654; 7:05</a>.</li>
+            <li>On the video&rsquo;s gold chart the stop doesn&rsquo;t move to breakeven after the first target.</li>
+            <li>After a loss, go back to step 1. &ldquo;Don&rsquo;t change your rules after one loss.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=523s" target="_blank" rel="noopener" aria-label="Watch the video at 8:43">&#9654; 8:43</a></li>
+          </ul>
+          <p class="why">If the half comes off at 2x and the rest is stopped, the trade still makes half of what it risked.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>When to leave it alone</h2>
+    <p>Four times the video says not to trade, even with price sitting on the line.</p>
+  </div>
+  <div class="filters">
+    <div class="filter"><h3>The charts disagree</h3><p>Price is above VWAP, but the daily close is under its 9 EMA. The video&rsquo;s NVIDIA chart shows a green candle closing above VWAP on a day like this, then falling straight back <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=601s" target="_blank" rel="noopener" aria-label="Watch the video at 10:01">&#9654; 10:01</a>.</p><p class="kill">No trade in either direction.</p></div>
+    <div class="filter"><h3>Price keeps crossing VWAP</h3><p>On some days price goes back and forth over VWAP all day <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=699s" target="_blank" rel="noopener" aria-label="Watch the video at 11:39">&#9654; 11:39</a>. The chart in the video counts nine crosses. It gives no limit; our test stops at four. <span class="ours">ours</span></p><p class="kill">Skip the day.</p></div>
+    <div class="filter"><h3>You&rsquo;re trading the cross</h3><p>Buying when the 9 EMA crosses VWAP looks easy on an old chart. By then the move has already run and the stop is far away <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=264s" target="_blank" rel="noopener" aria-label="Watch the video at 4:24">&#9654; 4:24</a>.</p><p class="kill">Late entry, wide stop.</p></div>
+    <div class="filter"><h3>There&rsquo;s no room</h3><p>If the day&rsquo;s low sits between your entry and two times the risk, a sell has something in its way <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=657s" target="_blank" rel="noopener" aria-label="Watch the video at 10:57">&#9654; 10:57</a>. Our test mirrors this for buys with the day&rsquo;s high. <span class="ours">ours</span></p><p class="kill">Pass on the stock.</p></div>
+  </div>
+
+  <div class="section-head" style="border-top:0;padding-top:0">
+    <h2>The same rules, stopped out</h2>
+    <p>Three days later NVIDIA gave another sell that passed every check. It lost.</p>
+  </div>
+  <section class="anim" data-tm-anim="nev2" aria-label="Animated walkthrough on real NVIDIA bars, Nov 13, 2026. Daily close 166.04 under the daily 9 EMA of 182.80, 5-minute price under VWAP. The 12:35 candle wicks to 161.50 and closes at 160.62. Sell 160.62, stop 161.51, target 158.84. Price goes sideways for 55 minutes and the 13:30 candle hits the stop: minus one times the risk.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A clean signal that lost</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="NVIDIA daily and 5-minute bars, Nov 13, 2026: sell 160.62, stopped at 161.51, minus one times the risk"></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head">
+    <h2>Check a candle</h2>
+    <p>Type in one closed 5-minute candle and the two lines. It runs the six checks our indicator uses, then gives the stop, the first target and the size. It starts with NVIDIA&rsquo;s 14:20 candle from Nov 10. Pick the side from the daily chart first.</p>
+  </div>
+  <div class="panel nev-check" data-nev-check>
+    <form aria-label="Candle checker">
+      <label>Daily side<select name="side"><option value="sell">Sells</option><option value="buy">Buys</option></select></label>
+      <label>Open<input name="o" type="number" inputmode="decimal" step="0.01" value="168.10"></label>
+      <label>High<input name="h" type="number" inputmode="decimal" step="0.01" value="168.40"></label>
+      <label>Low<input name="l" type="number" inputmode="decimal" step="0.01" value="167.77"></label>
+      <label>Close<input name="c" type="number" inputmode="decimal" step="0.001" value="167.835"></label>
+      <label><span data-l="prev">Low before</span><input name="prev" type="number" inputmode="decimal" step="0.01" value="167.94"></label>
+      <label>9 EMA<input name="ema" type="number" inputmode="decimal" step="0.01" value="168.11"></label>
+      <label>VWAP<input name="vwap" type="number" inputmode="decimal" step="0.01" value="169.70"></label>
+      <label><span data-l="ext">Day&rsquo;s low</span><input name="ext" type="number" inputmode="decimal" step="0.01" value="166.24"></label>
+      <label>VWAP crosses<input name="x" type="number" inputmode="numeric" step="1" min="0" value="2"></label>
+      <label>Risk ($)<input name="risk" type="number" inputmode="decimal" step="10" min="1" value="100"></label>
+    </form>
+    <div class="calc nev-out" aria-live="polite"></div>
+  </div>
+
+  <div class="section-head">
+    <h2>The video&rsquo;s four examples</h2>
+    <p>The charts show no prices or dates, and the description says they&rsquo;re &ldquo;illustrations made to teach the steps, not a record of real trades or a win rate.&rdquo; The multiples marked <span class="ours">ours</span> are measured off the screen.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th scope="col">Market</th><th scope="col">Side</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bitcoin <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=336s" target="_blank" rel="noopener" aria-label="Watch the video at 5:36">&#9654; 5:36</a></th><td class="txt">Sell</td><td class="txt">Pullback all the way to VWAP, one close slightly over it, then the rejection candle. First target four candles later.</td><td class="txt">&ldquo;A little over two times the risk&rdquo;; about 2.3x <span class="ours">ours</span></td></tr>
+      <tr><th scope="row">Gold <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=460s" target="_blank" rel="noopener" aria-label="Watch the video at 7:40">&#9654; 7:40</a></th><td class="txt">Buy</td><td class="txt">Pullback to the 9 EMA with VWAP far below. Stopped about an hour later.</td><td class="txt">A full loss</td></tr>
+      <tr><th scope="row">Gold, same day <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=526s" target="_blank" rel="noopener" aria-label="Watch the video at 8:46">&#9654; 8:46</a></th><td class="txt">Buy</td><td class="txt">Four closes under VWAP, then back over it. Half off at 2x, the rest stopped at the original stop.</td><td class="txt">&ldquo;Small win&rdquo;; about 0.5x <span class="ours">ours</span></td></tr>
+      <tr><th scope="row">NVIDIA <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=601s" target="_blank" rel="noopener" aria-label="Watch the video at 10:01">&#9654; 10:01</a></th><td class="txt">Sell</td><td class="txt">A green close over VWAP is ignored because the daily chart says sells. The rejection candle comes after price drops back under.</td><td class="txt">&ldquo;About the same&rdquo; as Bitcoin; about 2.1x <span class="ours">ours</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin:12px 0 0;color:var(--dim)">Three of the four reached the first target. The video&rsquo;s own warning: &ldquo;don&rsquo;t read that as a win rate, because these are just examples I picked to show you the steps.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=694s" target="_blank" rel="noopener" aria-label="Watch the video at 11:34">&#9654; 11:34</a></p>
+
+  <div class="panelrow two">
+    <div class="panel">
+      <h3 style="margin:0 0 6px;font-size:20px">Why VWAP isn&rsquo;t a plain average</h3>
+      <p class="lead" style="margin:0 0 10px">Ten shares trade at $100 and ninety at $110. The plain average of the two prices is $105. But most of the shares changed hands at $110, so the volume weighted average is <b style="color:var(--ink)">$109</b> <a class="clip" href="https://www.youtube.com/watch?v=HKeAwalUv3c&amp;t=123s" target="_blank" rel="noopener" aria-label="Watch the video at 2:03">&#9654; 2:03</a>.</p>
+      <p class="lead" style="margin:0">That&rsquo;s why price above VWAP is read as buyers in control: the average buyer today is making money. To start the average from a day you choose instead of today&rsquo;s open, see <a href="/setups/anchored-vwap.html">Anchored VWAP</a>.</p>
+    </div>
+    <div class="warn">
+      <h3 style="margin:0 0 8px;font-size:20px;color:#ff6961">The catch</h3>
+      <p>On 32 stocks and ETFs over five years, these rules lost about $8 for every $100 risked, after costs. One trade in three made money.</p>
+      <p>Picking the side by coin flip at the same moments, with the same stop and exits, lost less: about $5.50.</p>
+      <p class="big" style="color:#ff6961">The careful entry didn&rsquo;t add an edge.</p>
+      <p>The rules still cap each loss before you enter. That&rsquo;s worth keeping, whatever entry you use.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Which 9 EMA setup is this?</h2>
+    <p>Three other pages here use the same line. They don&rsquo;t agree with each other.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th scope="col">Setup</th><th scope="col">When it enters</th><th scope="col">Stop</th><th scope="col">Our test</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">9 EMA + VWAP (this page)</th><td class="txt">Rejection candle at the 9 EMA, with VWAP and the daily chart agreeing</td><td class="txt">Past the wick</td><td class="txt">&minus;0.081R a trade</td></tr>
+      <tr><th scope="row"><a href="/setups/nine-ema-continuation.html">9 EMA Continuation</a></th><td class="txt">After a breakout, the reclaim of the 9 EMA on the first pullback</td><td class="txt">Under the pullback low</td><td class="txt">&minus;0.03R a trade</td></tr>
+      <tr><th scope="row"><a href="/setups/fashionably-late.html">Fashionably Late</a></th><td class="txt">The 9 EMA crossing VWAP, the entry this video calls late</td><td class="txt">A third of the way from VWAP to the low</td><td class="txt">&minus;0.18R a trade</td></tr>
+      <tr><th scope="row"><a href="/setups/hitchhiker-scalp.html">Hitchhiker Scalp</a></th><td class="txt">First pullback to the 9 EMA on a 2-minute chart, stocks in play only</td><td class="txt">A close past the 21 EMA</td><td class="txt">+0.006R a trade</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin:12px 0 0;color:var(--dim)">R is what the trade risked. The tests use different stocks, timeframes and costs, so compare the ideas, not the decimals.</p>
+
+  <div class="section-head">
+    <h2>What the video doesn&rsquo;t say</h2>
+    <p>Where the test needed a detail the video leaves out, we picked one and marked it <span class="ours">ours</span>.</p>
+  </div>
+  <div class="panel">
+    <ul class="notstated">
+      <li><b>How far past the wick the stop goes.</b> We use one cent. Five cents lost money too. <span class="ours">ours</span></li>
+      <li><b>How many VWAP crosses are too many.</b> We stop at four. Limits of two, eight and no limit all lost about the same. <span class="ours">ours</span></li>
+      <li><b>What time to trade, and when to stop.</b> We take signals from 9:40 to 15:30 and close everything at 15:55. <span class="ours">ours</span></li>
+      <li><b>Whether one close across VWAP ends the side.</b> On the Bitcoin chart it doesn&rsquo;t. On the NVIDIA chart it does. We only ask that the rejection candle itself closes on the right side, which holds in all four examples.</li>
+      <li><b>How the second half exits.</b> The voice says a close across the 9 EMA. The Bitcoin chart labels the same line &ldquo;trailing stop loss.&rdquo; We use the close, which matches the gold result.</li>
+      <li><b>Results.</b> No account, win rate or test is shown, and the narrator gives no name.</li>
+    </ul>
+  </div>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/HKeAwalUv3c" title="The Only 9 EMA + VWAP Strategy You'll Ever Need (Trading Data)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Trading Data sets up the two lines, explains why the cross is late and walks through the three steps on Bitcoin, gold and NVIDIA charts (12 minutes).</p>
+      <a class="more" href="https://www.youtube.com/watch?v=HKeAwalUv3c" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">The three steps did worse than a coin flip for the side</h2>
+    <p class="tested-lead">With the video's rules on 32 stocks and ETFs, 5-minute bars, Nov 2021 to Nov 2026, the strategy took 8,982 trades, won 33% of them and lost 0.081R a trade after costs, about $8 for every $100 risked. Taking a random side at the same moments, with the same risk and exits, lost 0.055R. The strategy beat only 4 of 100 random runs. Before costs it was &minus;0.021R, close to break-even.</p>
+    <ul class="tested-stats">
+      <li><b>8,982</b><span>trades, 32 stocks and ETFs, 5-minute</span></li>
+      <li><b>33%</b><span>win rate</span></li>
+      <li><b class="neg">&minus;0.081R</b><span>average per trade, after costs</span></li>
+      <li><b>&minus;0.055R</b><span>random side, same moments and exits (median of 100 runs; it beat 4)</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R (random median, runs beaten)</th></tr></thead>
+      <tbody>
+        <tr><td>The video's rules</td><td>8,982</td><td>&minus;0.081R (&minus;0.055R, beat 4 of 100)</td></tr>
+        <tr><td>Without the daily chart check</td><td>17,768</td><td>&minus;0.065R (&minus;0.049R, beat 6)</td></tr>
+        <tr><td>Without the one-third wick rule</td><td>35,259</td><td>&minus;0.054R (&minus;0.045R, beat 5)</td></tr>
+        <tr><td>Without the room check</td><td>17,568</td><td>&minus;0.061R (&minus;0.050R, beat 11)</td></tr>
+        <tr><td>Without the choppy-day limit</td><td>17,330</td><td>&minus;0.081R (&minus;0.063R, beat 6)</td></tr>
+        <tr><td>Half off at 1x / at 3x the risk</td><td>13,769 / 6,163</td><td>&minus;0.078R / &minus;0.076R</td></tr>
+        <tr><td>Buys / sells</td><td>5,075 / 3,907</td><td>&minus;0.084R / &minus;0.078R</td></tr>
+        <tr><td>By year: 2021 (from Nov) / 2022 / 2023</td><td>&ndash;</td><td>&minus;0.074R / &minus;0.063R / &minus;0.079R</td></tr>
+        <tr><td>By year: 2024 / 2025 / 2026</td><td>&ndash;</td><td>&minus;0.094R / &minus;0.077R / &minus;0.093R</td></tr>
+        <tr><td>Gold (spot), Nov 2024 to Nov 2026</td><td>74</td><td>+0.118R, too few to judge; 963 trades without the choppy-day limit made &minus;0.114R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>Every version lost money on stocks, and every year did. The daily check, the wick rule and the room check each cut the number of trades without improving the average.</li>
+      <li>31% of trades reached the first target. The average winner made 1.87R and the average loser lost 1.05R, so winning one time in three isn't enough.</li>
+      <li>The video's charts show no prices or dates, and no NVIDIA day in our data matches its chart, so the test can't take its exact trades. The two NVIDIA trades on this page are the test's own, and the indicator takes the same two on TradingView.</li>
+      <li>Bitcoin isn't tested: we don't have its 5-minute data. Gold is one market over two years, with volume counted in price changes, not contracts.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> 5-minute bars, regular hours, Nov 24, 2021 to Nov 27, 2026, on 32 large stocks and ETFs. Rules coded from the video: the 5-minute close against session VWAP and the daily close against the daily 9 EMA must agree; the candle touches the 9 EMA, has a wick of at least a third of its range, and closes back past both lines and past the last candle's low (sells) or high (buys); enter at that close; half off at 2x the risk; the rest out on a 5-minute close back across the 9 EMA with the original stop in place. Ours: stop one cent past the wick, yesterday's daily close, no trade after more than four closes across VWAP, the room check used for buys too, signals from 9:40 to 15:30, flat at 15:55, one trade at a time per ticker, the stop wins if a bar touches both, gains capped at 10R. Costs 0.5 basis points a side. Random: the same moments, risk and exits with the side picked by coin flip, 100 runs. We recomputed 400 trades separately from the raw bars and all matched. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the same rules as our test. Put it on a 5-minute chart. It draws VWAP and the 9 EMA, shows whether the daily and 5-minute charts agree, and marks each rejection candle with the entry, stop, first target and size. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">9 EMA + VWAP: Three Steps</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Buys and sells, the one-third wick rule, the room check, the choppy-day limit, half off at 2x the risk and the 9 EMA close exit. Every number is an input.</p>
+        <p class="ind-blurb" style="color:var(--dim)">Checked on TradingView&rsquo;s NVIDIA 5-minute chart: it takes both trades above at the same candles as our test. Nov 10, 2026: sell at the 14:20 candle, out at 15:05. Nov 13: sell at 12:35, stopped at 13:30.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/nine-ema-vwap-strategy.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>Is the 9 EMA crossing VWAP a buy signal?</h3><p>Not in this strategy. The video says the cross is late: the move has already run and the stop is far away. It uses VWAP to pick the side and the 9 EMA to time a pullback instead. The Fashionably Late setup does trade the cross, and it also lost money after costs in our test.</p></div>
+    <div class="qa"><h3>Where do the stop and the target go?</h3><p>The stop goes just past the wick of the rejection candle. Take half off at two times the risk. Hold the rest until a 5-minute candle closes back across the 9 EMA, with the original stop still in place.</p></div>
+    <div class="qa"><h3>What settings do VWAP and the 9 EMA need?</h3><p>Use the normal session VWAP, not the auto anchored one, with its bands turned off, and an exponential moving average with a length of 9. An 8 works about the same. Enter on the 5-minute chart and check the daily chart for its own 9 EMA.</p></div>
+    <div class="qa"><h3>Does the 9 EMA and VWAP strategy work?</h3><p>Not in our test. On 32 stocks and ETFs from Nov 2021 to Nov 2026 it took 8,982 trades, won 33% of them and lost 0.081R a trade after costs. Picking a random side at the same moments, with the same exits, lost 0.055R.</p></div>
+  </div><!-- /faq -->
+  <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Setups that trade the same part of the day.</p></div>
+  <div class="relgrid">
+    <a href="/setups/supply-demand-zone-entry.html"><span class="k">All session</span><h3>Supply &amp; Demand Zone Entry</h3><p>Her Trading Journal's patience rules at the zone: trend, a break of structure, the most recent zone only, a tap, then a candle that closes your way.</p></a>
+    <a href="/setups/vwap-volume-profile-strategy.html"><span class="k">All session</span><h3>FILTER Framework</h3><p>Kenna Miles' day trading framework for 1-minute MNQ: trade only at the value area high and low, the point of control, VWAP and the overnight high and low.</p></a>
+    <a href="/setups/volman-block-first-break.html"><span class="k">All session</span><h3>Volman Block &amp; First Break</h3><p>Bob Volman trades the switch from tight price to a breakout: a block or a first pullback near the 21 EMA, the breakout candle, a stop just past the last candle.</p></a>
+    <a href="/setups/nine-sma-reversal.html"><span class="k">All session</span><h3>9 SMA Reversal</h3><p>Price runs away from the 2-minute 9 SMA and comes back.</p></a>
+  </div><!-- /related -->
+  <div class="rule">
+    <div>
+      <h2>Side, pullback, rejection. If one is missing, wait.</h2>
+      <p>It&rsquo;s a clear routine with a small, known risk. It isn&rsquo;t an edge by itself: in our test the entries did no better than a coin flip at the same moments.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Daily close and 5-minute price on the same side of their lines.</li>
+        <li>Price back at the 9 EMA, then a wick and a close back out.</li>
+        <li>Stop past the wick. Half off at 2x. Rest on a 9 EMA close.</li>
+        <li>Practice it in replay before risking money.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">From &ldquo;The Only 9 EMA + VWAP Strategy You&rsquo;ll Ever Need&rdquo; on the Trading Data YouTube channel, published Dec 24, 2026. The two NVIDIA trades are ours, on real bars (regular hours, New York time); they are not the video&rsquo;s trades. The background chart at the top is made up. Not financial advice.</p>
+</main>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>
