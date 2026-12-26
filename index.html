@@ -8,7 +8,7 @@
     try {
       var o = new URLSearchParams(location.search).get("notrack");
       if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
-      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+      if (navigator.globalPrivacyControl || localStorage.getItem("ga_optout") === "1" || /declined/.test(localStorage.getItem("cookie-consent"))) window["ga-disable-G-9VXPV49KWZ"] = true;
     } catch (e) {}
   })();
 </script>
@@ -79,7 +79,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/apple.css?v=33">
+<link rel="stylesheet" href="/css/apple.css?v=34">
 <link rel="stylesheet" href="/css/tested.css?v=4">
 <link rel="stylesheet" href="/css/hero2.css?v=3">
 <link rel="stylesheet" href="/css/inside.css?v=2">
@@ -109,7 +109,7 @@
   }
 </style>
 <script src="/js/nav.js?v=67" defer></script>
-<script src="/js/site.js?v=122" defer></script>
+<script src="/js/site.js?v=125" defer></script>
 <script src="/js/hero2-anim.js?v=1" defer></script>
 <script src="/js/inside.js?v=2" defer></script>
 <script src="/js/library.js?v=1" defer></script>

@@ -33,7 +33,7 @@ ORIGIN = "https://thetrademethod.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pages that are fine outside the sitemap (redirected, offline, error, or noindex by design).
-NOT_IN_SITEMAP_OK = {"404.html", "offline.html", "expected-move-v2.html", "expected-move-v3.html"}
+NOT_IN_SITEMAP_OK = {"404.html", "offline.html"}
 SKIP_DIRS = {".git", ".github", "_docs", "Claude outputs", "node_modules", "api"}
 
 errors, warnings = [], []

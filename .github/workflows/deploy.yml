@@ -2,7 +2,7 @@
 #
 # Upload-only: files are added or overwritten, nothing on the server is
 # deleted. Server-only files (api/config.php, api/cache/, .well-known/) are
-# never touched. Remove a page from the server by hand if one is retired.
+# never touched, except the api/cache/.htaccess lock. Remove a page from the server by hand if one is retired.
 #
 # Repo secrets it needs (Settings > Secrets and variables > Actions):
 #   SG_HOST            SSH hostname from SiteGround (Devs > SSH Keys Manager > Actions > SSH credentials)
@@ -54,6 +54,10 @@ jobs:
           fi
       - name: Check SEO basics
         run: python3 _docs/seo-check.py
+      - name: Test the setups list and the contact form
+        run: |
+          node _docs/test-site.js
+          node _docs/test-contact.js
 
   deploy:
     needs: seo-check
@@ -91,6 +95,16 @@ jobs:
           fi
           ssh-keyscan -p "$SG_PORT" -H "$SG_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
+      # contact.php reads the address from the server's config.php; without it messages are saved but not emailed.
+      - name: Check the contact address is set on the server
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+        run: |
+          ssh -i ~/.ssh/sg_key -p "$SG_PORT" -o IdentitiesOnly=yes "$SG_USER@$SG_HOST" \
+            "grep -q '^[^/#]*contact_to' ${SG_PATH}api/config.php" \
+            || { echo "::error::Add a 'contact_to' line to api/config.php on the server first (see api/config.sample.php)."; exit 1; }
+
       - name: Upload changed files
         env:
           SG_HOST: ${{ secrets.SG_HOST }}
@@ -101,7 +115,8 @@ jobs:
             --chmod=D755,F644 \
             --exclude='.git/' --exclude='.github/' --exclude='.gitignore' \
             --exclude='_docs/' --exclude='DEPLOY.md' \
-            --exclude='api/config.php' --exclude='api/cache/' \
+            --exclude='api/config.php' \
+            --include='/api/cache/.htaccess' --exclude='/api/cache/*' \
             --exclude='.well-known/' \
             -e "ssh -i ~/.ssh/sg_key -p $SG_PORT -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"

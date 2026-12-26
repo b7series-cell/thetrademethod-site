@@ -1,6 +1,6 @@
 # The Trade Method: project reference
 
-Private reference for thetrademethod.com. It lives in `_docs/`, which is never uploaded to the server, so it is not public.
+Private reference for thetrademethod.com. It lives in `_docs/`, which is never uploaded to the server, but the GitHub repo is public, so keep private details out of it.
 
 Last updated: 2026-11-19 (Fibonacci OTE setup page).
 
@@ -43,13 +43,12 @@ Counts today: **26 setup pages**, **19 fundamentals pages**, **1 blog post**, pl
 | `js/anim-kit.js` | Shared helpers for the older walkthrough animations. |
 | `js/live-kit.js`, `js/<key>-live.js` | Live chart engine per setup. |
 | `js/example-kit.js`, `js/examples/<key>.js` | Made-up example bars that the live charts run on today. |
-| `css/hero2.css`, `js/hero2-anim.js` | Homepage hero, concept 2 "Opening bell". Concept 1 (`hero.css`, `hero-anim.js`) left in place, unused. |
+| `css/hero2.css`, `js/hero2-anim.js` | Homepage hero, concept 2 "Opening bell". |
 | `sw.js`, `manifest.webmanifest`, `offline.html` | PWA. `CACHE_VERSION` in sw.js (now `2026-10-29-1`). |
 | `api/bars.php` | Massive (formerly Polygon.io) bars proxy with cache. Private-preview token gate. |
 | `api/config.php` | Massive key + preview token. **Server only, not in git.** Template: `api/config.sample.php`. |
-| `api/contact.php` | Contact form mailer (`CONTACT_TO` at the top). Logs to `api/cache/contact/messages.jsonl`. |
+| `api/contact.php` | Contact form mailer (`contact_to` in `api/config.php`; the deploy stops if it is missing). Logs to `api/cache/contact/messages.jsonl`. |
 | `api/em-chain.php` | Expected Move options chain (needs an options plan; returns 402 without one). |
-| `api/*-backtest.php`, `js/*-backtest.js` | Backtest panels on PMH, CRT, Cup, Fashionably Late, Volume Profile, Volume S/R, Zero Lag. |
 | `llms.txt`, `robots.txt`, `sitemap.xml` | AI and search crawler files. |
 | `.htaccess` | www to apex 301, expected-move-v2/v3 301s, 404 page, .pine as text, no folder listing. |
 | `_docs/build-sitemap.js` | Rebuilds `sitemap.xml` (`EXTRA_PAGES` lists non-setup pages). |
@@ -118,7 +117,7 @@ Check before bumping; these are the values as of 2026-11-19 (Fibonacci OTE page)
 | `candle-bg.js` (newest page) | `?v=40` (setups/fib-ote.html) | 41 |
 | `sw.js` `CACHE_VERSION` | `2026-10-29-1` | only for unversioned file or sw rule changes |
 
-`candle-bg.js` is bumped only on the page that got a new scene, so older pages still load older `?v=` numbers. That's fine. `expected-move-v2.html` and `-v3.html` are 301-redirected and stay on old versions.
+`candle-bg.js` is bumped only on the page that got a new scene, so older pages still load older `?v=` numbers. That's fine.
 
 ---
 
@@ -305,5 +304,4 @@ When something ships, add a row at the top of this table.
 - **Interactive fundamentals ideas** (build list, none started): edge simulator, bar-by-bar replay, expectancy sliders, trail-style switcher, live RVOL, break-or-fake quiz, position-size calculator, end-of-page self-checks.
 - Pages from the older fixed-width animation style (e.g. Let Winners Run) may still scroll sideways on phones.
 - Setup pages with empty desktop space next to their step lists could get the click-through stepper.
-- `expected-move-v2.html` / `-v3.html` are still in the repo (301-redirected on the server).
 - `_docs/README.md` and `_docs/DESIGN.md` are from the very first build and are out of date; this file and the style guide replace them.
