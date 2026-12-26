@@ -60,6 +60,7 @@ const EXTRA_PAGES = [
   { loc: "/price-action-rules.html", priority: "0.6" },
   { loc: "/trailing-stops.html", priority: "0.6" },
   { loc: "/let-winners-run.html", priority: "0.7" },
+  { loc: "/when-to-exit-a-trade.html", priority: "0.7" },
   { loc: "/relative-volume.html", priority: "0.7" },
   { loc: "/six-momentum-trades.html", priority: "0.7" },
   { loc: "/four-pillars.html", priority: "0.7" },
