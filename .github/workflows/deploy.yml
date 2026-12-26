@@ -101,9 +101,16 @@ jobs:
           SG_HOST: ${{ secrets.SG_HOST }}
           SG_USER: ${{ secrets.SG_USER }}
         run: |
+          # Only the exit code comes back: this log is public.
+          code=0
           ssh -i ~/.ssh/sg_key -p "$SG_PORT" -o IdentitiesOnly=yes "$SG_USER@$SG_HOST" \
-            "grep -q '^[^/#]*contact_to' ${SG_PATH}api/config.php" \
-            || { echo "::error::Add a 'contact_to' line to api/config.php on the server first (see api/config.sample.php)."; exit 1; }
+            "php -r '\$c = require \"${SG_PATH}api/config.php\"; exit(!isset(\$c[\"contact_to\"]) ? 1 : (filter_var(\$c[\"contact_to\"], FILTER_VALIDATE_EMAIL) ? 0 : 2));' >/dev/null 2>&1" || code=$?
+          case $code in
+            0) echo "contact_to is set" ;;
+            1) echo "::error::api/config.php on the server has no active 'contact_to' line (see api/config.sample.php)."; exit 1 ;;
+            2) echo "::error::'contact_to' in api/config.php on the server is not a valid email address."; exit 1 ;;
+            *) echo "::error::Could not read api/config.php on the server (code $code): often a missing quote or comma."; exit 1 ;;
+          esac
 
       - name: Upload changed files
         env:
