@@ -11,7 +11,7 @@
     try {
       var o = new URLSearchParams(location.search).get("notrack");
       if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
-      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+      if (navigator.globalPrivacyControl || localStorage.getItem("ga_optout") === "1" || /declined/.test(localStorage.getItem("cookie-consent"))) window["ga-disable-G-9VXPV49KWZ"] = true;
     } catch (e) {}
   })();
 </script>
@@ -75,11 +75,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/apple.css?v=33">
+<link rel="stylesheet" href="/css/apple.css?v=34">
 <link rel="stylesheet" href="/css/info-page.css?v=2">
 
 <script src="/js/nav.js?v=68" defer></script>
-<script src="/js/site.js?v=124" defer></script>
+<script src="/js/site.js?v=126" defer></script>
 <!-- breadcrumbs --><script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -123,7 +123,7 @@
 
       <h2>Visit counts (Google Analytics)</h2>
       <p>Pages load Google Analytics 4, which records things like which pages were viewed, how you arrived (a search, a link, an AI answer) and a rough location and device type. Google sets its own cookies to do this. I use the reports to see which pages help people and which need work. Google's handling of that data is described in <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
-      <p>To stop your visits being counted in a browser, open any page with <code>?notrack=1</code> at the end of the address, for example <a href="/?notrack=1">thetrademethod.com/?notrack=1</a>. That browser stays opted out until you visit with <code>?notrack=0</code> or clear the site's data. A browser extension that blocks Google Analytics works too.</p>
+      <p>To stop your visits being counted in a browser, choose Decline in the cookie notice, or open any page with <code>?notrack=1</code> at the end of the address, for example <a href="/?notrack=1">thetrademethod.com/?notrack=1</a>. That browser stays opted out until you visit with <code>?notrack=0</code> or clear the site's data. A browser extension that blocks Google Analytics works too.</p>
 
       <h2>The contact form</h2>
       <p>When you send a message, the form emails it to me and the server keeps a copy with your name, email, topic, the page you sent it from and the message. Your email is only used to reply. To stop abuse the server also keeps a short-lived, one-way scrambled version of your IP address for rate limiting, kept for a day; it can't be turned back into the address.</p>
