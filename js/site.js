@@ -269,6 +269,9 @@
     return a >= b ? s : best;
   }, null);
 
+  /* every live setup once, newest first */
+  var ordered = newest ? [newest].concat(live.filter(function (s) { return s !== newest; })) : live;
+
   /* ---------- global nav ---------- */
   var REVIEW_URL = "https://journal.thetrademethod.com/";    // the Trade Review site (subdomain)
   var VOLENDAR_URL = "https://volendar.com/";
@@ -546,10 +549,9 @@
   function renderGallery() {
     var el = document.getElementById("gallery");
     if (!el) return;
-    var order = newest ? [newest].concat(live.slice(0, -1)) : live;
-    var n = order.length;
+    var n = ordered.length;
     var wide3 = (3 - n % 3) % 3;          // cards that span two columns so the 3-up grid closes evenly
-    el.innerHTML = order.map(function (s, i) {
+    el.innerHTML = ordered.map(function (s, i) {
       var cls = "";
       if ((wide3 >= 1 && i === 0) || (wide3 === 2 && i === n - 1)) cls += " w3";
       if (n % 2 === 1 && i === n - 1) cls += " w2"; // 2-up grid: last card spans to close it
@@ -631,9 +633,8 @@
       chipRow("Tested", "tested", [["all", "All"], ["yes", "Tested"], ["edge", "Beat random"]], state.tested);
     var count = document.getElementById("setup-count");
     var empty = document.getElementById("setup-empty");
-    var order = newest ? [newest].concat(live.slice(0, -1)) : live;
     function draw() {
-      var list = order.filter(function (s) {
+      var list = ordered.filter(function (s) {
         return (state.session === "all" || groupOf(s) === state.session) &&
                (state.side === "all" || s.side === state.side) &&
                (state.tested === "all" || (TESTED[s.href] && (state.tested === "yes" || TESTED[s.href][0] === "edge"))) &&
@@ -780,7 +781,7 @@
      each page's description and section headings, so a hit on a heading
      links straight to that section. Bump SEARCH_INDEX_URL's ?v= after
      rebuilding the index. */
-  var SEARCH_INDEX_URL = "/js/search-index.js?v=72";
+  var SEARCH_INDEX_URL = "/js/search-index.js?v=75";
   var searchDocs = null, searchIndexState = "";
 
   function searchBase() {
@@ -1126,6 +1127,10 @@
   /* compact cookie notice: one click, remembered 12 months (js/cookie-consent.js) */
   function renderCookieBanner() {
     if (document.getElementById("cc-script")) return;
+    /* Decline stops analytics on this page; the snippet in each page's <head> does it on later ones */
+    window.addEventListener("cookieconsent", function (e) {
+      if (e.detail.choice === "declined") window["ga-disable-G-9VXPV49KWZ"] = true;
+    });
     var s = document.createElement("script");
     s.id = "cc-script";
     s.src = "/js/cookie-consent.js?v=1";

@@ -2,7 +2,7 @@
 /* =====================================================================
    api/contact.php — the contact form on /contact.html.
 
-   Emails each message to CONTACT_TO below, with Reply-To set to the
+   Emails each message to 'contact_to' in config.php, with Reply-To set to the
    visitor so you can answer straight from your inbox. Every message is
    also kept in api/cache/contact/messages.jsonl (not web readable), so
    nothing is lost if an email goes missing.
@@ -11,7 +11,8 @@
      - a hidden "website" field people never fill (bots do): dropped
      - forms sent within 3 seconds of the page opening: dropped
      - at most 3 messages per 10 minutes and 10 per day from one visitor
-       (IP address, stored only as a salted hash)
+       (IP address, stored only as a salted hash; IPv6 counts the whole
+       home connection), and MAX_PER_DAY for the whole site
      - more than 3 links in a message: dropped
    Dropped spam gets a normal "sent" answer, so bots don't learn anything.
 
@@ -24,9 +25,9 @@
 declare(strict_types=1);
 
 /* ---- settings ------------------------------------------------------ */
-const CONTACT_TO   = 'b7series@gmail.com';                             // where messages go, e.g. 'you@example.com'
 const CONTACT_FROM = 'no-reply@thetrademethod.com';    // must be on thetrademethod.com so SiteGround's mail is trusted
 const SITE_NAME    = 'The Trade Method';
+const MAX_PER_DAY  = 100;                              // real messages a day, everyone together
 /* -------------------------------------------------------------------- */
 
 header('X-Content-Type-Options: nosniff');
@@ -96,10 +97,7 @@ if ($page !== '' && !preg_match('#^/[\w\-/.]*$#', $page)) $page = '';
 $spam = '';
 if (trim($raw('website')) !== '') $spam = 'honeypot';
 $t = $raw('t');
-if ($spam === '' && $t !== '' && ctype_digit($t)) {
-    $age = time() - intdiv((int)$t, 1000);
-    if ($age < 3) $spam = 'too_fast';
-}
+if ($spam === '' && $t !== '' && ctype_digit($t) && (int)$t < 3000) $spam = 'too_fast';   // t = ms since the page opened
 if ($spam === '' && preg_match_all('#https?://|www\.#i', $message) > 3) $spam = 'links';
 
 /* ---- validate ------------------------------------------------------ */
@@ -113,7 +111,10 @@ if ($spam === '') {
 $saltFile = $dir . '/salt';
 $salt = is_file($saltFile) ? (string)file_get_contents($saltFile) : '';
 if ($salt === '') { $salt = bin2hex(random_bytes(16)); @file_put_contents($saltFile, $salt); }
-$who = hash('sha256', $salt . '|' . (string)($_SERVER['REMOTE_ADDR'] ?? ''));
+$ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+$bin = (string)@inet_pton($ip);
+if (strlen($bin) === 16 && stripos($ip, '::ffff:') !== 0) $ip = bin2hex(substr($bin, 0, 8));   // IPv6: one home has the whole first half
+$who = hash('sha256', $salt . '|' . $ip);
 
 $lock = @fopen($dir . '/lock', 'c');
 if ($lock) flock($lock, LOCK_EX);
@@ -127,8 +128,11 @@ foreach ($rate as $k => $times) {                                // forget anyth
 }
 $mine = $rate[$who] ?? [];
 $last10 = count(array_filter($mine, static fn($x) => $x > $now - 600));
-$limited = $last10 >= 3 || count($mine) >= 10;
-if (!$limited) { $mine[] = $now; $rate[$who] = $mine; }
+$limited = $last10 >= 3 || count($mine) >= 10 || ($spam === '' && count($rate['all'] ?? []) >= MAX_PER_DAY);
+if (!$limited) {
+    $mine[] = $now; $rate[$who] = $mine;
+    if ($spam === '') $rate['all'][] = $now;                     // spam can't use up the site's total
+}
 @file_put_contents($rateFile, json_encode($rate));
 if ($lock) { flock($lock, LOCK_UN); fclose($lock); }
 
@@ -149,7 +153,8 @@ $entry = [
 if ($spam !== '') reply(true);                                   // bots see "sent"
 
 /* ---- email --------------------------------------------------------- */
-$to = CONTACT_TO;
+$cfg = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
+$to = is_array($cfg) ? (string)($cfg['contact_to'] ?? '') : '';
 if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) reply(false, 'not_configured');
 
 $subject = '[' . SITE_NAME . '] ' . $TOPICS[$topic] . ' from ' . $name;
@@ -164,7 +169,7 @@ $body = "Name:   {$name}\n"
 $fromName = mb_encode_mimeheader(SITE_NAME . ' contact form', 'UTF-8', 'Q');
 $headers = [
     'From: ' . $fromName . ' <' . CONTACT_FROM . '>',
-    'Reply-To: ' . mb_encode_mimeheader($name, 'UTF-8', 'Q') . ' <' . $email . '>',
+    'Reply-To: ' . $email,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
