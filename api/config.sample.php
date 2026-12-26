@@ -2,6 +2,9 @@
 /* Copy this file to api/config.php ON THE SERVER and fill it in.
    Never paste your real key into chat, email, or a file you share. */
 return [
+    // Where the contact form sends messages.
+    'contact_to'    => 'you@example.com',
+
     // Your Massive API key (dashboard → API keys).
     'api_key'       => 'PASTE_YOUR_MASSIVE_API_KEY',
 

@@ -2,7 +2,7 @@
 #
 # Upload-only: files are added or overwritten, nothing on the server is
 # deleted. Server-only files (api/config.php, api/cache/, .well-known/) are
-# never touched. Remove a page from the server by hand if one is retired.
+# never touched, except the api/cache/.htaccess lock. Remove a page from the server by hand if one is retired.
 #
 # Repo secrets it needs (Settings > Secrets and variables > Actions):
 #   SG_HOST            SSH hostname from SiteGround (Devs > SSH Keys Manager > Actions > SSH credentials)
@@ -54,6 +54,10 @@ jobs:
           fi
       - name: Check SEO basics
         run: python3 _docs/seo-check.py
+      - name: Test the setups list and the contact form
+        run: |
+          node _docs/test-site.js
+          node _docs/test-contact.js
 
   deploy:
     needs: seo-check
@@ -91,6 +95,23 @@ jobs:
           fi
           ssh-keyscan -p "$SG_PORT" -H "$SG_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
+      # contact.php reads the address from the server's config.php; without it messages are saved but not emailed.
+      - name: Check the contact address is set on the server
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+        run: |
+          # Only the exit code comes back: this log is public.
+          code=0
+          ssh -i ~/.ssh/sg_key -p "$SG_PORT" -o IdentitiesOnly=yes "$SG_USER@$SG_HOST" \
+            "php -r '\$c = require \"${SG_PATH}api/config.php\"; exit(!isset(\$c[\"contact_to\"]) ? 1 : (filter_var(\$c[\"contact_to\"], FILTER_VALIDATE_EMAIL) ? 0 : 2));' >/dev/null 2>&1" || code=$?
+          case $code in
+            0) echo "contact_to is set" ;;
+            1) echo "::error::api/config.php on the server has no active 'contact_to' line (see api/config.sample.php)."; exit 1 ;;
+            2) echo "::error::'contact_to' in api/config.php on the server is not a valid email address."; exit 1 ;;
+            *) echo "::error::Could not read api/config.php on the server (code $code): often a missing quote or comma."; exit 1 ;;
+          esac
+
       - name: Upload changed files
         env:
           SG_HOST: ${{ secrets.SG_HOST }}
@@ -101,7 +122,8 @@ jobs:
             --chmod=D755,F644 \
             --exclude='.git/' --exclude='.github/' --exclude='.gitignore' \
             --exclude='_docs/' --exclude='DEPLOY.md' \
-            --exclude='api/config.php' --exclude='api/cache/' \
+            --exclude='api/config.php' \
+            --include='/api/cache/.htaccess' --exclude='/api/cache/*' \
             --exclude='.well-known/' \
             -e "ssh -i ~/.ssh/sg_key -p $SG_PORT -o IdentitiesOnly=yes" \
             ./ "$SG_USER@$SG_HOST:$SG_PATH"

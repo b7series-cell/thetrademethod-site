@@ -41,7 +41,7 @@
     try {
       var o = new URLSearchParams(location.search).get("notrack");
       if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
-      if (localStorage.getItem("ga_optout") === "1") window["ga-disable-G-9VXPV49KWZ"] = true;
+      if (navigator.globalPrivacyControl || localStorage.getItem("ga_optout") === "1" || /declined/.test(localStorage.getItem("cookie-consent"))) window["ga-disable-G-9VXPV49KWZ"] = true;
     } catch (e) {}
   })();
 </script>
@@ -135,11 +135,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/apple.css?v=33">
+<link rel="stylesheet" href="/css/apple.css?v=34">
 <link rel="stylesheet" href="/css/blog.css?v=3">
 
 <script src="/js/nav.js?v=18" defer></script>
-<script src="/js/site.js?v=123" defer></script>
+<script src="/js/site.js?v=126" defer></script>
 </head>
 
 <body>

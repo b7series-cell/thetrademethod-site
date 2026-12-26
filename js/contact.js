@@ -13,9 +13,7 @@
   var status = $("cf-status"), send = $("cf-send"), msg = $("cf-message"), count = $("cf-count");
   var MAX = 5000;
 
-  /* when the page opened (the server drops forms sent faster than a person can type)
-     and which page sent the visitor here */
-  $("cf-t").value = String(Date.now());
+  /* which page sent the visitor here */
   try {
     var ref = document.referrer ? new URL(document.referrer) : null;
     if (!$("cf-page").value && ref && ref.origin === location.origin && ref.pathname !== location.pathname) $("cf-page").value = ref.pathname;
@@ -92,6 +90,8 @@
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (!check()) return;
+    /* ms since the page opened (the server drops forms sent faster than a person can type) */
+    $("cf-t").value = String(Math.round(performance.now()));
     send.disabled = true;
     send.textContent = "Sending…";
     status.hidden = true;
