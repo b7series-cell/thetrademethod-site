@@ -1329,6 +1329,33 @@
       }
     },
 
+    /* 9 EMA + VWAP, three steps (Trading Data): price on one side of VWAP, a pullback to the 9 EMA, a rejection candle that
+       wicks into the line and closes back out, half off at 2x the risk, the rest out on a close back across the 9 EMA */
+    "nine-ema-vwap-strategy": {
+      ind: ["vwap", "ema9"],
+      lines: [{ k: "vwap", col: BLUE, w: 2.5, glow: true, label: "VWAP" }, { k: "ema", col: ORANGE, w: 2, glow: true, label: "9 EMA" }],
+      story: function (st) {
+        var E, S, T, r;
+        function em() { return st.ser.ema != null ? st.ser.ema : st.price - 1; }
+        return [
+          rep(1, function (st) { closeLevels(st); session(st); return bar(st, { d: 0.6, n: 0.8 }); }),
+          rep(4, function (st) { return bar(st, { d: 0.5, n: 0.9, v: 0.5 }); }),
+          rep(6, function (st, k) { return bar(st, { d: 1.2, n: 0.5, v: rnd(0.55, 0.8), mk: k === 3 ? { t: "Above VWAP \u00b7 buys only", col: SILK } : null }); }),
+          rep(5, function (st, k) { return bar(st, { to: em() + 0.3, pull: 0.5, n: 0.35, v: 0.35, mk: k === 2 ? { t: "Pullback \u00b7 wait", col: SILK } : null }); }),
+          rep(1, function (st) {
+            var o = st.price, c = Math.max(o, em()) + 1.1, lo = Math.min(o, em()) - 1.5;
+            var q = bar(st, { open: o, to: c, pull: 1, n: 0.05, lo: lo, v: 0.9, flash: GREEN, mk: { t: "Rejection candle \u00b7 buy", col: GREEN, below: true } });
+            r = q.c - q.l + 0.1; E = level(st, q.c, "Entry", GREEN); S = level(st, q.l - 0.1, "Stop past the wick", RED); T = level(st, q.c + 2 * r, "Half off at 2x the risk", BLUE); return q;
+          }),
+          rep(5, function (st) { return bar(st, { to: T.y - 0.3, pull: 0.32, n: 0.4, cap: T.y - 0.15, flo: S.y + 0.4, v: rnd(0.45, 0.7) }); }),
+          rep(1, function (st) { T.col = GREEN; return bar(st, { open: st.price, to: T.y + 0.3, pull: 1, n: 0.1, hi: T.y + 0.5, v: 0.85, flash: GREEN, mk: { t: "Half off", col: GREEN } }); }),
+          rep(4, function (st) { return bar(st, { d: 0.6, n: 0.5, v: 0.5 }); }),
+          rep(1, function (st) { return bar(st, { open: st.price, to: em() - 0.6, pull: 1, n: 0.1, v: 0.7, flash: ORANGE, mk: { t: "Close under the 9 EMA \u00b7 rest out", col: ORANGE, below: true } }); }),
+          rep(4, function (st) { closeLevels(st); return bar(st, { d: rnd(-0.5, 0.2), n: 0.8, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* FILTER framework (Kenna Miles): an uptrend, a pullback that dips through VWAP, the 1-minute close back over it,
        then the run to the next level, the point of control */
     "vwap-volume-profile-strategy": {

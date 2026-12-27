@@ -571,6 +571,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "nine-ema-vwap-strategy",
+    href:    "/setups/nine-ema-vwap-strategy.html",
+    added:   "2026-12-25",
+    nav:     "9 EMA + VWAP",
+    title:   "9 EMA + VWAP — side, pullback, rejection candle, tested",
+    thesis:  "Trading Data's three steps on a 5-minute chart: take only the side VWAP and the daily 9 EMA agree on, wait for the pullback to the 9 EMA, then enter when a candle wicks into the line and closes back out. Half off at twice the risk. In our 8,982-trade test it did no better than random entries.",
+    session: "Stocks, gold, Bitcoin · 5-minute · all session",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 4,
+    status:  "live",
+    indicators: [
+      {
+        name:  "9 EMA + VWAP: Three Steps",
+        blurb: "Draws VWAP and the 9 EMA, shows whether the daily and 5-minute charts agree, marks each rejection candle with the entry, stop, first target and size, and alerts on entries, half off and exits. Same rules as our test.",
+        url:   "",
+        file:  "/pine/nine-ema-vwap-strategy.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "vwap-volume-profile-strategy",
     href:    "/setups/vwap-volume-profile-strategy.html",
     added:   "2026-12-16",
