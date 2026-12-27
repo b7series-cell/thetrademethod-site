@@ -1,0 +1,38 @@
+/* Basics reading progress: the card on /basics/ and the "Mark as read" card
+   at the end of each basics page. Drawn by js/basics-progress.js. */
+.bp { background:#1d1d1f; color:#f5f5f7; border-radius:28px; padding:26px 32px; }
+.bp[hidden] { display:none; }
+.bp h2 { margin:0 0 4px; font-size:26px; font-weight:600; line-height:1.2; letter-spacing:0.004em; }
+.bp p { margin:0; color:#a1a1a6; font-size:15px; }
+.bp .pill { justify-content:center; min-height:44px; border:0; cursor:pointer; font-family:inherit; }
+.bp .pill[hidden] { display:none; }
+.bp .pill-buy:hover, .bp .bp-toggle:hover { background:#0066cc; }   /* the shared hover blue is under 4.5:1 with white text */
+.bp-bar { height:10px; border-radius:9px; background:#424245; overflow:hidden; margin-top:14px; }
+.bp-bar i { display:block; height:100%; width:0; background:#30d158; border-radius:9px; transition:width .35s ease; }
+.bp .bp-note { font-size:13px; margin-top:12px; }
+
+.bp-hub { margin-bottom:24px; }
+.bp-top { display:flex; justify-content:space-between; align-items:center; gap:16px 28px; }
+.bp-top .pill { flex:none; }
+
+.bp-end { margin-top:24px; }
+.bp-acts { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+.bp .bp-toggle { color:#fff; }
+.bp .bp-toggle:not(.is-read):not(:hover) { background:#0071e3; }
+.bp .bp-toggle.is-read { background:#1a7f37; }
+.bp .bp-toggle.is-read:hover { background:#176f30; }
+
+/* checks and counts in the topic lists on /basics/ */
+.bp-check { flex:none; width:24px; height:24px; border-radius:50%; border:2px solid #86868b; display:flex; align-items:center; justify-content:center; }
+.bp-check svg { display:none; }
+.bp-check.is-read { background:#1a7f37; border-color:#1a7f37; }
+.bp-check.is-read svg { display:block; }
+.bx-row .bp-check + span { flex:1; }
+.bp-count { float:right; margin:12px 0 0; font-size:14px; font-weight:600; color:#6e6e73; }
+
+@media (max-width:680px) {
+  .bp { padding:22px 20px; border-radius:22px; }
+  .bp-top { flex-direction:column; align-items:stretch; }
+  .bp-acts .pill { flex:1 1 100%; }
+}
+@media (prefers-reduced-motion:reduce) { .bp-bar i { transition:none; } }
