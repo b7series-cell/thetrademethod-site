@@ -24,3 +24,11 @@ const shown = [...mounts["setup-index"].html.matchAll(/<a class="gcard" href="([
 assert.ok(shown.length > 0, "no setup cards drawn");
 assert.deepStrictEqual([...shown].sort(), [...ctx.LIVE].sort(), "the /setups/ list must show every live setup exactly once");
 console.log(`ok: ${shown.length} setups, each listed once`);
+
+/* the reading-progress list, the /basics/ page and each basics page must agree */
+const progress = [...read("js/basics-progress.js").matchAll(/^    \["([^"]+)", "([^"]+)"\]/gm)].map(m => m[1]);
+const listed = [...read("basics/index.html").matchAll(/<a class="bx-row" href="\/([^"]+)\.html"/g)].map(m => m[1]);
+assert.ok(progress.length > 0, "no pages in js/basics-progress.js");
+assert.deepStrictEqual(progress, listed, "PAGES in js/basics-progress.js must match the /basics/ list, in order");
+progress.forEach(s => assert.ok(read(s + ".html").includes(`data-basics-end="${s}"`), s + ".html is missing its Mark as read section"));
+console.log(`ok: ${progress.length} basics pages in the reading progress`);
