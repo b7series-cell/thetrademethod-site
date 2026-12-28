@@ -104,8 +104,9 @@
       scroller.scrollLeft = Math.max(0, fx / W * scroller.scrollWidth - scroller.clientWidth * 0.62);
     }
     function draw() { svg.innerHTML = '<rect width="' + W + '" height="' + H + '" fill="' + C.bg + '"/>' + spec.frame(T); caption(); follow(); }
+    var seen = TMView(svg, function () { if (!playing) return; lastNow = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     function tick(now) {
-      if (!playing) return;
+      if (!playing || !seen()) return;
       T += Math.min(0.1, (now - lastNow) / 1000); lastNow = now;
       if (T >= END) { T = END; setPlaying(false); }
       draw();

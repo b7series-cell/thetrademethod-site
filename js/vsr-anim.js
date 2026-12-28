@@ -288,8 +288,9 @@
     scroller.scrollLeft = Math.max(0, fx / W * scroller.scrollWidth - scroller.clientWidth * 0.7);
   }
   function draw() { frame(T); caption(T); follow(); }
+  var seen = TMView(svg, function () { if (!playing) return; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
   function tick(now) {
-    if (!playing) return;
+    if (!playing || !seen()) return;
     var dt = Math.min(0.1, (now - last) / 1000); last = now;
     T += dt;
     if (T >= END) { T = END; setPlaying(false); }

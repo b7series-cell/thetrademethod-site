@@ -222,8 +222,9 @@
     scroller.scrollLeft = Math.max(0, fx / W * sw - cw * 0.75);
   }
   function draw() { frame(T); caption(T); follow(); }
+  var seen = TMView(svg, function () { if (!playing) return; lastNow = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
   function tick(now) {
-    if (!playing) return;
+    if (!playing || !seen()) return;
     var dt = Math.min(0.1, (now - lastNow) / 1000); lastNow = now;
     T += dt;
     if (T >= END) { T = END; setPlaying(false); }

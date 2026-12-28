@@ -324,8 +324,9 @@
       chips.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", i === k ? "step" : "false"); });
     }
     function draw() { FS = L.narrow ? 1.18 : 1; svg.innerHTML = '<rect width="' + L.W + '" height="' + L.H + '" fill="' + C.bg + '"/>' + frame(T, L); caption(); FS = 1; }
+    var seen = TMView(svg, function () { if (!playing) return; lastNow = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     function tick(t) {
-      if (!playing) return;
+      if (!playing || !seen()) return;
       T += Math.min(0.1, (t - lastNow) / 1000); lastNow = t;
       if (T >= END) { T = END; setPlaying(false); }
       draw();
@@ -568,8 +569,9 @@
       note.innerHTML = ex.verdict;
       btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-case") === which ? "true" : "false"); });
     }
+    var seen = TMView(svg, function () { if (!playing) return; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     function tick(now) {
-      if (!playing) return;
+      if (!playing || !seen()) return;
       T += Math.min(0.1, (now - last) / 1000); last = now;
       if (T >= DUR + 0.4) { T = 99; playing = false; }
       draw();
