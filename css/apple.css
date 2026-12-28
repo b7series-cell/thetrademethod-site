@@ -29,6 +29,9 @@
 
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
+/* iPhone: keep text at the sizes set here. Without this, iOS can enlarge some
+   blocks and not others, which splits headings and swells the nav buttons. */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 body {
   margin:0; background:var(--black); color:var(--silk); font-family:var(--font);
   font-size:17px; line-height:1.47; letter-spacing:-0.022em; -webkit-font-smoothing:antialiased;
