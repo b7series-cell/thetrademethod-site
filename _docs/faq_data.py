@@ -26,6 +26,16 @@ FAQ = {
   ("Does the 20/50/200 EMA good deal strategy work?", "Not on US stocks in our test. Daily bars from Sep 2022 to Nov 2026, with the video's rules and our numbers, gave 15,983 trades at +0.03R a trade after costs, while random entries with the same stop and target sizes made +0.08R; all 100 random runs did better. 28 forex pairs gave only 42 trades."),
  ],
 },
+"/setups/change-of-character-strategy.html": {
+ "q": "What is the change of character strategy?",
+ "a": "A 1-minute entry at a 15-minute level. Wait for price to reach a 15-minute gap or the previous day's high or low. Then wait for a candle to close past the last opposite swing and for the trend line to break. Bid just above the middle of the gap that move left, for at least four times the risk.",
+ "faq": [
+  ("What is the difference between a change of character and a break of structure?", "A break of structure is a new high in an uptrend or a new low in a downtrend: the trend goes on. A change of character is the first close past the last swing on the other side, such as above the recent high in a downtrend. It hints that the trend may be turning."),
+  ("Where do the stop and the target go?", "The stop goes past the next area where price reacted, often just under a low that was swept before the turn. The target is the next 15-minute level, and it has to be at least four times the risk away. After the first break of structure the stop moves to the entry."),
+  ("What timeframe does this setup use?", "Two. The 15-minute chart gives the levels: fair value gaps and the previous day's high and low. The 1-minute chart gives the change of character, the trend line break, the gap and the order. The video shows it on Micro Nasdaq futures, Bitcoin and Solana."),
+  ("Does the change of character strategy work?", "Not in our test. On 1-minute Nasdaq futures from Jan 2019 to Nov 2026 it took 23,794 trades. 12% won, 29% ended at break-even and 59% lost, for -0.070R a trade after costs. Taking a random side at the same moments lost 0.051R."),
+ ],
+},
 "/setups/nine-ema-vwap-strategy.html": {
  "q": "What is the 9 EMA and VWAP strategy?",
  "a": "A 5-minute entry with three steps. Trade only the side that VWAP and the daily 9 EMA agree on. Wait for price to pull back to the 9 EMA. Enter when a candle wicks into the line and closes back past it, stop past the wick, half off at twice the risk.",

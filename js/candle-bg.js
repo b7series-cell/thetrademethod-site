@@ -1329,6 +1329,33 @@
       }
     },
 
+    /* Change of character + gap (Craig Percoco): a fall into a 15-minute gap, a swept low, a close past the last swing,
+       a pullback into the 1-minute gap, then the next 15-minute level at 4x the risk (alternates long / short) */
+    "change-of-character-strategy": {
+      story: function (st) {
+        var d = st.dir = -(st.dir || -1), c = d > 0 ? GREEN : RED, up = d > 0, Z, X, L, G, E, S, T, sw;
+        return [
+          rep(1, function (st) { closeLevels(st); Z = level(st, st.price - 7 * d, "15-minute gap", BLUE, true); return bar(st, { d: -0.6 * d, n: 0.4, mk: { t: up ? "Lower highs \u00b7 falling" : "Higher lows \u00b7 rising", col: SILK, below: !up } }); }),
+          rep(4, function (st) { return bar(st, { d: -1.1 * d, n: 0.5 }); }),
+          rep(2, function (st) { return bar(st, { d: 0.7 * d, n: 0.3 }); }),
+          rep(4, function (st) { return bar(st, { to: Z.y + 0.6 * d, pull: 0.45, n: 0.4 }); }),
+          rep(1, function (st) { sw = up ? recentLow(st, 3) : recentHigh(st, 3); return bar(st, { d: 1.3 * d, n: 0.2, v: 0.4 }); }),
+          rep(1, function (st) { X = level(st, (up ? recentHigh(st, 1) : recentLow(st, 1)) + 0.2 * d, up ? "Last swing high" : "Last swing low", PURPLE, true); return bar(st, { d: -1.0 * d, n: 0.2, v: 0.4 }); }),
+          rep(1, function (st) { L = sw - 1.1 * d; return bar(st, { to: sw - 0.3 * d, pull: 1, n: 0.1, lo: up ? L : null, hi: up ? null : L, v: 0.7, mk: { t: up ? "Low swept" : "High swept", col: SILK, below: up } }); }),
+          rep(1, function (st) { return bar(st, { to: X.y - 0.8 * d, pull: 1, n: 0.1, v: 0.6 }); }),
+          rep(1, function (st) { G = X.y + 0.5 * d; X.label = "Change of character"; return bar(st, { open: st.price, to: X.y + 2.4 * d, pull: 1, n: 0.1, v: 1, flash: c, mk: { t: "A close past the swing", col: c, below: !up } }); }),
+          rep(1, function (st) { var q = bar(st, { d: 1.2 * d, n: 0.2, v: 0.8 }); E = level(st, G, "Limit in the 1-minute gap", c); S = level(st, sw - 0.2 * d, "Stop", RED); T = level(st, G + 4 * (G - S.y), "Next 15-minute level \u00b7 4x", BLUE); return q; }),
+          rep(4, function (st) { return bar(st, { to: E.y + 0.1 * d, pull: 0.45, n: 0.3, v: 0.35, flo: up ? S.y + 0.5 : null, cap: up ? null : S.y - 0.5 }); }),
+          rep(1, function (st) { return bar(st, { to: E.y - 0.4 * d, pull: 1, n: 0.1, v: 0.5, flo: up ? S.y + 0.5 : null, cap: up ? null : S.y - 0.5, mk: { t: "Filled", col: c, below: up } }); }),
+          rep(3, function (st) { return bar(st, { d: 1.3 * d, n: 0.3, v: 0.6 }); }),
+          rep(1, function (st) { S.y = E.y; S.label = "Stop at entry"; S.col = ORANGE; return bar(st, { d: 1.2 * d, n: 0.2, v: 0.8, mk: { t: "Break of structure", col: ORANGE, below: !up } }); }),
+          rep(6, function (st) { return bar(st, { to: T.y - 0.3 * d, pull: 0.3, n: 0.4, v: 0.5 }); }),
+          rep(1, function (st) { T.col = GREEN; return bar(st, { to: T.y + 0.3 * d, pull: 1, n: 0.1, v: 0.85, flash: GREEN, mk: { t: "Target \u00b7 4x the risk", col: GREEN, below: !up } }); }),
+          rep(4, function (st) { closeLevels(st); return bar(st, { d: rnd(-0.4, 0.4), n: 0.7, v: 0.4 }); })
+        ];
+      }
+    },
+
     /* 9 EMA + VWAP, three steps (Trading Data): price on one side of VWAP, a pullback to the 9 EMA, a rejection candle that
        wicks into the line and closes back out, half off at 2x the risk, the rest out on a close back across the 9 EMA */
     "nine-ema-vwap-strategy": {

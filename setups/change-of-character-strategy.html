@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  /* ?notrack=1 once in a browser stops counting your own visits there; ?notrack=0 turns counting back on */
+  (function () {
+    try {
+      var o = new URLSearchParams(location.search).get("notrack");
+      if (o === "1") localStorage.setItem("ga_optout", "1"); else if (o === "0") localStorage.removeItem("ga_optout");
+      if (navigator.globalPrivacyControl || localStorage.getItem("ga_optout") === "1" || /declined/.test(localStorage.getItem("cookie-consent"))) window["ga-disable-G-9VXPV49KWZ"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9VXPV49KWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* never send the private preview code to Google: drop it from the page and referrer addresses */
+  (function () {
+    function clean(a) { try { var u = new URL(a); u.searchParams.delete("preview"); u.searchParams.delete("notrack"); return u.toString(); } catch (e) { return a; } }
+    var cfg = { page_location: clean(location.href) };
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    gtag('config', 'G-9VXPV49KWZ', cfg);
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change of Character Strategy, Tested on 23,794 Trades</title>
+<meta name="description" content="Change of character trading strategy rules: 15-minute level, 1-minute shift, trend line break, gap entry, 1 to 4. Our 23,794-trade test found no edge.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thetrademethod.com/setups/change-of-character-strategy.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Trade Method">
+<meta property="og:title" content="Change of Character Strategy, Tested on 23,794 Trades">
+<meta property="og:description" content="Change of character trading strategy rules: 15-minute level, 1-minute shift, trend line break, gap entry, 1 to 4. Our 23,794-trade test found no edge.">
+<meta property="og:url" content="https://thetrademethod.com/setups/change-of-character-strategy.html">
+<meta property="og:image" content="https://thetrademethod.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Change of Character Strategy, Tested on 23,794 Trades">
+<meta name="twitter:description" content="Change of character trading strategy rules: 15-minute level, 1-minute shift, trend line break, gap entry, 1 to 4. Our 23,794-trade test found no edge.">
+<meta name="twitter:image" content="https://thetrademethod.com/assets/og-image.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Method">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Change of Character Strategy, Tested on 23,794 Trades",
+ "name": "Change of Character + Fair Value Gap Strategy",
+ "description": "Change of character trading strategy rules: 15-minute level, 1-minute shift, trend line break, gap entry, 1 to 4. Our 23,794-trade test found no edge.",
+ "url": "https://thetrademethod.com/setups/change-of-character-strategy.html",
+ "mainEntityOfPage": "https://thetrademethod.com/setups/change-of-character-strategy.html",
+ "image": "https://thetrademethod.com/assets/og-image.png",
+ "dateModified": "2026-12-28",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Bryant",
+  "url": "https://thetrademethod.com/about.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "The Trade Method",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://thetrademethod.com/assets/apple-touch-icon.png"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "The Trade Method",
+  "url": "https://thetrademethod.com/"
+ }
+}
+</script>
+<style>
+  :root {
+    --bg:#070d17; --panel:#0c1626; --panel2:#101d2f; --line:#1b2a3e;
+    --ink:#e7eff8; --dim:#9fb3c8; --faint:#6d84a0;
+    --up:#2ecf7a; --down:#e0505a; --gold:#f4b942; --blue:#5aa9ff;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:1640px; margin:0 auto; padding:34px 30px 56px; }
+
+  /* ---------- header ---------- */
+  .top { display:grid; grid-template-columns:minmax(320px,1fr) minmax(340px,1.15fr); gap:34px; align-items:end;
+         border-bottom:1px solid var(--line); padding-bottom:26px; }
+  h1 { font-size:clamp(42px,6.2vw,78px); line-height:0.92; letter-spacing:-0.035em; font-weight:800; margin:0 0 10px; }
+  h1 span { color:var(--blue); }
+  .kicker { color:var(--faint); font-size:14px; margin:0 0 14px; }
+  .thesis { font-size:19px; line-height:1.45; color:var(--ink); margin:0; max-width:62ch; }
+  .thesis em { font-style:normal; color:var(--blue); font-weight:700; }
+  .counts { display:flex; gap:26px; margin-top:16px; }
+  .counts div { border-left:2px solid var(--blue); padding-left:12px; }
+  .counts b { display:block; font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+  .counts small { color:var(--faint); font-size:13px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--faint); text-decoration:none; border-bottom:1px solid transparent; }
+  .back:hover { color:var(--ink); border-bottom-color:var(--faint); }
+
+  /* ---------- ribbon ---------- */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:26px 0 30px;
+            background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ribbon div { background:var(--panel); padding:13px 16px; }
+  .ribbon .t { font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .ribbon .n { font-weight:700; font-size:15px; margin-top:3px; }
+
+  /* ---------- main ---------- */
+  .main { display:grid; grid-template-columns:minmax(300px,0.62fr) minmax(520px,1.38fr); gap:28px; align-items:start; }
+  .stage { border-top:1px solid var(--line); padding:16px 0 15px; display:grid;
+           grid-template-columns:34px 1fr; gap:14px; }
+  .stage:first-child { border-top:none; padding-top:0; }
+  .num { font-family:var(--mono); font-size:14px; font-weight:700; color:#08131f;
+         background:var(--blue); border-radius:6px; height:26px; display:flex; align-items:center;
+         justify-content:center; }
+  .stage h3 { margin:2px 0 7px; font-size:19px; letter-spacing:-0.01em; }
+  .stage ul { margin:0; padding-left:17px; }
+  .stage li { margin-bottom:4px; color:var(--ink); }
+  .why { color:var(--dim); font-size:13.5px; margin:9px 0 0; padding-left:12px;
+         border-left:2px solid #24384f; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .panel + .panel { margin-top:22px; }
+  .panel h4 { margin:0 0 4px; font-size:17px; }
+  .panel p.lead { margin:0 0 14px; color:var(--dim); font-size:14px; }
+  svg { display:block; width:100%; height:auto; }
+
+  /* ---------- timing ---------- */
+  .timing { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  .timing div { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; }
+  .timing b { display:block; font-size:15px; margin-bottom:4px; }
+  .timing p { margin:0; color:var(--dim); font-size:13.4px; }
+
+  /* ---------- filters ---------- */
+  .section-head { margin:44px 0 16px; padding-top:22px; border-top:1px solid var(--line); }
+  .section-head h2 { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .section-head p { margin:0; color:var(--dim); max-width:78ch; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .filter { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--down);
+            border-radius:11px; padding:16px 17px; }
+  .filter h3 { margin:0 0 8px; font-size:17px; }
+  .filter p { margin:0 0 9px; font-size:14px; color:var(--ink); }
+  .filter .kill { color:var(--down); font-size:13.2px; margin:0; font-weight:600; }
+
+  /* ---------- risk ---------- */
+  .risk { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+  .calc { font-family:var(--mono); font-size:14px; line-height:2.0; }
+  .calc .row { display:flex; justify-content:space-between; border-bottom:1px dotted #24384f; }
+  .calc .row b { font-weight:700; }
+  .calc .row.tot { border-bottom:none; border-top:2px solid var(--blue); color:var(--blue); font-weight:700; }
+  .warn { background:#1a1013; border:1px solid #5e2a30; border-radius:11px; padding:16px 18px; }
+  .warn h4 { margin:0 0 8px; color:var(--down); font-size:17px; }
+  .warn p { margin:0 0 10px; font-size:14px; }
+  .warn .big { font-family:var(--mono); font-size:15px; color:var(--down); font-weight:700; }
+
+  /* ---------- examples ---------- */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  caption { text-align:left; color:var(--dim); padding-bottom:10px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { color:var(--faint); font-weight:600; font-size:13px; border-bottom:1px solid #2b4058; }
+  tbody th { font-weight:600; color:var(--dim); width:170px; }
+  td { font-family:var(--mono); font-size:13.6px; }
+  td.txt { font-family:var(--sans); font-size:14px; }
+  .tick { font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+  .tick small { display:block; font-weight:400; font-size:12.5px; color:var(--faint); letter-spacing:0; }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+
+  /* ---------- footer ---------- */
+  .rule { margin-top:44px; border:1px solid #2a5f8f; background:#0b1826; border-radius:12px;
+          padding:26px 30px; display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .rule h2 { margin:0 0 8px; font-size:30px; line-height:1.15; letter-spacing:-0.02em; }
+  .rule p { margin:0; color:var(--dim); }
+  .rule ul { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .src { margin-top:26px; color:var(--faint); font-size:12.5px; }
+
+  @media (max-width:1100px) {
+    .top,.main,.risk,.rule { grid-template-columns:1fr; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:repeat(2,1fr); }
+    .timing { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .sheet { max-width:none; padding:0; }
+    .panel,.filter,.rule,.stage,table { break-inside:avoid; }
+    @page { size:A3 landscape; margin:12mm; }
+  }
+  .ind-sec { margin-top:56px; scroll-margin-top:110px; }
+  .ind-heading { margin:0 0 5px; font-size:26px; letter-spacing:-0.02em; }
+  .ind-note { margin:0 0 18px; color:var(--dim); max-width:78ch; }
+  .ind-list { list-style:none; margin:0; padding:0; display:grid;
+              grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .ind-card { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:16px 17px; }
+  .ind-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .ind-name { margin:0; font-size:17px; }
+  .ind-alerts { font-family:var(--mono); font-size:11px; color:var(--gold); border:1px solid #4a3a12;
+                background:#1a1508; border-radius:5px; padding:2px 7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .ind-blurb { margin:0 0 12px; font-size:14px; color:var(--ink); }
+  .ind-links { display:flex; flex-wrap:wrap; gap:10px; }
+  .ind-link { font-size:13px; font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid transparent; }
+  .ind-link:hover { border-bottom-color:var(--blue); }
+  .ind-link--quiet { color:var(--dim); }
+  .ind-link--quiet:hover { border-bottom-color:var(--dim); }
+</style>
+<style>
+  .ribbon { grid-template-columns:repeat(6,1fr); }
+  .anim + .anim { margin-top:0; }
+  .sheet .tsm-main { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tsm-main > *, .panelrow > * { min-width:0; }
+  .stagegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sheet .stagegrid .stage { background:var(--charcoal); }
+  .panelrow { display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px; }
+  .stagegrid .sbs { border-radius:22px; }
+  .tsm-main + .anim { margin-top:44px; }
+  .stagegrid .sbs .timing { grid-template-columns:1fr; }
+  .panelrow .panel + .panel { margin-top:0; }
+  .panelrow .timing { grid-template-columns:1fr; }
+  @media (max-width:1100px) { .stagegrid, .panelrow { grid-template-columns:minmax(0,1fr); } .stagegrid { gap:0; } .sheet .stagegrid .stage { background:none; } .sheet .stagegrid .stage:nth-child(odd) { background:var(--charcoal); } }
+  .modelcards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modelcards .filter { border-top-color:var(--blue); }
+  .modelcards .filter.m2 { border-top-color:var(--gold); }
+  .modelcards .filter.m3 { border-top-color:var(--up); }
+  .ours { font-size:11px; font-family:var(--mono); color:var(--gold); border:1px solid #4a3a12; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  .svg-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .calc-in { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:14px; }
+  .calc-in label { font-size:13px; color:var(--dim); display:block; }
+  .calc-in input { width:100%; margin-top:4px; min-height:44px; background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-family:var(--mono); font-size:16px; }
+  .calc-in input:focus { outline:2px solid var(--blue); outline-offset:1px; }
+  @media (max-width:1100px) { .calc-in { grid-template-columns:repeat(2,1fr); } }
+  .filters.six { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:1100px) { .filters.six { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:680px) { .filters.six { grid-template-columns:1fr; } }
+  .filters.six .filter { border-top-color:var(--blue); }
+  .notstated { margin:0; padding-left:18px; color:var(--dim); font-size:14px; }
+  .notstated li { margin-bottom:6px; }
+  @media (max-width:1100px) { .modelcards { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .svg-scroll svg { min-width:760px; }
+    .ribbon { grid-template-columns:repeat(2,1fr); }
+    .filters { grid-template-columns:1fr; }
+    .section-head { margin-top:36px; }
+  }
+</style>
+<!-- site shell (Apple style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/apple.css?v=35">
+<link rel="stylesheet" href="/css/tested.css?v=4">
+<script src="/js/nav.js?v=69" defer></script>
+<script src="/js/site.js?v=129" defer></script>
+<script src="/js/anim-kit.js?v=3" defer></script>
+<script src="/js/coc-anim.js?v=1" defer></script>
+<style>
+  /* video (same as relative-volume.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+</style>
+<style>
+  .panelrow.two { grid-template-columns:1fr 1fr; }
+  .sbs.four .timing { grid-template-columns:1fr 1fr; }
+  .top10 { margin:0; padding-left:22px; font-size:14px; color:var(--dim); }
+  .top10 li { margin-bottom:5px; }
+  .top10 b { color:var(--ink); }
+  .used { font-size:11px; font-family:var(--mono); color:var(--up); border:1px solid #1f5a3a; border-radius:5px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
+  a.clip { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; white-space:nowrap; }
+  a.clip:hover { text-decoration:underline; }
+  .section-head p a { color:var(--blue); }
+  .calc .row small { font-weight:400; color:var(--dim); }
+  .calc .row small.neg { color:var(--down); }
+  .tblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tblwrap + .panelrow { margin-top:22px; }
+  .tlist td { white-space:nowrap; }
+  @media (max-width:1100px) { .panelrow.two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:680px) { .sbs.four .timing { grid-template-columns:1fr; } .tblwrap table { min-width:640px; } .tblwrap table.tlist { min-width:760px; } }
+</style>
+<style>
+  .nev-main { display:block; }
+  .nev-main > * { min-width:0; }
+  .gs-body > * { min-width:0; }
+  /* the stepper (js/coc-anim.js builds it from the six steps; same as the-strat.html) */
+  .nev-stages.is-stepper { display:block; background:var(--charcoal); border-radius:28px; padding:28px 28px 30px; --gs:#f5f5f7; }
+  .gs-bar { display:grid; grid-template-columns:repeat(6,1fr); position:relative; margin:0 0 28px; }
+  .gs-line { position:absolute; left:8.333%; right:8.333%; top:21px; height:2px; background:#3a3a3c; }
+  .gs-line i { display:block; height:100%; width:0; background:var(--up); transition:width .35s ease; }
+  .gs-step { position:relative; background:none; border:0; padding:0; color:var(--ash,#86868b); font:inherit; font-size:14px; cursor:pointer; text-align:center; }
+  .gs-step b { display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin:0 auto 8px; border-radius:50%;
+               background:#2c2c2e; border:2px solid #2c2c2e; color:#f5f5f7; font-size:17px; position:relative; z-index:1; transition:all .25s ease; }
+  .gs-step.is-done b { background:#123d22; border-color:var(--up); color:var(--up); }
+  .gs-step.is-on b { background:var(--gs); border-color:var(--gs); color:#000; box-shadow:0 0 0 6px color-mix(in srgb, var(--gs) 22%, transparent); }
+  .gs-step.is-on { color:#f5f5f7; font-weight:600; }
+  .gs-step:focus-visible b { outline:2px solid #2997ff; outline-offset:3px; }
+  .gs-body { display:grid; grid-template-columns:1fr 1.1fr; gap:30px; align-items:center; }
+  .gs-tag { margin:0 0 4px; font-family:var(--mono); font-size:12px; color:var(--gs); letter-spacing:0.04em; text-transform:uppercase; }
+  .sheet .nev-stages.is-stepper .stage, .sheet .nev-stages.is-stepper .stage:first-child { background:none; padding:0; border:0; margin:0; border-radius:0; }
+  .sheet .nev-stages.is-stepper .stage .num { display:none; }
+  .sheet .nev-stages.is-stepper .stage[hidden] { display:none; }
+  .sheet .nev-stages.is-stepper .stage .why { border-left-color:var(--gs); }
+  .gs-nav { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  .gs-prev { background:#2c2c2e; color:#f5f5f7; }
+  .gs-prev:hover { background:#3a3a3c; }
+  .gs-nav button:disabled { opacity:0.35; cursor:default; }
+  .gs-chart { background:#141416; border-radius:18px; padding:10px; }
+  @media (max-width:900px) {
+    .gs-body { grid-template-columns:1fr; gap:20px; }
+    .gs-chart { order:-1; }
+  }
+  @media (max-width:680px) {
+    .nev-stages.is-stepper { padding:20px 12px 22px; border-radius:22px; }
+    .gs-step span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .gs-step b { width:34px; height:34px; font-size:14px; }
+    .gs-line { top:16px; }
+    .gs-bar { margin-bottom:20px; }
+  }
+  /* video (same as the-strat.html) */
+  .video { background:var(--charcoal); border-radius:28px; padding:24px; margin:72px 0 0;
+           display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:28px; align-items:center; }
+  .video-frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video h2 { margin:0 0 8px; font-size:28px; font-weight:600; line-height:1.14; }
+  .video p { margin:0 0 14px; color:var(--mute); }
+  .video a.more { font-size:15px; }
+  .video + .rule { margin-top:56px; }
+  @media (max-width:1100px) { .video { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .video { padding:14px; border-radius:22px; margin-top:56px; gap:20px; }
+    .video h2 { font-size:22px; }
+    .video + .rule { margin-top:44px; }
+  }
+  .watch { display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-size:14px; font-weight:600; color:var(--ink); text-decoration:none;
+           background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:9999px; padding:7px 14px 7px 10px; }
+  .watch:hover { background:rgba(255,255,255,0.14); }
+  .watch i { width:0; height:0; border-left:9px solid #ff453a; border-top:6px solid transparent; border-bottom:6px solid transparent; margin-left:4px; }
+
+  .h1-hh { color:#ff9f0a; }
+  .ribbon .n { font-size:14px; }
+
+  /* chase vs wait */
+  .vs { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .vs div { background:var(--panel); border:1px solid var(--line); border-top:3px solid #ff9f0a; border-radius:11px; padding:16px 17px; }
+  .vs .sc { font-family:var(--mono); font-size:13px; color:#ff9f0a; font-weight:700; display:block; margin-bottom:6px; }
+  .vs h3 { margin:0 0 6px; font-size:16px; }
+  .vs p { margin:0; font-size:14px; color:var(--dim); }
+  .cw { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .cw div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; }
+  .cw .bad { border-top:3px solid var(--down); } .cw .good { border-top:3px solid var(--up); }
+  .cw h3 { margin:0 0 10px; font-size:17px; }
+  .cw .bad h3 { color:var(--down); } .cw .good h3 { color:var(--up); }
+  .cw dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:14px; }
+  .cw dt { color:var(--faint); } .cw dd { margin:0; font-family:var(--mono); text-align:right; }
+  .cw p { margin:12px 0 0; font-size:14px; color:var(--dim); }
+
+  /* the checks and outputs (same look as the-strat.html) */
+  .chk-out { margin-top:14px; border-radius:11px; padding:14px 16px; border:1px solid var(--line); background:var(--panel2); }
+  .chk-out b { display:block; font-size:24px; font-weight:800; letter-spacing:-0.02em; margin-bottom:4px; }
+  .chk-out p { margin:0; font-size:14px; color:var(--dim); }
+  .sheet .nev-stages.is-stepper .gs-step { color:#a1a1a6; }
+  .sheet .nev-stages.is-stepper .gs-step.is-on { color:#f5f5f7; }
+  .nev-check { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:start; }
+  .nev-check form { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .nev-check label { font-size:13px; color:var(--dim); display:block; min-width:0; }
+  .nev-check input, .nev-check select { width:100%; margin-top:4px; min-height:44px; background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-family:var(--mono); font-size:16px; }
+  .nev-check input:focus, .nev-check select:focus { outline:2px solid var(--blue); outline-offset:1px; }
+  .nev-check .calc { line-height:1.5; font-size:13.5px; }
+  .nev-check .calc .row { gap:14px; padding:6px 0; }
+  .nev-check .calc .row b { white-space:nowrap; }
+  .gs-nav .pill { border:0; }
+  .nev-v { margin:0 0 8px; font-family:var(--sans); font-size:20px; font-weight:600; }
+  .nev-v.ok { color:var(--up); } .nev-v.no { color:#ff6961; } .nev-check .neg { color:#ff6961; }
+  @media (max-width:900px) { .nev-check { grid-template-columns:1fr; } }
+  @media (max-width:680px) { .nev-check form { grid-template-columns:1fr 1fr; } .main + .section-head { margin-top:48px; } }
+</style>
+<link rel="stylesheet" href="/css/candle-bg.css?v=3">
+<script src="/js/candle-bg.js?v=71" defer></script>
+<!-- faq-ld --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the change of character strategy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A 1-minute entry at a 15-minute level. Wait for price to reach a 15-minute gap or the previous day's high or low. Then wait for a candle to close past the last opposite swing and for the trend line to break. Bid just above the middle of the gap that move left, for at least four times the risk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between a change of character and a break of structure?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A break of structure is a new high in an uptrend or a new low in a downtrend: the trend goes on. A change of character is the first close past the last swing on the other side, such as above the recent high in a downtrend. It hints that the trend may be turning."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do the stop and the target go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The stop goes past the next area where price reacted, often just under a low that was swept before the turn. The target is the next 15-minute level, and it has to be at least four times the risk away. After the first break of structure the stop moves to the entry."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What timeframe does this setup use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two. The 15-minute chart gives the levels: fair value gaps and the previous day's high and low. The 1-minute chart gives the change of character, the trend line break, the gap and the order. The video shows it on Micro Nasdaq futures, Bitcoin and Solana."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the change of character strategy work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in our test. On 1-minute Nasdaq futures from Jan 2019 to Nov 2026 it took 23,794 trades. 12% won, 29% ended at break-even and 59% lost, for -0.070R a trade after costs. Taking a random side at the same moments lost 0.051R."
+   }
+  }
+ ]
+}
+</script><!-- /faq-ld -->
+<!-- breadcrumbs --><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thetrademethod.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Setups",
+   "item": "https://thetrademethod.com/setups/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Change of Character Strategy",
+   "item": "https://thetrademethod.com/setups/change-of-character-strategy.html"
+  }
+ ]
+}
+</script><!-- /breadcrumbs -->
+</head>
+<body>
+
+<div data-gnav></div>
+<div data-lnav></div>
+<main class="sheet">
+
+  <a class="back" href="/setups/">&lsaquo; All setups</a>
+  <!-- byline --><p class="byline">By <a href="/about.html" rel="author">Bryant</a> &middot; Updated <time datetime="2026-12-28">Dec 28, 2026</time></p><!-- /byline -->
+
+  <header class="top" data-candle-bg="change-of-character-strategy">
+    <div>
+      <p class="kicker">Nasdaq futures, Bitcoin &middot; 15-minute levels, 1-minute entries &middot; buys and sells &middot; from Craig Percoco</p>
+      <h1>Change of <span>Character</span></h1>
+    </div>
+    <div>
+      <p class="thesis">Let price reach a 15-minute level, then wait for the 1-minute chart to turn. <em>Two breaks, one gap, one limit order.</em>
+      The stop is small, the target is at least four times as far, and most of the time the right move is to wait.</p>
+      <div class="counts">
+        <div><b>4</b><small>things in place before the order</small></div>
+        <div><b>1 to 4</b><small>the least a trade has to pay</small></div>
+        <div><b>23,794</b><small>trades in our test, 2019 to 2026</small></div>
+      </div>
+      <!--tested-chip--><a class="tested-chip v-none" href="#tested"><i aria-hidden="true"></i>Tested: <b>No better than random</b></a><!--/tested-chip-->
+    </div>
+  </header>
+  <!-- define --><section class="define" id="what-is" aria-labelledby="what-is-h"><h2 id="what-is-h">What is the change of character strategy?</h2><p>A 1-minute entry at a 15-minute level. Wait for price to reach a 15-minute gap or the previous day's high or low. Then wait for a candle to close past the last opposite swing and for the trend line to break. Bid just above the middle of the gap that move left, for at least four times the risk.</p></section><!-- /define -->
+
+  <nav class="ribbon" aria-label="The rules at a glance">
+    <div><div class="t">1 &middot; level</div><div class="n">15-minute gap or prior day high, low</div></div>
+    <div><div class="t">2 &middot; character</div><div class="n">1-minute close past the last swing</div></div>
+    <div><div class="t">3 &middot; line</div><div class="n">The trend line breaks too</div></div>
+    <div><div class="t">4 &middot; entry</div><div class="n">Limit near the middle of the gap</div></div>
+    <div><div class="t">stop</div><div class="n">Past the swept low or high</div></div>
+    <div><div class="t">target</div><div class="n">Next 15-minute level, 4x or more</div></div>
+  </nav>
+
+  <section class="anim" data-tm-anim="coc1" aria-label="Animated walkthrough of the video's Micro Nasdaq buy, Dec 11, 2026. Price falls into a 15-minute gap, turns at 25,637.50, closes above the last swing high at 3:30 and above the trend line at 3:33. Buy limit 25,708 in the 1-minute gap, stop 25,662. Filled about 3:58, low 25,673.50, then the previous day's low at 25,896 is reached at 4:53, 4.1 times the risk.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">The video&rsquo;s Dec 11 trade, bar by bar</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="Micro Nasdaq futures 1-minute bars, Dec 11, 2026: buy 25,708, stop 25,662, previous day low 25,896 reached at 4:53, 4.1 times the risk"></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="main nev-main">
+    <div class="nev-stages" data-coc-steps>
+      <section class="stage">
+        <div class="num">1</div>
+        <div>
+          <h3>Mark the 15-minute levels</h3>
+          <ul>
+            <li><b>Fair value gaps</b>: three candles in a row where the first candle&rsquo;s wick and the third candle&rsquo;s wick don&rsquo;t overlap. The space left between them is the gap <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=124s" target="_blank" rel="noopener" aria-label="Watch the video at 2:04">&#9654; 2:04</a>.</li>
+            <li><b>The previous day&rsquo;s high and low</b> <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=84s" target="_blank" rel="noopener" aria-label="Watch the video at 1:24">&#9654; 1:24</a>.</li>
+            <li>A gap that price closes straight through can work for the other side later. The video sells from one like that on Dec 22 <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1104s" target="_blank" rel="noopener" aria-label="Watch the video at 18:24">&#9654; 18:24</a>.</li>
+          </ul>
+          <p class="why">A level alone is never the trade: &ldquo;we can&rsquo;t place trades off of this information exclusively.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=195s" target="_blank" rel="noopener" aria-label="Watch the video at 3:15">&#9654; 3:15</a></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">2</div>
+        <div>
+          <h3>Wait for the change of character</h3>
+          <ul>
+            <li>Move to the 1-minute chart once price is at the level.</li>
+            <li>For a buy, price has been making lower highs. A change of character is a candle that <b>closes</b> above the most recent high <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=295s" target="_blank" rel="noopener" aria-label="Watch the video at 4:55">&#9654; 4:55</a>.</li>
+            <li>It has to happen at the 15-minute level, in the direction that level suggests <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=308s" target="_blank" rel="noopener" aria-label="Watch the video at 5:08">&#9654; 5:08</a>.</li>
+          </ul>
+          <p class="why">The video never says how big a swing has to be. We use a high with four lower highs after it. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">3</div>
+        <div>
+          <h3>Wait for the trend line to break too</h3>
+          <ul>
+            <li>Draw a line along the swings price keeps bouncing off. The video calls it the &ldquo;liquidity inflection level&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=361s" target="_blank" rel="noopener" aria-label="Watch the video at 6:01">&#9654; 6:01</a>.</li>
+            <li>A close through that line, together with the change of character, is the go-ahead <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=734s" target="_blank" rel="noopener" aria-label="Watch the video at 12:14">&#9654; 12:14</a>.</li>
+          </ul>
+          <p class="why">Our line starts at the highest swing high of the last two hours and rests on the ones after it. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">4</div>
+        <div>
+          <h3>Put the order in the 1-minute gap</h3>
+          <ul>
+            <li>The move that broke structure usually leaves a fair value gap on the 1-minute chart <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=465s" target="_blank" rel="noopener" aria-label="Watch the video at 7:45">&#9654; 7:45</a>.</li>
+            <li>For a buy: &ldquo;I&rsquo;m going to aim just above the midpoint of that gap.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=775s" target="_blank" rel="noopener" aria-label="Watch the video at 12:55">&#9654; 12:55</a> A sell is the mirror image.</li>
+            <li>It&rsquo;s a limit order. If price never comes back, there&rsquo;s no trade.</li>
+          </ul>
+          <p class="why">&ldquo;Just above&rdquo; is a tenth of the gap in our version, which gives the video&rsquo;s 25,708 on Dec 11. We cancel after 60 minutes. <span class="ours">ours</span></p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">5</div>
+        <div>
+          <h3>Stop past the next area, target at 4 to 1</h3>
+          <ul>
+            <li>The stop goes outside the next area where price reacted. On Dec 11 that&rsquo;s just under the low that was swept before the turn <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=785s" target="_blank" rel="noopener" aria-label="Watch the video at 13:05">&#9654; 13:05</a>.</li>
+            <li>Placing it &ldquo;is going to take a little bit of experience&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=792s" target="_blank" rel="noopener" aria-label="Watch the video at 13:12">&#9654; 13:12</a>.</li>
+            <li>The target is the next 15-minute level, at least four times the risk away. Nothing that far, no trade <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=829s" target="_blank" rel="noopener" aria-label="Watch the video at 13:49">&#9654; 13:49</a>.</li>
+          </ul>
+          <p class="why">At 4 to 1, before costs, winning one trade in five breaks even. That&rsquo;s the whole idea behind the small stop.</p>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="num">6</div>
+        <div>
+          <h3>Move the stop to the entry</h3>
+          <ul>
+            <li>After the first break of structure in your favor, move the stop to the entry <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=968s" target="_blank" rel="noopener" aria-label="Watch the video at 16:08">&#9654; 16:08</a>.</li>
+            <li>&ldquo;Waiting for this break of structure level and then reducing my risk.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1003s" target="_blank" rel="noopener" aria-label="Watch the video at 16:43">&#9654; 16:43</a></li>
+            <li>The other choice given is a stop under the new low. On the Bitcoin trades part also comes off on the way <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1228s" target="_blank" rel="noopener" aria-label="Watch the video at 20:28">&#9654; 20:28</a>.</li>
+          </ul>
+          <p class="why">If it&rsquo;s stopped before that, take the loss and wait for the next level.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>When to leave it alone</h2>
+    <p>The setup is mostly a list of reasons to wait.</p>
+  </div>
+  <div class="filters">
+    <div class="filter"><h3>Price is only at the level</h3><p>A 15-minute gap or yesterday&rsquo;s low says where to look, not when to trade <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=193s" target="_blank" rel="noopener" aria-label="Watch the video at 3:13">&#9654; 3:13</a>.</p><p class="kill">No change of character, no trade.</p></div>
+    <div class="filter"><h3>Only one of the two breaks</h3><p>A close past the last swing while the trend line still holds is half a signal <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=734s" target="_blank" rel="noopener" aria-label="Watch the video at 12:14">&#9654; 12:14</a>.</p><p class="kill">Wait for both.</p></div>
+    <div class="filter"><h3>There&rsquo;s nothing at 4 to 1</h3><p>If the next 15-minute level is closer than four times the risk, the trade doesn&rsquo;t pay enough <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=829s" target="_blank" rel="noopener" aria-label="Watch the video at 13:49">&#9654; 13:49</a>.</p><p class="kill">Skip it, however good it looks.</p></div>
+    <div class="filter"><h3>The New York open, if you&rsquo;re new</h3><p>Around 9:30 price makes big moves both ways. The video calls the other sessions &ldquo;a little bit easier&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=646s" target="_blank" rel="noopener" aria-label="Watch the video at 10:46">&#9654; 10:46</a>.</p><p class="kill">Fast candles, wide stops.</p></div>
+  </div>
+
+  <div class="section-head" style="border-top:0;padding-top:0">
+    <h2>The same rules, stopped out</h2>
+    <p>A sell from our own test. Every condition was there.</p>
+  </div>
+  <section class="anim" data-tm-anim="coc2" aria-label="Animated walkthrough on real Nasdaq futures bars, Nov 18, 2026. Price rises into a 15-minute gap and stalls at 27,181. The 15:19 candle closes under the last swing low and the trend line. Sell limit 27,148.50, stop 27,181.25, target 27,014.75. Filled at 15:28 and stopped at 15:39: minus one times the risk.">
+    <div class="anim-head">
+      <div>
+        <p class="anim-n"></p>
+        <h2 class="anim-title">A clean setup that lost</h2>
+        <p class="anim-text" aria-live="polite"></p>
+      </div>
+      <div class="anim-ctrl">
+        <button type="button" class="pill pill-buy anim-play" aria-pressed="false">Play</button>
+        <button type="button" class="pill anim-replay">Replay</button>
+      </div>
+    </div>
+    <div class="anim-scroll"><svg viewBox="0 0 1180 520" role="img" aria-label="Nasdaq futures 1-minute bars, Nov 18, 2026: sell 27,148.50, stopped at 27,181.25, minus one times the risk"></svg></div>
+    <div class="anim-chips" role="group" aria-label="Jump to a stage"></div>
+  </section>
+
+  <div class="section-head">
+    <h2>Work out the order</h2>
+    <p>Type in the 1-minute gap, your stop and the next 15-minute level. It gives the limit price, the size and whether the trade pays four times the risk. It starts with the video&rsquo;s Dec 11 buy.</p>
+  </div>
+  <div class="panel nev-check" data-coc-calc>
+    <form aria-label="Order calculator">
+      <label>Side<select name="side"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+      <label>Contract<select name="mkt"><option value="2">MNQ, $2 a point</option><option value="20">NQ, $20 a point</option></select></label>
+      <label>Risk ($)<input name="risk" type="number" inputmode="decimal" step="10" min="1" value="250"></label>
+      <label>Top of the gap<input name="top" type="number" inputmode="decimal" step="0.25" value="25717"></label>
+      <label>Bottom of the gap<input name="bot" type="number" inputmode="decimal" step="0.25" value="25694.50"></label>
+      <label>Stop<input name="stop" type="number" inputmode="decimal" step="0.25" value="25662"></label>
+      <label>Next 15-min level<input name="target" type="number" inputmode="decimal" step="0.25" value="25896"></label>
+    </form>
+    <div class="calc nev-out" aria-live="polite"></div>
+  </div>
+
+  <div class="section-head">
+    <h2>The video&rsquo;s trades</h2>
+    <p>The Nasdaq trades are TradingView bar replays on a practice account, not live fills. The crypto trades are recordings of a real account.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th scope="col">Market</th><th scope="col">Side</th><th scope="col">Prices</th><th scope="col">Result shown</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nasdaq, Dec 11 <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1019s" target="_blank" rel="noopener" aria-label="Watch the video at 16:59">&#9654; 16:59</a></th><td class="txt">Buy</td><td class="txt">25,708 &rarr; 26,056.50</td><td class="txt">Replay: +$1,394 on $184 of risk, 7.6x</td></tr>
+      <tr><th scope="row">Nasdaq, Dec 15 <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=619s" target="_blank" rel="noopener" aria-label="Watch the video at 10:19">&#9654; 10:19</a></th><td class="txt">Buy</td><td class="txt">25,893.75 &rarr; 26,028.75</td><td class="txt">Replay: +$1,080 on $238 of risk, 4.5x</td></tr>
+      <tr><th scope="row">Nasdaq, Dec 22 <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1135s" target="_blank" rel="noopener" aria-label="Watch the video at 18:55">&#9654; 18:55</a></th><td class="txt">Sell</td><td class="txt">27,837.75 &rarr; 27,673.50</td><td class="txt">Replay: 3.9x. Price later went further</td></tr>
+      <tr><th scope="row">Bitcoin, Dec 3 <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1228s" target="_blank" rel="noopener" aria-label="Watch the video at 20:28">&#9654; 20:28</a></th><td class="txt">Buy</td><td class="txt">52,705.90, stop 52,444.30</td><td class="txt">&ldquo;Around $10,000&rdquo; said, on $2,000 of risk; about $5,900 open on screen</td></tr>
+      <tr><th scope="row">Bitcoin, Dec 3 <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1260s" target="_blank" rel="noopener" aria-label="Watch the video at 21:00">&#9654; 21:00</a></th><td class="txt">Sell</td><td class="txt">54,333.20, stop 54,663.60</td><td class="txt">About $7,600 open on the half still on. Final exit not shown</td></tr>
+      <tr><th scope="row">Solana <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1273s" target="_blank" rel="noopener" aria-label="Watch the video at 21:13">&#9654; 21:13</a></th><td class="txt">Sell</td><td class="txt">84.90, stop 85.09</td><td class="txt">A full loss, after being up $1,050</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin:12px 0 0;color:var(--dim)">Five picked winners and one loser say nothing about how often it works. The video says so too: &ldquo;This isn&rsquo;t a magic silver bullet that works every single time.&rdquo; <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1292s" target="_blank" rel="noopener" aria-label="Watch the video at 21:32">&#9654; 21:32</a></p>
+
+  <div class="panelrow two">
+    <div class="panel">
+      <h3 style="margin:0 0 6px;font-size:20px">About the $62k in the title</h3>
+      <p class="lead" style="margin:0 0 10px">The intro shows one screen from a crypto account: <b style="color:var(--ink)">+$62,270.26</b> over 60 days <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=10s" target="_blank" rel="noopener" aria-label="Watch the video at 0:10">&#9654; 0:10</a>. It&rsquo;s the video&rsquo;s figure and we can&rsquo;t check it.</p>
+      <p class="lead" style="margin:0">The screen covers the whole account, so it doesn&rsquo;t show which trades used this setup, how many lost, or how much was at risk. The video also promotes paid coaching that includes a private signal, and a prop firm Percoco helped build.</p>
+    </div>
+    <div class="warn">
+      <h3 style="margin:0 0 8px;font-size:20px;color:#ff6961">The catch</h3>
+      <p>Over almost eight years of Nasdaq futures, these rules lost about $7 for every $100 risked, after costs. Picking the side by coin flip lost about $5.</p>
+      <p>59 trades in 100 were full losses. Another 29 went nowhere.</p>
+      <p class="big" style="color:#ff6961">Being picky about the entry didn&rsquo;t add an edge.</p>
+      <p>What&rsquo;s worth keeping: the loss is known before you enter, and a trade that can&rsquo;t pay four times the risk is skipped.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>When to look for it</h2>
+    <p>The video watches the start of each session, when volume picks up <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=214s" target="_blank" rel="noopener" aria-label="Watch the video at 3:34">&#9654; 3:34</a>. The last column is our test for entries in those hours.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th scope="col">Session</th><th scope="col">Hours in the video (New York time)</th><th scope="col">Our test</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Asia</th><td class="txt">7 PM to about 3 AM</td><td class="txt">&minus;0.050R a trade (to 2 AM)</td></tr>
+      <tr><th scope="row">London</th><td class="txt">About 2 AM to about 10:30 AM</td><td class="txt">&minus;0.104R a trade (2 to 9:30 AM)</td></tr>
+      <tr><th scope="row">New York</th><td class="txt">9:30 AM to about 4 PM</td><td class="txt">&minus;0.049R a trade</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="section-head">
+    <h2>Which gap entry is this?</h2>
+    <p>Four other pages here wait at a level for price to turn. The trigger is what changes.</p>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th scope="col">Setup</th><th scope="col">What it waits for</th><th scope="col">Stop</th><th scope="col">Our test</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Change of Character (this page)</th><td class="txt">15-minute level, a 1-minute close past the last swing, a trend line break, then the gap</td><td class="txt">Past the swept low or high</td><td class="txt">&minus;0.070R a trade</td></tr>
+      <tr><th scope="row"><a href="/setups/supply-demand-zone-entry.html">Supply &amp; Demand Zone Entry</a></th><td class="txt">5-minute zone, then a candle that closes your way</td><td class="txt">Past the zone</td><td class="txt">&minus;0.02R a trade</td></tr>
+      <tr><th scope="row"><a href="/setups/silver-bullet.html">Silver Bullet</a></th><td class="txt">A sweep, a gap and a retest, only inside three set hours</td><td class="txt">Past the sweep</td><td class="txt">&minus;0.10R a trade on NQ</td></tr>
+      <tr><th scope="row"><a href="/setups/ict-made-simple.html">ICT Made Simple</a></th><td class="txt">Two timeframes: a level, then a structure shift and a breaker</td><td class="txt">Past the swing</td><td class="txt">Lost on US stocks</td></tr>
+      <tr><th scope="row"><a href="/setups/fib-ote.html">Fibonacci OTE</a></th><td class="txt">A limit at the 0.702 retracement of the swing</td><td class="txt">Past the swing</td><td class="txt">About the same as random</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin:12px 0 0;color:var(--dim)">R is what the trade risked. The tests use different markets, timeframes and costs, so compare the ideas, not the decimals.</p>
+
+  <div class="section-head">
+    <h2>What the video doesn&rsquo;t say</h2>
+    <p>Where the test needed a detail the video leaves out, we picked one and marked it <span class="ours">ours</span>.</p>
+  </div>
+  <div class="panel">
+    <ul class="notstated">
+      <li><b>A win rate.</b> No count of trades, winners or losers is given.</li>
+      <li><b>How big a swing has to be.</b> The Dec 11 chart shows two changes of character, one near 25,702 and one near 25,750. We use four bars. Sizes of 3, 5, 10 and 20 lost money too. <span class="ours">ours</span></li>
+      <li><b>How far past the area the stop goes.</b> We use one tick. <span class="ours">ours</span></li>
+      <li><b>How old a 15-minute gap can be.</b> We drop them after 30 days. <span class="ours">ours</span></li>
+      <li><b>How long the order waits.</b> We give it 60 minutes. <span class="ours">ours</span></li>
+      <li><b>How much of the account to risk.</b> The video risks $250 on futures and $2,000 on crypto, without saying what share that is.</li>
+      <li><b>How the private signal works.</b> A diamond on the chart comes from a tool the video doesn&rsquo;t explain <a class="clip" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ&amp;t=1008s" target="_blank" rel="noopener" aria-label="Watch the video at 16:48">&#9654; 16:48</a>. It isn&rsquo;t in our rules, test or indicator.</li>
+    </ul>
+  </div>
+
+  <section class="video" aria-label="Video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/sVvTFsWf1AQ" title="My Strategy Is Boring, but it made me $62k In 2 months (Craig Percoco)" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>Craig Percoco builds the setup one condition at a time, then replays it on Nasdaq futures and shows Bitcoin and Solana trades (22 minutes).</p>
+      <a class="more" href="https://www.youtube.com/watch?v=sVvTFsWf1AQ" target="_blank" rel="noopener">Open on YouTube &rsaquo;</a>
+    </div>
+  </section>
+
+  <!--tested:start-->
+  <section class="tested v-none" id="tested" aria-labelledby="tested-h">
+    <div class="tested-top"><span class="tested-label">We tested it</span> <span class="tested-verdict"><i aria-hidden="true"></i>No better than random</span></div>
+    <h2 id="tested-h">A coin flip for the side did slightly better</h2>
+    <p class="tested-lead">With the video's rules on 1-minute Nasdaq futures, Jan 2019 to Nov 2026, the strategy took 23,794 trades and lost 0.070R a trade after costs, about $7 for every $100 risked. Taking a random side at the same moments, with the same stop and target distance, lost 0.051R. Before costs the result was &minus;0.001R, which is break-even: the entries found nothing, and the costs did the rest.</p>
+    <ul class="tested-stats">
+      <li><b>23,794</b><span>trades, NQ futures, 1-minute</span></li>
+      <li><b>12%</b><span>won; 29% ended at break-even, 59% lost</span></li>
+      <li><b class="neg">&minus;0.070R</b><span>average per trade, after costs</span></li>
+      <li><b>&minus;0.051R</b><span>random side, same moments and exits (median of 1,000 runs; it beat 4 in 100)</span></li>
+    </ul>
+    <div class="tested-table-wrap"><table>
+      <thead><tr><th scope="col">Version</th><th scope="col">Trades</th><th scope="col">Avg R (random median, runs beaten)</th></tr></thead>
+      <tbody>
+        <tr><td>The video's rules</td><td>23,794</td><td>&minus;0.070R (&minus;0.051R, beat 4 of 100)</td></tr>
+        <tr><td>Without the trend line</td><td>32,649</td><td>&minus;0.076R (&minus;0.063R, beat 7)</td></tr>
+        <tr><td>Without the 15-minute level</td><td>26,003</td><td>&minus;0.074R (&minus;0.059R, beat 6)</td></tr>
+        <tr><td>Without the move to break-even</td><td>19,822</td><td>&minus;0.068R (&minus;0.048R, beat 5)</td></tr>
+        <tr><td>Stop always past the turn itself</td><td>20,901</td><td>&minus;0.061R (&minus;0.046R, beat 7)</td></tr>
+        <tr><td>Target exactly 4x / at least 2x the risk</td><td>26,462 / 26,486</td><td>&minus;0.072R / &minus;0.065R</td></tr>
+        <tr><td>Swing size 3 / 10 / 20 bars instead of 4</td><td>26,271 / 15,698 / 8,241</td><td>&minus;0.090R / &minus;0.061R / &minus;0.041R</td></tr>
+        <tr><td>Only stops of 10 points or more</td><td>10,705</td><td>&minus;0.048R (&minus;0.027R, beat 5)</td></tr>
+        <tr><td>Broken gaps never reused</td><td>13,232</td><td>&minus;0.039R (&minus;0.040R, beat 52)</td></tr>
+        <tr><td>Buys / sells</td><td>11,422 / 12,372</td><td>&minus;0.044R / &minus;0.094R</td></tr>
+        <tr><td>Asia / London / New York hours</td><td>8,108 / 8,945 / 6,741</td><td>&minus;0.050R / &minus;0.104R / &minus;0.049R</td></tr>
+        <tr><td>By year: 2019 / 2020 / 2021 / 2022</td><td>&ndash;</td><td>&minus;0.125R / &minus;0.055R / &minus;0.076R / &minus;0.084R</td></tr>
+        <tr><td>By year: 2023 / 2024 / 2025 / 2026 (to Nov)</td><td>&ndash;</td><td>&minus;0.151R / +0.011R / &minus;0.058R / &minus;0.015R</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tested-notes">
+      <li>None of the 17 other versions we ran made money. Dropping the trend line, the 15-minute level or the break-even stop hardly changed the result, so none of them adds an edge here.</li>
+      <li>The average winner made 4.9R, but only 12 trades in 100 won. The move to break-even saves some losses and also cuts trades that would have won: without it 17% win and the average is the same.</li>
+      <li>The small stop is expensive. The typical stop was 8.75 points, so commission plus one tick of slippage cost about 7% of the risk on every trade.</li>
+      <li>The code takes the video's Dec 11 buy on bars read off its chart: 25,708, stop 25,663.50 (the video's is 25,662), previous day low reached. On TradingView it found the Dec 22 sell within about two points. The Dec 15 buy uses a bigger swing than our setting, so ours sits lower and isn't filled.</li>
+      <li>What the test can't include: the trader's judgment on which area matters, and a private signal the video uses but doesn't explain.</li>
+    </ul>
+    <p class="tested-how"><b>How we tested.</b> NQ futures, 1-minute bars, around the clock, Jan 2019 to Nov 24, 2026. Rules coded from the video: a 15-minute fair value gap (a broken one flips sides) or the previous day's high or low is reached; a 1-minute close past the last opposite swing; a close through the trend line; a limit just past the middle of the 1-minute gap; stop one tick past the swept swing, or past the turn if nothing was swept; target the first unfilled 15-minute gap (its middle) or previous day level at least 4x the risk away; stop to entry after a close past the high made before the fill. Ours: swings need four lower bars after them, a trend line look-back of 120 bars, 30 minutes between the two breaks, a 60-minute order, gaps up to 30 days old, no new orders after 3:40 PM, flat at 3:59 PM New York time, one trade at a time, the stop wins if a bar touches both. Costs $4.28 a round trip per contract plus one tick of slippage on stops and market exits. Random: the same moments, stop distance, target distance and exits with the side picked by coin flip, 1,000 runs. We recomputed 600 trades separately from the raw bars: 598 matched, and the other two differ in how a price gap is filled. +1R means a trade won what it risked. Past results don't promise future ones. <a href="/tested-results.html">Every test result &rsaquo;</a></p>
+  </section>
+  <!--tested:end-->
+
+  <section class="ind-sec" id="indicator" aria-label="TradingView indicator">
+    <h2 class="ind-heading">The indicator</h2>
+    <p class="ind-note">A TradingView script (Pine Script v6) with the same rules as our test. Put it on a 1-minute chart. It tracks the 15-minute gaps for you, draws the change of character, the trend line and the gap, and marks the order, stop and target. It marks and alerts. It does not place trades.</p>
+    <ul class="ind-list">
+      <li class="ind-card">
+        <div class="ind-card-top">
+          <h3 class="ind-name">Change of Character + FVG</h3>
+          <span class="ind-alerts">alerts</span>
+        </div>
+        <p class="ind-blurb">Buys and sells, the 15-minute level check, the trend line, the 4 to 1 minimum and the move to break-even. Each rule can be switched off, and every number of ours is an input.</p>
+        <p class="ind-blurb" style="color:var(--dim)">The video&rsquo;s private diamond signal isn&rsquo;t in it. The swing size decides which turns it sees, so with a bigger swing it will mark fewer trades.</p>
+        <div class="ind-links">
+          <a class="ind-link ind-link--quiet" href="/pine/change-of-character-fvg.pine" download>Download source (.pine)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- faq --><div class="section-head" id="faq"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="qa"><h3>What is the difference between a change of character and a break of structure?</h3><p>A break of structure is a new high in an uptrend or a new low in a downtrend: the trend goes on. A change of character is the first close past the last swing on the other side, such as above the recent high in a downtrend. It hints that the trend may be turning.</p></div>
+    <div class="qa"><h3>Where do the stop and the target go?</h3><p>The stop goes past the next area where price reacted, often just under a low that was swept before the turn. The target is the next 15-minute level, and it has to be at least four times the risk away. After the first break of structure the stop moves to the entry.</p></div>
+    <div class="qa"><h3>What timeframe does this setup use?</h3><p>Two. The 15-minute chart gives the levels: fair value gaps and the previous day's high and low. The 1-minute chart gives the change of character, the trend line break, the gap and the order. The video shows it on Micro Nasdaq futures, Bitcoin and Solana.</p></div>
+    <div class="qa"><h3>Does the change of character strategy work?</h3><p>Not in our test. On 1-minute Nasdaq futures from Jan 2019 to Nov 2026 it took 23,794 trades. 12% won, 29% ended at break-even and 59% lost, for -0.070R a trade after costs. Taking a random side at the same moments lost 0.051R.</p></div>
+  </div><!-- /faq -->
+  <!-- related --><div class="section-head" id="related"><h2>Related setups</h2><p>Other setups that wait for price to turn at a level.</p></div>
+  <div class="relgrid">
+    <a href="/setups/ict-made-simple.html"><span class="k">All session</span><h3>ICT Made Simple</h3><p>The same family of ideas from the top down: structure, gaps, premium and discount, then a structure shift as the entry.</p></a>
+    <a href="/setups/silver-bullet.html"><span class="k">Morning</span><h3>Silver Bullet</h3><p>A liquidity sweep, a fair value gap and a retest, taken only inside three fixed one-hour windows.</p></a>
+    <a href="/setups/supply-demand-zone-entry.html"><span class="k">All session</span><h3>Supply &amp; Demand Zone Entry</h3><p>Trend, a break of structure, the most recent zone only, a tap, then a candle that closes your way.</p></a>
+    <a href="/setups/fib-ote.html"><span class="k">All session</span><h3>Fibonacci OTE</h3><p>A limit order at a fixed Fibonacci level of the last swing, with the stop past it.</p></a>
+  </div><!-- /related -->
+  <div class="rule">
+    <div>
+      <h2>Level, two breaks, one gap. Then wait for price to come back.</h2>
+      <p>It&rsquo;s a tidy routine that keeps you out of most trades. It isn&rsquo;t an edge by itself: in our test the entries did no better than a coin flip at the same moments.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Price is at a 15-minute gap or the prior day&rsquo;s high or low.</li>
+        <li>A 1-minute close past the last swing, and through the trend line.</li>
+        <li>Limit near the middle of the gap. Stop past the swept low or high.</li>
+        <li>Four times the risk or nothing. Practice it in replay first.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">From &ldquo;My Strategy Is Boring, but it made me $62k In 2 months&rdquo; by Craig Percoco on YouTube, published Dec 27, 2026. &ldquo;Change of character + fair value gap&rdquo; is our name for it; the video doesn&rsquo;t name the setup. The Dec 11 bars are read off its chart, so single bars can be a point or so out. The Nov 18 trade is ours, on real NQ bars. The background chart at the top is made up. Not financial advice.</p>
+</main>
+<footer class="gfoot" data-gfooter><div class="wrap static-foot"><p>The Trade Method is a learning notebook, not an advisory service. Everything here is for education only and is not financial, tax or legal advice, or a recommendation to buy or sell any security. Trading involves substantial risk of loss. Past results, including backtests, don't guarantee future results.</p><p><a href="/about.html">About</a> &middot; <a href="/setups/">Setups</a> &middot; <a href="/fundamentals/">Fundamentals</a> &middot; <a href="/famous-strategies/">Famous strategies</a> &middot; <a href="/tested-results.html">Test results</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a></p></div></footer>
+
+</body>
+</html>
