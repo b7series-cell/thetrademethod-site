@@ -330,8 +330,9 @@
       chips.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", i === k ? "step" : "false"); });
     }
     function draw() { FS = L.narrow ? 1.18 : 1; svg.innerHTML = '<rect width="' + L.W + '" height="' + L.H + '" fill="' + C.bg + '"/>' + frame(T, L); caption(); FS = 1; }
+    var seen = TMView(svg, function () { if (!playing) return; lastNow = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     function tick(t) {
-      if (!playing) return;
+      if (!playing || !seen()) return;
       T += Math.min(0.1, (t - lastNow) / 1000); lastNow = t;
       if (T >= END) { T = END; setPlaying(false); }
       draw();
@@ -700,7 +701,8 @@
       s += txt(W - 8, H - 8, "Illustrative · made-up bars", C.faint, 11, "end");
       svg.innerHTML = s; FS = 1;
     }
-    function tick(t) { T += Math.min(0.1, (t - last) / 1000); last = t; if (T >= END) T = END; draw(); if (T < END) raf = requestAnimationFrame(tick); }
+    var seen = TMView(svg, function () { last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
+    function tick(t) { if (!seen()) return; T += Math.min(0.1, (t - last) / 1000); last = t; if (T >= END) T = END; draw(); if (T < END) raf = requestAnimationFrame(tick); }
     function play() { cancelAnimationFrame(raf); T = 0; last = performance.now(); if (REDUCED) { T = END; draw(); return; } raf = requestAnimationFrame(tick); }
     btn.addEventListener("click", play);
     T = END; draw();

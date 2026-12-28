@@ -360,8 +360,9 @@
       chips.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", i === k ? "step" : "false"); });
     }
     function draw() { FS = L.narrow ? 1.18 : 1; svg.innerHTML = '<rect width="' + L.W + '" height="' + L.H + '" fill="' + C.bg + '"/>' + frame(T, L); caption(); }
+    var seen = TMView(svg, function () { if (!playing) return; lastNow = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     function tick(now) {
-      if (!playing) return;
+      if (!playing || !seen()) return;
       T += Math.min(0.1, (now - lastNow) / 1000); lastNow = now;
       if (T >= END) { T = END; setPlaying(false); }
       draw();

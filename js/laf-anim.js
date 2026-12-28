@@ -338,8 +338,9 @@
       chips.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", i === k ? "step" : "false"); });
     }
     function draw() { FS = L.narrow ? 1.18 : 1; svg.innerHTML = '<rect width="' + L.W + '" height="' + L.H + '" fill="' + C.bg + '"/>' + frame(T, L); caption(); FS = 1; }
+    var seen = TMView(svg, function () { if (!playing) return; lastNow = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     function tick(t) {
-      if (!playing) return;
+      if (!playing || !seen()) return;
       T += Math.min(0.1, (t - lastNow) / 1000); lastNow = t;
       if (T >= END) { T = END; setPlaying(false); }
       draw();
@@ -625,7 +626,9 @@
       svg.innerHTML = s;
       FS = 1;
     }
+    var away = 0, seen = TMView(svg, function () { t0 += performance.now() - away; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
     function tick(now) {
+      if (!seen()) { away = now; return; }
       T = (now - t0) / 1000;
       draw();
       if (T < SLOW.length * DUR + 0.6) raf = requestAnimationFrame(tick);

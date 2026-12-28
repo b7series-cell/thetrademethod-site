@@ -38,6 +38,37 @@
    /fundamentals/ pages pick both lists up on their own.
    ===================================================================== */
 
+/* Pause clips that are scrolled out of view (2026-12-28). A clip player asks
+   seen() at the top of each frame and stops when it answers false; resume()
+   runs once the clip is back on screen. Every *-anim.js, anim-kit.js and
+   fs-kit.js uses it, so site.js must load before them (all are defer). */
+window.TMView = function (el, resume) {
+  if (!("IntersectionObserver" in window)) return function () { return true; };
+  var vis = true, parked = false;
+  new IntersectionObserver(function (en) {
+    vis = en[en.length - 1].isIntersecting;
+    if (vis && parked) { parked = false; resume(); }
+  }).observe(el);
+  return function () { if (!vis) parked = true; return vis; };
+};
+
+/* Fetch the next page while the visitor is still pointing at its link
+   (2026-12-28). Chrome and Edge only; other browsers skip it. Prefetch loads
+   the HTML without running it, so analytics don't count unopened pages. */
+(function () {
+  if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules"))) return;
+  var s = document.createElement("script");
+  s.type = "speculationrules";
+  s.textContent = JSON.stringify({ prefetch: [{ where: { and: [
+    { href_matches: "/*" },
+    { not: { href_matches: "/api/*" } },
+    { not: { href_matches: "/*.pine" } },
+    { not: { href_matches: "/analytics.html" } },
+    { not: { selector_matches: "[download]" } }
+  ] }, eagerness: "moderate" }] });
+  document.head.appendChild(s);
+})();
+
 (function () {
   "use strict";
 
