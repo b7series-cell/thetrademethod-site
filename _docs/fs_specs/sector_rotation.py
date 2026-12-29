@@ -63,7 +63,7 @@ SPEC = {
         {"type": "main", "stage": {"h3": "The rule", "li": [
             "At each month-end, work out every sector's trailing total return. Faber's combined score averages the 1, 3, 6, 9 and 12-month returns.",
             "Hold the top three sectors, a third of the money in each.",
-            "Next month-end, rank again. Sell any sector that dropped out of the top three and buy the one that replaced it.",
+            "Next month-end, rank again. Sell any sector that dropped out of the top three and buy the one that replaced it. Those swaps land in the days the <a href=\"/famous-strategies/turn-of-the-month.html\">turn-of-the-month effect</a> is about.",
         ], "why": "Industries trend for months at a time as money, news and earnings revisions flow into them. Ranking on recent returns rides those trends without having to explain them."},
             "right": [
                 panel("Two ways to rotate", "And which one this is.", pair(

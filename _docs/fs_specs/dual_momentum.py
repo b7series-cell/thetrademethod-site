@@ -76,7 +76,7 @@ SPEC = {
             "Few trades: most months nothing changes, and there are only three places the money can be.",
             "Always late: a 12-month lookback reacts after a decline has started and after a recovery is under way.",
             "Fast reversals hurt most: a sharp drop and a quick rebound can switch it out near the low and back in higher.",
-        ], "why": "The rule pays off over long bear markets, like 2000&ndash;02 and 2008, and pays for it in quick V-shaped selloffs."},
+        ], "why": "The rule pays off over long bear markets, like 2000&ndash;02 and 2008, and pays for it in quick V-shaped selloffs. March 2020 was one of those; see <a href=\"/recession-investing.html\">investing through a recession</a>."},
             "right": [
                 qb("<b>Momentum, twice.</b> Antonacci's point was that relative momentum (Jegadeesh and Titman's winners keep winning) and absolute momentum (an asset's own trend) do different jobs, and work better together than either does alone."),
             ]},
