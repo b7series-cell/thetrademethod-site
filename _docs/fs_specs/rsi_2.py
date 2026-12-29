@@ -68,7 +68,7 @@ SPEC = {
             "Use daily bars of a broad index ETF, such as SPY or QQQ. Only buy when the close is above the 200-day simple moving average.",
             "Buy when the 2-period RSI closes at or below 5. Connors tested levels from 0 to 10; the lower the reading, the better the results.",
             "Sell on the first close above the 5-day simple moving average. Connors entered just before the close and used no stop loss.",
-        ], "why": "Index funds hold hundreds of stocks, so short pullbacks in an uptrend are usually noise rather than news. Buying the noise and selling the bounce is a bet on that mean reversion."},
+        ], "why": "Index funds hold hundreds of stocks, so short pullbacks in an uptrend are usually noise rather than news. Buying the noise and selling the bounce is a bet on that mean reversion. <a href=\"/famous-strategies/pairs-trading.html\">Pairs trading</a> makes the same bet on the gap between two stocks."},
             "right": [
                 panel("Two kinds of strategy", "Where RSI(2) sits.", pair(
                     ("yes", "mean reversion", "Buy weakness", "RSI(2) buys after a drop and sells into strength, within a few days."),

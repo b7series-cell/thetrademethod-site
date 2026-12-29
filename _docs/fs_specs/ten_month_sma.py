@@ -68,7 +68,7 @@ SPEC = {
         {"type": "main", "stage": {"h3": "The rule", "li": [
             "On the last trading day of each month, compare the closing price with the average of the last ten month-end closes.",
             "If the close is above the average, own the asset for the next month. If it's below, sell and hold 90-day T-bills.",
-            "Do nothing else until the next month-end. For several assets, run the rule on each one separately.",
+            "Do nothing else until the next month-end. For several assets, run the rule on each one separately. Month-end has a pattern of its own, the <a href=\"/famous-strategies/turn-of-the-month.html\">turn-of-the-month effect</a>.",
         ], "why": "It's trend following at its simplest: stay with the market while it trends up, and step aside when a decline has gone on long enough to drag the price under a year of trend."},
             "right": [
                 panel("Timing vs holding", "What changes and what doesn't.", pair(
@@ -76,7 +76,7 @@ SPEC = {
                     ("care", "the cost", "Whipsaws and lag", "It sells after a decline has started and buys back after a rebound. In choppy markets it trails."))),
                 calc("The S&amp;P 500, 1901&ndash;2012", "Faber's 2013 update, before costs and taxes.", [("Return a year, timed", "10.2%"), ("Return a year, held", "9.3%"), ("Sharpe, timed vs held", "0.55 vs 0.32"), ("Worst drawdown, timed", "&minus;50.3%"), ("Worst drawdown, held", "&minus;83.5%", "tot")]),
             ]},
-        {"type": "head", "id": "crash", "h2": "What it's for", "p": "The rule never sells the top or buys the bottom. Its job is to stay out of the long middle of a bear market, which is where most of the damage happens."},
+        {"type": "head", "id": "crash", "h2": "What it's for", "p": "The rule never sells the top or buys the bottom. Its job is to stay out of the long middle of a bear market, which is where most of the damage happens. The other approach is to stay in with a written plan: <a href=\"/recession-investing.html\">how to invest during a recession</a>."},
         {"type": "anim", "key": "crash", "title": "A bear market, timed", "aria": "A made-up bear market: buy and hold falls the whole way, while the timed line moves to cash a few months into the decline and buys back after the index recovers above its average, ending with a much smaller worst drawdown."},
         {"type": "main", "stage": {"h3": "Late out, late in", "li": [
             "It exits after the decline has started, so it always takes part of the loss.",
