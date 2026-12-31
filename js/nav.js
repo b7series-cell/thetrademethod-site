@@ -571,6 +571,30 @@ const SETUPS = [
   }
 
   ,{
+    slug:    "change-of-character-strategy",
+    href:    "/setups/change-of-character-strategy.html",
+    added:   "2026-12-28",
+    nav:     "Change of Character",
+    title:   "Change of Character — 15-minute level, 1-minute turn, tested",
+    thesis:  "Craig Percoco's entry on two charts: wait for a 15-minute gap or the previous day's high or low, then for a 1-minute close past the last swing and a trend line break. Bid the middle of the gap that move left, stop past the swept low, target at least four times the risk. In our 23,794-trade test it did no better than a random side.",
+    session: "Nasdaq futures, Bitcoin · 1-minute entries · all session",
+    group:   "day",
+    side:    "both",
+    stages:  6,
+    filters: 4,
+    status:  "live",
+    indicators: [
+      {
+        name:  "Change of Character + FVG",
+        blurb: "Tracks the 15-minute gaps and the previous day's high and low, draws the 1-minute change of character, the trend line and the gap, and marks the limit order, stop, first target at 4 to 1 or better and the move to break-even. Alerts on orders, entries and exits. Same rules as our test.",
+        url:   "",
+        file:  "/pine/change-of-character-fvg.pine",
+        alerts: true
+      }
+    ]
+  }
+
+  ,{
     slug:    "nine-ema-vwap-strategy",
     href:    "/setups/nine-ema-vwap-strategy.html",
     added:   "2026-12-25",
