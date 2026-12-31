@@ -55,7 +55,7 @@ SPEC = {
         ("what it costs", "About 252 round trips a year"),
     ],
     "blocks": [
-        {"type": "head", "id": "split", "h2": "Two halves of every day", "p": "Every daily candle hides two returns: the gap from yesterday's close to today's open, and the move from the open to the close."},
+        {"type": "head", "id": "split", "h2": "Two halves of every day", "p": "Every daily candle hides two returns: the gap from yesterday's close to today's open, and the move from the open to the close. Since December 2026 stocks trade through most of that gap too: <a href=\"/blog/how-23-hour-stock-trading-works.html\">how 23/5 trading works</a>."},
         {"type": "anim", "key": "split", "title": "Night and day", "aria": "Eight made-up daily candles of an index fund. Dashed links from each close to the next open show the overnight returns, mostly up; the candle bodies show the intraday returns, mixed. Totals: the nights added up to a gain, the days gave a little back."},
         {"type": "main", "stage": {"h3": "The rule", "li": [
             "Buy a broad index fund such as SPY at the close, 4:00 pm New York time.",
@@ -65,7 +65,7 @@ SPEC = {
             "right": [
                 panel("How to use it", "Two ways traders apply it.", pair(
                     ("care", "on its own", "Every night, flat every day", "About 252 round trips a year. Only works if each costs less than the average night earns."),
-                    ("yes", "as timing", "When to buy and sell", "Already buying or selling an index fund? Buying near the close and selling near the open leans on the pattern."))),
+                    ("yes", "as timing", "When to buy and sell", "Already buying or selling an <a href=\"/investment-funds.html\">index fund</a>? Buying near the close and selling near the open leans on the pattern."))),
                 calc("Cliff, Cooper &amp; Gulen, 1993&ndash;2006", "Average return per night or day, and the gap for SPY.", [("S&amp;P 500 stocks, night", "0.028&ndash;0.048%"), ("S&amp;P 500 stocks, day", "&minus;0.028&ndash;0.002%"), ("SPY, night minus day", "0.068%"), ("QQQQ, night minus day", "0.18%", "tot")]),
             ]},
         {"type": "head", "id": "paper", "h2": "What the research found", "p": "Using intraday prices from 1993 to 2006, the study split the day at the bell. The difference was large, and it showed up in nearly everything they tested."},

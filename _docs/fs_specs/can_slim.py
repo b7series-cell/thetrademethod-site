@@ -75,7 +75,7 @@ SPEC = {
             "right": [
                 panel("Growth, not value", "CAN SLIM buys the opposite of what a value screen looks for.", pair(
                     ("yes", "CAN SLIM", "Expensive and rising", "High earnings growth, near new highs, strong relative strength. O'Neil: buy stocks that are going up, not bargains."),
-                    ("care", "value strategies", "Cheap and ignored", "Low prices against earnings or book value, often near lows. See the Magic Formula and Value and Size pages."))),
+                    ("care", "value strategies", "Cheap and ignored", "Low prices against earnings or book value, often near lows. See the <a href=\"/famous-strategies/magic-formula.html\">Magic Formula</a> and <a href=\"/famous-strategies/value-and-size.html\">Value and Size</a> pages."))),
                 calc("The made-up checklist", "What the walkthrough's stock showed.", [("C: quarterly EPS vs a year ago", "+38%"), ("A: 3-year EPS growth, ROE", "29%/yr, 24%"), ("L: relative strength", "94"), ("S: breakout volume", "+70%"), ("Letters passed", "7 of 7", "tot")]),
             ]},
         {"type": "head", "id": "base", "h2": "The buy point", "p": "A stock that passes the checklist still has to be bought at the right moment. O'Neil's moment is the breakout from a base, and his favorite base is the cup with handle."},
