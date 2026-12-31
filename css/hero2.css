@@ -76,3 +76,30 @@
   .c2 .skip { right:16px; top:14px; }
   .c2::after { background:linear-gradient(0deg, #000 0%, rgba(0,0,0,.85) 45%, transparent 75%); }
 }
+
+/* theme song: play button, time, lyrics (js/theme-song.js) */
+.song { display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap; margin-top:18px; max-width:360px; }
+.song button { font:inherit; cursor:pointer; }
+.song-play { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:9px 18px 9px 16px; border-radius:9999px; font-size:15px; color:var(--silk);
+  background:rgba(29,29,31,.55); border:1px solid #424245; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); transition:border-color .2s; }
+.song-play:hover { border-color:#86868b; }
+.song-play svg { fill:#30d158; flex:none; }
+.song .i-pause, .song.playing .i-play { display:none; }
+.song.playing .i-pause { display:inline; }
+.song-time { font-size:14px; color:var(--mute); }
+.song-words { min-height:44px; padding:0 4px; font-size:15px; color:var(--link); background:none; border:0; }
+.song-words:hover { text-decoration:underline; }
+.song-bar { flex-basis:100%; height:3px; border-radius:3px; background:#333336; overflow:hidden; visibility:hidden; }
+.song.started .song-bar { visibility:inherit; }
+.song-bar i { display:block; height:100%; background:linear-gradient(90deg,#2997ff,#30d158); transform:scaleX(0); transform-origin:0 50%; }
+.song-msg { font-size:14px; color:var(--silk); }
+.song-dlg { width:min(520px,calc(100vw - 32px)); max-height:min(80vh,720px); padding:0; border:1px solid #424245; border-radius:20px; background:#1d1d1f; color:var(--silk); }
+.song-dlg[open] { display:flex; flex-direction:column; }
+.song-dlg::backdrop { background:rgba(0,0,0,.7); }
+.song-head { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 22px; border-bottom:1px solid #333336; }
+.song-head h2 { margin:0; font-size:21px; font-weight:600; }
+.song-close { font:inherit; font-size:15px; min-height:44px; padding:0 4px; color:var(--link); background:none; border:0; cursor:pointer; }
+.song-text { overflow-y:auto; padding:6px 22px 22px; }
+.song-text:focus-visible { outline-offset:-3px; }
+.song-text h3 { margin:18px 0 4px; font-size:14px; font-weight:600; color:var(--mute); }
+.song-text p { margin:0; font-size:17px; line-height:1.5; }
